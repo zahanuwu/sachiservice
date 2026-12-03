@@ -1,0 +1,209 @@
+"use client";
+
+import type { ReactNode } from "react";
+import {
+  BriefcaseBusiness,
+  Crown,
+  CreditCard,
+  Gamepad2,
+  Gift,
+  LayoutGrid,
+  Mail,
+  MessageSquareHeart,
+  Moon,
+  ReceiptText,
+  ShoppingCart,
+  Sparkles,
+  Sun,
+  TrendingUp,
+  Trophy,
+  Wallet,
+} from "lucide-react";
+import { SITE_CONFIG } from "@/config/siteConfig";
+
+export type TabKey =
+  | "overview"
+  | "nitro"
+  | "discord"
+  | "premium"
+  | "accounts"
+  | "buff"
+  | "grind"
+  | "events"
+  | "booking"
+  | "feedback"
+  | "marketplace"
+  | "ranking"
+  | "rewards"
+  | "orders"
+  | "hiring"
+  | "topup"
+  | "game-topup";
+
+interface NavbarProps {
+  activeTab: TabKey;
+  setActiveTab: (tab: TabKey) => void;
+  darkMode: boolean;
+  setDarkMode: (value: boolean) => void;
+  balance: number;
+  cartCount: number;
+  onOpenCart: () => void;
+  onOpenChat: () => void;
+  ambientEnabled: boolean;
+  setAmbientEnabled: (value: boolean) => void;
+  logoImageUrl?: string;
+  shopTitle?: string;
+}
+
+const navItems: { key: TabKey; label: string; icon: ReactNode }[] = [
+  { key: "overview", label: "Tổng quan", icon: <LayoutGrid className="h-4 w-4" /> },
+  { key: "nitro", label: "Discord Nitro", icon: <Crown className="h-4 w-4" /> },
+  { key: "discord", label: "Discord decor", icon: <Sparkles className="h-4 w-4" /> },
+  { key: "premium", label: "Premium", icon: <Crown className="h-4 w-4" /> },
+  { key: "accounts", label: "Clone & Gmail", icon: <Mail className="h-4 w-4" /> },
+  { key: "buff", label: "Buff MXH", icon: <TrendingUp className="h-4 w-4" /> },
+  { key: "grind", label: "Cày thuê", icon: <Gamepad2 className="h-4 w-4" /> },
+  { key: "events", label: "SSM & Sự kiện", icon: <Sparkles className="h-4 w-4" /> },
+  { key: "booking", label: "Game, Tarot & Des", icon: <Gamepad2 className="h-4 w-4" /> },
+  { key: "feedback", label: "Page Admin Sachi", icon: <MessageSquareHeart className="h-4 w-4" /> },
+  { key: "marketplace", label: "Chợ CTV", icon: <ShoppingCart className="h-4 w-4" /> },
+  { key: "ranking", label: "Xếp hạng", icon: <Trophy className="h-4 w-4" /> },
+  { key: "rewards", label: "Thẻ & Quà", icon: <Gift className="h-4 w-4" /> },
+  { key: "orders", label: "Đơn hàng", icon: <ReceiptText className="h-4 w-4" /> },
+  { key: "hiring", label: "Tuyển dụng", icon: <BriefcaseBusiness className="h-4 w-4" /> },
+  { key: "game-topup", label: "Nạp Game & Thẻ Cào", icon: <Gamepad2 className="h-4 w-4" /> },
+  { key: "topup", label: "Nạp tiền / Ví", icon: <CreditCard className="h-4 w-4" /> },
+];
+
+export default function Navbar({
+  activeTab,
+  setActiveTab,
+  darkMode,
+  setDarkMode,
+  balance,
+  cartCount,
+  onOpenCart,
+  onOpenChat,
+  ambientEnabled,
+  setAmbientEnabled,
+  logoImageUrl,
+  shopTitle,
+}: NavbarProps) {
+  return (
+    <>
+      <header className="site-navbar sticky top-0 z-40">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3.5 sm:px-6">
+          <button
+            onClick={() => setActiveTab("overview")}
+            className="group relative flex shrink-0 items-center gap-2.5 text-left"
+          >
+            <div className="nav-mascot relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl">
+              {logoImageUrl ? (
+                <img src={logoImageUrl} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <span aria-hidden="true" className="text-2xl">🐰</span>
+              )}
+            </div>
+            <div>
+              <div className="text-sm font-black leading-none tracking-tight text-zinc-900 dark:text-white sm:text-lg">
+                {shopTitle ?? `${SITE_CONFIG.brandFirst} ${SITE_CONFIG.brandSecond}`}
+              </div>
+              <p className="mt-1 hidden text-[9px] font-semibold tracking-wide text-zinc-500 dark:text-violet-200/70 sm:block">
+                {SITE_CONFIG.subTitle}
+              </p>
+            </div>
+          </button>
+
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              onClick={() => setActiveTab("topup")}
+              aria-label={`Nạp tiền / Số dư ví ${balance.toLocaleString("vi-VN")} đồng`}
+              title="Nạp tiền / Số dư ví"
+              className="cloud-button inline-flex items-center gap-1.5 px-2.5 py-2 text-[11px] font-extrabold text-pink-700 transition dark:text-violet-200 sm:px-3.5 sm:text-xs"
+            >
+              <Wallet className="h-3.5 w-3.5" />
+              <span>{balance.toLocaleString("vi-VN")}đ</span>
+            </button>
+            <button
+              onClick={onOpenChat}
+              aria-label="Mở Live Chat"
+              className="nav-icon-button relative rounded-full p-2.5 text-pink-700 transition hover:text-pink-600 dark:text-violet-100 dark:hover:text-white"
+            >
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#17142b]" />
+              <span className="text-xs font-black">CHAT</span>
+            </button>
+            <button
+              onClick={onOpenCart}
+              aria-label="Giỏ hàng"
+              className="nav-icon-button relative rounded-full p-2.5 text-zinc-700 transition hover:text-pink-600 dark:text-violet-100 dark:hover:text-white"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              {cartCount > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-pink-500 px-1 text-[9px] font-bold text-white dark:bg-violet-500">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+            <button
+              onClick={() => setAmbientEnabled(!ambientEnabled)}
+              aria-label={ambientEnabled ? "Tắt hiệu ứng nền động" : "Bật hiệu ứng nền động"}
+              aria-pressed={ambientEnabled}
+              className={`nav-icon-button rounded-full p-2.5 transition ${ambientEnabled ? "text-pink-600 dark:text-violet-200" : "text-zinc-400 dark:text-zinc-500"}`}
+            >
+              <Sparkles className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              aria-label={darkMode ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}
+              className="nav-icon-button rounded-full p-2.5 text-pink-600 transition hover:rotate-12 dark:text-amber-200"
+            >
+              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+
+        <nav
+          aria-label="Danh mục cửa hàng"
+          className="desktop-nav mx-auto hidden max-w-7xl gap-1 overflow-x-auto px-3.5 pb-2.5 sm:px-6 md:flex"
+        >
+          {navItems.map((item) => (
+            <button
+              key={item.key}
+              onClick={() => setActiveTab(item.key)}
+              aria-current={activeTab === item.key ? "page" : undefined}
+              className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[10px] font-bold transition ${
+                activeTab === item.key
+                  ? "bg-pink-500 text-white shadow-md shadow-pink-500/20 dark:bg-violet-500 dark:shadow-violet-500/20"
+                  : "text-zinc-600 hover:bg-pink-50 dark:text-violet-100/75 dark:hover:bg-white/5"
+              }`}
+            >
+              {item.icon}
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <nav
+        aria-label="Điều hướng di động"
+        className="site-mobile-nav fixed inset-x-2 bottom-2 z-40 flex gap-1 overflow-x-auto rounded-2xl px-1.5 py-1.5 md:hidden"
+      >
+        {navItems.map((item) => (
+          <button
+            key={item.key}
+            onClick={() => setActiveTab(item.key)}
+            aria-current={activeTab === item.key ? "page" : undefined}
+            className={`flex min-w-[4.35rem] shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[9px] font-bold transition ${
+              activeTab === item.key
+                ? "bg-pink-100 text-pink-700 dark:bg-violet-400/15 dark:text-violet-200"
+                : "text-zinc-500 dark:text-violet-100/60"
+            }`}
+          >
+            {item.icon}
+            <span>{item.label}</span>
+          </button>
+        ))}
+      </nav>
+    </>
+  );
+}
