@@ -84,6 +84,7 @@ export function StaffProfileView({
   onUpdateTalent,
   onUpdateTipAccount,
   onUpdatePresence,
+  canPost = false,
   onOfflineAction,
   staffTipAccount,
   rankServices = [],
@@ -107,6 +108,7 @@ export function StaffProfileView({
   onUpdateTalent?: (talentId: string, patch: Partial<BookingTalent>) => void;
   onUpdateTipAccount?: (talentId: string, patch: Pick<ChatStaff, "bankId" | "accountNo" | "accountName">) => void;
   onUpdatePresence?: (talentId: string, status: PresenceStatus, customStatus: string) => void;
+  canPost?: boolean;
   onOfflineAction?: (talent: BookingTalent) => void;
   staffTipAccount?: Pick<ChatStaff, "bankId" | "accountNo" | "accountName">;
   rankServices?: RankService[];
@@ -211,7 +213,7 @@ export function StaffProfileView({
   };
   const publishTalentPost = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!isAdmin && !isStaffAuthenticated) return;
+    if (!isAdmin && !canPost) return;
     if (!postText.trim() && !postImageUrl.trim()) {
       setPostError("Nhập nội dung hoặc thêm ảnh trước khi đăng.");
       return;
@@ -388,8 +390,8 @@ export function StaffProfileView({
 
         <section className="mt-6 rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725]">
           <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-[9px] font-black tracking-widest text-pink-600 dark:text-violet-300">CREATOR SOCIAL FEED</p><h2 className="mt-1 text-lg font-black">Bài viết & cập nhật</h2></div>{isStaffAuthenticated && !editableSections.length && <button onClick={onStaffLogout} className="rounded-lg border border-emerald-300 px-3 py-2 text-[10px] font-bold text-emerald-800 dark:border-emerald-800 dark:text-emerald-200">Đăng xuất nhân viên</button>}</div>
-          {(isAdmin || isStaffAuthenticated) && <form onSubmit={publishTalentPost} className="mt-4 space-y-3 rounded-2xl border border-dashed border-pink-200 bg-pink-50/50 p-4 dark:border-violet-900 dark:bg-white/[0.03]">
-            <p className="text-[10px] font-extrabold">{isAdmin ? "Đăng bài với quyền Admin" : "Đăng bài trên hồ sơ của tôi"}</p>
+          {(isAdmin || canPost) && <form onSubmit={publishTalentPost} className="mt-4 space-y-3 rounded-2xl border border-dashed border-pink-200 bg-pink-50/50 p-4 dark:border-violet-900 dark:bg-white/[0.03]">
+            <p className="text-[10px] font-extrabold">{isAdmin ? "Đăng bài với quyền Admin" : "Đăng bài trên hồ sơ nhân viên được gán"}</p>
             <textarea value={postText} onChange={(event) => setPostText(event.target.value)} rows={3} maxLength={1500} placeholder="Cập nhật lịch rảnh, khoe bill hoặc chia sẻ mẫu mới..." className={fieldClass} />
             <div className="grid gap-2 sm:grid-cols-[1fr_auto]"><input value={postImageUrl.startsWith("data:") ? "" : postImageUrl} onChange={(event) => { setPostImageUrl(event.target.value); setPostError(""); }} placeholder="Dán link ảnh (tùy chọn)" className={fieldClass} /><label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200"><Upload className="h-4 w-4" />Tải ảnh<input type="file" accept="image/*" className="sr-only" onChange={uploadPostImage} /></label></div>
             {postImageUrl && <img src={postImageUrl} alt="Ảnh bài viết xem trước" className="max-h-40 rounded-xl object-contain" />}

@@ -20,9 +20,25 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Game top-up webhook
+## Discord webhook
 
-Copy `.env.example` to `.env.local` and set `DISCORD_GAME_TOPUP_WEBHOOK_URL` to a private Discord webhook URL. Keep this variable server-side; do not rename it with a `NEXT_PUBLIC_` prefix. The game top-up form sends UID/server order requests to that webhook for both VietQR and carrier-card options. Card requests do not collect card serials or PINs, and neither payment method is verified automatically; the shop must reconcile payment before processing a top-up.
+Copy `.env.example` to `.env.local` and set `DISCORD_WEBHOOK_URL` to a private Discord webhook URL. Keep it server-side; never use a `NEXT_PUBLIC_` prefix. Admin Studio only reports whether the server variable is configured; it never stores or returns the URL. The webhook receives minimal order, booking, VietQR, card top-up, and game top-up notifications. Card requests do not collect card serials or PINs, and payments are not verified automatically; the shop must reconcile them before processing. `DISCORD_GAME_TOPUP_WEBHOOK_URL` remains a backwards-compatible fallback for existing deployments.
+
+## Supabase accounts and roles
+
+Authentication uses Supabase Auth. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and the exact `NEXT_PUBLIC_ADMIN_EMAIL`. The Admin email is only a login identifier; it does not grant Admin permissions. Never put a Supabase secret/service-role key or a PIN in a `NEXT_PUBLIC_` variable.
+
+Apply `supabase/migrations/20261204000000_profiles.sql` in the Supabase SQL Editor. New registrations receive the `customer` role and cannot set their own role or staff assignment. After registering and verifying the owner account, promote that exact email in the SQL Editor:
+
+```sql
+update public.profiles
+set role = 'admin'
+where lower(email) = lower('owner@example.com');
+```
+
+Assign a staff account and its matching booking profile by setting its role and `staff_id` in `public.profiles`. Use the existing talent ID from the app data. Do not grant roles based on an email containing a word such as `admin`. The Admin quick-login form uses the Supabase Auth password for the exact configured Admin email; choose a strong, unique password and do not use the example PIN `240899`.
+
+This project still stores shop settings, orders, and posts in browser `localStorage`. Supabase authenticates accounts and supplies the role shown in the UI, but this prototype does not enforce Admin/staff permissions on shared server-side shop data. Do not use it as production data or financial access control until those writes are moved behind server authorization and database policies.
 
 ## Learn More
 

@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
 } from "react";
 import {
@@ -19,8 +20,10 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import AdminStudio, { DEMO_ADMIN_PASSWORD } from "@/components/AdminStudio";
+import AdminStudio from "@/components/AdminStudio";
+import AuthDialog from "@/components/AuthDialog";
 import AmbientParticles from "@/components/AmbientParticles";
+import { AmbientGifStickers, ChibiMascot } from "@/components/ChibiMascot";
 import CheckoutDialog from "@/components/CheckoutDialog";
 import {
   BoostingView,
@@ -87,13 +90,49 @@ import type {
   ShopSettings,
   StoreOrder,
 } from "@/components/storefrontTypes";
-import type { PresenceStatus } from "@/components/PresenceStatus";
 import {
+  isAuthenticatedUser,
+  type AuthenticatedUser,
+} from "@/lib/auth/types";
+import { supabaseConfigured } from "@/lib/supabase/config";
+import { createClient as createSupabaseBrowserClient } from "@/lib/supabase/client";
+import {
+  DEFAULT_MASCOT_GREETINGS,
   DEFAULT_CARD_TOPUP_DISCOUNTS,
   DEFAULT_GAME_CARD_PRODUCTS,
   DEFAULT_GAME_TOPUP_GAMES,
   DEFAULT_GAME_TOPUP_SETTINGS,
 } from "@/components/storefrontTypes";
+
+const THEME_STORAGE_KEY = "sachi-theme";
+const THEME_CHANGE_EVENT = "sachi-theme-change";
+let fallbackTheme = false;
+let themeStorageUnavailable = false;
+
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
+  };
+}
+
+function getThemeSnapshot() {
+  try {
+    fallbackTheme = window.localStorage.getItem(THEME_STORAGE_KEY) === "dark";
+  } catch (error) {
+    if (!themeStorageUnavailable) {
+      console.error("Không thể tải chế độ màu đã lưu:", error);
+      themeStorageUnavailable = true;
+    }
+  }
+  return fallbackTheme;
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
 
 const STORAGE_KEY = "sachi-service-demo-v2";
 const DISCORD_CATALOG: CatalogProduct[] = DISCORD_PRODUCTS.map((product) => ({
@@ -170,6 +209,10 @@ const INITIAL_SETTINGS: ShopSettings = {
   ownerBannerUrl: "",
   ownerAvatarUrl: "",
   socialPosts: [],
+  mascotEnabled: true,
+  mascotImageUrl: "",
+  mascotGreetings: DEFAULT_MASCOT_GREETINGS,
+  ambientStickers: [],
 };
 
 interface PersistedDemo {
@@ -204,11 +247,61 @@ interface Voucher {
   flat: number;
 }
 
+type DiscordWebhookPayload =
+  | { type: "order" | "booking"; orderId: string; itemCount: number; total: number }
+  | { type: "wallet-topup"; reference: string; amount: number }
+  | {
+      type: "card-topup";
+      transactionId: string;
+      telco: CardTelco;
+      amount: number;
+      realAmount: number;
+      gameInfo?: string;
+    };
+
 const currency = (amount: number) => `${amount.toLocaleString("vi-VN")}đ`;
+
+function isSyncedDiscordProduct(value: unknown): value is CatalogProduct {
+  if (typeof value !== "object" || value === null) return false;
+  return (
+    "id" in value &&
+    typeof value.id === "string" &&
+    "name" in value &&
+    typeof value.name === "string" &&
+    "category" in value &&
+    value.category === "discord" &&
+    "sku" in value &&
+    typeof value.sku === "string" &&
+    "decorOptions" in value &&
+    Array.isArray(value.decorOptions) &&
+    "syncSource" in value &&
+    value.syncSource === "discord-shop"
+  );
+}
 
 export default function SachiServiceApp() {
   const [activeTab, setActiveTab] = useState<TabKey>("overview");
-  const [darkMode, setDarkMode] = useState(false);
+  const darkMode = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+  const setDarkMode = useCallback(
+    (update: boolean | ((current: boolean) => boolean)) => {
+      fallbackTheme =
+        typeof update === "function" ? update(getThemeSnapshot()) : update;
+      try {
+        window.localStorage.setItem(
+          THEME_STORAGE_KEY,
+          fallbackTheme ? "dark" : "light",
+        );
+      } catch (error) {
+        console.error("Không thể lưu chế độ màu:", error);
+      }
+      window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+    },
+    [],
+  );
   const [ambientEnabled, setAmbientEnabled] = useState(true);
   const [settings, setSettings] = useState<ShopSettings>(INITIAL_SETTINGS);
   const [cart, setCart] = useState<CartLine[]>([]);
@@ -222,7 +315,11 @@ export default function SachiServiceApp() {
   const [isReady, setIsReady] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
-  const [adminUnlocked, setAdminUnlocked] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthenticatedUser | null>(null);
+  const [accountDialogOpen, setAccountDialogOpen] = useState(false);
+  const [discordCatalogSyncing, setDiscordCatalogSyncing] = useState(false);
+  const [discordCatalogSyncMessage, setDiscordCatalogSyncMessage] = useState("");
+  const [discordWebhookConfigured, setDiscordWebhookConfigured] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [preferredStaffId, setPreferredStaffId] = useState("support");
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -242,7 +339,6 @@ export default function SachiServiceApp() {
   const [appliedVoucher, setAppliedVoucher] = useState<Voucher | null>(null);
   const [voucherText, setVoucherText] = useState("");
   const [selectedTalent, setSelectedTalent] = useState<BookingTalent | null>(null);
-  const [authenticatedTalentId, setAuthenticatedTalentId] = useState<string | null>(null);
   const [detailProduct, setDetailProduct] = useState<CatalogProduct | null>(null);
   const [policyOpen, setPolicyOpen] = useState(false);
   const [leaderboardPeriod, setLeaderboardPeriod] = useState<
@@ -254,6 +350,47 @@ export default function SachiServiceApp() {
   const [topupReference, setTopupReference] = useState("NAP-SACHI-DEMO");
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const storageWarningShown = useRef(false);
+  const isAdmin = authUser?.role === "admin";
+
+  const refreshAuthUser = useCallback(async () => {
+    const response = await fetch("/api/auth/me", { cache: "no-store" });
+    if (response.status === 401) {
+      setAuthUser(null);
+      return null;
+    }
+
+    const payload: unknown = await response.json();
+    if (!response.ok) {
+      const message =
+        typeof payload === "object" &&
+        payload !== null &&
+        "error" in payload &&
+        typeof payload.error === "string"
+          ? payload.error
+          : "Không thể tải hồ sơ tài khoản.";
+      throw new Error(message);
+    }
+
+    if (
+      typeof payload !== "object" ||
+      payload === null ||
+      !("user" in payload) ||
+      !isAuthenticatedUser(payload.user)
+    ) {
+      throw new Error("Máy chủ trả về hồ sơ tài khoản không hợp lệ.");
+    }
+
+    setAuthUser(payload.user);
+    setMemberName(payload.user.displayName);
+    return payload.user;
+  }, []);
+
+  const handleSignOut = useCallback(async () => {
+    const { error } = await createSupabaseBrowserClient().auth.signOut();
+    if (error) throw error;
+    setAuthUser(null);
+    setAdminOpen(false);
+  }, []);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -261,9 +398,133 @@ export default function SachiServiceApp() {
     toastTimer.current = setTimeout(() => setToast(""), 2800);
   }, []);
 
+  const notifyDiscordWebhook = useCallback(async (payload: DiscordWebhookPayload) => {
+    try {
+      const response = await fetch("/api/discord-webhook", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        const result: unknown = await response.json();
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : `Webhook trả về HTTP ${response.status}.`;
+        throw new Error(message);
+      }
+    } catch (error) {
+      console.error("Không gửi được thông báo Discord:", error);
+      showToast(
+        `Đã lưu dữ liệu demo trên thiết bị nhưng thông báo Discord thất bại: ${
+          error instanceof Error ? error.message : "lỗi kết nối"
+        }`,
+      );
+    }
+  }, [showToast]);
+
+  const syncDiscordCatalog = useCallback(async () => {
+    setDiscordCatalogSyncing(true);
+    setDiscordCatalogSyncMessage("");
+
+    try {
+      const response = await fetch("/api/discord-shop-sync", { cache: "no-store" });
+      const payload: unknown = await response.json();
+      if (!response.ok || typeof payload !== "object" || payload === null || !("items" in payload)) {
+        const message =
+          typeof payload === "object" &&
+          payload !== null &&
+          "error" in payload &&
+          typeof payload.error === "string"
+            ? payload.error
+            : "Không thể tải danh mục Discord Shop.";
+        throw new Error(message);
+      }
+
+      const syncedProducts = Array.isArray(payload.items)
+        ? payload.items.filter(isSyncedDiscordProduct)
+        : [];
+      if (syncedProducts.length === 0) {
+        throw new Error("API không trả về sản phẩm Discord hợp lệ.");
+      }
+
+      const source = "source" in payload && payload.source === "discord" ? "Discord Shop" : "bộ dữ liệu mẫu dự phòng";
+      const warning =
+        "warning" in payload && typeof payload.warning === "string" ? ` ${payload.warning}` : "";
+      const syncedIds = new Set(syncedProducts.map((product) => product.id));
+
+      setSettings((current) => ({
+        ...current,
+        products: [
+          ...current.products.filter(
+            (product) =>
+              product.syncSource !== "discord-shop" && !syncedIds.has(product.id),
+          ),
+          ...syncedProducts,
+        ],
+      }));
+
+      const message = `Đã đồng bộ ${syncedProducts.length} sản phẩm từ ${source}.${warning}`;
+      setDiscordCatalogSyncMessage(message);
+      showToast(`Đã tải ${syncedProducts.length} mẫu Discord Decor.`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Không thể đồng bộ Discord Shop.";
+      console.error("Không thể đồng bộ Discord Collectibles Catalog:", error);
+      setDiscordCatalogSyncMessage(message);
+      showToast(message);
+    } finally {
+      setDiscordCatalogSyncing(false);
+    }
+  }, [showToast]);
+
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetch("/api/discord-webhook/status", {
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload: unknown = await response.json();
+        if (typeof payload !== "object" || payload === null || !("configured" in payload) || typeof payload.configured !== "boolean") {
+          throw new Error("Trạng thái Webhook trả về không hợp lệ.");
+        }
+        setDiscordWebhookConfigured(payload.configured);
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        console.error("Không tải được trạng thái Discord Webhook:", error);
+      });
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!supabaseConfigured) return;
+
+    let active = true;
+    const refresh = () => {
+      void refreshAuthUser().catch((error: unknown) => {
+        console.error("Không thể xác minh tài khoản Supabase:", error);
+        if (active) showToast("Không thể xác minh tài khoản. Hãy tải lại trang hoặc thử lại sau.");
+      });
+    };
+
+    refresh();
+    const supabase = createSupabaseBrowserClient();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(refresh);
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, [refreshAuthUser, showToast]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -318,7 +579,10 @@ export default function SachiServiceApp() {
           });
           setCart(parsed.cart);
           setBalance(parsed.balance);
-          setOrders(parsed.orders);
+          setOrders(parsed.orders.map((order) => ({
+            ...order,
+            status: normalizeOrderStatus(order.status),
+          })));
           setPoints(parsed.points);
           setTotalSpend(parsed.totalSpend);
           setMemberName(parsed.memberName);
@@ -484,7 +748,7 @@ export default function SachiServiceApp() {
     items: string[],
     total: number,
     voucher = "",
-    status: StoreOrder["status"] = "Đã giao demo",
+    status: StoreOrder["status"] = "Chờ duyệt",
     details: {
       orderId?: string;
       discordName?: string;
@@ -493,6 +757,8 @@ export default function SachiServiceApp() {
       deliveryNote?: string;
       productIds?: string[];
       staffIds?: string[];
+      deliveryCredentials?: StoreOrder["deliveryCredentials"];
+      webhookType?: "order" | "booking";
     } = {},
   ) => {
     const id = details.orderId ?? newOrderId();
@@ -509,14 +775,22 @@ export default function SachiServiceApp() {
         details.deliveryNote ??
         "Đơn demo: chưa kết nối kho giao hàng. Không gửi thông tin tài khoản thật trong prototype.",
       deliveredCredentials: details.deliveredCredentials ?? [],
+      deliveryCredentials: details.deliveryCredentials,
       discordName: details.discordName ?? "",
       discordId: details.discordId ?? "",
       productIds: details.productIds ?? [],
       staffIds: details.staffIds ?? [],
+      customerUserId: authUser?.id,
     };
     setOrders((current) => [order, ...current]);
     setPoints((current) => current + coinsEarned);
     setTotalSpend((current) => current + total);
+    void notifyDiscordWebhook({
+      type: details.webhookType ?? "order",
+      orderId: id,
+      itemCount: items.length,
+      total,
+    });
     return order;
   };
 
@@ -584,9 +858,7 @@ export default function SachiServiceApp() {
       items,
       cartTotal,
       appliedVoucher?.code ?? "",
-      cart.some((line) => line.product.category === "booking")
-        ? "Chờ xử lý"
-        : "Đã hoàn thành",
+      "Chờ duyệt",
       {
         orderId,
         discordName,
@@ -594,6 +866,7 @@ export default function SachiServiceApp() {
         deliveredCredentials,
         productIds: cart.map((line) => line.product.reviewProductId ?? line.product.id),
         staffIds: [...new Set(cart.flatMap((line) => line.product.staffId ? [line.product.staffId] : []))],
+        webhookType: cart.some((line) => line.product.category === "booking") ? "booking" : "order",
         deliveryNote:
           deliveredCredentials.length > 0
             ? "Mã giả dùng riêng để kiểm tra Auto-Delivery. Không dùng tài khoản thật trong prototype."
@@ -640,7 +913,7 @@ export default function SachiServiceApp() {
       [`${service.name} · ${safeQuantity.toLocaleString("vi-VN")} · ${link.trim()}`],
       cost,
       discount ? `Số lượng giảm ${Math.round(discount * 100)}%` : "",
-      "Chờ xử lý",
+      "Đang xử lý",
       { productIds: [service.id] },
     );
     setActiveTab("orders");
@@ -648,8 +921,14 @@ export default function SachiServiceApp() {
   };
 
   const handleDemoTopup = () => {
+    const reference = topupReference;
     setBalance((current) => current + topupAmount);
     setTopupReference(newOrderId());
+    void notifyDiscordWebhook({
+      type: "wallet-topup",
+      reference,
+      amount: topupAmount,
+    });
     showToast(`Mô phỏng cộng ${currency(topupAmount)} vào ví trên trình duyệt.`);
   };
 
@@ -816,6 +1095,14 @@ export default function SachiServiceApp() {
       createdAt: new Date().toISOString(),
     };
     setCardTransactions((current) => [transaction, ...current]);
+    void notifyDiscordWebhook({
+      type: "card-topup",
+      transactionId: transaction.id,
+      telco: transaction.telco,
+      amount: transaction.amount,
+      realAmount: transaction.realAmount,
+      gameInfo: transaction.gameInfo,
+    });
     showToast(`Đã tạo yêu cầu nạp demo ${transaction.id}; không gửi thẻ thật.`);
   };
 
@@ -867,11 +1154,30 @@ export default function SachiServiceApp() {
   };
 
   const updateOrderStatus = (id: string, status: StoreOrder["status"]) => {
-    setOrders((current) => current.map((order) => order.id === id ? { ...order, status } : order));
+    if (!isAdmin && authUser?.role !== "staff") {
+      showToast("Chỉ nhân viên hoặc Admin mới được cập nhật trạng thái đơn demo.");
+      return;
+    }
+    setOrders((current) => current.map((order) => order.id === id ? { ...order, status: normalizeOrderStatus(status) } : order));
+  };
+
+  const updateOrderCredentials = (
+    id: string,
+    deliveryCredentials: NonNullable<StoreOrder["deliveryCredentials"]>,
+  ) => {
+    if (!isAdmin) {
+      showToast("Chỉ Admin mới được nhập thông tin bàn giao.");
+      return;
+    }
+    setOrders((current) =>
+      current.map((order) =>
+        order.id === id ? { ...order, deliveryCredentials } : order,
+      ),
+    );
   };
 
   const submitCustomerFeedback = (entry: Omit<NonNullable<ShopSettings["feedback"]>[number], "id" | "approvalStatus"> & { orderId: string }) => {
-    const completedOrder = orders.find((order) => order.id.toLowerCase() === entry.orderId.trim().toLowerCase() && order.status === "Đã hoàn thành");
+    const completedOrder = orders.find((order) => order.id.toLowerCase() === entry.orderId.trim().toLowerCase() && normalizeOrderStatus(order.status) === "Hoàn thành");
     if (!completedOrder) {
       showToast("Chỉ mã đơn đã hoàn thành trong lịch sử mới gửi được Feedback.");
       return;
@@ -918,91 +1224,9 @@ export default function SachiServiceApp() {
     }));
   };
 
-  const authenticateTalent = (talent: BookingTalent, accessKey: string) => {
-    if (accessKey.trim() === DEMO_ADMIN_PASSWORD) {
-      setAuthenticatedTalentId(null);
-      setAdminUnlocked(true);
-      return true;
-    }
-    const configuredTalent = (settings.talents ?? []).find((item) => item.id === talent.id);
-    if (!configuredTalent?.accessKey || configuredTalent.accessKey !== accessKey.trim()) return false;
-    setAuthenticatedTalentId(configuredTalent.id);
-    return true;
-  };
-
-  const updateTalentPresence = (
-    talentId: string,
-    status: PresenceStatus,
-    customStatus: string,
-  ) => {
-    if (!adminUnlocked && authenticatedTalentId !== talentId) {
-      showToast("Chỉ nhân viên đã đăng nhập đúng hồ sơ hoặc Admin mới được đổi trạng thái.");
-      return;
-    }
-    setSettings((current) => ({
-      ...current,
-      talents: (current.talents ?? []).map((talent) =>
-        talent.id === talentId
-          ? {
-              ...talent,
-              presenceStatus: status,
-              online: status !== "offline",
-              customStatus: customStatus.trim().slice(0, 80),
-            }
-          : talent,
-      ),
-    }));
-    showToast("Đã cập nhật trạng thái trực tuyến.");
-  };
-
-  const updateAuthenticatedTalent = (talentId: string, patch: Partial<BookingTalent>) => {
-    const talent = (settings.talents ?? []).find((item) => item.id === talentId);
-    if (!talent || authenticatedTalentId !== talentId) {
-      showToast("Chỉ hồ sơ đã đăng nhập mới được chỉnh sửa.");
-      return;
-    }
-    const assigned = new Set(talent.assignedSections ?? []);
-    const allowedPatch: Partial<BookingTalent> = {};
-    if (assigned.has("profile")) {
-      allowedPatch.avatarUrl = patch.avatarUrl;
-      allowedPatch.bannerUrl = patch.bannerUrl;
-      allowedPatch.about = patch.about;
-      allowedPatch.bio = patch.bio;
-      allowedPatch.online = patch.online;
-    }
-    if (assigned.has("packages")) allowedPatch.packages = patch.packages;
-    if (assigned.has("portfolio")) {
-      allowedPatch.portfolio = patch.portfolio;
-      allowedPatch.portfolioImages = patch.portfolioImages;
-    }
-    setSettings((current) => ({
-      ...current,
-      talents: (current.talents ?? []).map((item) =>
-        item.id === talentId ? { ...item, ...allowedPatch } : item,
-      ),
-    }));
-    showToast("Đã lưu cập nhật hồ sơ trên thiết bị này.");
-  };
-
-  const updateAuthenticatedTipAccount = (
-    talentId: string,
-    patch: Pick<NonNullable<ShopSettings["staff"][number]>, "bankId" | "accountNo" | "accountName">,
-  ) => {
-    const talent = (settings.talents ?? []).find((item) => item.id === talentId);
-    if (!talent || authenticatedTalentId !== talentId || !(talent.assignedSections ?? []).includes("tip") || !talent.staffId) {
-      showToast("Bạn chưa được cấp quyền cập nhật tài khoản Tip.");
-      return;
-    }
-    setSettings((current) => ({
-      ...current,
-      staff: (current.staff ?? []).map((member) => member.id === talent.staffId ? { ...member, ...patch } : member),
-    }));
-    showToast("Đã lưu thông tin Tip demo.");
-  };
-
   const updateTalentPosts = (talentId: string, posts: ShopSocialPost[]) => {
-    if (!adminUnlocked && authenticatedTalentId !== talentId) {
-      showToast("Chỉ nhân viên đã đăng nhập đúng hồ sơ hoặc Admin mới được đăng bài.");
+    if (!isAdmin && !(authUser?.role === "staff" && authUser.staffId === talentId)) {
+      showToast("Chỉ nhân viên được gán đúng hồ sơ hoặc Admin mới được đăng bài.");
       return;
     }
     setSettings((current) => ({
@@ -1059,7 +1283,7 @@ export default function SachiServiceApp() {
     ? (settings.talents ?? []).find((talent) => talent.id === selectedTalent.id) ?? selectedTalent
     : null;
 
-  if (isReady && settings.maintenanceMode && !adminUnlocked) {
+  if (isReady && settings.maintenanceMode && !isAdmin) {
     return (
       <div className="stream-world flex min-h-screen items-center justify-center px-4 py-10 text-zinc-900 dark:text-zinc-100">
         <section className="stream-panel w-full max-w-xl rounded-[2rem] border border-pink-200 bg-white/90 p-7 text-center shadow-xl dark:border-violet-900/60 dark:bg-[#1a1725]/95 sm:p-10">
@@ -1072,9 +1296,9 @@ export default function SachiServiceApp() {
             <a href={SITE_CONFIG.supportZaloOrFb} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-3 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Facebook</a>
             <a href="https://discord.gg/sachiservice" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-3 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Server Discord</a>
           </div>
-          <button type="button" onClick={() => setAdminOpen(true)} className="mt-6 rounded-full bg-pink-600 px-6 py-3 text-xs font-extrabold text-white dark:bg-violet-600">Chủ Shop mở khóa</button>
+          <button type="button" onClick={() => setAccountDialogOpen(true)} className="mt-6 rounded-full bg-pink-600 px-6 py-3 text-xs font-extrabold text-white dark:bg-violet-600">Đăng nhập Admin</button>
         </section>
-        <AdminStudio open={adminOpen} settings={settings} orders={orders} cardTransactions={cardTransactions} withdrawalRequests={withdrawalRequests} totalSpend={totalSpend} onCardTransactionStatus={updateCardTransaction} onWithdrawalStatus={updateWithdrawalRequest} onFeedbackStatus={updateFeedbackStatus} onOrderStatus={updateOrderStatus} onClose={() => setAdminOpen(false)} onAdminAuthChange={setAdminUnlocked} onSave={setSettings} notify={showToast} />
+        <AuthDialog open={accountDialogOpen} user={authUser} orders={orders} onCopy={(value, label) => void copyText(value, label)} onClose={() => setAccountDialogOpen(false)} onRefreshUser={refreshAuthUser} onSignOut={handleSignOut} darkMode={darkMode} onToggleDarkMode={() => setDarkMode((value) => !value)} />
       </div>
     );
   }
@@ -1097,19 +1321,13 @@ export default function SachiServiceApp() {
         <path d="M0 126c73-46 144-33 197-1 68-53 155-43 211 5 65-61 168-44 214 8 67-42 150-31 199 12 70-56 158-43 217 0 65-54 157-41 208 5 72-37 138-22 194 8v27H0z" fill="currentColor" opacity=".58" />
       </svg>
 
-      <div className="announcement-bar relative z-20 overflow-hidden">
-        <div className="announcement-track" aria-label="Thông báo cửa hàng">
-          {[0, 1].map((copy) => (
-            <span key={copy}>{settings.marquee || settings.shopTitle}　✦　</span>
-          ))}
-        </div>
-      </div>
-
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         darkMode={darkMode}
         setDarkMode={setDarkMode}
+        user={authUser}
+        onOpenAccount={() => setAccountDialogOpen(true)}
         balance={balance}
         cartCount={cartCount}
         onOpenCart={() => setCartOpen(true)}
@@ -1119,6 +1337,18 @@ export default function SachiServiceApp() {
         logoImageUrl={settings.characterImageUrl}
         shopTitle={settings.shopTitle}
       />
+
+      <div className="announcement-bar relative z-20 overflow-hidden">
+        <div className="announcement-track" aria-label="Thông báo cửa hàng">
+          {[0, 1].map((copy) => (
+            <span key={copy}>
+              {settings.marquee || settings.shopTitle}
+              {orders[0] ? `　✦　Mới ghi nhận mã đơn ${orders[0].id} · ${orders[0].items.length} sản phẩm` : ""}
+              {"　✦　"}
+            </span>
+          ))}
+        </div>
+      </div>
 
       <SplashScreen darkMode={darkMode} mascotUrl={settings.heroImageUrl} />
 
@@ -1142,7 +1372,7 @@ export default function SachiServiceApp() {
                     {settings.heroSlogan}
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <button onClick={() => setActiveTab("discord")} className="inline-flex items-center gap-2 rounded-2xl bg-pink-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-pink-600/20 transition hover:-translate-y-0.5 hover:bg-pink-700 dark:bg-violet-600 dark:hover:bg-violet-500">
+                    <button onClick={() => setActiveTab("discord")} className="kawaii-button-primary inline-flex items-center gap-2 px-5 py-3 text-sm shadow-lg shadow-pink-600/20">
                       Khám phá cửa hàng <ArrowRight className="h-4 w-4" />
                     </button>
                     <button onClick={() => setActiveTab("booking")} className="cloud-button inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-zinc-700 dark:text-zinc-200">
@@ -1222,7 +1452,7 @@ export default function SachiServiceApp() {
         {activeTab === "booking" && (
           <BookingView talents={settings.talents ?? BOOKING_TALENTS} onMessage={openChatForStaff} onTip={tipStaffById} onBook={setSelectedTalent} onOfflineNotice={() => showToast("Nhân viên này hiện đang off, bạn có thể để lại tin nhắn hoặc đặt lịch trước")} />
         )}
-        {activeTab === "feedback" && <ShopProfileFeed feedback={settings.feedback ?? []} orders={orders} products={settings.products ?? []} buffServices={BUFF_SERVICES} memberName={memberName} ownerBio={settings.ownerBio} ownerBannerUrl={settings.ownerBannerUrl} ownerAvatarUrl={settings.ownerAvatarUrl} posts={settings.socialPosts ?? []} isAdmin={adminUnlocked} onPostsChange={(socialPosts: ShopSocialPost[]) => setSettings((current) => ({ ...current, socialPosts }))} onSubmit={submitCustomerFeedback} />}
+        {activeTab === "feedback" && <ShopProfileFeed feedback={settings.feedback ?? []} orders={orders} products={settings.products ?? []} buffServices={BUFF_SERVICES} memberName={memberName} ownerBio={settings.ownerBio} ownerBannerUrl={settings.ownerBannerUrl} ownerAvatarUrl={settings.ownerAvatarUrl} posts={settings.socialPosts ?? []} isAdmin={isAdmin} onPostsChange={(socialPosts: ShopSocialPost[]) => setSettings((current) => ({ ...current, socialPosts }))} onSubmit={submitCustomerFeedback} />}
         {activeTab === "marketplace" && (
           <MarketplaceView listings={settings.marketplace} onSubmit={submitMarketplaceListing} />
         )}
@@ -1237,7 +1467,7 @@ export default function SachiServiceApp() {
           </div>
         )}
         {activeTab === "orders" && (
-          <OrdersView orders={orders} voucher={voucherText} onVoucherChange={setVoucherText} onApplyVoucher={handleVoucher} onCopy={(value, label) => void copyText(value, label)} onOpenPolicy={() => setPolicyOpen(true)} />
+          <OrdersView orders={orders} canManageStatuses={authUser?.role === "staff"} onOrderStatus={updateOrderStatus} voucher={voucherText} onVoucherChange={setVoucherText} onApplyVoucher={handleVoucher} onCopy={(value, label) => void copyText(value, label)} onOpenPolicy={() => setPolicyOpen(true)} />
         )}
         {activeTab === "hiring" && <HiringView onApply={handleHiring} isOpen={settings.hiringOpen} />}
         {activeTab === "game-topup" && <GameTopupView games={settings.gameTopupGames} cardProducts={settings.gameCardProducts} settings={settings.gameTopupSettings ?? DEFAULT_GAME_TOPUP_SETTINGS} bank={settings.bank} cardDiscounts={settings.cardTopupDiscounts} cardTransactions={cardTransactions} onCardPurchase={(product, quantity) => { addToCart(product, quantity); }} onCardExchange={handleCardTopup} onCardRequest={(details) => {
@@ -1270,13 +1500,24 @@ export default function SachiServiceApp() {
 
         <footer className="flex flex-col gap-3 border-t border-pink-100 py-6 text-xs text-zinc-500 dark:border-violet-900/40 dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
           <div><p className="font-extrabold text-zinc-800 dark:text-zinc-200">{settings.shopTitle} <span className="text-pink-500">✦</span></p><p className="mt-1">{SITE_CONFIG.subTitle}</p></div>
-          <p className="max-w-xl text-[10px] leading-4">Prototype frontend: tài khoản, tồn kho, chat, đơn hàng và xác nhận nạp tiền đang chạy cục bộ; không dùng như hệ thống thanh toán/phân quyền thật.</p>
+          <p className="max-w-xl text-[10px] leading-4">Đăng nhập và vai trò được xác thực qua Supabase. Đơn hàng, bài đăng và cấu hình shop vẫn lưu trong localStorage; quyền trên dữ liệu chưa được bảo vệ ở máy chủ.</p>
         </footer>
       </main>
 
-      <button onClick={() => setAdminOpen(true)} className="fixed bottom-20 left-3 z-40 rounded-full border border-pink-200 bg-white/90 px-3 py-2 text-[10px] font-extrabold text-pink-700 shadow-lg backdrop-blur dark:border-violet-900 dark:bg-[#211b38]/90 dark:text-violet-200 md:bottom-5">
-        ⚙ Admin Studio
-      </button>
+      {isAdmin && (
+        <button onClick={() => setAdminOpen(true)} className="fixed bottom-20 left-3 z-40 rounded-full border border-pink-200 bg-white/90 px-3 py-2 text-[10px] font-extrabold text-pink-700 shadow-lg backdrop-blur dark:border-violet-900 dark:bg-[#211b38]/90 dark:text-violet-200 md:bottom-5">
+          ⚙ Admin Studio
+        </button>
+      )}
+
+      <AmbientGifStickers stickers={settings.ambientStickers} />
+      {settings.mascotEnabled !== false && (
+        <ChibiMascot
+          imageUrl={settings.mascotImageUrl}
+          greetings={settings.mascotGreetings ?? DEFAULT_MASCOT_GREETINGS}
+          onOpenChat={() => setChatOpen(true)}
+        />
+      )}
 
       {liveNotice && activeTab === "overview" && (
         <div className="live-order-toast fixed right-3 top-24 z-30 max-w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-pink-200 bg-white/95 p-3 shadow-xl backdrop-blur dark:border-violet-800 dark:bg-[#211b38]/95">
@@ -1313,9 +1554,10 @@ export default function SachiServiceApp() {
         </div>
       )}
 
-      {detailProduct && <ProductDetailView product={detailProduct} feedback={settings.feedback ?? []} orders={orders} faqs={settings.faqs ?? []} relatedProducts={availableProducts} saleTime={saleClock} adminUnlocked={adminUnlocked} onAdminEdit={() => setAdminOpen(true)} onBack={() => setDetailProduct(null)} onAdd={addProductDetailToCart} onBuyNow={buyProductDetailNow} onFeedback={submitCustomerFeedback} onSelectRelated={setDetailProduct} />}
-      {activeTalent && <StaffProfileView key={activeTalent.id} talent={activeTalent} staffFeedback={settings.feedback ?? []} orders={orders} rankServices={RANK_SERVICES.filter((service) => service.talentId === activeTalent.id)} onRankOrder={handleRankOrder} onBack={() => setSelectedTalent(null)} onAdd={bookTalent} onMessage={(talent) => { setSelectedTalent(null); openChatForStaff(talent.staffId ?? "support"); }} onTip={tipStaffById} onFeedback={submitCustomerFeedback} canEditSections={authenticatedTalentId === activeTalent.id ? activeTalent.assignedSections ?? [] : []} isStaffAuthenticated={authenticatedTalentId === activeTalent.id} isAdmin={adminUnlocked} memberName={memberName} onPostsChange={updateTalentPosts} onStaffLogin={authenticateTalent} onStaffLogout={() => setAuthenticatedTalentId(null)} onUpdateTalent={updateAuthenticatedTalent} onUpdateTipAccount={updateAuthenticatedTipAccount} onUpdatePresence={updateTalentPresence} onOfflineAction={() => showToast("Nhân viên này hiện đang off, bạn có thể để lại tin nhắn hoặc đặt lịch trước")} staffTipAccount={settings.staff.find((member) => member.id === activeTalent.staffId)} />}
-      <AdminStudio open={adminOpen} settings={settings} orders={orders} cardTransactions={cardTransactions} withdrawalRequests={withdrawalRequests} totalSpend={totalSpend} onCardTransactionStatus={updateCardTransaction} onWithdrawalStatus={updateWithdrawalRequest} onFeedbackStatus={updateFeedbackStatus} onOrderStatus={updateOrderStatus} onClose={() => setAdminOpen(false)} onAdminAuthChange={setAdminUnlocked} onSave={setSettings} notify={showToast} />
+      {detailProduct && <ProductDetailView product={detailProduct} feedback={settings.feedback ?? []} orders={orders} faqs={settings.faqs ?? []} relatedProducts={availableProducts} saleTime={saleClock} adminUnlocked={isAdmin} onAdminEdit={() => { if (isAdmin) setAdminOpen(true); }} onBack={() => setDetailProduct(null)} onAdd={addProductDetailToCart} onBuyNow={buyProductDetailNow} onFeedback={submitCustomerFeedback} onSelectRelated={setDetailProduct} />}
+      {activeTalent && <StaffProfileView key={activeTalent.id} talent={activeTalent} staffFeedback={settings.feedback ?? []} orders={orders} rankServices={RANK_SERVICES.filter((service) => service.talentId === activeTalent.id)} onRankOrder={handleRankOrder} onBack={() => setSelectedTalent(null)} onAdd={bookTalent} onMessage={(talent) => { setSelectedTalent(null); openChatForStaff(talent.staffId ?? "support"); }} onTip={tipStaffById} onFeedback={submitCustomerFeedback} canEditSections={[]} isStaffAuthenticated={false} canPost={authUser?.role === "staff" && authUser.staffId === activeTalent.id} isAdmin={isAdmin} memberName={memberName} onPostsChange={updateTalentPosts} onOfflineAction={() => showToast("Nhân viên này hiện đang off, bạn có thể để lại tin nhắn hoặc đặt lịch trước")} staffTipAccount={settings.staff.find((member) => member.id === activeTalent.staffId)} />}
+      <AdminStudio open={adminOpen} isAdmin={isAdmin} settings={settings} orders={orders} cardTransactions={cardTransactions} withdrawalRequests={withdrawalRequests} totalSpend={totalSpend} onCardTransactionStatus={updateCardTransaction} onWithdrawalStatus={updateWithdrawalRequest} onFeedbackStatus={updateFeedbackStatus} onOrderStatus={updateOrderStatus} onOrderCredentialsChange={updateOrderCredentials} onSyncDiscordCatalog={syncDiscordCatalog} discordWebhookConfigured={discordWebhookConfigured} discordCatalogSyncing={discordCatalogSyncing} discordCatalogSyncMessage={discordCatalogSyncMessage} onClose={() => setAdminOpen(false)} onSave={setSettings} notify={showToast} />
+      <AuthDialog open={accountDialogOpen} user={authUser} orders={orders} onCopy={(value, label) => void copyText(value, label)} onClose={() => setAccountDialogOpen(false)} onRefreshUser={refreshAuthUser} onSignOut={handleSignOut} darkMode={darkMode} onToggleDarkMode={() => setDarkMode((value) => !value)} />
       <LiveChat open={chatOpen} preferredStaffId={preferredStaffId} staff={settings.staff ?? []} onOpen={() => setChatOpen(true)} onClose={() => setChatOpen(false)} />
       <CheckoutDialog open={checkoutOpen} orderId={checkoutOrderId} amount={cartTotal} bank={settings.bank} discordInvite={SITE_CONFIG.discordInvite} onClose={() => setCheckoutOpen(false)} onConfirmDemoPayment={completeCheckout} />
       <TipDialog staff={tipStaff} open={tipOpen} onClose={() => setTipOpen(false)} onTip={completeTip} />
@@ -1397,6 +1639,23 @@ function isShopSettings(value: unknown): value is ShopSettings {
     Array.isArray(settings.faqs) &&
     Array.isArray(settings.feedback) &&
     Array.isArray(settings.leaderboard) &&
+    (settings.mascotEnabled === undefined || typeof settings.mascotEnabled === "boolean") &&
+    (settings.mascotImageUrl === undefined || typeof settings.mascotImageUrl === "string") &&
+    (settings.mascotGreetings === undefined ||
+      (typeof settings.mascotGreetings === "object" &&
+        settings.mascotGreetings !== null &&
+        typeof settings.mascotGreetings.morning === "string" &&
+        typeof settings.mascotGreetings.afternoon === "string" &&
+        typeof settings.mascotGreetings.night === "string")) &&
+    (settings.ambientStickers === undefined ||
+      (Array.isArray(settings.ambientStickers) &&
+        settings.ambientStickers.every((sticker) =>
+          typeof sticker.id === "string" &&
+          typeof sticker.url === "string" &&
+          typeof sticker.enabled === "boolean" &&
+          typeof sticker.size === "number" &&
+          typeof sticker.opacity === "number",
+        ))) &&
     (settings.gameCardProducts === undefined ||
       (Array.isArray(settings.gameCardProducts) && settings.gameCardProducts.every(isGameCardProduct)))
   );
@@ -1441,20 +1700,41 @@ function isStoreOrder(value: unknown): value is StoreOrder {
   return (
     typeof order.id === "string" &&
     typeof order.createdAt === "string" &&
-    (order.status === "Chờ thanh toán" || order.status === "Chờ xử lý" || order.status === "Đã giao demo" || order.status === "Đã hoàn thành") &&
+    (order.status === "Chờ duyệt" ||
+      order.status === "Đang xử lý" ||
+      order.status === "Hoàn thành" ||
+      order.status === "Chờ thanh toán" ||
+      order.status === "Chờ xử lý" ||
+      order.status === "Đã giao demo" ||
+      order.status === "Đã hoàn thành") &&
     Array.isArray(order.items) &&
     typeof order.total === "number" &&
     typeof order.voucher === "string" &&
     typeof order.coinsEarned === "number" &&
     typeof order.deliveryNote === "string" &&
     Array.isArray(order.deliveredCredentials) &&
+    order.deliveredCredentials.every((credential) => typeof credential === "string") &&
     typeof order.discordName === "string" &&
     typeof order.discordId === "string" &&
     (order.productIds === undefined || (Array.isArray(order.productIds) && order.productIds.every((id) => typeof id === "string"))) &&
     (order.staffIds === undefined || (Array.isArray(order.staffIds) && order.staffIds.every((id) => typeof id === "string"))) &&
     (order.progress === undefined || typeof order.progress === "number") &&
-    (order.booster === undefined || typeof order.booster === "string")
+    (order.booster === undefined || typeof order.booster === "string") &&
+    (order.customerUserId === undefined || typeof order.customerUserId === "string") &&
+    (order.deliveryCredentials === undefined ||
+      (typeof order.deliveryCredentials === "object" &&
+        order.deliveryCredentials !== null &&
+        (["gmail", "password", "twoFactorKey", "activationKey"] as const).every((key) => {
+          const value = order.deliveryCredentials?.[key];
+          return value === undefined || typeof value === "string";
+        })))
   );
+}
+
+function normalizeOrderStatus(status: StoreOrder["status"]): StoreOrder["status"] {
+  if (status === "Chờ duyệt" || status === "Chờ thanh toán") return "Chờ duyệt";
+  if (status === "Đang xử lý" || status === "Chờ xử lý") return "Đang xử lý";
+  return "Hoàn thành";
 }
 
 function newOrderId() {

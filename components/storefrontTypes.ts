@@ -95,6 +95,12 @@ export const DEFAULT_GAME_TOPUP_SETTINGS: Record<string, GameTopupSetting> = Obj
   ]),
 );
 
+export const DEFAULT_MASCOT_GREETINGS = {
+  morning: "Chào buổi sáng nè! Bé Sachi sẵn sàng giúp bạn chọn món thật xinh 🌸",
+  afternoon: "Chào buổi chiều! Cần Sachi tìm món quà hay hỗ trợ gì không? 🎀",
+  night: "Khuya rồi, Sachi vẫn ở đây nếu bạn cần hỗ trợ nha 🌙",
+};
+
 export interface ShopSettings {
   shopTitle: string;
   heroSlogan: string;
@@ -132,6 +138,22 @@ export interface ShopSettings {
   ownerBannerUrl?: string;
   ownerAvatarUrl?: string;
   socialPosts?: ShopSocialPost[];
+  mascotEnabled?: boolean;
+  mascotImageUrl?: string;
+  mascotGreetings?: {
+    morning: string;
+    afternoon: string;
+    night: string;
+  };
+  ambientStickers?: AmbientSticker[];
+}
+
+export interface AmbientSticker {
+  id: string;
+  url: string;
+  enabled: boolean;
+  size: number;
+  opacity: number;
 }
 
 export const DEFAULT_CARD_TOPUP_DISCOUNTS: Record<
@@ -173,7 +195,14 @@ export interface CartLine {
 export interface StoreOrder {
   id: string;
   createdAt: string;
-  status: "Chờ thanh toán" | "Chờ xử lý" | "Đã giao demo" | "Đã hoàn thành";
+  status:
+    | "Chờ duyệt"
+    | "Đang xử lý"
+    | "Hoàn thành"
+    | "Chờ thanh toán"
+    | "Chờ xử lý"
+    | "Đã giao demo"
+    | "Đã hoàn thành";
   items: string[];
   total: number;
   voucher: string;
@@ -186,4 +215,11 @@ export interface StoreOrder {
   booster?: string;
   productIds?: string[];
   staffIds?: string[];
+  customerUserId?: string;
+  deliveryCredentials?: {
+    gmail?: string;
+    password?: string;
+    twoFactorKey?: string;
+    activationKey?: string;
+  };
 }

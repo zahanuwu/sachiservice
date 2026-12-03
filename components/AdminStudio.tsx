@@ -2,12 +2,11 @@
 
 import { useMemo, useState, type ChangeEvent } from "react";
 import {
-  AlertTriangle,
   FileImage,
   FileJson,
   ImagePlus,
-  LockKeyhole,
   Plus,
+  RefreshCw,
   Save,
   Settings2,
   Trash2,
@@ -24,10 +23,12 @@ import type {
   StoreFaq,
 } from "@/data/sachiData";
 import {
+  DEFAULT_MASCOT_GREETINGS,
   DEFAULT_CARD_TOPUP_DISCOUNTS,
   DEFAULT_GAME_CARD_PRODUCTS,
   DEFAULT_GAME_TOPUP_GAMES,
   DEFAULT_GAME_TOPUP_SETTINGS,
+  type AmbientSticker,
   type CardTelco,
   type CardTopupTransaction,
   type GameTopupSetting,
@@ -42,24 +43,31 @@ import {
 
 interface AdminStudioProps {
   open: boolean;
+  isAdmin: boolean;
   settings?: ShopSettings;
   orders?: StoreOrder[];
   cardTransactions?: CardTopupTransaction[];
   withdrawalRequests?: WithdrawalRequest[];
   totalSpend: number;
   onClose: () => void;
-  onAdminAuthChange?: (authenticated: boolean) => void;
   onSave: (settings: ShopSettings) => void;
   onCardTransactionStatus?: (id: string, status: CardTopupTransaction["status"]) => void;
   onWithdrawalStatus?: (id: string, status: WithdrawalRequest["status"]) => void;
   onFeedbackStatus?: (id: string, status: "approved" | "rejected") => void;
   onOrderStatus?: (id: string, status: StoreOrder["status"]) => void;
+  onOrderCredentialsChange?: (
+    id: string,
+    credentials: NonNullable<StoreOrder["deliveryCredentials"]>,
+  ) => void;
+  onSyncDiscordCatalog: () => Promise<void>;
+  discordWebhookConfigured: boolean;
+  discordCatalogSyncing: boolean;
+  discordCatalogSyncMessage: string;
   notify: (message: string) => void;
 }
 
-type StudioTab = "brand" | "content" | "products" | "profiles" | "import" | "operations";
+type StudioTab = "brand" | "appearance" | "connections" | "content" | "products" | "profiles" | "import" | "operations";
 
-export const DEMO_ADMIN_PASSWORD = "SACHI-ADMIN";
 const formatCurrency = (amount: number) => `${amount.toLocaleString("vi-VN")}đ`;
 const EMPTY_ADMIN_SETTINGS: ShopSettings = {
   shopTitle: "Sachi Service",
@@ -98,22 +106,31 @@ const EMPTY_ADMIN_SETTINGS: ShopSettings = {
   ownerBannerUrl: "",
   ownerAvatarUrl: "",
   socialPosts: [],
+  mascotEnabled: true,
+  mascotImageUrl: "",
+  mascotGreetings: DEFAULT_MASCOT_GREETINGS,
+  ambientStickers: [],
 };
 
 export default function AdminStudio({
   open,
+  isAdmin,
   settings: providedSettings = EMPTY_ADMIN_SETTINGS,
   orders = [],
   cardTransactions = [],
   withdrawalRequests = [],
   totalSpend,
   onClose,
-  onAdminAuthChange,
   onSave,
   onCardTransactionStatus,
   onWithdrawalStatus,
   onFeedbackStatus,
   onOrderStatus,
+  onOrderCredentialsChange,
+  onSyncDiscordCatalog,
+  discordWebhookConfigured,
+  discordCatalogSyncing,
+  discordCatalogSyncMessage,
   notify,
 }: AdminStudioProps) {
   const settings: ShopSettings = {
@@ -140,12 +157,18 @@ export default function AdminStudio({
       ? providedSettings.gameTopupGames
       : DEFAULT_GAME_TOPUP_GAMES,
     gameCardProducts: providedSettings.gameCardProducts ?? DEFAULT_GAME_CARD_PRODUCTS,
+    mascotEnabled: providedSettings.mascotEnabled ?? true,
+    mascotImageUrl: providedSettings.mascotImageUrl ?? "",
+    mascotGreetings: {
+      ...DEFAULT_MASCOT_GREETINGS,
+      ...(providedSettings.mascotGreetings ?? {}),
+    },
+    ambientStickers: providedSettings.ambientStickers ?? [],
   };
   const safeOrders = orders ?? [];
+  const mascotGreetings = settings.mascotGreetings ?? DEFAULT_MASCOT_GREETINGS;
   const safeCardTransactions = cardTransactions ?? [];
   const safeWithdrawalRequests = withdrawalRequests ?? [];
-  const [unlocked, setUnlocked] = useState(false);
-  const [password, setPassword] = useState("");
   const [tab, setTab] = useState<StudioTab>("brand");
   const [exchangeRate, setExchangeRate] = useState(18000);
   const [jsonInput, setJsonInput] = useState("");
@@ -159,10 +182,13 @@ export default function AdminStudio({
   const [feedbackQuote, setFeedbackQuote] = useState("");
   const [feedbackCategory, setFeedbackCategory] = useState<CustomerFeedback["category"]>("tarot");
   const [feedbackImage, setFeedbackImage] = useState("");
+  const [newStickerUrl, setNewStickerUrl] = useState("");
 
   const productCount = (settings.products ?? []).length;
   const tabs: { id: StudioTab; label: string }[] = [
     { id: "brand", label: "Giao diện" },
+    { id: "appearance", label: "🎀 Giao diện & GIF Động" },
+    { id: "connections", label: "⚙️ Kết nối & Webhook" },
     { id: "content", label: "Nội dung" },
     { id: "products", label: `Kho hàng (${productCount})` },
     { id: "profiles", label: `Hồ sơ (${(settings.talents ?? []).length})` },
@@ -175,31 +201,13 @@ export default function AdminStudio({
     setError("");
   };
 
-  const handleUnlock = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (password !== DEMO_ADMIN_PASSWORD) {
-      setError("Mã demo không đúng.");
-      return;
-    }
-    setUnlocked(true);
-    onAdminAuthChange?.(true);
-    setPassword("");
-    setError("");
-  };
-
   const closeStudio = () => {
-    onClose();
-  };
-
-  const lockStudio = () => {
-    setUnlocked(false);
-    onAdminAuthChange?.(false);
     onClose();
   };
 
   const handleImageFile = (
     event: ChangeEvent<HTMLInputElement>,
-    field: "heroImageUrl" | "characterImageUrl" | "backgroundImageUrl" | "ownerBannerUrl" | "ownerAvatarUrl",
+    field: "heroImageUrl" | "characterImageUrl" | "backgroundImageUrl" | "ownerBannerUrl" | "ownerAvatarUrl" | "mascotImageUrl",
   ) => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -223,6 +231,52 @@ export default function AdminStudio({
     reader.onerror = () => setError("Không thể đọc tệp ảnh.");
     reader.readAsDataURL(file);
     event.target.value = "";
+  };
+
+  const addSticker = (rawUrl: string, id: string) => {
+    const url = rawUrl.trim();
+    if (!url.startsWith("https://") && !url.startsWith("data:image/")) {
+      setError("Sticker cần là URL HTTPS hoặc ảnh đã tải lên.");
+      return;
+    }
+    const sticker: AmbientSticker = {
+      id,
+      url,
+      enabled: true,
+      size: 72,
+      opacity: 22,
+    };
+    updateSettings({ ambientStickers: [...(settings.ambientStickers ?? []), sticker] });
+    setNewStickerUrl("");
+  };
+
+  const handleStickerFile = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!["image/gif", "image/png", "image/webp"].includes(file.type) || file.size > 2_000_000) {
+      setError("Chọn sticker GIF, PNG hoặc WebP có dung lượng tối đa 2 MB.");
+      event.target.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== "string") {
+        setError("Không đọc được sticker GIF.");
+        return;
+      }
+      addSticker(reader.result, `sticker-${crypto.randomUUID()}`);
+    };
+    reader.onerror = () => setError("Không thể đọc sticker vừa chọn.");
+    reader.readAsDataURL(file);
+    event.target.value = "";
+  };
+
+  const updateSticker = (id: string, patch: Partial<AmbientSticker>) => {
+    updateSettings({
+      ambientStickers: (settings.ambientStickers ?? []).map((sticker) =>
+        sticker.id === id ? { ...sticker, ...patch } : sticker,
+      ),
+    });
   };
 
   const updateProduct = (id: string, patch: Partial<CatalogProduct>) => {
@@ -728,52 +782,7 @@ export default function AdminStudio({
     }
   };
 
-  if (!open) return null;
-
-  if (!unlocked) {
-    return (
-      <div className="fixed inset-0 z-[120] flex items-end justify-center bg-[#130f20]/60 p-2 backdrop-blur-sm sm:items-center sm:p-5">
-        <section className="stream-panel w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl dark:bg-[#1b1730]">
-          <div className="flex items-start justify-between">
-            <div className="flex items-center gap-3">
-              <span className="rounded-2xl bg-pink-100 p-3 text-pink-700 dark:bg-violet-400/15 dark:text-violet-200">
-                <LockKeyhole className="h-5 w-5" />
-              </span>
-              <div>
-                <h2 className="font-black">Admin Studio</h2>
-                <p className="mt-1 text-xs text-zinc-500">Không gian quản lý bản demo</p>
-              </div>
-            </div>
-            <button onClick={closeStudio} aria-label="Đóng Admin Studio" className="rounded-full p-2 hover:bg-zinc-100 dark:hover:bg-white/10">
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="my-5 flex gap-2 rounded-xl border border-amber-300/70 bg-amber-50 p-3 text-[11px] leading-5 text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/25 dark:text-amber-200">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-            <p>
-              Prototype cục bộ: mã SACHI-ADMIN được nhúng trong frontend và không
-              tạo ranh giới bảo mật thật. Không dùng để bảo vệ dữ liệu hoặc tiền.
-            </p>
-          </div>
-          <form onSubmit={handleUnlock} className="space-y-3">
-            <label htmlFor="studio-password" className="text-xs font-bold">Mã mở khóa demo</label>
-            <input
-              id="studio-password"
-              type="password"
-              autoComplete="off"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="w-full rounded-xl border border-pink-200 bg-white px-3 py-3 text-sm outline-none focus:border-pink-500 dark:border-violet-900 dark:bg-[#12101c]"
-            />
-            {error && <p role="alert" className="text-xs font-semibold text-rose-600">{error}</p>}
-            <button className="kawaii-button-primary w-full py-3 text-sm">
-              Mở Admin Studio
-            </button>
-          </form>
-        </section>
-      </div>
-    );
-  }
+  if (!open || !isAdmin) return null;
 
   const updateImageUrl = (
     field: "heroImageUrl" | "characterImageUrl" | "backgroundImageUrl",
@@ -795,17 +804,12 @@ export default function AdminStudio({
             </span>
             <div>
               <h2 id="admin-studio-title" className="font-black">Admin Studio Toàn Năng</h2>
-              <p className="mt-1 text-[10px] text-zinc-500">Đang chỉnh sửa dữ liệu cục bộ trong trình duyệt</p>
+              <p className="mt-1 text-[10px] text-zinc-500">Vai trò Admin đã xác thực · dữ liệu vẫn lưu cục bộ trong trình duyệt</p>
             </div>
           </div>
-          <div className="flex items-center gap-1">
-            <button onClick={lockStudio} aria-label="Khóa Admin Studio" title="Khóa Admin Studio" className="rounded-full p-2 hover:bg-zinc-100 dark:hover:bg-white/10">
-              <LockKeyhole className="h-4 w-4" />
-            </button>
-            <button onClick={closeStudio} aria-label="Đóng Admin Studio" className="rounded-full p-2 hover:bg-zinc-100 dark:hover:bg-white/10">
-              <X className="h-5 w-5" />
-            </button>
-          </div>
+          <button onClick={closeStudio} aria-label="Đóng Admin Studio" className="rounded-full p-2 hover:bg-zinc-100 dark:hover:bg-white/10">
+            <X className="h-5 w-5" />
+          </button>
         </header>
 
         <nav className="my-4 flex gap-2 overflow-x-auto pb-1">
@@ -831,6 +835,94 @@ export default function AdminStudio({
         )}
 
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto pr-1">
+          {tab === "appearance" && (
+            <div className="space-y-5">
+              <section className="space-y-4 rounded-2xl border border-pink-100 bg-pink-50/50 p-4 dark:border-violet-900/50 dark:bg-white/5">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-sm font-extrabold">Bé Mascot Chibi</h3>
+                    <p className="mt-1 text-[10px] text-zinc-500">Mặc định là mèo pixel-art; mascot nổi phía trên nút chat và không chặn thao tác.</p>
+                  </div>
+                  <button type="button" aria-pressed={settings.mascotEnabled !== false} onClick={() => updateSettings({ mascotEnabled: settings.mascotEnabled === false })} className={`rounded-full px-3 py-2 text-[10px] font-bold ${settings.mascotEnabled !== false ? "bg-emerald-100 text-emerald-800" : "bg-zinc-200 text-zinc-700 dark:bg-white/10 dark:text-zinc-300"}`}>
+                    {settings.mascotEnabled !== false ? "ĐANG BẬT" : "ĐANG TẮT"}
+                  </button>
+                </div>
+                <Field label="URL ảnh Mascot GIF / WebP / PNG">
+                  <input value={settings.mascotImageUrl ?? ""} onChange={(event) => updateSettings({ mascotImageUrl: event.target.value })} placeholder="https://.../sachi.gif" className={inputClass} />
+                </Field>
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold dark:border-violet-800">
+                  <ImagePlus className="h-4 w-4" /> Tải Mascot từ máy (tối đa 2 MB)
+                  <input type="file" accept="image/gif,image/webp,image/png" className="sr-only" onChange={(event) => handleImageFile(event, "mascotImageUrl")} />
+                </label>
+                {settings.mascotImageUrl && (
+                  <div className="flex items-center gap-3 rounded-xl bg-white p-3 dark:bg-black/10">
+                    <img src={settings.mascotImageUrl} alt="Xem trước Mascot" className="h-16 w-16 rounded-xl object-contain" />
+                    <button type="button" onClick={() => updateSettings({ mascotImageUrl: "" })} className="rounded-lg border border-rose-200 px-3 py-2 text-[10px] font-bold text-rose-600">Dùng mèo pixel mặc định</button>
+                  </div>
+                )}
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <Field label="Lời chào buổi sáng">
+                    <input value={mascotGreetings.morning} onChange={(event) => updateSettings({ mascotGreetings: { ...mascotGreetings, morning: event.target.value } })} className={inputClass} />
+                  </Field>
+                  <Field label="Lời chào buổi chiều">
+                    <input value={mascotGreetings.afternoon} onChange={(event) => updateSettings({ mascotGreetings: { ...mascotGreetings, afternoon: event.target.value } })} className={inputClass} />
+                  </Field>
+                  <Field label="Lời chào buổi khuya">
+                    <input value={mascotGreetings.night} onChange={(event) => updateSettings({ mascotGreetings: { ...mascotGreetings, night: event.target.value } })} className={inputClass} />
+                  </Field>
+                </div>
+              </section>
+
+              <section className="space-y-4 rounded-2xl border border-violet-100 p-4 dark:border-violet-900/50">
+                <div>
+                  <h3 className="text-sm font-extrabold">Sticker GIF trang trí nền</h3>
+                  <p className="mt-1 text-[10px] text-zinc-500">Sticker có opacity thấp, pointer-events-none và nằm dưới nội dung chính.</p>
+                </div>
+                <form onSubmit={(event) => { event.preventDefault(); addSticker(newStickerUrl, `sticker-${crypto.randomUUID()}`); }} className="grid gap-2 sm:grid-cols-[1fr_auto]">
+                  <input value={newStickerUrl} onChange={(event) => setNewStickerUrl(event.target.value)} placeholder="URL HTTPS của GIF / WebP / PNG" className={inputClass} />
+                  <button type="submit" className="kawaii-button-primary px-4 py-2 text-[10px]">Thêm sticker</button>
+                </form>
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-pink-300 px-3 py-2 text-[10px] font-bold dark:border-violet-800">
+                  <Upload className="h-4 w-4" /> Tải sticker GIF / PNG / WebP
+                  <input type="file" accept="image/gif,image/webp,image/png" className="sr-only" onChange={handleStickerFile} />
+                </label>
+                {(settings.ambientStickers ?? []).map((sticker) => (
+                  <article key={sticker.id} className="grid gap-3 rounded-xl border border-zinc-200 p-3 dark:border-zinc-700 sm:grid-cols-[auto_1fr_auto]">
+                    <div className="flex items-center gap-2">
+                      <img src={sticker.url} alt="" className="h-12 w-12 rounded-lg object-contain" />
+                      <label className="flex items-center gap-1 text-[9px] font-bold">
+                        <input type="checkbox" checked={sticker.enabled} onChange={(event) => updateSticker(sticker.id, { enabled: event.target.checked })} className="accent-pink-600" />
+                        Bật
+                      </label>
+                    </div>
+                    <div className="space-y-2">
+                      <input value={sticker.url} onChange={(event) => updateSticker(sticker.id, { url: event.target.value })} aria-label="URL sticker GIF" className={inputClass} />
+                      <label className="flex items-center gap-2 text-[9px]">Kích thước {sticker.size}px<input type="range" min="24" max="160" value={sticker.size} onChange={(event) => updateSticker(sticker.id, { size: Number(event.target.value) })} className="flex-1 accent-pink-500" /></label>
+                      <label className="flex items-center gap-2 text-[9px]">Độ mờ {sticker.opacity}%<input type="range" min="5" max="45" value={sticker.opacity} onChange={(event) => updateSticker(sticker.id, { opacity: Number(event.target.value) })} className="flex-1 accent-pink-500" /></label>
+                    </div>
+                    <button type="button" aria-label="Xóa sticker" onClick={() => updateSettings({ ambientStickers: (settings.ambientStickers ?? []).filter((item) => item.id !== sticker.id) })} className="rounded-lg border border-rose-200 p-2 text-rose-600"><Trash2 className="h-4 w-4" /></button>
+                  </article>
+                ))}
+                {(settings.ambientStickers ?? []).length === 0 && <p className="text-[10px] text-zinc-500">Chưa có sticker nền.</p>}
+              </section>
+            </div>
+          )}
+
+          {tab === "connections" && (
+            <section className="space-y-4 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700">
+              <div>
+                <h3 className="text-sm font-extrabold">Discord Webhook</h3>
+                <p className="mt-1 text-[10px] leading-5 text-zinc-500">URL được cấu hình trong môi trường máy chủ, không lưu trong trình duyệt và không hiển thị lại tại đây.</p>
+              </div>
+              <div role="status" className={`rounded-xl p-3 text-xs font-bold ${discordWebhookConfigured ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/25 dark:text-emerald-200" : "bg-amber-50 text-amber-900 dark:bg-amber-950/20 dark:text-amber-200"}`}>
+                {discordWebhookConfigured ? "Đã cấu hình webhook trên máy chủ." : "Chưa cấu hình webhook trên máy chủ."}
+              </div>
+              <div className="rounded-xl bg-zinc-50 p-3 text-[10px] leading-5 text-zinc-600 dark:bg-white/5 dark:text-zinc-300">
+                Thêm <code>DISCORD_WEBHOOK_URL</code> vào biến môi trường deploy (hoặc dùng <code>DISCORD_GAME_TOPUP_WEBHOOK_URL</code> cũ), sau đó khởi động lại ứng dụng. Không dùng tiền tố <code>NEXT_PUBLIC_</code>.
+              </div>
+            </section>
+          )}
+
           {tab === "brand" && (
             <div className="grid gap-5 md:grid-cols-2">
               <div className="space-y-3">
@@ -840,7 +932,7 @@ export default function AdminStudio({
                 <Field label="Slogan Hero">
                   <textarea rows={3} value={settings.heroSlogan} onChange={(event) => updateSettings({ heroSlogan: event.target.value })} className={inputClass} />
                 </Field>
-                <Field label="Dòng chữ chạy Marquee">
+                <Field label="Ticker Bar · ưu đãi & thông báo hoạt động">
                   <textarea rows={2} value={settings.marquee} onChange={(event) => updateSettings({ marquee: event.target.value })} className={inputClass} />
                 </Field>
                 <Field label="About me · Profile Chủ Shop">
@@ -927,6 +1019,28 @@ export default function AdminStudio({
 
           {tab === "products" && (
             <div className="space-y-4">
+              <section className="flex flex-wrap items-center gap-3 rounded-2xl border border-pink-200 bg-pink-50/60 p-4 dark:border-violet-900/50 dark:bg-violet-950/20">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-sm font-extrabold">Discord Collectibles Catalog</h3>
+                  <p className="mt-1 text-[10px] leading-4 text-zinc-500">
+                    Đồng bộ Avatar Decorations, Profile Effects và Nameplates; sản phẩm tự thêm được giữ nguyên.
+                  </p>
+                  {discordCatalogSyncMessage && (
+                    <p role="status" className="mt-2 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                      {discordCatalogSyncMessage}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void onSyncDiscordCatalog()}
+                  disabled={discordCatalogSyncing}
+                  className="kawaii-button-primary inline-flex items-center gap-2 px-4 py-2.5 text-[10px] disabled:opacity-50"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${discordCatalogSyncing ? "animate-spin" : ""}`} />
+                  {discordCatalogSyncing ? "Đang đồng bộ..." : "🔄 Đồng bộ toàn bộ Discord Shop"}
+                </button>
+              </section>
               <div className="grid gap-3 rounded-2xl border border-dashed border-pink-300 p-4 dark:border-violet-800 sm:grid-cols-[1fr_180px_180px_auto]">
                 <input value={newProductName} onChange={(event) => setNewProductName(event.target.value)} placeholder="Tên sản phẩm mới" className={inputClass} />
                 <input type="number" min="0" value={newProductPrice} onChange={(event) => setNewProductPrice(Number(event.target.value))} className={inputClass} />
@@ -1103,13 +1217,42 @@ export default function AdminStudio({
               </p>
               <section className="space-y-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700">
                 <h3 className="text-sm font-extrabold">Cập nhật trạng thái đơn demo</h3>
-                {(orders ?? []).length === 0 ? <p className="text-xs text-zinc-500">Chưa có đơn hàng.</p> : (orders ?? []).map((order) => <div key={order.id} className="flex flex-wrap items-center gap-2 rounded-xl bg-zinc-50 p-3 dark:bg-white/5">
-                  <p className="min-w-0 flex-1 text-[10px]"><strong>{order.id} · {formatCurrency(order.total)}</strong><span className="block text-zinc-500">{order.items.join(", ")}</span></p>
-                  <select aria-label={`Trạng thái đơn ${order.id}`} value={order.status} onChange={(event) => onOrderStatus?.(order.id, event.target.value as StoreOrder["status"])} className={`${inputClass} sm:max-w-44`}>
-                    <option value="Chờ thanh toán">Chờ thanh toán</option><option value="Chờ xử lý">Chờ xử lý</option><option value="Đã giao demo">Đã giao demo</option><option value="Đã hoàn thành">Đã hoàn thành</option>
-                  </select>
-                </div>)}
+                {(orders ?? []).length === 0 ? <p className="text-xs text-zinc-500">Chưa có đơn hàng.</p> : (orders ?? []).map((order) => (
+                  <article key={order.id} className="space-y-3 rounded-xl bg-zinc-50 p-3 dark:bg-white/5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="min-w-0 flex-1 text-[10px]"><strong>{order.id} · {formatCurrency(order.total)}</strong><span className="block text-zinc-500">{order.items.join(", ")}</span></p>
+                      <select aria-label={`Trạng thái đơn ${order.id}`} value={order.status} onChange={(event) => onOrderStatus?.(order.id, event.target.value as StoreOrder["status"])} className={`${inputClass} sm:max-w-44`}>
+                        <option value="Chờ duyệt">Chờ duyệt</option><option value="Đang xử lý">Đang xử lý</option><option value="Hoàn thành">Hoàn thành</option>
+                      </select>
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {([
+                        ["gmail", "Gmail / tài khoản"],
+                        ["password", "Mật khẩu"],
+                        ["twoFactorKey", "2FA"],
+                        ["activationKey", "Key kích hoạt"],
+                      ] as const).map(([field, label]) => (
+                        <label key={field} className="text-[9px] font-bold">
+                          {label}
+                          <input
+                            type={field === "password" || field === "activationKey" ? "password" : "text"}
+                            maxLength={200}
+                            autoComplete="off"
+                            value={order.deliveryCredentials?.[field] ?? ""}
+                            onChange={(event) => onOrderCredentialsChange?.(order.id, {
+                              ...order.deliveryCredentials,
+                              [field]: event.target.value,
+                            })}
+                            placeholder={`Nhập ${label.toLowerCase()}`}
+                            className={`${inputClass} mt-1`}
+                          />
+                        </label>
+                      ))}
+                    </div>
+                  </article>
+                ))}
                 <p className="text-[9px] text-zinc-500">Chỉ đánh dấu hoàn thành sau khi đối soát xong. Không cập nhật dịch vụ hoặc thanh toán thật.</p>
+                <p className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-[9px] leading-4 text-rose-800 dark:border-rose-900/50 dark:bg-rose-950/20 dark:text-rose-200">Không nhập thông tin tài khoản thật trong bản demo: các trường này cùng đơn hàng đang lưu trong localStorage của trình duyệt.</p>
               </section>
               <section className="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700">
                 <div className="flex flex-wrap items-center justify-between gap-3">

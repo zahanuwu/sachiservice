@@ -8,6 +8,7 @@ export interface DecorProduct {
   imageUrl?: string;
   sku?: string;
   decorType?: "avatar-frame" | "profile-effect" | "nameplate";
+  collectionCategory?: string;
   discordShopUrl?: string;
   decorOptions?: DecorPriceOption[];
 }
@@ -36,6 +37,7 @@ export interface CatalogProduct {
   autoDeliveryData?: string[];
   sku?: string;
   decorType?: "avatar-frame" | "profile-effect" | "nameplate";
+  collectionCategory?: string;
   discordShopUrl?: string;
   decorOptions?: DecorPriceOption[];
   staffId?: string;
@@ -45,6 +47,7 @@ export interface CatalogProduct {
   longDescription?: string;
   overview?: string;
   updatedAt?: string;
+  syncSource?: "discord-shop";
   usageNotes?: string;
   faqs?: StoreFaq[];
   variants?: ProductVariant[];

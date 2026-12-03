@@ -14,8 +14,6 @@ type Particle = {
   color: string;
 };
 
-const petalColors = ["#f472b6", "#ec4899", "#fb7185"];
-
 export default function AmbientParticles({ darkMode }: { darkMode: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -29,7 +27,7 @@ export default function AmbientParticles({ darkMode }: { darkMode: boolean }) {
     let pixelRatio = 1;
     let animationFrame = 0;
     let previousTime = 0;
-    const particleCount = darkMode ? 55 : 35;
+    const particleCount = 14;
     const particles: Particle[] = [];
 
     const resizeCanvas = () => {
@@ -46,15 +44,15 @@ export default function AmbientParticles({ darkMode }: { darkMode: boolean }) {
     const createParticle = (y = Math.random() * height): Particle => ({
       x: Math.random() * width,
       y,
-      size: darkMode ? 2 + Math.random() * 3 : 7 + Math.random() * 7,
-      speedX: (Math.random() - 0.5) * (darkMode ? 0.45 : 0.7),
-      speedY: darkMode ? 0.45 + Math.random() * 1.15 : 0.65 + Math.random() * 1.2,
+      size: 3 + Math.random() * 2,
+      speedX: (Math.random() - 0.5) * 0.35,
+      speedY: 0.25 + Math.random() * 0.35,
       phase: Math.random() * Math.PI * 2,
       rotation: Math.random() * Math.PI * 2,
-      rotationSpeed: (Math.random() - 0.5) * 0.035,
+      rotationSpeed: (Math.random() - 0.5) * 0.024,
       color: darkMode
-        ? "rgba(255, 255, 255, 0.85)"
-        : petalColors[Math.floor(Math.random() * petalColors.length)],
+        ? "rgba(250, 209, 226, 0.25)"
+        : "rgba(250, 209, 226, 0.4)",
     });
 
     resizeCanvas();
@@ -89,35 +87,6 @@ export default function AmbientParticles({ darkMode }: { darkMode: boolean }) {
       context.restore();
     };
 
-    const drawSnowflake = (particle: Particle) => {
-      context.save();
-      context.translate(particle.x, particle.y);
-      context.rotate(particle.rotation);
-      context.strokeStyle = particle.color;
-      context.lineWidth = Math.max(0.7, particle.size * 0.22);
-      context.lineCap = "round";
-      context.shadowColor = "rgba(255, 255, 255, 0.85)";
-      context.shadowBlur = 8;
-
-      for (let arm = 0; arm < 3; arm += 1) {
-        context.rotate(Math.PI / 3);
-        context.beginPath();
-        context.moveTo(0, -particle.size);
-        context.lineTo(0, particle.size);
-        context.moveTo(0, -particle.size * 0.45);
-        context.lineTo(-particle.size * 0.3, -particle.size * 0.72);
-        context.moveTo(0, -particle.size * 0.45);
-        context.lineTo(particle.size * 0.3, -particle.size * 0.72);
-        context.moveTo(0, particle.size * 0.45);
-        context.lineTo(-particle.size * 0.3, particle.size * 0.72);
-        context.moveTo(0, particle.size * 0.45);
-        context.lineTo(particle.size * 0.3, particle.size * 0.72);
-        context.stroke();
-      }
-
-      context.restore();
-    };
-
     const animate = (time: number) => {
       const frameScale = previousTime
         ? Math.min((time - previousTime) / (1000 / 60), 2)
@@ -127,7 +96,7 @@ export default function AmbientParticles({ darkMode }: { darkMode: boolean }) {
 
       for (const particle of particles) {
         const wind = Math.sin(time * 0.0007 + particle.phase);
-        particle.x += (particle.speedX + wind * (darkMode ? 0.25 : 0.65)) * frameScale;
+        particle.x += (particle.speedX + wind * 0.35) * frameScale;
         particle.y += particle.speedY * frameScale;
         particle.rotation += particle.rotationSpeed * frameScale;
 
@@ -138,8 +107,7 @@ export default function AmbientParticles({ darkMode }: { darkMode: boolean }) {
         if (particle.x < -particle.size) particle.x = width + particle.size;
         if (particle.x > width + particle.size) particle.x = -particle.size;
 
-        if (darkMode) drawSnowflake(particle);
-        else drawPetal(particle);
+        drawPetal(particle);
       }
 
       animationFrame = window.requestAnimationFrame(animate);
@@ -156,7 +124,7 @@ export default function AmbientParticles({ darkMode }: { darkMode: boolean }) {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-40"
+      className="pointer-events-none fixed inset-0 z-0"
       aria-hidden="true"
     />
   );

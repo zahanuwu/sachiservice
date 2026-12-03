@@ -195,6 +195,9 @@ input:focus-visible {
 .ambient-snow > span:nth-child(3n) { animation-name: ambient-snow-twinkle; }
 
 .kawaii-button-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border-radius: 9999px;
   background-image: linear-gradient(110deg, #f46b9b, #e05288);
   color: #fff;
@@ -202,6 +205,22 @@ input:focus-visible {
   text-transform: uppercase;
   box-shadow: 0 4px 14px rgba(244, 107, 155, 0.28);
   transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.kawaii-button-primary::after {
+  position: absolute;
+  z-index: 1;
+  inset: -60% auto -60% -45%;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.62), transparent);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: skewX(-20deg);
+}
+
+.kawaii-button-primary:hover::after {
+  animation: pearl-sweep 850ms ease-out;
 }
 
 .kawaii-button-primary:hover:not(:disabled) {
@@ -213,6 +232,10 @@ input:focus-visible {
 .kawaii-button-primary:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+.ambient-sticker {
+  animation: sticker-float 8s ease-in-out infinite;
 }
 
 .kawaii-button-secondary {
@@ -384,6 +407,24 @@ input:focus-visible {
     0 18px 38px rgba(5, 3, 21, 0.35),
     inset 0 0 0 3px var(--widget-inset),
     0 0 22px rgba(179, 137, 255, 0.12);
+}
+
+@keyframes pearl-sweep {
+  0% { left: -45%; opacity: 0; }
+  20% { opacity: 0.72; }
+  100% { left: 120%; opacity: 0; }
+}
+
+@keyframes sticker-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  50% { transform: translate3d(0, -9px, 0) rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kawaii-button-primary:hover::after,
+  .ambient-sticker {
+    animation: none;
+  }
 }
 
 .avatar-glow {

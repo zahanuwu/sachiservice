@@ -1,3 +1,5 @@
+import { getDiscordWebhookUrl, parseDiscordWebhook } from "@/lib/discord/webhook";
+
 interface GameTopupRequest {
   orderId: string;
   gameId: string;
@@ -93,23 +95,9 @@ export async function POST(request: Request) {
     return Response.json({ error: "Thông tin đơn nạp game không hợp lệ." }, { status: 400 });
   }
 
-  const webhookUrl = process.env.DISCORD_GAME_TOPUP_WEBHOOK_URL;
-  if (!webhookUrl) {
-    return Response.json({ error: "Chưa cấu hình Discord webhook trên máy chủ." }, { status: 503 });
-  }
-
-  let parsedWebhook: URL;
-  try {
-    parsedWebhook = new URL(webhookUrl);
-  } catch {
-    return Response.json({ error: "Discord webhook cấu hình không hợp lệ." }, { status: 500 });
-  }
-  if (
-    parsedWebhook.protocol !== "https:" ||
-    !["discord.com", "discordapp.com"].includes(parsedWebhook.hostname) ||
-    !parsedWebhook.pathname.startsWith("/api/webhooks/")
-  ) {
-    return Response.json({ error: "Chỉ chấp nhận URL Discord Webhook HTTPS hợp lệ." }, { status: 500 });
+  const parsedWebhook = parseDiscordWebhook(getDiscordWebhookUrl());
+  if (!parsedWebhook) {
+    return Response.json({ error: "Discord webhook chưa được cấu hình hợp lệ trên máy chủ." }, { status: 503 });
   }
 
   const content = isWithdrawalWebhookRequest(payload)

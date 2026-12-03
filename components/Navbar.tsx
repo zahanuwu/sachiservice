@@ -8,6 +8,7 @@ import {
   Gamepad2,
   Gift,
   LayoutGrid,
+  LogIn,
   Mail,
   MessageSquareHeart,
   Moon,
@@ -18,8 +19,10 @@ import {
   TrendingUp,
   Trophy,
   Wallet,
+  UserRound,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/siteConfig";
+import type { AuthenticatedUser } from "@/lib/auth/types";
 
 export type TabKey =
   | "overview"
@@ -53,6 +56,8 @@ interface NavbarProps {
   setAmbientEnabled: (value: boolean) => void;
   logoImageUrl?: string;
   shopTitle?: string;
+  user: AuthenticatedUser | null;
+  onOpenAccount: () => void;
 }
 
 const navItems: { key: TabKey; label: string; icon: ReactNode }[] = [
@@ -88,7 +93,15 @@ export default function Navbar({
   setAmbientEnabled,
   logoImageUrl,
   shopTitle,
+  user,
+  onOpenAccount,
 }: NavbarProps) {
+  const roleBadge = user?.role === "admin"
+    ? "👑 Admin"
+    : user?.role === "staff"
+      ? "🛠️ Nhân viên"
+      : "🌸 Thành viên";
+
   return (
     <>
       <header className="site-navbar sticky top-0 z-40">
@@ -122,15 +135,16 @@ export default function Navbar({
               className="cloud-button inline-flex items-center gap-1.5 px-2.5 py-2 text-[11px] font-extrabold text-pink-700 transition dark:text-violet-200 sm:px-3.5 sm:text-xs"
             >
               <Wallet className="h-3.5 w-3.5" />
-              <span>{balance.toLocaleString("vi-VN")}đ</span>
+              <span className="hidden sm:inline">{balance.toLocaleString("vi-VN")}đ</span>
             </button>
             <button
               onClick={onOpenChat}
               aria-label="Mở Live Chat"
-              className="nav-icon-button relative rounded-full p-2.5 text-pink-700 transition hover:text-pink-600 dark:text-violet-100 dark:hover:text-white"
+              className="nav-icon-button relative inline-flex items-center gap-1.5 rounded-full p-2.5 text-pink-700 transition hover:text-pink-600 dark:text-violet-100 dark:hover:text-white"
             >
               <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#17142b]" />
-              <span className="text-xs font-black">CHAT</span>
+              <MessageSquareHeart className="h-4 w-4" />
+              <span className="hidden text-[10px] font-black sm:inline">CHAT</span>
             </button>
             <button
               onClick={onOpenCart}
@@ -145,19 +159,46 @@ export default function Navbar({
               )}
             </button>
             <button
+              type="button"
+              onClick={() => setDarkMode(!darkMode)}
+              aria-label={darkMode ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}
+              aria-pressed={darkMode}
+              title={darkMode ? "Chế độ sáng" : "Chế độ tối"}
+              className="nav-icon-button rounded-full p-2.5 text-pink-600 transition hover:rotate-12 dark:text-amber-200"
+            >
+              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={onOpenAccount}
+              aria-label={user ? `Hồ sơ ${user.displayName}, ${roleBadge}` : "Đăng nhập hoặc đăng ký"}
+              title={user ? `${user.displayName} · ${roleBadge}` : "Đăng nhập hoặc đăng ký"}
+              className="nav-icon-button inline-flex max-w-[8.5rem] items-center gap-1.5 rounded-full px-2 py-1.5 text-pink-700 transition dark:text-violet-100 sm:px-2.5"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-200 to-violet-200 text-[10px] font-black text-zinc-800 dark:from-violet-900 dark:to-pink-900 dark:text-white">
+                {user ? user.displayName.trim().charAt(0).toLocaleUpperCase() || "S" : <UserRound className="h-3.5 w-3.5" />}
+              </span>
+              <span className="min-w-0 text-left">
+                <span className="block max-w-[4.5rem] truncate text-[9px] font-extrabold leading-tight sm:max-w-24 sm:text-[10px]">
+                  {user ? user.displayName : "Đăng nhập"}
+                </span>
+                {user ? (
+                  <span className="mt-0.5 block whitespace-nowrap text-[7px] font-black leading-tight sm:text-[8px]">
+                    {roleBadge}
+                  </span>
+                ) : (
+                  <span className="mt-0.5 block text-[7px] font-bold leading-tight">Tài khoản</span>
+                )}
+              </span>
+              {!user && <LogIn className="hidden h-3.5 w-3.5 sm:block" />}
+            </button>
+            <button
               onClick={() => setAmbientEnabled(!ambientEnabled)}
               aria-label={ambientEnabled ? "Tắt hiệu ứng nền động" : "Bật hiệu ứng nền động"}
               aria-pressed={ambientEnabled}
               className={`nav-icon-button rounded-full p-2.5 transition ${ambientEnabled ? "text-pink-600 dark:text-violet-200" : "text-zinc-400 dark:text-zinc-500"}`}
             >
               <Sparkles className="h-4 w-4" />
-            </button>
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              aria-label={darkMode ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}
-              className="nav-icon-button rounded-full p-2.5 text-pink-600 transition hover:rotate-12 dark:text-amber-200"
-            >
-              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
         </div>

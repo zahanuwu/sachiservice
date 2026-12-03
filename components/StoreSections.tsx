@@ -23,6 +23,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
+import OrderTrackingCard from "@/components/OrderTrackingCard";
 import type {
   BookingTalent,
   BuffService,
@@ -145,6 +146,14 @@ export function ProductCard({
         <span className="absolute left-2.5 top-2.5 rounded-full border border-white/10 bg-black/35 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur">
           {product.tag}
         </span>
+        <div className="absolute left-2.5 top-11 flex flex-wrap gap-1">
+          {(product.soldCount ?? 0) >= 10 && (
+            <span className="rounded-full bg-amber-300 px-2 py-1 text-[8px] font-black text-amber-950">Bán chạy</span>
+          )}
+          {(product.autoDeliveryData?.length ?? 0) > 0 && (
+            <span className="rounded-full bg-emerald-500/95 px-2 py-1 text-[8px] font-black text-white">Giao tự động</span>
+          )}
+        </div>
         <span
           className={`absolute bottom-2.5 right-2 rounded-full px-2 py-1 text-[9px] font-extrabold ${
             inStock ? "bg-emerald-500/90 text-white" : "bg-zinc-700/90 text-zinc-100"
@@ -205,7 +214,7 @@ export function ProductCard({
         <button
           onClick={() => onAdd(product, accountMode ? quantity : 1)}
           disabled={!inStock}
-          className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-pink-600 px-2 py-2.5 text-xs font-bold text-white transition hover:bg-pink-700 disabled:cursor-not-allowed disabled:bg-zinc-400 dark:bg-violet-600 dark:hover:bg-violet-500"
+          className="kawaii-button-primary mt-3 inline-flex w-full items-center justify-center gap-1.5 px-2 py-2.5 text-xs disabled:cursor-not-allowed disabled:bg-zinc-400"
         >
           <Plus className="h-3.5 w-3.5" /> {inStock ? "Thêm vào giỏ" : "Tạm hết hàng"}
         </button>
@@ -307,6 +316,58 @@ export function CatalogView({
   );
 }
 
+function getDiscordSku(link: string) {
+  const trimmed = link.trim();
+  if (!trimmed) return null;
+
+  try {
+    const url = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
+    if (
+      url.protocol !== "https:" ||
+      !["discord.com", "www.discord.com"].includes(url.hostname) ||
+      url.pathname.replace(/\/$/, "") !== "/shop"
+    ) {
+      return null;
+    }
+
+    const sku =
+      url.searchParams.get("itemSkuId") ??
+      new URLSearchParams(url.hash.replace(/^#/, "")).get("itemSkuId");
+    return sku && /^[a-zA-Z0-9_-]{1,128}$/.test(sku) ? sku : null;
+  } catch {
+    return null;
+  }
+}
+
+function isCatalogProduct(value: unknown): value is CatalogProduct {
+  if (typeof value !== "object" || value === null) return false;
+  if (
+    !("id" in value) ||
+    !("name" in value) ||
+    !("category" in value) ||
+    !("sku" in value) ||
+    !("decorOptions" in value)
+  ) {
+    return false;
+  }
+  return (
+    typeof value.id === "string" &&
+    typeof value.name === "string" &&
+    value.category === "discord" &&
+    typeof value.sku === "string" &&
+    Array.isArray(value.decorOptions)
+  );
+}
+
+function getCatalogProducts(payload: unknown) {
+  if (typeof payload !== "object" || payload === null || !("items" in payload)) return [];
+  return Array.isArray(payload.items) ? payload.items.filter(isCatalogProduct) : [];
+}
+
+function findCatalogProductBySku(products: CatalogProduct[], sku: string | null) {
+  return sku ? products.find((product) => product.sku === sku) : undefined;
+}
+
 export function DiscordDecorShop({
   products = [],
   query,
@@ -328,6 +389,11 @@ export function DiscordDecorShop({
   const [comparisonOpen, setComparisonOpen] = useState(false);
   const [previewProduct, setPreviewProduct] = useState<CatalogProduct | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [quickOrderOpen, setQuickOrderOpen] = useState(false);
+  const [quickOrderLink, setQuickOrderLink] = useState("");
+  const [quickOrderOption, setQuickOrderOption] = useState<DecorPriceOption["id"]>("no-nitro");
+  const [quickOrderError, setQuickOrderError] = useState("");
+  const [quickOrderPending, setQuickOrderPending] = useState(false);
   const [profileName, setProfileName] = useState("Sachi Member");
   const [profileBio, setProfileBio] = useState("☁️ collecting little moments");
   const [profileBadge, setProfileBadge] = useState("Sachi Cloud");
@@ -338,6 +404,8 @@ export function DiscordDecorShop({
     { key: "92000-79000", label: "92.000đ / 79.000đ", original: 92000, price: 79000 },
     { key: "105000-79000", label: "105.000đ / 79.000đ", original: 105000, price: 79000 },
     { key: "118000-92000", label: "118.000đ / 92.000đ", original: 118000, price: 92000 },
+    { key: "131000-105000", label: "131.000đ / 105.000đ", original: 131000, price: 105000 },
+    { key: "146000-118000", label: "146.000đ / 118.000đ", original: 146000, price: 118000 },
   ];
   const normalizedQuery = query.trim().toLocaleLowerCase("vi");
   const filtered = safeProducts.filter((product) => {
@@ -366,6 +434,44 @@ export function DiscordDecorShop({
     originalPrice: option.originalPrice,
     tag: `${typeNames[product.decorType ?? "avatar-frame"]} · ${option.label}`,
   });
+  const matchedQuickOrderProduct = findCatalogProductBySku(products, getDiscordSku(quickOrderLink));
+  const submitQuickOrder = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setQuickOrderError("");
+    setQuickOrderPending(true);
+
+    try {
+      const sku = getDiscordSku(quickOrderLink);
+      if (!sku) {
+        throw new Error("Hãy dán link Discord Shop có chứa itemSkuId hợp lệ.");
+      }
+
+      let product = findCatalogProductBySku(products, sku);
+      if (!product) {
+        const response = await fetch("/api/discord-shop-sync", { cache: "no-store" });
+        const payload: unknown = await response.json();
+        if (!response.ok) {
+          throw new Error("Không thể tải danh mục Discord Shop. Vui lòng thử lại sau.");
+        }
+        product = getCatalogProducts(payload).find((item) => item.sku === sku);
+      }
+      if (!product) {
+        throw new Error("Không tìm thấy SKU trong danh mục hiện có. Hãy kiểm tra link hoặc thử lại sau.");
+      }
+
+      const option = (product.decorOptions ?? []).find((item) => item.id === quickOrderOption);
+      if (!option) {
+        throw new Error("Sản phẩm chưa có mức giá phù hợp để đặt nhanh.");
+      }
+
+      onAdd(optionProduct(product, option), 1);
+      setQuickOrderLink("");
+    } catch (error) {
+      setQuickOrderError(error instanceof Error ? error.message : "Không thể đặt sản phẩm từ link này.");
+    } finally {
+      setQuickOrderPending(false);
+    }
+  };
   const profileCard = (product: CatalogProduct | null) => (
     <div className="relative overflow-hidden rounded-3xl border border-[#3b3d43] bg-[#313338] p-5 text-left text-white shadow-2xl">
       {product?.decorType === "profile-effect" && <div className="absolute inset-0 bg-gradient-to-br from-pink-400/30 via-violet-400/25 to-sky-300/20" />}
@@ -390,8 +496,57 @@ export function DiscordDecorShop({
         title="Discord Decor"
         description="Avatar Frame, Profile Effect và Nameplate với các lựa chọn điều kiện mua. Giá và liên kết shop bên dưới là dữ liệu tham khảo."
         icon={<Sparkles className="h-5 w-5" />}
-        action={<div className="flex flex-wrap gap-2"><button onClick={() => setProfileOpen(true)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold dark:border-violet-800">Hồ sơ của tôi</button><button onClick={() => setComparisonOpen((value) => !value)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Phân biệt gói & Cách nhận</button></div>}
+        action={<div className="flex flex-wrap gap-2"><button onClick={() => setQuickOrderOpen((value) => !value)} className="rounded-xl bg-pink-600 px-3 py-2 text-[10px] font-bold text-white dark:bg-violet-600">⚡ Đặt nhanh bằng Link Discord Shop</button><button onClick={() => setProfileOpen(true)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold dark:border-violet-800">Hồ sơ của tôi</button><button onClick={() => setComparisonOpen((value) => !value)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Phân biệt gói & Cách nhận</button></div>}
       />
+      {quickOrderOpen && (
+        <form onSubmit={submitQuickOrder} className="grid gap-3 rounded-2xl border border-pink-200 bg-pink-50/70 p-4 dark:border-violet-900/50 dark:bg-violet-950/20 md:grid-cols-[1fr_auto_auto] md:items-end">
+          <label className="text-[10px] font-bold">
+            Link Discord Shop
+            <input
+              required
+              type="text"
+              value={quickOrderLink}
+              onChange={(event) => {
+                setQuickOrderLink(event.target.value);
+                setQuickOrderError("");
+              }}
+              placeholder="https://discord.com/shop#itemSkuId=..."
+              className={`${inputClass} mt-1`}
+            />
+            {matchedQuickOrderProduct && (
+              <span className="mt-1 block font-normal text-zinc-500">
+                {matchedQuickOrderProduct.name} · {matchedQuickOrderProduct.tag}
+              </span>
+            )}
+          </label>
+          <label className="text-[10px] font-bold">
+            Hình thức & giá
+            <select
+              value={quickOrderOption}
+              onChange={(event) => setQuickOrderOption(event.target.value as DecorPriceOption["id"])}
+              className={`${inputClass} mt-1 min-w-48`}
+            >
+              {(matchedQuickOrderProduct?.decorOptions ?? [
+                { id: "no-nitro", label: "Giữ acc · Không Nitro", price: 0 },
+                { id: "with-nitro", label: "Giữ acc · Có Nitro", price: 0 },
+                { id: "gift", label: "Gift", price: 0 },
+              ]).map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.label}{option.price ? ` · ${option.price.toLocaleString("vi-VN")}đ` : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="submit"
+            disabled={quickOrderPending}
+            className="kawaii-button-primary px-4 py-3 text-[10px] disabled:opacity-50"
+          >
+            {quickOrderPending ? "Đang tìm SKU..." : "Thêm vào giỏ"}
+          </button>
+          {quickOrderError && <p role="alert" className="text-[10px] font-semibold text-rose-600 md:col-span-3">{quickOrderError}</p>}
+        </form>
+      )}
       {comparisonOpen && <CatalogGuide category="discord" />}
       <div className="grid gap-3 rounded-2xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725] md:grid-cols-3">
         <select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value as typeof typeFilter)} className={inputClass}><option value="all">Tất cả loại</option><option value="avatar-frame">Avatar Frame</option><option value="profile-effect">Profile Effect</option><option value="nameplate">Nameplate</option></select>
@@ -405,9 +560,9 @@ export function DiscordDecorShop({
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((product) => (
           <article key={product.id} className="stream-widget rounded-3xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725]">
-            <div className="flex items-start gap-3"><button type="button" onClick={onDetail ? () => onDetail(product) : undefined} aria-label={`Mở chi tiết ${product.name}`} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 text-3xl dark:from-pink-950/30 dark:to-violet-950/40">{product.emoji}</button><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold">{onDetail ? <button onClick={() => onDetail(product)} className="text-left">{product.name}</button> : product.name}</h3><p className="mt-1 text-[9px] text-zinc-500">SKU {product.sku ?? product.id} · {typeNames[product.decorType ?? "avatar-frame"]}</p></div></div>
+            <div className="flex items-start gap-3"><button type="button" onClick={onDetail ? () => onDetail(product) : undefined} aria-label={`Mở chi tiết ${product.name}`} className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 text-3xl dark:from-pink-950/30 dark:to-violet-950/40">{product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : product.emoji}</button><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold">{onDetail ? <button onClick={() => onDetail(product)} className="text-left">{product.name}</button> : product.name}</h3><p className="mt-1 text-[9px] text-zinc-500">SKU {product.sku ?? product.id} · {typeNames[product.decorType ?? "avatar-frame"]}</p><p className="mt-1 line-clamp-1 text-[8px] text-zinc-400">{product.tag.split(" · ").slice(1).join(" · ")}</p></div></div>
             {onDetail && <button onClick={() => onDetail(product)} className="mt-2 w-full rounded-lg border border-pink-200 px-3 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Trang chi tiết</button>}
-            <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => setPreviewProduct(product)} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">Xem thử hồ sơ</button><a href={product.discordShopUrl ?? "https://discord.com/shop"} target="_blank" rel="noreferrer" className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">Discord Shop ↗</a></div>
+            <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => setPreviewProduct(product)} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">Xem thử hồ sơ</button><a href={product.discordShopUrl ?? "https://discord.com/shop"} target="_blank" rel="noreferrer" className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">Xem trên Discord ↗</a></div>
             <div className="mt-3 space-y-2">
               {(product.decorOptions ?? []).map((option) => {
                 const saving = Math.max(0, Math.round((1 - option.price / option.originalPrice) * 100));
@@ -416,7 +571,7 @@ export function DiscordDecorShop({
                   <div key={option.id} className="rounded-2xl border border-pink-100 p-3 dark:border-violet-900/50">
                     <div className="flex items-center justify-between gap-2"><p className="text-[10px] font-extrabold">{option.label}</p><span className="rounded-full bg-emerald-50 px-2 py-1 text-[8px] font-bold text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300">Tiết kiệm {saving}%</span></div>
                     <div className="mt-1 flex flex-wrap items-baseline gap-2"><strong>{onDetail ? <button type="button" onClick={() => onDetail(product)} className="text-sm text-pink-600 dark:text-violet-300">{option.price.toLocaleString("vi-VN")}đ</button> : <span className="text-sm text-pink-600 dark:text-violet-300">{option.price.toLocaleString("vi-VN")}đ</span>}</strong><span className="text-[9px] text-zinc-400 line-through">{option.originalPrice.toLocaleString("vi-VN")}đ</span><span className="text-[9px] text-zinc-500">Gốc ${option.originalUsd.toFixed(2)} (~{option.originalPrice.toLocaleString("vi-VN")}đ)</span></div>
-                    <div className="mt-2 flex gap-2"><button onClick={() => onAdd(adjustedProduct, 1)} className="flex-1 rounded-lg bg-pink-600 px-2 py-2 text-[9px] font-bold text-white dark:bg-violet-600">Thêm vào giỏ</button>{option.id === "gift" && <button onClick={() => onGift(adjustedProduct)} className="rounded-lg border border-pink-200 px-2 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Tặng bạn</button>}</div>
+                    <div className="mt-2 flex gap-2"><button onClick={() => onAdd(adjustedProduct, 1)} className="kawaii-button-primary flex-1 px-2 py-2 text-[9px]">Mua ngay</button>{option.id === "gift" && <button onClick={() => onGift(adjustedProduct)} className="rounded-lg border border-pink-200 px-2 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Tặng bạn</button>}</div>
                   </div>
                 );
               })}
@@ -1243,6 +1398,8 @@ export function RewardsView({
 
 export function OrdersView({
   orders = [],
+  canManageStatuses = false,
+  onOrderStatus,
   voucher,
   onVoucherChange,
   onApplyVoucher,
@@ -1250,47 +1407,49 @@ export function OrdersView({
   onOpenPolicy,
 }: {
   orders?: StoreOrder[];
+  canManageStatuses?: boolean;
+  onOrderStatus?: (id: string, status: StoreOrder["status"]) => void;
   voucher: string;
   onVoucherChange: (value: string) => void;
   onApplyVoucher: () => void;
   onCopy: (value: string, label: string) => void;
   onOpenPolicy: () => void;
 }) {
+  const [orderLookupDraft, setOrderLookupDraft] = useState("");
+  const [searchedOrderId, setSearchedOrderId] = useState("");
+  const matchingOrder = orders.find(
+    (order) => order.id.toLowerCase() === searchedOrderId.trim().toLowerCase(),
+  );
+  const visibleOrders = searchedOrderId
+    ? matchingOrder
+      ? [matchingOrder]
+      : []
+    : orders;
+
   return (
     <div className="space-y-5">
       <SectionHeading eyebrow="ORDER CENTER" title="Đơn hàng & Sachi Coin" description="Lịch sử demo, mã giảm giá và hướng dẫn nhận hàng." icon={<BadgeCheck className="h-5 w-5" />} action={<button onClick={onOpenPolicy} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Chính sách & nhận hàng</button>} />
+      <form onSubmit={(event) => { event.preventDefault(); setSearchedOrderId(orderLookupDraft.trim()); }} className="stream-panel flex flex-wrap gap-2 rounded-2xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725]">
+        <input value={orderLookupDraft} onChange={(event) => setOrderLookupDraft(event.target.value)} placeholder="Tra cứu nhanh bằng mã đơn hàng" aria-label="Mã đơn hàng cần tra cứu" className={`${inputClass} min-w-0 flex-1`} />
+        <button type="submit" className="kawaii-button-primary px-4 py-2 text-[10px]">Tra cứu đơn</button>
+        {searchedOrderId && <button type="button" onClick={() => { setSearchedOrderId(""); setOrderLookupDraft(""); }} className="rounded-xl border border-zinc-200 px-3 py-2 text-[10px] font-bold dark:border-zinc-700">Xem tất cả</button>}
+        {searchedOrderId && !matchingOrder && <p role="status" className="w-full text-[10px] text-rose-600">Không tìm thấy mã đơn này trong dữ liệu trên thiết bị hiện tại.</p>}
+      </form>
       <section className="stream-panel grid gap-3 rounded-3xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725] sm:grid-cols-[1fr_auto] sm:p-5">
         <div><h3 className="text-sm font-extrabold">Voucher ưu đãi</h3><p className="mt-1 text-[10px] text-zinc-500">Thử mã SACHI10 hoặc NEWBIE · áp dụng cho giỏ hàng demo.</p></div>
         <div className="flex gap-2"><input value={voucher} onChange={(event) => onVoucherChange(event.target.value)} placeholder="Nhập mã giảm giá" className={`${inputClass} min-w-0 sm:w-48`} /><button onClick={onApplyVoucher} className="shrink-0 rounded-xl bg-pink-600 px-4 text-xs font-bold text-white dark:bg-violet-600">Áp dụng</button></div>
       </section>
       <section className="stream-panel rounded-3xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725] sm:p-5">
-        {orders.length === 0 ? <EmptyState message="Bạn chưa có đơn hàng nào. Đơn đã thanh toán demo sẽ xuất hiện ở đây." /> : (
-          <div className="space-y-3">{orders.map((order) => {
-            const orderText = `Mã đơn: ${order.id}\nSản phẩm: ${order.items.join(", ")}\nTổng: ${order.total.toLocaleString("vi-VN")}đ\nTrạng thái: ${order.status}`;
-            return <article key={order.id} data-stream-label="ORDER RECEIPT" className="stream-widget rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700">
-              <div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-xs font-black">{order.id}</p><p className="mt-1 text-[10px] text-zinc-500">{new Date(order.createdAt).toLocaleString("vi-VN")}</p></div><span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-bold text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300">{order.status}</span></div>
-              <p className="mt-3 text-xs leading-5">{order.items.join(" · ")}</p><p className="mt-2 text-xs font-extrabold text-pink-600 dark:text-violet-300">{order.total.toLocaleString("vi-VN")}đ {order.voucher ? `· ${order.voucher}` : ""}</p>
-              <div className="mt-3 rounded-xl bg-zinc-50 p-3 text-[10px] leading-4 text-zinc-500 dark:bg-white/5">{order.deliveryNote}</div>
-              {order.deliveredCredentials.length > 0 && (
-                <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-900/50 dark:bg-emerald-950/20">
-                  <p className="text-[10px] font-bold text-emerald-800 dark:text-emerald-200">Thông tin giao demo</p>
-                  {order.deliveredCredentials.map((credential, index) => (
-                    <code key={`${order.id}-${index}`} className="mt-1 block break-all text-[10px] text-emerald-900 dark:text-emerald-100">{credential}</code>
-                  ))}
-                </div>
-              )}
-              {order.progress !== undefined && (
-                <div className="mt-3">
-                  <div className="flex justify-between text-[10px]"><span>Tiến độ · {order.booster ?? "Chờ phân công"}</span><strong>{order.progress}%</strong></div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-pink-500 to-violet-500" style={{ width: `${order.progress}%` }} /></div>
-                </div>
-              )}
-              <button onClick={() => onCopy(orderText, "nội dung đơn")} className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200"><Copy className="h-3.5 w-3.5" /> Copy nội dung đơn</button>
-            </article>;
-          })}</div>
+        {visibleOrders.length === 0 ? <EmptyState message="Bạn chưa có đơn hàng nào. Đơn sẽ xuất hiện khi được tạo trên thiết bị này." /> : (
+          <div className="space-y-3">{visibleOrders.map((order) => (
+            <div key={order.id} className="space-y-2">
+              <OrderTrackingCard order={order} onCopy={onCopy} canManageStatus={canManageStatuses} onStatusChange={(status) => onOrderStatus?.(order.id, status)} />
+              <button onClick={() => onCopy(`Mã đơn: ${order.id}\nSản phẩm: ${order.items.join(", ")}\nTổng: ${order.total.toLocaleString("vi-VN")}đ`, "nội dung đơn")} className="inline-flex items-center gap-1.5 rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200"><Copy className="h-3.5 w-3.5" /> Copy nội dung đơn</button>
+            </div>
+          ))}</div>
         )}
       </section>
-      <div className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-[10px] leading-5 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-200"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" /><p>Trạng thái, voucher và lịch sử đơn trong prototype được lưu trên thiết bị hiện tại; chưa kết nối thanh toán hoặc giao hàng thật.</p></div>
+      <div className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-[10px] leading-5 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-200"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" /><p>Đơn và thông tin bàn giao hiện lưu trong localStorage trên thiết bị này; không nhập mật khẩu thật cho tới khi dữ liệu được chuyển sang backend có phân quyền.</p></div>
     </div>
   );
 }

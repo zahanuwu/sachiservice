@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   title: "Sachi Service | Discord decor, Buff MXH & Booking",
   description:
     "Khám phá Discord decor, dịch vụ mạng xã hội và booking Game & Tarot tại Sachi Service.",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Sachi Service",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
