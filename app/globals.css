@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -512,7 +512,7 @@ input:focus-visible {
   border: 1px solid rgba(235, 180, 214, 0.8);
   background: rgba(255, 250, 253, 0.92);
   box-shadow: 0 8px 28px rgba(92, 48, 88, 0.14), inset 0 0 0 3px rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(22px);
+  backdrop-filter: blur(16px);
 }
 
 .dark .site-mobile-nav {
@@ -714,6 +714,6 @@ input:focus-visible {
   height: 12px !important;
   opacity: 0.48 !important;
 }
-.site-mobile-nav { bottom: 18px !important; border-radius: 28px !important; background: rgba(255, 255, 255, 0.32) !important; -webkit-backdrop-filter: blur(22px) saturate(185%) !important; backdrop-filter: blur(22px) saturate(185%) !important; border: 1.5px solid rgba(255, 255, 255, 0.78) !important; box-shadow: 0 12px 32px rgba(236, 72, 153, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important; }
-.dark .site-mobile-nav { background: rgba(26, 23, 37, 0.38) !important; border-color: rgba(255, 255, 255, 0.2) !important; }
+.site-mobile-nav { bottom: 18px !important; border-radius: 28px !important; background: rgba(255, 255, 255, 0.14) !important; -webkit-backdrop-filter: blur(16px) saturate(185%) !important; backdrop-filter: blur(16px) saturate(185%) !important; border: 1.5px solid rgba(255, 255, 255, 0.78) !important; box-shadow: 0 12px 32px rgba(236, 72, 153, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important; }
+.dark .site-mobile-nav { background: rgba(26, 23, 37, 0.18) !important; border-color: rgba(255, 255, 255, 0.2) !important; }
 
