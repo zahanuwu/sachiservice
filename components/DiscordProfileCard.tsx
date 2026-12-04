@@ -37,15 +37,15 @@ export function DiscordProfileCard(props: any) {
 
   return (
     <div className="mx-auto w-full max-w-[345px] text-left text-white">
-      <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-[#2b2d31] px-3 py-1.5 text-[11px]">
+      <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-pink-300 bg-pink-100 px-3 py-1.5 text-[11px] text-pink-950 dark:border-pink-500/25 dark:bg-[#241d2b] dark:text-pink-100">
         <span className="truncate">{linked ? ("✓ " + linked.name) : "Chưa liên kết Discord"}</span>
         <button type="button" onClick={() => setOpenLink(!openLink)} className="shrink-0 rounded-lg bg-[c5865F2] px-2.5 py-1 text-[10px] font-bold text-white">{linked ? "Đổi ID" : "Liên kết Discord"}</button>
       </div>
       <button type="button" onClick={fetchDiscord} className="hidden" />
       {openLink && (
         <div className="mb-2 flex gap-1.5 rounded-xl bg-[#2b2d31] p.2">
-          <input value={idInput} onChange={(e) => setIdInput(e.target.value)} placeholder="Nhập Discord User ID 18 số" className="min-w-0 flex-1 rounded-lg bg-[#111214] px-2.5 py-1 text-xs text-white" />
-          <button type="button" onClick={fetchDiscord} className="rounded-lg bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white">{loading ? "..." : "Lấy PR5"}</button>
+          <input value={idInput} onChange={(e) => setIdInput(e.target.value)} placeholder="Nhập Discord User ID 18 số" className="min-w-0 flex-1 rounded-lg border border-pink-300 bg-white px-2.5 py-1 text-xs text-zinc-900 dark:border-pink-500/30 dark:bg-[#141019] dark:text-white" />
+          <button type="button" onClick={fetchDiscord} className="rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 px-3 py-1 text-[11px] font-bold text-white">{loading ? "..." : "Lấy PR5"}</button>
         </div>
       )}
       <div className={isBanner ? "relative overflow-hidden rounded-2xl bg-[#1e1f22] shadow-lg border-4 border-sky-200" : "relative overflow-hidden rounded-2xl bg-[#1e1f22] shadow-lg border border-zinc-800"}>
@@ -81,3 +81,4 @@ export function DiscordProfileCard(props: any) {
     </div>
   );
 }
+
