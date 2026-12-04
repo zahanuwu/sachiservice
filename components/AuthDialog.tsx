@@ -197,11 +197,11 @@ export default function AuthDialog({
     : ownOrders;
 
    return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-3 sm:items-center">
-      <section className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-pink-200/80 bg-white p-5 sm:p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4">
+      <section className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-3xl rounded-b-none border-x-0 border-b-0 border-t sm:rounded-3xl sm:border border-pink-200/80 bg-white p-5 sm:p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
         <div className="mb-4 flex items-center justify-between gap-2">
           <p className="text-[10px] font-extrabold tracking-widest text-pink-500">SACHI SERVICE ACCOUNT</p>
-          <button type="button" onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-sm font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">╵</button>
+          <button type="button" onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-sm font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">×</button>
         </div>
 
         {mode !== "admin-pin" && (
@@ -228,7 +228,7 @@ export default function AuthDialog({
                   </div>
                   <span className="text-sm font-bold text-zinc-500">→</span>
                 </button>
-                <button type="button" onClick={clearLinkedDiscord} className="block w-full text-center text-[11px] font-semibold text-zinc-500 hover:text-pink-600">Không phải bạn? Dung tài khoản khác</button>
+                <button type="button" onClick={clearLinkedDiscord} className="block w-full text-center text-[11px] font-semibold text-zinc-500 hover:text-pink-600">Không phải bạn? Dùng tài khoản khác</button>
               </div>
             )}
 
