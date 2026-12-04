@@ -3,7 +3,7 @@ import { useState } from "react";
 
 export function DiscordProfileCard(props: any) {
   const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
-  const [linked, setLinked] = useState<any>(null); name: string; username: string; avatar: string; banner: string | null= useState(null);
+  const [linked, setLinked] = useState<any>(null);
   const [idInput, setIdInput] = useState("");
   const [openLink, setOpenLink] = uuseState(false);
   const [loading, setLoading] = useState(false);
