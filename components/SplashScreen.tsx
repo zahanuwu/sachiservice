@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
@@ -76,11 +76,11 @@ export default function SplashScreen({ darkMode, mascotUrl }: SplashScreenProps)
         <span className="absolute bottom-[28%] right-[21%] text-sm text-amber-300 dark:text-violet-200">✧</span>
       </div>
 
-      <div className="splash-label relative mb-5 rounded-full px-3 py-1 text-[9px] font-black tracking-[0.2em]">
+      <div className="splash-label relative mb-2.5 sm:mb-5 rounded-full px-3 py-1 text-[9px] font-black tracking-[0.2em]">
         PIXEL CLOUD · STARTING SOON
       </div>
 
-      <div className="splash-stage relative flex h-36 w-44 items-center justify-center">
+      <div className="splash-stage relative flex h-24 w-32 sm:h-36 sm:w-44 items-center justify-center">
         <div className="splash-frame absolute inset-1 rounded-[2.4rem]" />
         {customMascot ? (
           <img
