@@ -1,7 +1,7 @@
 ﻿"use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { createClient, supabaseConfigured } from "@/lib/supabase/client";
+import { createClient } from "@/lib/supabase/client"; const supabaseConfigured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
 export default function AccountPage() {
   const router = useRouter();
@@ -240,3 +240,4 @@ export default function AccountPage() {
 </main>
 );
 }
+
