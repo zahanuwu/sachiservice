@@ -44,7 +44,7 @@ function PreviewInner() {
 
   const startDiscordOAuth = () => {
     const currentPath = `/preview?name=${encodeURIComponent(name)}&img=${encodeURIComponent(img)}&type=${encodeURIComponent(type)}`;
-    try { sessionStorage.setItem("sachi_preview_return", currentPath); } catch {} window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview";
+    try { sessionStorage.setItem("sachi_preview_return", currentPath); } catch {} window.location.href = "/api/auth/discord/login?returnTo=%2Faccount";
   };
 
   const isBanner = type.includes("pr5") || type.includes("banner");
@@ -111,6 +111,7 @@ function PreviewInner() {
   );
 }
 export default function PreviewPage() { return <Suspense fallback={<div className="p-6 text-white">Đang tải...</div>}><PreviewInner /></Suspense>; }
+
 
 
 
