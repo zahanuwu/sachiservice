@@ -204,7 +204,7 @@ export default function AuthDialog({
 
         {mode !== "admin-pin" && (
           <div className="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-[#FCEFF4] p.1 dark:bg-zinc-900">
-            <button type="button" onClick={() => changeMode("login")} className=${"rounded-xl py-2.5 text-xs font-extrabold transition " + (mode === "login" ? "bg-white text-[#5C2338] shadow-sm dark:bg-zinc-800 dark:text-white" : "text-zinc-500 dark:text-zinc-400")}>Đăng nhập</button>
+            <button type="button" onClick={() => changeMode("login")} className={mode === "login" ? "rounded-xl py-2.5 text-xs font-extrabold transition bg-white text-[#5C2338] shadow-sm dark:bg-zinc-800 dark:text-white" : "rounded-xl py-2.5 text-xs font-extrabold transition text-zinc-500 dark:text-zinc-400"}>Đăng nhập</button>
             <button type="button" onClick={() => changeMode("register")} className={"rounded-xl py-2.5 text-xs font-extrabold transition " + (mode === "register" ? "bg-white text-[c5C2338] shadow-sm dark:bg-zinc-800 dark:text-white" : "text-zinc-500 dark:text-zinc-400")}>Đăng ký</button>
           </div>
         )}
