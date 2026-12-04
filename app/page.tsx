@@ -1,12 +1,4 @@
 ﻿"use client";
- 
- {settings.mascotEnabled !== false && (
- <ChibiMascot
- imageUrl={settings.mascotImageUrl}
- greetings={settings.mascotGreetings ?? DEFAULT_MASCOT_GREETINGS}
- onOpenChat={() => setChatOpen(true)}
- />
- )}"use client";
 
 import {
   useCallback,
