@@ -1,8 +1,6 @@
 ﻿"use client";
 import React from "react";
 import { DiscordProfileCard } from "./DiscordProfileCard";
-import React from "react";
-import { DiscordProfileCard } from "./DiscordProfileCard";
 
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import {
