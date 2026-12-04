@@ -1,3 +1,4 @@
+import { DiscordProfileCard, getDecorKind } from "./DiscordProfileCard";
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
@@ -426,7 +427,7 @@ export function DiscordDecorShop({
   });
   const typeNames: Record<NonNullable<CatalogProduct["decorType"]>, string> = {
     "avatar-frame": "Avatar Frame",
-    "profile-effect": "Profile Effect",
+    "profile-effect": "Nameplate (Bảng tên)Profile Effect (Hiệu ứng hồ sơ)Banner / Đầu Profile (pr5)",
     nameplate: "Nameplate",
   };
   const optionProduct = (product: CatalogProduct, option: DecorPriceOption) => ({
@@ -473,23 +474,7 @@ export function DiscordDecorShop({
       setQuickOrderPending(false);
     }
   };
-  const profileCard = (product: CatalogProduct | null) => (
-    <div className="relative overflow-hidden rounded-3xl border border-[#3b3d43] bg-[#313338] p-5 text-left text-white shadow-2xl">
-      {product?.decorType === "profile-effect" && <div className="absolute inset-0 bg-gradient-to-br from-pink-400/30 via-violet-400/25 to-sky-300/20" />}
-      <div className="relative z-10 flex items-start gap-4">
-        <div className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-[5px] ${product?.decorType === "avatar-frame" ? "border-pink-300 shadow-[0_0_18px_rgba(244,114,182,.8)]" : "border-[#45474f]"}`}>
-          {avatarUrl ? <img src={avatarUrl} alt="Avatar hồ sơ" className="h-full w-full object-cover" /> : <span className="text-3xl">🐰</span>}
-        </div>
-        <div className="min-w-0 flex-1">
-          <h3 className="font-black">{profileName || "Sachi Member"}</h3>
-          <p className="mt-1 text-[10px] text-zinc-300">{profileBadge}</p>
-          <p className="mt-2 text-xs text-zinc-200">{profileBio || "No bio yet"}</p>
-        </div>
-      </div>
-      {product?.decorType === "nameplate" && <div className="relative z-10 mt-4 rounded-lg bg-gradient-to-r from-pink-300 to-violet-300 px-3 py-2 text-center text-xs font-black text-[#292531]">{product.name}</div>}
-      {product && <p className="relative z-10 mt-4 rounded-xl bg-black/20 p-2 text-center text-[9px] text-white/80">{typeNames[product.decorType ?? "avatar-frame"]} · {product.name}</p>}
-    </div>
-  );
+  const profileCard = (product: CatalogProduct | null) => ();
   return (
     <div className="space-y-5">
       <SectionHeading
@@ -563,7 +548,7 @@ export function DiscordDecorShop({
           <article key={product.id} className="stream-widget rounded-3xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725]">
             <div className="flex items-start gap-3"><button type="button" onClick={onDetail ? () => onDetail(product) : undefined} aria-label={`Mở chi tiết ${product.name}`} className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 text-3xl dark:from-pink-950/30 dark:to-violet-950/40">{product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : product.emoji}</button><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold">{onDetail ? <button onClick={() => onDetail(product)} className="text-left">{product.name}</button> : product.name}</h3><p className="mt-1 text-[9px] text-zinc-500">SKU {product.sku ?? product.id} · {typeNames[product.decorType ?? "avatar-frame"]}</p><p className="mt-1 line-clamp-1 text-[8px] text-zinc-400">{product.tag.split(" · ").slice(1).join(" · ")}</p></div></div>
             {onDetail && <button onClick={() => onDetail(product)} className="mt-2 w-full rounded-lg border border-pink-200 px-3 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Trang chi tiết</button>}
-            <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => setPreviewProduct(product)} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">Xem thử hồ sơ</button><a href={product.discordShopUrl ?? "https://discord.com/shop"} target="_blank" rel="noreferrer" className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">Xem trên Discord ↗</a></div>
+            <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => setPreviewProduct(product)} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">Xem thử hồ sơ</button><a href={product.discordShopUrl ?? "https://discord.com/shop"} target="_blank" rel="noreferrer" className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">📋 Copy link Discord ↗</a></div>
             <div className="mt-3 space-y-2">
               {(product.decorOptions ?? []).map((option) => {
                 const saving = Math.max(0, Math.round((1 - option.price / option.originalPrice) * 100));
