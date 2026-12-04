@@ -127,12 +127,12 @@ export default function Navbar({
             </div>
           </button>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex min-w-0 items-center gap-1 overflow-x-auto py-0.5 sm:gap-2">
             <button
               onClick={() => setActiveTab("topup")}
               aria-label={`Nạp tiền / Số dư ví ${balance.toLocaleString("vi-VN")} đồng`}
               title="Nạp tiền / Số dư ví"
-              className="cloud-button inline-flex items-center gap-1.5 px-2.5 py-2.5 px-3 text-[11px] font-extrabold text-pink-700 transition dark:text-violet-200 sm:px-3.5 sm:text-xs"
+              className="cloud-button inline-flex shrink-0 items-center gap-1.5 px-2 py-2 text-[11px] font-extrabold text-pink-700 transition dark:text-violet-200 sm:px-3.5 sm:text-xs"
             >
               <Wallet className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{balance.toLocaleString("vi-VN")}đ</span>
@@ -140,7 +140,7 @@ export default function Navbar({
             <button
               onClick={onOpenChat}
               aria-label="Mở Live Chat"
-              className="nav-icon-button relative inline-flex items-center gap-1.5 rounded-full p-2.5 text-pink-700 transition hover:text-pink-600 dark:text-violet-100 dark:hover:text-white"
+              className="nav-icon-button relative inline-flex shrink-0 items-center gap-1.5 rounded-full p-2 sm:p-2.5 text-pink-700 transition hover:text-pink-600 dark:text-violet-100 dark:hover:text-white"
             >
               <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#17142b]" />
               <MessageSquareHeart className="h-5 w-5" />
@@ -149,7 +149,7 @@ export default function Navbar({
             <button
               onClick={onOpenCart}
               aria-label="Giỏ hàng"
-              className="nav-icon-button relative rounded-full p-2.5 text-zinc-700 transition hover:text-pink-600 dark:text-violet-100 dark:hover:text-white"
+              className="nav-icon-button relative shrink-0 rounded-full p-2 sm:p-2.5 text-zinc-700 transition hover:text-pink-600 dark:text-violet-100 dark:hover:text-white"
             >
               <ShoppingCart className="h-5 w-5" />
               {cartCount > 0 && (
@@ -164,7 +164,7 @@ export default function Navbar({
               aria-label={darkMode ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}
               aria-pressed={darkMode}
               title={darkMode ? "Chế độ sáng" : "Chế độ tối"}
-              className="nav-icon-button rounded-full p-2.5 text-pink-600 transition hover:rotate-12 dark:text-amber-200"
+              className="nav-icon-button shrink-0 rounded-full p-2 sm:p-2.5 text-pink-600 transition hover:rotate-12 dark:text-amber-200"
             >
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
@@ -173,7 +173,7 @@ export default function Navbar({
               onClick={onOpenAccount}
               aria-label={user ? `Hồ sơ ${user.displayName}, ${roleBadge}` : "Đăng nhập hoặc đăng ký"}
               title={user ? `${user.displayName} · ${roleBadge}` : "Đăng nhập hoặc đăng ký"}
-              className="nav-icon-button inline-flex max-w-[8.5rem] items-center gap-1.5 rounded-full px-2 py-1.5 text-pink-700 transition dark:text-violet-100 sm:px-2.5"
+              className="nav-icon-button inline-flex shrink-0 max-w-[8.5rem] items-center gap-1.5 rounded-full px-2 py-1.5 text-pink-700 transition dark:text-violet-100 sm:px-2.5"
             >
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-200 to-violet-200 text-[11px] font-extrabold font-black text-zinc-800 dark:from-violet-900 dark:to-pink-900 dark:text-white">
                 {user ? user.displayName.trim().charAt(0).toLocaleUpperCase() || "S" : <UserRound className="h-3.5 w-3.5" />}
@@ -248,3 +248,4 @@ export default function Navbar({
     </>
   );
 }
+
