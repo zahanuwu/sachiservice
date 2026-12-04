@@ -1659,7 +1659,7 @@ export default function SachiServiceApp() {
                 {appliedVoucher && <div className="mb-2 flex justify-between text-[10px] text-emerald-600"><span>Voucher {appliedVoucher.code}</span><span>−{currency(voucherSavings)}</span></div>}
                 <div className="mb-4 flex justify-between border-t border-dashed border-zinc-200 pt-3 text-sm font-extrabold dark:border-zinc-700"><span>Tổng cộng</span><span className="text-pink-600 dark:text-violet-300">{currency(cartTotal)}</span></div>
                 <div className="mb-3 flex gap-2"><input value={voucherText} onChange={(event) => setVoucherText(event.target.value)} placeholder="Mã SACHI10 / NEWBIE" className="min-w-0 flex-1 rounded-xl border border-zinc-200 bg-transparent px-3 py-2 text-[10px] dark:border-zinc-700" /><button onClick={handleVoucher} className="rounded-xl border border-pink-200 px-3 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Áp dụng</button></div>
-                <button onClick={checkout} className="w-full rounded-xl bg-pink-600 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-pink-700 dark:bg-violet-600 dark:hover:bg-violet-500">Tiếp tục thanh toán VietQR · 100%</button>
+                <button onClick={checkout} className="w-full rounded-xl bg-pink-600 px-4 py-2.5 text-xs sm:py-3.5 sm:text-sm font-bold text-white transition hover:bg-pink-700 dark:bg-violet-600 dark:hover:bg-violet-500">Tiếp tục thanh toán VietQR · 100%</button>
                 <p className="mt-2 text-center text-[9px] text-zinc-500">QR và xác nhận thanh toán chỉ mô phỏng; không xác minh ngân hàng.</p>
               </footer>
             )}
