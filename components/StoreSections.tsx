@@ -1,5 +1,6 @@
 ﻿"use client";
 import React from "react";
+import { createPortal } from "react-dom";
 import { DiscordProfileCard } from "./DiscordProfileCard";
 
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
@@ -587,7 +588,7 @@ export function DiscordDecorShop({
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/65 p-3" onMouseDown={(event) => { if (event.target === event.currentTarget) setPreviewProduct(null); }}>
           <section role="dialog" aria-modal="true" className="stream-panel w-full max-w-lg rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
             <div className="mb-4 flex items-center justify-between"><div><p className="text-[9px] font-black tracking-widest text-pink-600 dark:text-violet-300">INTERACTIVE PROFILE PREVIEW</p><h2 className="mt-1 font-black">{previewProduct.name}</h2></div><button onClick={() => setPreviewProduct(null)} aria-label="Đóng xem thử" className="rounded-full p-2 text-zinc-500">✕</button></div>
-            {React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl })}
+            {typeof document !== "undefined" ? createPortal(React.createElement("div", { className: "fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/75 px-4 py-4" }, React.createElement("div", { className: "mb-2 flex w-full max-w-[345px] justify-end" }, React.createElement("button", { type: "button", onClick: () => setPreviewProduct(null), className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white" }, "✕")), React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }), React.createElement("div", { className: "mt-2.5 grid w-full max-w-[345px] grid-cols-3 gap-1.5" }, (previewProduct.priceOptions ?? []).map((opt) => React.createElement("button", { key: opt.id, type: "button", onClick: () => { onBuy(previewProduct, opt); setPreviewProduct(null); }, className: "rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white" }, React.createElement("p", { className: "truncate text-[10px] font-bold" }, opt.label), React.createElement("p", { className: "text-[11px] font-black" }, formatPrice(opt.price))))), React.createElement("p", { className: "mt-2 text-center text-[11px] text-white/85" }, "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy.")), document.body) : null}
             <p className="mt-3 text-center text-[10px] text-zinc-500">Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy (mô phỏng giao diện).</p>
             <div className="mt-4 grid gap-2 sm:grid-cols-3">{(previewProduct.decorOptions ?? []).map((option) => <button key={option.id} onClick={() => { onAdd(optionProduct(previewProduct, option), 1); setPreviewProduct(null); }} className="rounded-xl bg-pink-600 px-2 py-2.5 text-[9px] font-bold text-white dark:bg-violet-600">{option.label}<span className="mt-1 block">{option.price.toLocaleString("vi-VN")}đ · gốc {option.originalPrice.toLocaleString("vi-VN")}đ</span></button>)}</div>
           </section>
