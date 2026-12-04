@@ -198,7 +198,7 @@ export default function AuthDialog({
           >
             <X className="h-4 w-4" />
           </button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
+
         </header>
 
         {user && role && RoleIcon ? (
@@ -247,7 +247,7 @@ export default function AuthDialog({
               </span>
               <span aria-hidden="true">{darkMode ? "☀️" : "🌙"}</span>
             </button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
+
             <section className="space-y-3 rounded-xl border border-pink-100 p-3 dark:border-violet-900/50">
               <div>
                 <h3 className="text-xs font-extrabold">Đơn hàng của tôi</h3>
@@ -256,8 +256,8 @@ export default function AuthDialog({
               <form onSubmit={(event) => { event.preventDefault(); setSearchedOrderId(orderLookupDraft.trim()); }} className="flex gap-2">
                 <input value={orderLookupDraft} onChange={(event) => setOrderLookupDraft(event.target.value)} placeholder="Nhập mã đơn hàng" aria-label="Tra cứu đơn hàng trong hồ sơ" className="min-w-0 flex-1 rounded-xl border border-pink-200 bg-transparent px-3 py-2 text-[10px] dark:border-violet-800" />
                 <button type="submit" className="kawaii-button-primary px-3 py-2 text-[9px]">Tra cứu</button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
+
+
               </form>
               {searchedOrderId && !searchedOrder && <p role="status" className="text-[10px] text-rose-600">Không tìm thấy mã đơn trên thiết bị này.</p>}
               {searchedOrderId && searchedOrder && searchedOrder.customerUserId && searchedOrder.customerUserId !== user.id && (
@@ -267,7 +267,7 @@ export default function AuthDialog({
                 <div className="space-y-2">
                   {profileOrders.map((order) => <OrderTrackingCard key={order.id} order={order} onCopy={onCopy} />)}
                   {searchedOrderId && <button type="button" onClick={() => { setSearchedOrderId(""); setOrderLookupDraft(""); }} className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-[10px] font-bold dark:border-zinc-700">Quay lại đơn của tôi</button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>}
+}
                 </div>
               ) : !searchedOrderId ? (
                 <p className="text-[10px] text-zinc-500">Chưa có đơn gắn với tài khoản này trên thiết bị hiện tại.</p>
@@ -287,7 +287,7 @@ export default function AuthDialog({
               <LogOut className="h-4 w-4" />
               {pending ? "Đang đăng xuất..." : "Đăng xuất"}
             </button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
+
           </div>
         ) : (
           <>
@@ -358,34 +358,34 @@ export default function AuthDialog({
                       ? "Đăng nhập Admin"
                       : "Đăng nhập"}
               </button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
+
+
             </form>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
+
 
             <div className="mt-4 flex flex-wrap justify-between gap-2 text-[10px]">
               {mode === "register" ? (
                 <button type="button" onClick={() => changeMode("login")} className="font-bold text-pink-700 dark:text-violet-200">
                   Đã có tài khoản? Đăng nhập
                 </button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
+
               ) : (
                 <button type="button" onClick={() => changeMode("register")} className="font-bold text-pink-700 dark:text-violet-200">
                   Tạo tài khoản khách hàng
                 </button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
+
               )}
               {mode !== "admin-pin" && (
                 <button type="button" onClick={() => changeMode("admin-pin")} className="font-bold text-violet-700 dark:text-violet-200">
                   Đăng nhập Admin (Mã PIN)
                 </button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
+
               )}
               {mode === "admin-pin" && (
                 <button type="button" onClick={() => changeMode("login")} className="font-bold text-pink-700 dark:text-violet-200">
                   Quay lại đăng nhập
                 </button>
-<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
+
               )}
             </div>
             <p className="mt-3 text-[9px] leading-4 text-zinc-500">
