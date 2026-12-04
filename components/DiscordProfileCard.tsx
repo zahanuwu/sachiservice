@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React, { useEffect, useState } from "react";
 const h = React.createElement;
 const STORAGE_KEY = "sachi_linked_discord_v1";
@@ -67,7 +67,7 @@ export function DiscordProfileCard(props: any) {
 
   return h("div", { className: "relative mx-auto w-full max-w-[345px] overflow-visible text-left text-white select-none" },
     // Thanh trang thai lien ket acc Discord nho gon ngay tren dau the Profile
-    h("div", { className: "mb-2 flex items-center justify-between gap-2 rounded-2xl bg-[#1e1f22]/90 px-3 py-1.5 text-[11px] backdrop-blur-md" },
+    h("div", { className: "mb-2 flex items-center justify-between gap-2 rounded-2xl bg-[#1e1f22]/90 px-3 py-1.5 text-[11px] " },
       linked
         ? h("span", { className: "truncate font-bold text-emerald-300" }, "✓ Đã liên kết: " + linked.globalName + " (@" + linked.username + ")")
         : h("span", { className: "truncate text-zinc-300" }, "Chưa liên kết Discord cá nhân"),
@@ -103,7 +103,7 @@ export function DiscordProfileCard(props: any) {
     h("div", { className: "relative overflow-hidden rounded-[24px] border border-white/15 bg-[#1e1f22] shadow-2xl" },
       isEffect ? h("div", { className: "pointer-events-none absolute inset-0 z-20 overflow-hidden" },
         h("div", { className: "absolute inset-0 bg-[radial-gradient(circle_at_80%_25%,rgba(56,189,248,0.5),transparent_55%),radial-gradient(circle_at_25%_75%,rgba(37,99,235,0.55),transparent_60%)] animate-pulse" }),
-        img ? h("img", { src: img, alt: "", className: "h-full w-full object-cover opacity-60 mix-blend-screen" }) : null,
+        img ? h("img", { src: img, alt: "", className: "h-full w-full object-cover opacity-60 " }) : null,
         h("span", { className: "absolute right-6 top-16 animate-ping text-sm text-white" }, "✦"),
         h("span", { className: "absolute left-1/3 top-28 animate-pulse text-base text-sky-100" }, "✨"),
         h("span", { className: "absolute bottom-24 right-10 animate-bounce text-sm text-white" }, "✦")
@@ -115,7 +115,7 @@ export function DiscordProfileCard(props: any) {
       h("div", { className: "relative z-10 px-4 pb-4" },
         h("div", { className: "-mt-10 flex items-end justify-between" },
           h("div", { className: "relative flex h-20 w-20 items-center justify-center" },
-            isFrame ? h("span", { className: "absolute -inset-1 animate-spin rounded-full bg-[conic-gradient(from_0deg,#f472b6,#c084fc,#38bdf8,#f472b6)]", style: { animationDuration: "5s" } }) : null,
+            isFrame ? h("span", { className: "absolute -inset-1 animate-spin rounded-full bg-gradient-to-tr from-pink-500 via-purple-500 to-sky-400", style: { animationDuration: "5s" } }) : null,
             isFrame && img ? h("img", { src: img, alt: "", className: "pointer-events-none absolute -inset-2 z-20 h-24 w-24 object-contain" }) : null,
             h("div", { className: "relative z-10 flex h-[72px] w-[72px] items-center justify-center overflow-hidden rounded-full border-[4px] border-[#1e1f22] bg-[#2b2d31]" },
               activeAvatar ? h("img", { src: activeAvatar, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "🐰")
@@ -135,7 +135,7 @@ export function DiscordProfileCard(props: any) {
  profileBio || "˚₊♡ 「美しいものをすべて理解する必要はない。ただ、沈黙の奥にある想いに気づける人がいればいい。」"
  ),
  isNameplate ? h("div", { className: "relative mt-2.5 flex items-center gap-2 overflow-hidden rounded-xl border border-pink-400/40 bg-gradient-to-r from-[#2c1e2e] via-[#3d233b] to-[#1e293b] px-2.5 py-2 shadow-lg" },
- img ? h("img", { src: img, alt: "", className: "pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 mix-blend-screen" }) : null,
+ img ? h("img", { src: img, alt: "", className: "pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 " }) : null,
  h("div", { className: "relative z-10 h-7 w-7 shrink-0 overflow-hidden rounded-full bg-zinc-800" },
  activeAvatar ? h("img", { src: activeAvatar, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "flex h-full items-center justify-center text-xs" }, "🐱")
  ),
