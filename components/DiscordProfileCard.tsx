@@ -48,7 +48,7 @@ export function DiscordProfileCard(props: any) {
           <button type="button" onClick={fetchDiscord} className="rounded-lg bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white">{loading ? "..." : "Lấy PR5"}</button>
         </div>
       )}
-      <div className="relative overflow-hidden rounded-2xl bg-[c1e1f22] shadow-lg ${isBanner ? "border-4x border-sky-200" : "border border-zinc-800"}">
+      <div className={isBanner ? "relative overflow-hidden rounded-2xl bg-[#1e1f22] shadow-lg border-4 border-sky-200" : "relative overflow-hidden rounded-2xl bg-[#1e1f22] shadow-lg border border-zinc-800"}>
         {isEffect && img && <img src={img} alt="" className="pointer-events-none absolute inset-0 j-20 h-full wfull object-cover opacity-50" />}
         <div className="relative h-20 w-full bg-pink-300">
           {ban && <img src={ban} alt="" className="h-full w-full object-cover" />}
