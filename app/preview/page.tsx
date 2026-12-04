@@ -44,7 +44,7 @@ function PreviewInner() {
 
   const startDiscordOAuth = () => {
     const currentPath = `/preview?name=${encodeURIComponent(name)}&img=${encodeURIComponent(img)}&type=${encodeURIComponent(type)}`;
-    window.location.href = `/api/auth/discord/login?returnTo=${encodeURIComponent(currentPath)}`;
+    try { sessionStorage.setItem("sachi_preview_return", currentPath); } catch {} window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview";
   };
 
   const isBanner = type.includes("pr5") || type.includes("banner");
@@ -68,7 +68,7 @@ function PreviewInner() {
           <div className="flex items-center justify-between gap-2">
             <span className="truncate text-xs font-bold text-emerald-300">{linked ? `✓ Đã lin chỉn: ${linked.globalName}`: "Liên kết Nick Discord"}</span>
             {linked ? (
-              <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); }} className="shrink-0 rounded-lg bg-[#5865F2] text-white shadow-sm px-2 py-1 text-[10px] font-bold text-rose-300">Đổi acc</button>
+              <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); }} className="shrink-0 rounded-lg bg-[#5865F2] text-white shadow-sm px-2 py-1 text-[10px] font-bold text-white">Đổi acc</button>
             ) : (
               <button type="button" onClick={startDiscordOAuth} className="rounded-xl bg-[#5865F2] px-3 py-1 text-xs font-bold text-white shadow-sm hover:bg-[#4752C4]">Đăng ký / Đăng nhập Discord</button>
             )}
@@ -111,6 +111,7 @@ function PreviewInner() {
   );
 }
 export default function PreviewPage() { return <Suspense fallback={<div className="p-6 text-white">Đang tải...</div>}><PreviewInner /></Suspense>; }
+
 
 
 
