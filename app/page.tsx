@@ -1478,14 +1478,14 @@ export default function SachiServiceApp() {
                   <span className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/70 px-3 py-1.5 text-[10px] font-black tracking-wide text-pink-700 dark:border-violet-700/50 dark:bg-black/20 dark:text-violet-200">
                     <Sparkles className="h-3.5 w-3.5" /> KAWAII CLOUD SHOP
                   </span>
-                  <h1 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+                  <h1 className="mt-2.5 text-2xl font-black leading-tight tracking-tight sm:mt-5 sm:text-5xl">
                     {settings.shopTitle}
                     <span className="ml-2 text-pink-500 dark:text-violet-300">✦</span>
                   </h1>
-                  <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-600 dark:text-zinc-300 sm:text-base">
+                  <p className="mt-2 max-w-2xl text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:mt-4 sm:text-base sm:leading-7">
                     {settings.heroSlogan}
                   </p>
-                  <div className="mt-6 flex flex-wrap gap-3">
+                  <div className="mt-3.5 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
                     <button onClick={() => setActiveTab("discord")} className="kawaii-button-primary inline-flex items-center gap-2 px-5 py-2 text-sm shadow-lg shadow-pink-600/20">
                       Khám phá cửa hàng <ArrowRight className="h-4 w-4" />
                     </button>
