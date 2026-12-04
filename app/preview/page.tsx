@@ -14,7 +14,7 @@ function PreviewInner() {
   const [err, setErr] = useState("");
 
   useEffect(() => { try { const t = localStorage.getItem("theme") || localStorage.getItem("sachi-theme") || ""; if (t === "dark" || document.documentElement.classList.contains("dark")) document.documentElement.classList.add("dark"); } catch {}
-    const lp = sp.get("linked_profile");
+    const cm = typeof document !== "undefined" ? document.cookie.match(/(?:^|;\s*)sachi_discord_oauth=([^;]+)/) : null; const lp = cm ? decodeURIComponent(cm[1]) : sp.get("linked_profile"); if (cm) { document.cookie = "sachi_discord_oauth=; path=/; max-age=0"; }
     if (lp) {
       try {
         const parsed = JSON.parse(lp);
@@ -111,6 +111,7 @@ function PreviewInner() {
   );
 }
 export default function PreviewPage() { return <Suspense fallback={<div className="p-6 text-white">Đang tải...</div>}><PreviewInner /></Suspense>; }
+
 
 
 

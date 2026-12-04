@@ -36,8 +36,9 @@ export async function GET(req: Request) {
       bannerUrl: u.banner ? `https://discordapp.com{u.id}/${u.banner}.${bnExt}?size=600` : "",
     };
     const sep = state.includes("?") ? "&" : "?";
-    return NextResponse.redirect(`${origin}${state}${sep}linked_profile=${encodeURIComponent(JSON.stringify(profile))}`);
+    const res = NextResponse.redirect(`${origin}${state}`); res.cookies.set("sachi_discord_oauth", JSON.stringify(profile), { path: "/", maxAge: 300, sameSite: "lax" }); return res;
   } catch {
     return NextResponse.redirect(`${origin}/preview?oauth_err=callback_error`);
   }
 }
+
