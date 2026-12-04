@@ -237,9 +237,10 @@ export default function AccountPage() {
                           <img src={linkedDiscord.avatarUrl} alt="" className="h-9 w-9 rounded-full object-cover" />
                         ) : (
                           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#5865F2] text-sm text-white">D</span>
-)}
-Tiếp tục với {linkedDiscord.globalName}
-qua Discord
+                        )}
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-extrabold text-zinc-900">Tiếp tục với {linkedDiscord.globalName}</p>
+                          <p className="text-[11px] text-zinc-500">qua Discord</p>
 →
 
 <button
@@ -248,9 +249,9 @@ onClick={() => { setLinkedDiscord(null); localStorage.removeItem("sachi_linked_d
 className="block w-full text-center text-[11px] font-semibold text-zinc-500"
 >
 Không phải bạn? Dùng tài khoản khác
-                    </button>
-                  </div>
-                )}
+
+
+)}
 D
 Discord
 
