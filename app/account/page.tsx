@@ -125,7 +125,7 @@ export default function AccountPage() {
   };
 
   return (
-    <main className="flex min-h-[100dvh] flex-col justify-end bg-zinc-900/45 text-zinc-900 dark:text-white sm:items-center sm:justify-center sm:p-4">
+    <main className="flex min-h-[100dvh] flex-col justify-end bg-[#FCEFF4] dark:bg-zinc-900 text-zinc-900 dark:text-white sm:items-center sm:justify-center sm:p-4">
       <div className="w-full max-w-md rounded-t-[28px] bg-white px-5 pt-3 pb-8 dark:bg-zinc-950 sm:rounded-[28px]"><div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-zinc-200 dark:bg-zinc-800 sm:hidden" />
         <div className="mb-5 flex items-center justify-between gap-2">
           <p className="text-[11px] font-extrabold tracking-widest text-pink-500">SACHI SERVICE ACCOUNT</p>
@@ -240,6 +240,7 @@ export default function AccountPage() {
 </main>
 );
 }
+
 
 
 
