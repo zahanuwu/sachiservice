@@ -370,7 +370,7 @@ function findCatalogProductBySku(products: CatalogProduct[], sku: string | null)
 }
 
 export function DiscordDecorShop({
-  products,
+  products = [],
   query,
   onQueryChange,
   onAdd,
@@ -384,8 +384,8 @@ export function DiscordDecorShop({
   onGift: (product: CatalogProduct) => void;
   onDetail?: (product: CatalogProduct) => void;
 }) {
-  const [typeFilter, setTypeFilter] = useState("all");
-  const [modeFilter, setModeFilter] = useState("all");
+  const [typeFilter, setTypeFilter] = useState<"all" | NonNullable<CatalogProduct["decorType"]>>("all");
+  const [modeFilter, setModeFilter] = useState<"all" | DecorPriceOption["id"]>("all");
   const [priceFilter, setPriceFilter] = useState("");
   const [comparisonOpen, setComparisonOpen] = useState(false);
   const [previewProduct, setPreviewProduct] = useState<CatalogProduct | null>(null);
@@ -396,121 +396,75 @@ export function DiscordDecorShop({
   const [quickOrderError, setQuickOrderError] = useState("");
   const [quickOrderPending, setQuickOrderPending] = useState(false);
   const [profileName, setProfileName] = useState("Sachi Member");
-  const [profileBio, setProfileBio] = useState("Discord Decor • Buff MXH • Game & Tarot 24/7");
-  const [profileBadge, setProfileBadge] = useState("✦ Sachi VIP");
+  const [profileBio, setProfileBio] = useState("☁️ collecting little moments");
+  const [profileBadge, setProfileBadge] = useState("Sachi Cloud");
   const [avatarUrl, setAvatarUrl] = useState("");
-  const [bannerUrl, setBannerUrl] = useState("");
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [cropTarget, setCropTarget] = useState<"avatar" | "banner" | null>(null);
-  const [cropRawSrc, setCropRawSrc] = useState("");
-  const [cropZoom, setCropZoom] = useState(1);
-  const [cropOffset, setCropOffset] = useState({ x: 0, y: 0 });
-  const [cropDragging, setCropDragging] = useState(false);
-  const [cropDragStart, setCropDragStart] = useState({ x: 0, y: 0 });
   const safeProducts = products ?? [];
   const pricePresets = [
-    { key: "79000-66000", label: "79.000đ / 66.000đ", price: 79000, original: 66000 },
-    { key: "92000-79000", label: "92.000đ / 79.000đ", price: 92000, original: 79000 },
-    { key: "105000-79000", label: "105.000đ / 79.000đ", price: 105000, original: 79000 },
-    { key: "118000-92000", label: "118.000đ / 92.000đ", price: 118000, original: 92000 },
-    { key: "131000-105000", label: "131.000đ / 105.000đ", price: 131000, original: 105000 },
-    { key: "146000-118000", label: "146.000đ / 118.000đ", price: 146000, original: 118000 },
+    { key: "79000-66000", label: "79.000đ / 66.000đ", original: 79000, price: 66000 },
+    { key: "92000-79000", label: "92.000đ / 79.000đ", original: 92000, price: 79000 },
+    { key: "105000-79000", label: "105.000đ / 79.000đ", original: 105000, price: 79000 },
+    { key: "118000-92000", label: "118.000đ / 92.000đ", original: 118000, price: 92000 },
+    { key: "131000-105000", label: "131.000đ / 105.000đ", original: 131000, price: 105000 },
+    { key: "146000-118000", label: "146.000đ / 118.000đ", original: 146000, price: 118000 },
   ];
-  const getProductDecorKind = (product: CatalogProduct): string => {
-    const raw = [product.decorType ?? "", product.name, product.tag].join(" ").toLowerCase();
-    if (raw.includes("banner") || raw.includes("pr5") || raw.includes("bìa") || raw.includes("header")) return "profile-banner";
-    if (raw.includes("nameplate") || raw.includes("bảng tên")) return "nameplate";
-    if (raw.includes("profile-effect") || raw.includes("hiệu ứng hồ sơ")) return "profile-effect";
-    return "avatar-frame";
-  };
-  const typeNames: Record<string, string> = {
-    "avatar-frame": "Avatar Frame",
-    "profile-effect": "Profile Effect",
-    nameplate: "Nameplate (Bảng tên)",
-    "profile-banner": "Banner / Đầu Profile (pr5)",
-  };
   const normalizedQuery = query.trim().toLocaleLowerCase("vi");
   const filtered = safeProducts.filter((product) => {
-    const matchesText = !normalizedQuery || [product.name, product.sku ?? "", product.discordShopUrl ?? ""].some((v) => v.toLocaleLowerCase("vi").includes(normalizedQuery));
+    const matchesText = !normalizedQuery || [
+      product.name,
+      product.sku ?? "",
+      product.discordShopUrl ?? "",
+    ].some((value) => value.toLocaleLowerCase("vi").includes(normalizedQuery));
     const options = product.decorOptions ?? [];
-    const kind = getProductDecorKind(product);
-    const matchesType = typeFilter === "all" || kind === typeFilter;
-    const matchesMode = modeFilter === "all" || options.some((o) => o.id === modeFilter);
-    const selectedPreset = pricePresets.find((p) => p.key === priceFilter);
-    const matchesPrice = !selectedPreset || options.some((o) => o.price === selectedPreset.price && o.originalPrice === selectedPreset.original);
+    const matchesType = typeFilter === "all" || product.decorType === typeFilter;
+    const matchesMode = modeFilter === "all" || options.some((option) => option.id === modeFilter);
+    const selectedPreset = pricePresets.find((preset) => preset.key === priceFilter);
+    const matchesPrice = !selectedPreset || options.some(
+      (option) => option.price === selectedPreset.price && option.originalPrice === selectedPreset.original,
+    );
     return matchesText && matchesType && matchesMode && matchesPrice;
   });
+  const typeNames: Record<NonNullable<CatalogProduct["decorType"]>, string> = {
+    "avatar-frame": "Avatar Frame",
+    "profile-effect": "Profile Effect",
+    nameplate: "Nameplate",
+  };
   const optionProduct = (product: CatalogProduct, option: DecorPriceOption) => ({
     ...product,
     price: option.price,
     originalPrice: option.originalPrice,
-    tag: (typeNames[getProductDecorKind(product)] ?? "Decor") + " · " + option.label,
+    tag: `${typeNames[product.decorType ?? "avatar-frame"]} · ${option.label}`,
   });
-  const handleCopyProduct = async (product: CatalogProduct) => {
-    const textToCopy = product.discordShopUrl || (product.name + " (SKU: " + (product.sku ?? product.id) + ")");
-    try {
-      await navigator.clipboard.writeText(textToCopy);
-      setCopiedId(product.id);
-      setTimeout(() => setCopiedId((prev) => (prev === product.id ? null : prev)), 2000);
-    } catch {}
-  };
-  const openImageCropper = (target: "avatar" | "banner", file: File) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setCropTarget(target);
-        setCropRawSrc(reader.result);
-        setCropZoom(1);
-        setCropOffset({ x: 0, y: 0 });
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-  const applyCroppedImage = () => {
-    if (!cropRawSrc || !cropTarget) return;
-    const img = new Image();
-    img.onload = () => {
-      const outW = cropTarget === "avatar" ? 320 : 800;
-      const outH = cropTarget === "avatar" ? 320 : 250;
-      const canvas = document.createElement("canvas");
-      canvas.width = outW;
-      canvas.height = outH;
-      const ctx = canvas.getContext("2d");
-      if (ctx) {
-        const baseScale = Math.max(outW / img.width, outH / img.height);
-        const finalScale = baseScale * cropZoom;
-        const drawW = img.width * finalScale;
-        const drawH = img.height * finalScale;
-        const dx = (outW - drawW) / 2 + cropOffset.x * (outW / 240);
-        const dy = (outH - drawH) / 2 + cropOffset.y * (outH / (cropTarget === "avatar" ? 240 : 100));
-        ctx.drawImage(img, dx, dy, drawW, drawH);
-        const resultDataUrl = canvas.toDataURL("image/webp", 0.92);
-        if (cropTarget === "avatar") setAvatarUrl(resultDataUrl);
-        else setBannerUrl(resultDataUrl);
-      }
-      setCropTarget(null);
-      setCropRawSrc("");
-    };
-    img.src = cropRawSrc;
-  };
   const matchedQuickOrderProduct = findCatalogProductBySku(products, getDiscordSku(quickOrderLink));
   const submitQuickOrder = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setQuickOrderError("");
     setQuickOrderPending(true);
+
     try {
       const sku = getDiscordSku(quickOrderLink);
-      if (!sku) throw new Error("Hãy dán link Discord Shop có chứa itemSkuId hợp lệ.");
+      if (!sku) {
+        throw new Error("Hãy dán link Discord Shop có chứa itemSkuId hợp lệ.");
+      }
+
       let product = findCatalogProductBySku(products, sku);
       if (!product) {
         const response = await fetch("/api/discord-shop-sync", { cache: "no-store" });
         const payload: unknown = await response.json();
-        if (!response.ok) throw new Error("Không thể tải danh mục Discord Shop. Vui lòng thử lại sau.");
+        if (!response.ok) {
+          throw new Error("Không thể tải danh mục Discord Shop. Vui lòng thử lại sau.");
+        }
         product = getCatalogProducts(payload).find((item) => item.sku === sku);
       }
-      if (!product) throw new Error("Không tìm thấy SKU trong danh mục hiện có. Hãy kiểm tra link hoặc thử lại sau.");
+      if (!product) {
+        throw new Error("Không tìm thấy SKU trong danh mục hiện có. Hãy kiểm tra link hoặc thử lại sau.");
+      }
+
       const option = (product.decorOptions ?? []).find((item) => item.id === quickOrderOption);
-      if (!option) throw new Error("Sản phẩm chưa có mức giá phù hợp để đặt nhanh.");
+      if (!option) {
+        throw new Error("Sản phẩm chưa có mức giá phù hợp để đặt nhanh.");
+      }
+
       onAdd(optionProduct(product, option), 1);
       setQuickOrderLink("");
     } catch (error) {
@@ -519,128 +473,139 @@ export function DiscordDecorShop({
       setQuickOrderPending(false);
     }
   };
-  const profileCard = (product: CatalogProduct | null) => {
-    const kind = product ? getProductDecorKind(product) : null;
-    const isFrame = kind === "avatar-frame";
-    const isEffect = kind === "profile-effect";
-    const isNameplate = kind === "nameplate";
-    const isBanner = kind === "profile-banner";
-    const nameplateBoxClass = "mt-3 rounded-2xl p-3 " + (isNameplate ? "relative overflow-hidden border border-pink-300/60 bg-gradient-to-r from-pink-500/35 via-violet-500/35 to-sky-500/35 shadow-[0_0_20px_rgba(236,72,153,0.35)]" : "bg-[#111214]/65");
-    return (
-      <div className="relative overflow-hidden rounded-3xl border border-[#3b3d43] bg-[#232428] text-left text-white shadow-2xl">
-        {isEffect && (
-          <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
- 
- ✨
- 🌸
- 💫
- {product?.imageUrl && }
- 
- )}
- 
- {isBanner && product?.imageUrl ? : bannerUrl ? : null}
- {isBanner && }
- DISCORD PROFILE
- 
- 
- 
- 
- {isFrame && (<><span className="absolute -inset-1.5 animate-spin rounded-full bg-[conic-gradient(from_0deg,#f472b6,#a855f7,#38bdf8,#f472b6)] opacity-90 blur-[1px]" style={{ animationDuration: "5s" }} />{product?.imageUrl && }</>)}
- 
- {avatarUrl ? : 🐰}
- 
- 
- 
- {profileBadge}
- 
- 
- {isNameplate && (<>{product?.imageUrl && }</>)}
- 
- {profileName || "Sachi Member"}
- {isNameplate && Nameplate ✨}
- 
- {profileBio || "No bio yet"}
- 
- {product && Đang thử: {typeNames[kind ?? "avatar-frame"]} · {product.name}}
- 
- 
- );
- };
- return (
- 
- <SectionHeading eyebrow="DISCORD DECOR · CATALOG" title="Discord Decor" description="Avatar Frame, Hiệu ứng bảng tên (Nameplate), Hiệu ứng hồ sơ & Banner đầu Profile (pr5)." icon={} action={<button onClick={() => setQuickOrderOpen((value) => !value)} className="rounded-xl bg-pink-600 px-3 py-2 text-[10px] font-bold text-white dark:bg-violet-600">⚡ Đặt nhanh bằng Link Discord Shop<button onClick={() => setProfileOpen(true)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold dark:border-violet-800">✂️ Hồ sơ & Cắt ảnh<button onClick={() => setComparisonOpen((value) => !value)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Phân biệt gói & Cách nhận} />
- {quickOrderOpen && (
- 
- Link Discord Shop<input required type="text" value={quickOrderLink} onChange={(event) => { setQuickOrderLink(event.target.value); setQuickOrderError(""); }} placeholder="discord.com..." className={inputClass + " mt-1"} />{matchedQuickOrderProduct && {matchedQuickOrderProduct.name} · {matchedQuickOrderProduct.tag}}
- Hình thức & giá<select value={quickOrderOption} onChange={(event) => setQuickOrderOption(event.target.value as DecorPriceOption["id"])} className={inputClass + " mt-1 min-w-48"}>{(matchedQuickOrderProduct?.decorOptions ?? [{ id: "no-nitro", label: "Giữ acc · Không Nitro", price: 0 }, { id: "with-nitro", label: "Giữ acc · Có Nitro", price: 0 }, { id: "gift", label: "Gift", price: 0 }]).map((option) => {option.label}{option.price ? " · " + option.price.toLocaleString("vi-VN") + "đ" : ""})}
- {quickOrderPending ? "Đang tìm SKU..." : "Thêm vào giỏ"}
- {quickOrderError && {quickOrderError}}
- 
- )}
- {comparisonOpen && }
- 
- <select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)} className={inputClass}>Tất cả loại DecorAvatar Frame (Khung Avatar)Nameplate (Hiệu ứng bảng tên)Profile Effect (Hiệu ứng hồ sơ)Banner / Đầu Profile (pr5)
- <select value={modeFilter} onChange={(event) => setModeFilter(event.target.value)} className={inputClass}>Tất cả chế độ giáKhông NitroCó NitroGift
- <input value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder="Tìm tên, SKU ID hoặc link Discord Shop" className={inputClass} />
- <button onClick={() => setPriceFilter("")} className={"rounded-full px-3 py-1.5 text-[9px] font-bold " + (!priceFilter ? "bg-pink-600 text-white" : "bg-pink-50 text-pink-800 dark:bg-white/5 dark:text-violet-200")}>Mọi mức giá{pricePresets.map((preset) => <button key={preset.key} onClick={() => setPriceFilter(priceFilter === preset.key ? "" : preset.key)} className={"rounded-full px-3 py-1.5 text-[9px] font-bold " + (priceFilter === preset.key ? "bg-pink-600 text-white" : "bg-pink-50 text-pink-800 dark:bg-white/5 dark:text-violet-200")}>{preset.label})}
- 
- 
- {filtered.map((product) => {
- const kind = getProductDecorKind(product);
- return (
- 
- <button type="button" onClick={onDetail ? () => onDetail(product) : undefined} aria-label={"Mở chi tiết " + product.name} className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 text-3xl dark:from-pink-950/30 dark:to-violet-950/40">{product.imageUrl ? : product.emoji}{onDetail ? <button onClick={() => onDetail(product)} className="text-left">{product.name} : product.name}SKU {product.sku ?? product.id} · {typeNames[kind] ?? "Decor"}{product.tag.split(" · ").slice(1).join(" · ")}
- {onDetail && <button onClick={() => onDetail(product)} className="mt-2 w-full rounded-lg border border-pink-200 px-3 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Trang chi tiết}
- <button onClick={() => setPreviewProduct(product)} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">✨ Xem thử hồ sơ<button type="button" onClick={() => void handleCopyProduct(product)} className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 transition hover:border-pink-300 dark:border-zinc-700 dark:text-zinc-300">{copiedId === product.id ? "✓ Đã copy" : "📋 Copy link / SKU"}
- {(product.decorOptions ?? []).map((option) => { const saving = Math.max(0, Math.round((1 - option.price / option.originalPrice) * 100)); const adjustedProduct = optionProduct(product, option); return ({option.label}Tiết kiệm {saving}%{onDetail ? <button type="button" onClick={() => onDetail(product)} className="text-sm text-pink-600 dark:text-violet-300">{option.price.toLocaleString("vi-VN")}đ : {option.price.toLocaleString("vi-VN")}đ}{option.originalPrice.toLocaleString("vi-VN")}đGốc ${option.originalUsd.toFixed(2)} (~{option.originalPrice.toLocaleString("vi-VN")}đ)<button onClick={() => onAdd(adjustedProduct, 1)} className="kawaii-button-primary flex-1 px-2 py-2 text-[9px]">Mua ngay{option.id === "gift" && <button onClick={() => onGift(adjustedProduct)} className="rounded-lg border border-pink-200 px-2 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Tặng bạn}); })}
- 
- );
- })}
- 
- {filtered.length === 0 && }
- {previewProduct && (
- <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/65 p-3" onMouseDown={(event) => { if (event.target === event.currentTarget) setPreviewProduct(null); }}>
- 
- INTERACTIVE PROFILE PREVIEW{previewProduct.name}<button onClick={() => setPreviewProduct(null)} aria-label="Đóng xem thử" className="rounded-full p-2 text-zinc-500">✕
- {profileCard(previewProduct)}
- Mô phỏng trực tiếp hiệu ứng trên thẻ hồ sơ của bạn.<button type="button" onClick={() => { setPreviewProduct(null); setProfileOpen(true); }} className="shrink-0 text-[10px] font-bold text-pink-600 underline dark:text-violet-300">Đổi & cắt ảnh của tôi
- {(previewProduct.decorOptions ?? []).map((option) => <button key={option.id} onClick={() => { onAdd(optionProduct(previewProduct, option), 1); setPreviewProduct(null); }} className="rounded-xl bg-pink-600 px-2 py-2.5 text-[9px] font-bold text-white dark:bg-violet-600">{option.label}{option.price.toLocaleString("vi-VN")}đ · gốc {option.originalPrice.toLocaleString("vi-VN")}đ)}
- 
- 
- )}
- {profileOpen && (
- <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-3" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
- 
- Hồ sơ của tôi · Cắt & Kéo ảnh<button type="button" onClick={() => setProfileOpen(false)} className="rounded-full p-1.5 text-zinc-400">✕
- <input value={profileName} onChange={(event) => setProfileName(event.target.value)} placeholder="Tên hiển thị" className={inputClass} />
- 
- 🖼️ Tải & cắt Avatar<input type="file" accept="image/" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) openImageCropper("avatar", f); e.target.value = ""; }} />
- 🎨 Tải & cắt Banner pr5<input type="file" accept="image/" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) openImageCropper("banner", f); e.target.value = ""; }} />
- 
- <input value={avatarUrl} onChange={(event) => setAvatarUrl(event.target.value)} placeholder="Hoặc dán link Avatar" className={inputClass} />
- <input value={bannerUrl} onChange={(event) => setBannerUrl(event.target.value)} placeholder="Hoặc dán link Banner đầu Profile (pr5)" className={inputClass} />
- <textarea value={profileBio} onChange={(event) => setProfileBio(event.target.value)} rows={2} placeholder="Bio" className={inputClass} />
- <input value={profileBadge} onChange={(event) => setProfileBadge(event.target.value)} placeholder="Huy hiệu" className={inputClass} />
- {profileCard(null)}
- <button onClick={() => setProfileOpen(false)} className="w-full rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Lưu xem trước
- 
- 
- )}
- {cropTarget && cropRawSrc && (
- 
- 
- {cropTarget === "avatar" ? "Kéo & cắt Avatar (1:1)" : "Kéo & cắt Banner đầu Profile pr5"}<button type="button" onClick={() => { setCropTarget(null); setCropRawSrc(""); }} className="text-zinc-400">✕
- Chạm giữ và kéo ảnh để căn chỉnh khung hình, kéo thanh trượt bên dưới để phóng to/thu nhỏ.
- <div onPointerDown={(e) => { setCropDragging(true); setCropDragStart({ x: e.clientX - cropOffset.x, y: e.clientY - cropOffset.y }); }} onPointerMove={(e) => { if (cropDragging) setCropOffset({ x: e.clientX - cropDragStart.x, y: e.clientY - cropOffset.y }); }} onPointerUp={() => setCropDragging(false)} onPointerLeave={() => setCropDragging(false)} className={"relative mx-auto flex cursor-grab touch-none items-center justify-center overflow-hidden border-2 border-pink-500 bg-zinc-900 active:cursor-grabbing " + (cropTarget === "avatar" ? "h-60 w-60 rounded-full" : "h-28 w-full rounded-2xl")}>
- <img src={cropRawSrc} alt="Khung cắt ảnh" draggable={false} style={{ transform: "translate(" + cropOffset.x + "px, " + cropOffset.y + "px) scale(" + cropZoom + ")" }} className="max-h-none max-w-none select-none object-cover" />
- 
- Thu phóng: {Math.round(cropZoom * 100)}%<input type="range" min={0.5} max={3} step={0.05} value={cropZoom} onChange={(e) => setCropZoom(Number(e.target.value))} className="mt-1.5 w-full accent-pink-600" />
- <button type="button" onClick={() => { setCropTarget(null); setCropRawSrc(""); }} className="flex-1 rounded-xl border border-zinc-200 py-2.5 text-xs font-bold dark:border-zinc-700">HủyÁp dụng ảnh
- 
- 
- )}
- 
- );
+  const profileCard = (product: CatalogProduct | null) => (
+    <div className="relative overflow-hidden rounded-3xl border border-[#3b3d43] bg-[#313338] p-5 text-left text-white shadow-2xl">
+      {product?.decorType === "profile-effect" && <div className="absolute inset-0 bg-gradient-to-br from-pink-400/30 via-violet-400/25 to-sky-300/20" />}
+      <div className="relative z-10 flex items-start gap-4">
+        <div className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-[5px] ${product?.decorType === "avatar-frame" ? "border-pink-300 shadow-[0_0_18px_rgba(244,114,182,.8)]" : "border-[#45474f]"}`}>
+          {avatarUrl ? <img src={avatarUrl} alt="Avatar hồ sơ" className="h-full w-full object-cover" /> : <span className="text-3xl">🐰</span>}
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-black">{profileName || "Sachi Member"}</h3>
+          <p className="mt-1 text-[10px] text-zinc-300">{profileBadge}</p>
+          <p className="mt-2 text-xs text-zinc-200">{profileBio || "No bio yet"}</p>
+        </div>
+      </div>
+      {product?.decorType === "nameplate" && <div className="relative z-10 mt-4 rounded-lg bg-gradient-to-r from-pink-300 to-violet-300 px-3 py-2 text-center text-xs font-black text-[#292531]">{product.name}</div>}
+      {product && <p className="relative z-10 mt-4 rounded-xl bg-black/20 p-2 text-center text-[9px] text-white/80">{typeNames[product.decorType ?? "avatar-frame"]} · {product.name}</p>}
+    </div>
+  );
+  return (
+    <div className="space-y-5">
+      <SectionHeading
+        eyebrow="DISCORD DECOR · DEMO CATALOG"
+        title="Discord Decor ✨"
+        description="Avatar Frame, Profile Effect và Nameplate với các lựa chọn điều kiện mua. Giá và liên kết shop bên dưới là dữ liệu tham khảo."
+        icon={<Sparkles className="h-5 w-5" />}
+        action={<div className="flex flex-wrap gap-2"><button onClick={() => setQuickOrderOpen((value) => !value)} className="rounded-xl bg-pink-600 px-3 py-2 text-[10px] font-bold text-white dark:bg-violet-600">⚡ Đặt nhanh bằng Link Discord Shop</button><button onClick={() => setProfileOpen(true)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold dark:border-violet-800">Hồ sơ của tôi</button><button onClick={() => setComparisonOpen((value) => !value)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Phân biệt gói & Cách nhận</button></div>}
+      />
+      {quickOrderOpen && (
+        <form onSubmit={submitQuickOrder} className="grid gap-3 rounded-2xl border border-pink-200 bg-pink-50/70 p-4 dark:border-violet-900/50 dark:bg-violet-950/20 md:grid-cols-[1fr_auto_auto] md:items-end">
+          <label className="text-[10px] font-bold">
+            Link Discord Shop
+            <input
+              required
+              type="text"
+              value={quickOrderLink}
+              onChange={(event) => {
+                setQuickOrderLink(event.target.value);
+                setQuickOrderError("");
+              }}
+              placeholder="https://discord.com/shop#itemSkuId=..."
+              className={`${inputClass} mt-1`}
+            />
+            {matchedQuickOrderProduct && (
+              <span className="mt-1 block font-normal text-zinc-500">
+                {matchedQuickOrderProduct.name} · {matchedQuickOrderProduct.tag}
+              </span>
+            )}
+          </label>
+          <label className="text-[10px] font-bold">
+            Hình thức & giá
+            <select
+              value={quickOrderOption}
+              onChange={(event) => setQuickOrderOption(event.target.value as DecorPriceOption["id"])}
+              className={`${inputClass} mt-1 min-w-48`}
+            >
+              {(matchedQuickOrderProduct?.decorOptions ?? [
+                { id: "no-nitro", label: "Giữ acc · Không Nitro", price: 0 },
+                { id: "with-nitro", label: "Giữ acc · Có Nitro", price: 0 },
+                { id: "gift", label: "Gift", price: 0 },
+              ]).map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.label}{option.price ? ` · ${option.price.toLocaleString("vi-VN")}đ` : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="submit"
+            disabled={quickOrderPending}
+            className="kawaii-button-primary px-4 py-3 text-[10px] disabled:opacity-50"
+          >
+            {quickOrderPending ? "Đang tìm SKU..." : "Thêm vào giỏ"}
+          </button>
+          {quickOrderError && <p role="alert" className="text-[10px] font-semibold text-rose-600 md:col-span-3">{quickOrderError}</p>}
+        </form>
+      )}
+      {comparisonOpen && <CatalogGuide category="discord" />}
+      <div className="grid gap-3 rounded-2xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725] md:grid-cols-3">
+        <select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value as typeof typeFilter)} className={inputClass}><option value="all">Tất cả loại</option><option value="avatar-frame">Avatar Frame</option><option value="profile-effect">Profile Effect</option><option value="nameplate">Nameplate</option></select>
+        <select value={modeFilter} onChange={(event) => setModeFilter(event.target.value as typeof modeFilter)} className={inputClass}><option value="all">Tất cả chế độ giá</option><option value="no-nitro">Không Nitro</option><option value="with-nitro">Có Nitro</option><option value="gift">Gift</option></select>
+        <input value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder="Tìm tên, SKU ID hoặc link Discord Shop" className={inputClass} />
+        <div className="flex flex-wrap gap-2 md:col-span-3">
+          <button onClick={() => setPriceFilter("")} className={`rounded-full px-3 py-1.5 text-[9px] font-bold ${!priceFilter ? "bg-pink-600 text-white" : "bg-pink-50 text-pink-800 dark:bg-white/5 dark:text-violet-200"}`}>Mọi mức giá</button>
+          {pricePresets.map((preset) => <button key={preset.key} onClick={() => setPriceFilter(priceFilter === preset.key ? "" : preset.key)} className={`rounded-full px-3 py-1.5 text-[9px] font-bold ${priceFilter === preset.key ? "bg-pink-600 text-white" : "bg-pink-50 text-pink-800 dark:bg-white/5 dark:text-violet-200"}`}>{preset.label}</button>)}
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {filtered.map((product) => (
+          <article key={product.id} className="stream-widget rounded-3xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725]">
+            <div className="flex items-start gap-3"><button type="button" onClick={onDetail ? () => onDetail(product) : undefined} aria-label={`Mở chi tiết ${product.name}`} className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 text-3xl dark:from-pink-950/30 dark:to-violet-950/40">{product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : product.emoji}</button><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold">{onDetail ? <button onClick={() => onDetail(product)} className="text-left">{product.name}</button> : product.name}</h3><p className="mt-1 text-[9px] text-zinc-500">SKU {product.sku ?? product.id} · {typeNames[product.decorType ?? "avatar-frame"]}</p><p className="mt-1 line-clamp-1 text-[8px] text-zinc-400">{product.tag.split(" · ").slice(1).join(" · ")}</p></div></div>
+            {onDetail && <button onClick={() => onDetail(product)} className="mt-2 w-full rounded-lg border border-pink-200 px-3 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Trang chi tiết</button>}
+            <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => setPreviewProduct(product)} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">Xem thử hồ sơ</button><a href={product.discordShopUrl ?? "https://discord.com/shop"} target="_blank" rel="noreferrer" className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">Xem trên Discord ↗</a></div>
+            <div className="mt-3 space-y-2">
+              {(product.decorOptions ?? []).map((option) => {
+                const saving = Math.max(0, Math.round((1 - option.price / option.originalPrice) * 100));
+                const adjustedProduct = optionProduct(product, option);
+                return (
+                  <div key={option.id} className="rounded-2xl border border-pink-100 p-3 dark:border-violet-900/50">
+                    <div className="flex items-center justify-between gap-2"><p className="text-[10px] font-extrabold">{option.label}</p><span className="rounded-full bg-emerald-50 px-2 py-1 text-[8px] font-bold text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300">Tiết kiệm {saving}%</span></div>
+                    <div className="mt-1 flex flex-wrap items-baseline gap-2"><strong>{onDetail ? <button type="button" onClick={() => onDetail(product)} className="text-sm text-pink-600 dark:text-violet-300">{option.price.toLocaleString("vi-VN")}đ</button> : <span className="text-sm text-pink-600 dark:text-violet-300">{option.price.toLocaleString("vi-VN")}đ</span>}</strong><span className="text-[9px] text-zinc-400 line-through">{option.originalPrice.toLocaleString("vi-VN")}đ</span><span className="text-[9px] text-zinc-500">Gốc ${option.originalUsd.toFixed(2)} (~{option.originalPrice.toLocaleString("vi-VN")}đ)</span></div>
+                    <div className="mt-2 flex gap-2"><button onClick={() => onAdd(adjustedProduct, 1)} className="kawaii-button-primary flex-1 px-2 py-2 text-[9px]">Mua ngay</button>{option.id === "gift" && <button onClick={() => onGift(adjustedProduct)} className="rounded-lg border border-pink-200 px-2 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Tặng bạn</button>}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </article>
+        ))}
+      </div>
+      {filtered.length === 0 && <EmptyState message="Không tìm thấy gói Decor phù hợp." />}
+      {previewProduct && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/65 p-3" onMouseDown={(event) => { if (event.target === event.currentTarget) setPreviewProduct(null); }}>
+          <section role="dialog" aria-modal="true" className="stream-panel w-full max-w-lg rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
+            <div className="mb-4 flex items-center justify-between"><div><p className="text-[9px] font-black tracking-widest text-pink-600 dark:text-violet-300">INTERACTIVE PROFILE PREVIEW</p><h2 className="mt-1 font-black">{previewProduct.name}</h2></div><button onClick={() => setPreviewProduct(null)} aria-label="Đóng xem thử" className="rounded-full p-2 text-zinc-500">✕</button></div>
+            {profileCard(previewProduct)}
+            <p className="mt-3 text-center text-[10px] text-zinc-500">Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy (mô phỏng giao diện).</p>
+            <div className="mt-4 grid gap-2 sm:grid-cols-3">{(previewProduct.decorOptions ?? []).map((option) => <button key={option.id} onClick={() => { onAdd(optionProduct(previewProduct, option), 1); setPreviewProduct(null); }} className="rounded-xl bg-pink-600 px-2 py-2.5 text-[9px] font-bold text-white dark:bg-violet-600">{option.label}<span className="mt-1 block">{option.price.toLocaleString("vi-VN")}đ · gốc {option.originalPrice.toLocaleString("vi-VN")}đ</span></button>)}</div>
+          </section>
+        </div>
+      )}
+      {profileOpen && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-3" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
+          <section role="dialog" aria-modal="true" className="stream-panel w-full max-w-md space-y-3 rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
+            <h2 className="font-black">Hồ sơ của tôi · bản xem trước</h2>
+            <input value={profileName} onChange={(event) => setProfileName(event.target.value)} placeholder="Tên hiển thị" className={inputClass} />
+            <input value={avatarUrl} onChange={(event) => setAvatarUrl(event.target.value)} placeholder="URL Avatar (tuỳ chọn)" className={inputClass} />
+            <textarea value={profileBio} onChange={(event) => setProfileBio(event.target.value)} rows={2} placeholder="Bio" className={inputClass} />
+            <input value={profileBadge} onChange={(event) => setProfileBadge(event.target.value)} placeholder="Huy hiệu" className={inputClass} />
+            {profileCard(null)}
+            <button onClick={() => setProfileOpen(false)} className="w-full rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Lưu xem trước</button>
+          </section>
+        </div>
+      )}
+    </div>
+  );
 }
 
 function CatalogGuide({ category }: { category: CatalogCategory }) {
