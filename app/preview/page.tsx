@@ -70,7 +70,7 @@ function PreviewInner() {
             {linked ? (
               <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); }} className="shrink-0 rounded-lg bg-[#5865F2] text-white shadow-sm px-2 py-1 text-[10px] font-bold text-white">Đổi acc</button>
             ) : (
-              <a href="/api/auth/discord/login?returnTo=%2Faccount" className="rounded-xl bg-[#5865F2] px-3 py-1 text-xs font-bold text-white shadow-sm hover:bg-[#4752C4]">Đăng ký / Đăng nhập Discord</a>
+              <a href="/account" className="rounded-xl bg-[#5865F2] px-3 py-1 text-xs font-bold text-white shadow-sm hover:bg-[#4752C4]">Đăng ký / Đăng nhập Discord</a>
             )}
           </div>
           <div className="flex gap-1.5">
@@ -111,6 +111,7 @@ function PreviewInner() {
   );
 }
 export default function PreviewPage() { return <Suspense fallback={<div className="p-6 text-white">Đang tải...</div>}><PreviewInner /></Suspense>; }
+
 
 
 
