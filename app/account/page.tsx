@@ -233,3 +233,10 @@ export default function AccountPage() {
 {notice && <p className="rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">{notice}</p>}
 <button type="submit" disabled={pending} className="kawaii-button wide-cta w-full py-3 text-xs font-extrabold tracking-wider">{pending ? "Đang xử lý..." : mode === "register" ? "TẠO TÀI KHOẢN" : "ĐĂNG NHẬP"}</button>
 </form>
+<div className="mt-4 flex items-center justify-between gap-2 text-xs"><span className="text-zinc-400">Sachi Service Account</span>{mode !== "admin-pin" ? (<button type="button" onClick={() => setMode("admin-pin")} className="font-bold text-pink-600">Đăng nhập Admin (Mã PIN)</button>) : (<button type="button" onClick={() => setMode("login")} className="font-bold text-pink-600">Quay lại đăng nhập</button>)}</div>
+</>
+)}
+</div>
+</main>
+);
+}
