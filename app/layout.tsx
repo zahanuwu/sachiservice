@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: "Sachi Service | Discord decor, Buff MXH & Booking",
   description:
     "Khám phá Discord decor, dịch vụ mạng xã hội và booking Game & Tarot tại Sachi Service.",
-  manifest: "/manifest.json",
+  manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -47,4 +47,5 @@ export default function RootLayout({
     </html>
   );
 }
+
 
