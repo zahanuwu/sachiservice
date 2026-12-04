@@ -567,18 +567,8 @@ export function DiscordDecorShop({
         ))}
       </div>
       {filtered.length === 0 && <EmptyState message="Không tìm thấy gói Decor phù hợp." />}
-      {previewProduct && (<div role="dialog" aria-modal="true" className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-black/70 px-4 py-4"><div className="mb-2 flex w-full max-w-[345px] justify-end"><button type="button" onClick={() => setPreviewProduct(null)} className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white shadow">✕</button></div>{React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl })}<div className="mt-2.5 grid w-full max-w-[345px] grid-cols-3 gap-1.5">{(previewProduct.priceOptions ?? []).map((opt) => (<button key={opt.id} type="button" onClick={() => { onBuy(previewProduct, opt); setPreviewProduct(null); }} className="rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white shadow"><p className="truncate text-[10px] font-bold">{opt.label}</p><p className="text-[11px] font-black">{formatPrice(opt.price)}</p></button>))}</div><p className="mt-2 text-center text-[11px] text-white/85">Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy.</p></div>)}
-      {profileOpen && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-3" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
-          <section role="dialog" aria-modal="true" className="stream-panel w-full max-w-md space-y-3 rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
-            <h2 className="font-black">Hồ sơ của tôi · bản xem trước</h2>
-            <input value={profileName} onChange={(event) => setProfileName(event.target.value)} placeholder="Tên hiển thị" className={inputClass} />
-            <input value={avatarUrl} onChange={(event) => setAvatarUrl(event.target.value)} placeholder="URL Avatar (tuỳ chọn)" className={inputClass} />
-            <textarea value={profileBio} onChange={(event) => setProfileBio(event.target.value)} rows={2} placeholder="Bio" className={inputClass} />
-            <input value={profileBadge} onChange={(event) => setProfileBadge(event.target.value)} placeholder="Huy hiệu" className={inputClass} />
-            {profileCard(null)}
-            <button onClick={() => setProfileOpen(false)} className="w-full rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Lưu xem trước</button>
-          </section>
+      {previewProduct && React.createElement("div", { role: "dialog", className: "fixed inset-0 z-[120] flex flex-col items-center justify-center bg-black/70 px-4 py-4" }, React.createElement("div", { className: "mb-2 flex w-full max-w-[345px] justify-end" }, React.createElement("button", { type: "button", onClick: () => setPreviewProduct(null), className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white shadow" }, "✕")), React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }), React.createElement("div", { className: "mt-2.5 grid w-full max-w-[345px] grid-cols-3 gap-1.5" }, (previewProduct.priceOptions ?? []).map((opt) => React.createElement("button", { key: opt.id, type: "button", onClick: () => { onBuy(previewProduct, opt); setPreviewProduct(null); }, className: "rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white shadow" }, React.createElement("p", { className: "truncate text-[10px] font-bold" }, opt.label), React.createElement("p", { className: "text-[11px] font-black" }, formatPrice(opt.price))))), React.createElement("p", { className: "mt-2 text-center text-[11px] text-white/85" }, "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."))}
+    </section>
         </div>
       )}
     </div>
