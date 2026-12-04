@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState, useEffect, type FormEvent } from "react";
+import { useState, type FormEvent , useEffect } from "react";
 import { Crown, LogOut, Moon, Sun, UserRound, Wrench, X } from "lucide-react";
 import OrderTrackingCard from "@/components/OrderTrackingCard";
 import type { StoreOrder } from "@/components/storefrontTypes";
@@ -56,19 +56,19 @@ export default function AuthDialog({
   discordId,
   onDiscordIdChange,
 }: AuthDialogProps) {
-  const [mode, setMode] = useState, useEffect<AuthMode>("login");
-  const [displayName, setDisplayName] = useState, useEffect("");
-  const [email, setEmail] = useState, useEffect("");
-  const [password, setPassword] = useState, useEffect("");
-  const [confirmPassword, setConfirmPassword] = useState, useEffect("");
-  const [referralCode, setReferralCode] = useState, useEffect("");
-  const [error, setError] = useState, useEffect("");
-  const [notice, setNotice] = useState, useEffect("");
-  const [pending, setPending] = useState, useEffect(false);
-  const [showPassword, setShowPassword] = useState, useEffect(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState, useEffect(false);
-  const [rememberMe, setRememberMe] = useState, useEffect(true);
-  const [savedDiscordProfile, setSavedDiscordProfile] = useState, useEffect<{ globalName: string; username: string; avatarUrl: string } | null>(null);
+  const [mode, setMode] = useState<AuthMode>("login");
+  const [displayName, setDisplayName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [referralCode, setReferralCode] = useState("");
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [pending, setPending] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
+  const [savedDiscordProfile, setSavedDiscordProfile] = useState<{ globalName: string; username: string; avatarUrl: string } | null>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
