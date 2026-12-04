@@ -198,14 +198,14 @@ export default function AuthDialog({
 
    return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-3 sm:items-center">
-      <section className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-pink-200/80 bg-white p.5 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
+      <section className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-pink-200/80 bg-white p-5 sm:p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
         <div className="mb-4 flex items-center justify-between gap-2">
           <p className="text-[10px] font-extrabold tracking-widest text-pink-500">SACHI SERVICE ACCOUNT</p>
           <button type="button" onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-sm font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">╵</button>
         </div>
 
         {mode !== "admin-pin" && (
-          <div className="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-[#FCEFF4] p.1 dark:bg-zinc-900">
+          <div className="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-[#FCEFF4] p-1 dark:bg-zinc-900">
             <button type="button" onClick={() => changeMode("login")} className={mode === "login" ? "rounded-xl py-2.5 text-xs font-extrabold transition bg-white text-[#5C2338] shadow-sm dark:bg-zinc-800 dark:text-white" : "rounded-xl py-2.5 text-xs font-extrabold transition text-zinc-500 dark:text-zinc-400"}>Đăng nhập</button>
             <button type="button" onClick={() => changeMode("register")} className={"rounded-xl py-2.5 text-xs font-extrabold transition " + (mode === "register" ? "bg-white text-[c5C2338] shadow-sm dark:bg-zinc-800 dark:text-white" : "text-zinc-500 dark:text-zinc-400")}>Đăng ký</button>
           </div>
@@ -222,7 +222,7 @@ export default function AuthDialog({
                   <div className="flex min-w-0 items-center gap-2.5">
                     {linkedDiscord.avatarUrl ? <img src={linkedDiscord.avatarUrl} alt="" className="h-9 w-9 rounded-full object-cover" /> : <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#5865F2] text-sm text-white">🐰</span>}
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-extrabold text-zinc-900 dark:text-white">Tiếp tục v... {linkedDiscord.globalName}</p>
+                      <p className="truncate text-xs font-extrabold text-zinc-900 dark:text-white">Tiếp tục với {linkedDiscord.globalName}</p>
                       <p className="text-[11px] text-zinc-500">qua Discord</p>
                     </div>
                   </div>
