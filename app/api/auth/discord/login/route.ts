@@ -10,3 +10,4 @@ export async function GET(req: Request) {
   const authUrl = `https://discord.com{encodeURIComponent(clientId)}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=identify&state=${encodeURIComponent(returnTo)}`;
   return NextResponse.redirect(authUrl);
 }
+
