@@ -247,7 +247,7 @@ export default function AuthDialog({
               <div className="flex-1 border-t border-zinc-200 dark:border-zinc-800" />
             </div>
           </div>
-        ){
+        )}
 
         <form onSubmit={handleSubmit} className="mt-3 space-y-3">
           {mode === "register" && (
