@@ -718,5 +718,5 @@ input:focus-visible {
 .dark .site-mobile-nav { background: rgba(26, 23, 37, 0.18) !important; border-color: rgba(255, 255, 255, 0.2) !important; }
 
 
-body:has([role='dialog']) .site-mobile-nav, body:has(.fixed.inset-0) .site-mobile-nav { display: none !important; }
+body:has([role='dialog']) .site-mobile-nav { display: none !important; }
 
