@@ -125,8 +125,8 @@ export default function AccountPage() {
   };
 
   return (
-    <main className="fixed inset-0 z-50 flex flex-col justify-end bg-black/45 text-zinc-900 dark:text-white sm:items-center sm:justify-center sm:p-4">
-      <div className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-white px-5 pt-3 pb-8 shadow-2xl dark:bg-zinc-950 sm:rounded-[28px]"><div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-zinc-200 dark:bg-zinc-800 sm:hidden" />
+    <main className="flex min-h-[100dvh] flex-col justify-end bg-zinc-900/45 text-zinc-900 dark:text-white sm:items-center sm:justify-center sm:p-4">
+      <div className="w-full max-w-md rounded-t-[28px] bg-white px-5 pt-3 pb-8 dark:bg-zinc-950 sm:rounded-[28px]"><div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-zinc-200 dark:bg-zinc-800 sm:hidden" />
         <div className="mb-5 flex items-center justify-between gap-2">
           <p className="text-[11px] font-extrabold tracking-widest text-pink-500">SACHI SERVICE ACCOUNT</p>
           <button
@@ -231,7 +231,7 @@ export default function AccountPage() {
 <label className="block text-xs font-bold text-zinc-700">{mode === "admin-pin" ? "Mã PIN Quản trị *" : "Mật khẩu *"}<input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className="mt-1 w-full rounded-2xl border border-pink-200 bg-zinc-50 px-3.5 py-2.5 text-sm" /></label>
 {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-600">{error}</p>}
 {notice && <p className="rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">{notice}</p>}
-<button type="submit" disabled={pending} className="kawaii-button wide-cta w-full py-3 text-xs font-extrabold tracking-wider">{pending ? "Đang xử lý..." : mode === "register" ? "TẠO TÀI KHOẢN" : "ĐĂNG NHẬP"}</button>
+<button type="submit" disabled={pending} className="w-full rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 py-3.5 text-xs font-extrabold tracking-wider text-white shadow-md">{pending ? "Đang xử lý..." : mode === "register" ? "TẠO TÀI KHOẢN" : "ĐĂNG NHẬP"}</button>
 </form>
 <div className="mt-4 flex items-center justify-between gap-2 text-xs"><span className="text-zinc-400">Sachi Service Account</span>{mode !== "admin-pin" ? (<button type="button" onClick={() => setMode("admin-pin")} className="font-bold text-pink-600">Đăng nhập Admin (Mã PIN)</button>) : (<button type="button" onClick={() => setMode("login")} className="font-bold text-pink-600">Quay lại đăng nhập</button>)}</div>
 </>
@@ -240,5 +240,6 @@ export default function AccountPage() {
 </main>
 );
 }
+
 
 
