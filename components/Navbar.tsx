@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import type { ReactNode } from "react";
 import {
@@ -215,7 +215,7 @@ export default function Navbar({
               className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2.5 px-3 text-[11px] font-extrabold font-bold transition ${
                 activeTab === item.key
                   ? "bg-pink-500 text-white shadow-md shadow-pink-500/20 dark:bg-violet-500 dark:shadow-violet-500/20"
-                  : "text-zinc-600 hover:bg-pink-50 dark:text-violet-100/75 dark:hover:bg-white/5"
+                  : "text-zinc-600 hover:bg-pink-50 dark:text-violet-100/75 dark:hover:bg-white/45 backdrop-blur-2xl backdrop-saturate-150"
               }`}
             >
               {item.icon}
