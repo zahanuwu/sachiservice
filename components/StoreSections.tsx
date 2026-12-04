@@ -1482,7 +1482,7 @@ export function TopupView({
   const discordId = initialDiscordId;
   const [joinedServer, setJoinedServer] = useState(false);
   const MIN_AMOUNT = 2000;
-  const options =;
+  const options = [2000, 10000, 20000, 50000, 100000, 200000]
   const amountValid = Number.isFinite(amount) && amount >= MIN_AMOUNT;
   const transferContent = `${bank.transferPrefix} ${reference}`;
   const identityValid = discordName.trim().length > 1 && isDiscordId(discordId);
