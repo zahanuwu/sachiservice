@@ -724,3 +724,6 @@ input:focus-visible {
 
 
 
+
+@media (max-width: 768px) { * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } .sakura-petal, [class*='sakura'], [class*='petal'] { display: none !important; } }
+
