@@ -13,7 +13,7 @@ function PreviewInner() {
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
 
-  useEffect(() => {
+  useEffect(() => { try { const t = localStorage.getItem("theme") || localStorage.getItem("sachi-theme") || ""; if (t === "dark" || document.documentElement.classList.contains("dark")) document.documentElement.classList.add("dark"); } catch {}
     const lp = sp.get("linked_profile");
     if (lp) {
       try {
@@ -62,13 +62,13 @@ function PreviewInner() {
       <div classsName="mx-auto max-w-[360px]">
         <div className="mb-3 flex items-center justify-between">
           <button type="button" onClick={() => { if (window.history.length > 1) window.history.back(); else window.location.href = "/#discord-decor"; }} className="rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-xs font-bold text-pink-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-pink-200">← Quay lại</button>
-          <span className="text-xs font-bold text-pink-600 dark:text-pink-300">Xem thử Hồ sơ Discord</span>
+          <div className="flex items-center gap-2"><span className="text-xs font-bold text-pink-600 dark:text-pink-300">Xem thử Hồ sơ Discord</span><button type="button" onClick={() => { const d = document.documentElement.classList.toggle("dark"); try { localStorage.setItem("theme", d ? "dark" : "light"); } catch {} }} className="rounded-xl border border-pink-200 bg-white px-2.5 py-1 text-xs font-bold text-pink-700 shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-amber-300">🌙 / ☀️</button></div>
         </div>
         <div className="mb-3 space-y-2 rounded-2xl border border-indigo-500/30 bg-[c1e1f22] p-3">
           <div className="flex items-center justify-between gap-2">
             <span className="truncate text-xs font-bold text-emerald-300">{linked ? `✓ Đã lin chỉn: ${linked.globalName}`: "Li̪n kết Nick Discord"}</span>
             {linked ? (
-              <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); }} className="shrink-0 rounded-lg bg-white/10 px-2 py-1 text-[10px] font-bold text-rose-300">Đổi acc</button>
+              <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); }} className="shrink-0 rounded-lg bg-[#5865F2] text-white shadow-sm px-2 py-1 text-[10px] font-bold text-rose-300">Đổi acc</button>
             ) : (
               <button type="button" onClick={startDiscordOAuth} className="shrink-0 rounded-xl bg-[c5865F2] px-3 py-1.5 text-[11px] font-extrabold text-white shadow">Đăng ký / Đăng nhập Discord</button>
             )}
@@ -93,7 +93,7 @@ function PreviewInner() {
               </div>
             </div>
             <h2 className="mt-2 text-lg font-black">{displayName}</h2>
-            <p className="text-xs text-zinc-400">@{username} • 💗 ss</p>
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-300">@{username} • 💗 ss</p>
             {isNameplate && (
               <div className="relative mt-3 flex items-center gap-2 overflow-hidden rounded-xl border border-pink-400/40 bg-[#2c1e2e] px-3 py-2">
                 {img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full t-full object-conver opacity-50" />}
@@ -111,4 +111,5 @@ function PreviewInner() {
   );
 }
 export default function PreviewPage() { return <Suspense fallback={<div className="p-6 text-white">Đang tải...</div>}><PreviewInner /></Suspense>; }
+
 
