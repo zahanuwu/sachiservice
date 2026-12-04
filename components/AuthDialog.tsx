@@ -371,6 +371,7 @@ export default function AuthDialog({
 
               ) : (
                 <button type="button" onClick={() => changeMode("register")} className="font-bold text-pink-700 dark:text-violet-200">
+<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
                   Tạo tài khoản khách hàng
                 </button>
 
