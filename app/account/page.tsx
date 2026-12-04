@@ -248,23 +248,9 @@ type="button"
 onClick={() => { setLinkedDiscord(null); localStorage.removeItem("sachi_linked_discord_v1"); }}
 className="block w-full text-center text-[11px] font-semibold text-zinc-500"
 >
-Không phải bạn? Dùng tài khoản khác
-
-
-)}
-D
-Discord
-
-
-G
-Google
-
-{mode === "register" ? "hoặc nhập thông tin" : "hoặc dùng email"}
-
-
-
-
-)}
+Không phải bạn? Dùng tài khoản khác</button></div>)}
+<div className="grid grid-cols-2 gap-2.5"><a href="/api/auth/discord/login?returnTo=%2Faccount" className="flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white py-2.5 text-xs font-extrabold text-zinc-800 shadow-sm">Discord</a><button type="button" onClick={handleGoogle} className="flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white py-2.5 text-xs font-extrabold text-zinc-800 shadow-sm">Google</button></div>
+</div>)}
 {mode === "register" && (
 Họ và tên *
 )}
