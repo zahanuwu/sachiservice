@@ -181,7 +181,7 @@ const EVENT_CATALOG: CatalogProduct[] = EVENT_SERVICES.map((service) => ({
 const INITIAL_SETTINGS: ShopSettings = {
   shopTitle: `${SITE_CONFIG.brandFirst} ${SITE_CONFIG.brandSecond}`,
   heroSlogan:
-    "Ghé Sachi để tìm món decor thật xinh, dịch vụ số tiện lợi và người bạn đồng hành cho những giờ chill.",
+    "Decor Discord xinh & dịch vụ số giao nhanh 24/7.",
   marquee:
     "☁️ Sachi Cloud Shop · Discord decor · Tài khoản Premium · Buff MXH · Game, Tarot & Des · Hỗ trợ mỗi ngày ·",
   heroImageUrl: "",
@@ -1406,11 +1406,11 @@ export default function SachiServiceApp() {
           <h1 className="mt-3 text-2xl font-black sm:text-3xl">Bé web đang được chị Xă yêu tút tát nhan sắc ✨</h1>
           <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">Shop sẽ sớm trở lại. Trong lúc chờ, bạn có thể liên hệ Sachi qua các kênh bên dưới nhé.</p>
           <div className="mt-6 grid gap-2 sm:grid-cols-3">
-            <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-3 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Liên hệ Zalo</a>
-            <a href={SITE_CONFIG.supportZaloOrFb} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-3 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Facebook</a>
-            <a href="https://discord.gg/sachiservice" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-3 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Server Discord</a>
+            <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-2 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Liên hệ Zalo</a>
+            <a href={SITE_CONFIG.supportZaloOrFb} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-2 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Facebook</a>
+            <a href="https://discord.gg/sachiservice" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-2 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Server Discord</a>
           </div>
-          <button type="button" onClick={() => setAccountDialogOpen(true)} className="mt-6 rounded-full bg-pink-600 px-6 py-3 text-xs font-extrabold text-white dark:bg-violet-600">Đăng nhập Admin</button>
+          <button type="button" onClick={() => setAccountDialogOpen(true)} className="mt-6 rounded-full bg-pink-600 px-6 py-2 text-xs font-extrabold text-white dark:bg-violet-600">Đăng nhập Admin</button>
         </section>
         <AuthDialog open={accountDialogOpen} user={authUser} orders={orders} discordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onCopy={(value, label) => void copyText(value, label)} onClose={() => setAccountDialogOpen(false)} onRefreshUser={refreshAuthUser} onSignOut={handleSignOut} darkMode={darkMode} onToggleDarkMode={() => setDarkMode((value) => !value)} />
       </div>
@@ -1469,7 +1469,7 @@ export default function SachiServiceApp() {
       <main className="relative z-10 mx-auto max-w-7xl space-y-10 px-4 pt-6 sm:px-6 sm:pt-8">
         {activeTab === "overview" && (
           <>
-            <section data-stream-label="SACHI LIVE" className="stream-panel hero-overlay relative isolate rounded-[2rem] border border-pink-200/80 bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 p-6 shadow-sm dark:border-violet-900/60 dark:from-[#281b39] dark:via-[#211a31] dark:to-[#302034] sm:p-10">
+            <section data-stream-label="✨ SACHI LIVE · 24/7" className="stream-panel hero-overlay relative isolate rounded-[2rem] border border-pink-200/80 bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 p-6 shadow-sm dark:border-violet-900/60 dark:from-[#281b39] dark:via-[#211a31] dark:to-[#302034] sm:p-10">
               <span className="absolute right-7 top-6 rounded-full border border-emerald-300/60 bg-emerald-50/85 px-3 py-1.5 text-[9px] font-black tracking-widest text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300">
                 <span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> OPEN 24/7
               </span>
@@ -1486,16 +1486,16 @@ export default function SachiServiceApp() {
                     {settings.heroSlogan}
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <button onClick={() => setActiveTab("discord")} className="kawaii-button-primary inline-flex items-center gap-2 px-5 py-3 text-sm shadow-lg shadow-pink-600/20">
+                    <button onClick={() => setActiveTab("discord")} className="kawaii-button-primary inline-flex items-center gap-2 px-5 py-2 text-sm shadow-lg shadow-pink-600/20">
                       Khám phá cửa hàng <ArrowRight className="h-4 w-4" />
                     </button>
-                    <button onClick={() => setActiveTab("booking")} className="cloud-button inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-zinc-700 dark:text-zinc-200">
+                    <button onClick={() => setActiveTab("booking")} className="cloud-button inline-flex items-center gap-2 px-5 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-200">
                       🎮 Tìm bạn đồng hành
                     </button>
-                    <button onClick={() => setActiveTab("game-topup")} className="cloud-button inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-zinc-700 dark:text-zinc-200">
+                    <button onClick={() => setActiveTab("game-topup")} className="cloud-button inline-flex items-center gap-2 px-5 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-200">
                       🎮 Nạp Game & Thẻ Cào
                     </button>
-                    <button onClick={() => setActiveTab("rewards")} className="cloud-button inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-zinc-700 dark:text-zinc-200">
+                    <button onClick={() => setActiveTab("rewards")} className="cloud-button inline-flex items-center gap-2 px-5 py-2 text-sm font-bold text-zinc-700 dark:text-zinc-200">
                       <Gift className="h-4 w-4" /> Thẻ & quà
                     </button>
                   </div>
@@ -1600,8 +1600,8 @@ export default function SachiServiceApp() {
               <p className="rounded-full bg-pink-50 px-4 py-2 text-sm font-black text-pink-700 dark:bg-violet-950/30 dark:text-violet-200">{balance.toLocaleString("vi-VN")}đ</p>
             </header>
             <nav aria-label="Thao tác ví" className="grid grid-cols-2 gap-2">
-              <button type="button" aria-pressed={walletTab === "deposit"} onClick={() => setWalletTab("deposit")} className={`${walletTab === "deposit" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-3 text-xs`}>Nạp Tiền Vào Ví</button>
-              <button type="button" aria-pressed={walletTab === "withdraw"} onClick={() => setWalletTab("withdraw")} className={`${walletTab === "withdraw" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-3 text-xs`}>Rút / Hoàn Tiền Về Ngân Hàng</button>
+              <button type="button" aria-pressed={walletTab === "deposit"} onClick={() => setWalletTab("deposit")} className={`${walletTab === "deposit" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-2 text-xs`}>Nạp Tiền Vào Ví</button>
+              <button type="button" aria-pressed={walletTab === "withdraw"} onClick={() => setWalletTab("withdraw")} className={`${walletTab === "withdraw" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-2 text-xs`}>Rút / Hoàn Tiền Về Ngân Hàng</button>
             </nav>
             {walletTab === "deposit" ? <div className="space-y-5">
               <div className="flex flex-wrap gap-2"><button onClick={() => setTopupMethod("vietqr")} className={`${topupMethod === "vietqr" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-2 text-xs`}>VietQR Timo</button><button onClick={() => setTopupMethod("card")} className={`${topupMethod === "card" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-2 text-xs`}>Thẻ cào</button></div>
@@ -1659,7 +1659,7 @@ export default function SachiServiceApp() {
                 {appliedVoucher && <div className="mb-2 flex justify-between text-[10px] text-emerald-600"><span>Voucher {appliedVoucher.code}</span><span>−{currency(voucherSavings)}</span></div>}
                 <div className="mb-4 flex justify-between border-t border-dashed border-zinc-200 pt-3 text-sm font-extrabold dark:border-zinc-700"><span>Tổng cộng</span><span className="text-pink-600 dark:text-violet-300">{currency(cartTotal)}</span></div>
                 <div className="mb-3 flex gap-2"><input value={voucherText} onChange={(event) => setVoucherText(event.target.value)} placeholder="Mã SACHI10 / NEWBIE" className="min-w-0 flex-1 rounded-xl border border-zinc-200 bg-transparent px-3 py-2 text-[10px] dark:border-zinc-700" /><button onClick={handleVoucher} className="rounded-xl border border-pink-200 px-3 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Áp dụng</button></div>
-                <button onClick={checkout} className="w-full rounded-xl bg-pink-600 px-4 py-2.5 text-xs sm:py-3.5 sm:text-sm font-bold text-white transition hover:bg-pink-700 dark:bg-violet-600 dark:hover:bg-violet-500">Tiếp tục thanh toán VietQR · 100%</button>
+                <button onClick={checkout} className="w-full rounded-xl bg-pink-600 px-4 py-2.5 text-xs sm:py-2 sm:text-sm font-bold text-white transition hover:bg-pink-700 dark:bg-violet-600 dark:hover:bg-violet-500">Tiếp tục thanh toán VietQR · 100%</button>
                 <p className="mt-2 text-center text-[9px] text-zinc-500">QR và xác nhận thanh toán chỉ mô phỏng; không xác minh ngân hàng.</p>
               </footer>
             )}
@@ -1679,7 +1679,7 @@ export default function SachiServiceApp() {
       <PolicyDialog open={policyOpen} onClose={() => setPolicyOpen(false)} />
 
       {toast && (
-        <div role="status" className="fixed bottom-28 left-1/2 z-[140] flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-zinc-900 px-4 py-3 text-center text-xs font-semibold text-white shadow-xl dark:bg-white dark:text-zinc-900 md:bottom-6">
+        <div role="status" className="fixed bottom-28 left-1/2 z-[140] flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-zinc-900 px-4 py-2 text-center text-xs font-semibold text-white shadow-xl dark:bg-white dark:text-zinc-900 md:bottom-6">
           <Check className="h-4 w-4 shrink-0 text-emerald-400 dark:text-emerald-600" /> {toast}
         </div>
       )}
