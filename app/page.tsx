@@ -1,4 +1,5 @@
-﻿ 
+﻿"use client";
+ 
  {settings.mascotEnabled !== false && (
  <ChibiMascot
  imageUrl={settings.mascotImageUrl}
