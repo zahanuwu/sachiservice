@@ -1,3 +1,25 @@
+export function getOrderBotConfig() {
+  const token = process.env.ORDER_BOT_TOKEN || "";
+  const orderChannelId = process.env.ORDER_CHANNEL_ID || "";
+  const bankChannelId = process.env.BANK_CHANNEL_ID || "";
+  return {
+    configured: Boolean(token && (orderChannelId || bankChannelId)),
+    token,
+    orderChannelId,
+    bankChannelId,
+  };
+}
+
+export function getPointsBotConfig() {
+  const token = process.env.POINTS_BOT_TOKEN || "";
+  const channelId = process.env.POINTS_CHANNEL_ID || "";
+  return {
+    configured: Boolean(token && channelId),
+    token,
+    channelId,
+  };
+}
+
 export function getOrderWebhookUrl() {
   return process.env.DISCORD_WEBHOOK_ORDER_URL ||
     process.env.DISCORD_WEBHOOK_URL ||
@@ -16,6 +38,7 @@ export function getBankWebhookUrl() {
 export function getDiscordWebhookUrl() {
   return getOrderWebhookUrl();
 }
+
 
 export function parseDiscordWebhook(value: string) {
   let url: URL;
