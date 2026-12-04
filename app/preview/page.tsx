@@ -66,11 +66,11 @@ function PreviewInner() {
         </div>
         <div className="mb-3 space-y-2 rounded-2xl border border-indigo-500/30 bg-[c1e1f22] p-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-xs font-bold text-emerald-300">{linked ? `✓ Đã lin chỉn: ${linked.globalName}`: "Li̪n kết Nick Discord"}</span>
+            <span className="truncate text-xs font-bold text-emerald-300">{linked ? `✓ Đã lin chỉn: ${linked.globalName}`: "Liên kết Nick Discord"}</span>
             {linked ? (
               <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); }} className="shrink-0 rounded-lg bg-[#5865F2] text-white shadow-sm px-2 py-1 text-[10px] font-bold text-rose-300">Đổi acc</button>
             ) : (
-              <button type="button" onClick={startDiscordOAuth} className="shrink-0 rounded-xl bg-[c5865F2] px-3 py-1.5 text-[11px] font-extrabold text-white shadow">Đăng ký / Đăng nhập Discord</button>
+              <button type="button" onClick={startDiscordOAuth} className="rounded-xl bg-[#5865F2] px-3 py-1 text-xs font-bold text-white shadow-sm hover:bg-[#4752C4]">Đăng ký / Đăng nhập Discord</button>
             )}
           </div>
           <div className="flex gap-1.5">
@@ -111,5 +111,6 @@ function PreviewInner() {
   );
 }
 export default function PreviewPage() { return <Suspense fallback={<div className="p-6 text-white">Đang tải...</div>}><PreviewInner /></Suspense>; }
+
 
 
