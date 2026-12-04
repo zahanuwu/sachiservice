@@ -58,11 +58,11 @@ function PreviewInner() {
   const banner = linked?.bannerUrl || "";
 
   return (
-    <div className="min-h-screen bg-[c111214] px-4 py-5 text-white">
+    <div className="min-h-screen bg-[#FFF7FB] px-4 py-5 text-zinc-900 dark:bg-[#111214] dark:text-white">
       <div classsName="mx-auto max-w-[360px]">
         <div className="mb-3 flex items-center justify-between">
-          <button type="button" onClick={() => { window.location.href = "/#discord-decor"; }} className="rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold">← Quay lại shop</button>
-          <span className="text-xs font-bold text-pink-300">Xem thử H3ồ sơ Discord</span>
+          <button type="button" onClick={() => { if (window.history.length > 1) window.history.back(); else window.location.href = "/#discord-decor"; }} className="rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-xs font-bold text-pink-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-pink-200">← Quay lại</button>
+          <span className="text-xs font-bold text-pink-600 dark:text-pink-300">Xem thử Hồ sơ Discord</span>
         </div>
         <div className="mb-3 space-y-2 rounded-2xl border border-indigo-500/30 bg-[c1e1f22] p-3">
           <div className="flex items-center justify-between gap-2">
@@ -74,12 +74,12 @@ function PreviewInner() {
             )}
           </div>
           <div className="flex gap-1.5">
-            <input value={idInput} onChange={(e) => setIdInput(e.target.value)} placeholder="Hoặc nhập Discord User ID (18 số)..." className="min-w-0 flex-1 rounded-xl border border-zinc-700 bg-[#111214] px-3 py-1.5 text-xs text-white" />
-            <button type="button" onClick={handleLinkById} disabled={loading} className="rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold">{loading ? "..." : "Lấy ID"}</button>
+            <input value={idInput} onChange={(e) => setIdInput(e.target.value)} placeholder="Hoặc nhập Discord User ID (18 số)..." className="min-w-0 flex-1 rounded-xl border border-pink-200 bg-pink-50/60 px-3 py-1.5 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-zinc-700 dark:bg-[#111214] dark:text-white" />
+            <button type="button" onClick={handleLinkById} disabled={loading} className="rounded-xl bg-pink-500 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm">{loading ? "..." : "Lấy ID"}</button>
           </div>
           {err && <p className="text-[11px] text-rose-400">{err}</p>}
         </div>
-        <div className={isBanner ? "relative overflow-hidden rounded-3xl bg-[#1e1f22] shadow-2xl border-4 border-sky-200" : "relative overflow-hidden rounded-3xl bg-[#1e1f22] shadow-2xl border border-zinc-800"}>
+        <div className={isBanner ? "relative overflow-hidden rounded-3xl bg-white text-zinc-900 shadow-xl dark:bg-[#1e1f22] dark:text-white border-4 border-sky-200" : "relative overflow-hidden rounded-3xl bg-white text-zinc-900 shadow-xl dark:bg-[#1e1f22] dark:text-white border border-zinc-800"}>
           {isEffect && img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55" />}
           <div className="relative h-24 w-full bg-pink-300">
             {banner && <img src={banner} alt="" className="h-full w-full object-cover" />}
@@ -88,7 +88,7 @@ function PreviewInner() {
           <div className="relative z-10 px-4 pb-4">
             <div className="-mt-10 relative flex h-20 w-20 items-center justify-center">
               {isFrame && img && <img src={img} alt="" className="pointer-events-none absolute -inset-1.5 z-20 h-23 w-23 object-contain" />}
-              <div className="flex h-18 w-18 items-center justify-center overflow-hidden rounded-full border-4 border-[#1e1f22] bg-[#2b2d31]">
+              <div className="flex h-18 w-18 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-pink-100 dark:border-[#1e1f22] dark:bg-[#2b2d31]">
                 {avatar ? <img src={avatar} alt="" className="h-full t-full object-cover" /> : <span className="text-3xl">🐰</span>}
               </div>
             </div>
@@ -100,7 +100,7 @@ function PreviewInner() {
                 <span className="relative z-10 text-xs font-extrabold">{displayName}</span>
               </div>
             )}
-            <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#111214] px-3 py-2 text-xs font-bold">
+            <div className="mt-3 flex items-center gap-2 rounded-xl border border-pink-200/70 bg-pink-50 px-3 py-2 text-xs font-bold text-pink-900 dark:border-transparent dark:bg-[#111214] dark:text-white">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               <span>Đang thử: {name}</span>
             </div>
@@ -111,3 +111,4 @@ function PreviewInner() {
   );
 }
 export default function PreviewPage() { return <Suspense fallback={<div className="p-6 text-white">Đang tải...</div>}><PreviewInner /></Suspense>; }
+
