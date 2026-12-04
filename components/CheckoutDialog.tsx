@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, ShieldAlert, X } from "lucide-react";
@@ -70,7 +70,7 @@ export default function CheckoutDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-zinc-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-zinc-950/60 p-0  sm:items-center sm:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -106,7 +106,7 @@ export default function CheckoutDialog({
               <input required inputMode="numeric" pattern="[0-9]{17,20}" maxLength={20} value={discordId} onChange={(event) => onDiscordIdChange(event.target.value.replace(/\D/g, "").slice(0, 20))} placeholder="000000000000000000" className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3 py-3 text-sm outline-none focus:border-pink-400 dark:border-zinc-700 dark:bg-[#12101c]" />
               <span className="mt-1 block text-[9px] font-normal leading-4 text-zinc-500">Bật Chế độ nhà phát triển trong Discord → bấm chuột phải/nhấn giữ Avatar → Sao chép ID người dùng.</span>
             </label>
-            <a href={discordInvite} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 underline dark:text-indigo-300">
+            <a href={discordInvite}  className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 underline dark:text-indigo-300">
               Tham gia Server Discord Sachi <ArrowRight className="h-3 w-3" />
             </a>
             <label className="flex cursor-pointer items-start gap-2 rounded-xl bg-indigo-50 p-3 text-[10px] leading-5 text-indigo-900 dark:bg-indigo-950/30 dark:text-indigo-200">

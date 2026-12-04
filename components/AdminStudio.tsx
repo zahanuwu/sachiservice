@@ -812,7 +812,7 @@ export default function AdminStudio({
   ) => updateSettings({ [field]: value });
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-end justify-center bg-[#130f20]/60 p-0 backdrop-blur-sm sm:items-center sm:p-5">
+    <div className="fixed inset-0 z-[120] flex items-end justify-center bg-[#130f20]/60 p-0  sm:items-center sm:p-5">
       <section
         role="dialog"
         aria-modal="true"

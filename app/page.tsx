@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   useCallback,
@@ -1506,7 +1506,7 @@ export default function SachiServiceApp() {
                   </div>
                 </div>
                 <div className="relative mx-auto flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56">
-                  <div className="absolute inset-2 rounded-[2.5rem] border border-white/80 bg-white/45 shadow-xl shadow-pink-900/5 backdrop-blur-sm dark:border-white/10 dark:bg-white/5" />
+                  <div className="absolute inset-2 rounded-[2.5rem] border border-white/80 bg-white/45 shadow-xl shadow-pink-900/5  dark:border-white/10 dark:bg-white/5" />
                   <div className="absolute inset-7 rotate-6 rounded-[2rem] bg-gradient-to-br from-pink-300/70 to-amber-200/70 dark:from-violet-500/30 dark:to-pink-500/20" />
                   <div className="avatar-glow relative z-10 flex h-28 w-28 items-center justify-center overflow-hidden rounded-[2rem] border border-white/90 bg-white/85 dark:border-violet-200/20 dark:bg-[#211b38] sm:h-32 sm:w-32">
                     {settings.heroImageUrl ? (
@@ -1639,7 +1639,7 @@ export default function SachiServiceApp() {
       )}
 
       {cartOpen && (
-        <div className="fixed inset-0 z-[80] flex justify-end bg-zinc-950/50 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}>
+        <div className="fixed inset-0 z-[80] flex justify-end bg-zinc-950/50 " onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}>
           <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]">
             <header className="flex items-center justify-between border-b border-zinc-100 px-5 py-5 dark:border-zinc-800">
               <div><h2 id="cart-title" className="font-extrabold">Giỏ hàng</h2><p className="text-xs text-zinc-500">{cartCount} sản phẩm · số dư {currency(balance)}</p></div>

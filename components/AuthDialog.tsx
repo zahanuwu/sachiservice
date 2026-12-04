@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import { Crown, LogOut, Moon, Sun, UserRound, Wrench, X } from "lucide-react";
@@ -170,7 +170,7 @@ export default function AuthDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[150] flex items-end justify-center bg-zinc-950/55 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-[150] flex items-end justify-center bg-zinc-950/55 p-0  sm:items-center sm:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

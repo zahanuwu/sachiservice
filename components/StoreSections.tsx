@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React from "react";
 import { DiscordProfileCard } from "./DiscordProfileCard";
 
@@ -1531,7 +1531,7 @@ export function TopupView({
           </div>
           <div className="mt-4 rounded-2xl border border-pink-100 p-4 dark:border-violet-900/50">
             <p className="text-xs font-extrabold">Liên kết Discord trước khi tạo QR</p>
-            <a href={discordInvite} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[10px] font-bold text-indigo-600 underline dark:text-indigo-300">Tham gia server Sachi</a>
+            <a href={discordInvite}  className="mt-1 inline-block text-[10px] font-bold text-indigo-600 underline dark:text-indigo-300">Tham gia server Sachi</a>
             <input value={discordName} onChange={(event) => setDiscordName(event.target.value)} placeholder="Tên Discord" className={`${inputClass} mt-3`} />
             <label className="mt-2 block text-[10px] font-bold">Discord ID · 17–20 chữ số<input inputMode="numeric" maxLength={20} value={discordId} onChange={(event) => onDiscordIdChange(event.target.value.replace(/\D/g, "").slice(0, 20))} placeholder="000000000000000000" className={`${inputClass} mt-1.5`} /></label>
             <p className="mt-1 text-[9px] leading-4 text-zinc-500">Bật Chế độ nhà phát triển trong Discord → bấm chuột phải/nhấn giữ Avatar → Sao chép ID người dùng.</p>
@@ -1980,7 +1980,7 @@ export function BookingDialog({
   ];
   const selectedPackage = packages.find((item) => item.name === selectedPackageName) ?? packages[0];
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-zinc-950/55 p-0 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-zinc-950/55 p-0  sm:items-center sm:p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section role="dialog" aria-modal="true" aria-labelledby="talent-dialog-title" data-stream-label="CREATOR CARD" className="stream-panel max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-[2rem] border border-white/10 bg-white p-6 pt-8 shadow-2xl dark:bg-[#1a1725] sm:rounded-[2rem]">
         <div className="flex items-start justify-between"><div className="flex items-center gap-3"><span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-50 text-3xl dark:bg-violet-950/50">{talent.avatarEmoji}</span><div><h2 id="talent-dialog-title" className="font-extrabold">{talent.name}</h2><p className="mt-1 flex items-center gap-1 text-xs text-zinc-500"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />{talent.rating.toFixed(1)} · {talent.reviewsCount} đánh giá</p></div></div><button onClick={onClose} aria-label="Đóng hồ sơ" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><ChevronRight className="h-5 w-5 rotate-90" /></button></div>
         <p className="mt-5 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{talent.bio}</p>

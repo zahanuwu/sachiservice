@@ -119,7 +119,7 @@ export default function VisualLiveEditor({ settings, onSave, notify }: VisualLiv
       "aside",
       {
         className:
-          "fixed inset-x-2 bottom-24 z-[120] mx-auto max-w-xl rounded-3xl border border-pink-200 bg-white/95 p-4 shadow-2xl backdrop-blur-xl dark:border-violet-800 dark:bg-[#1a1725]/95 md:bottom-4",
+          "fixed inset-x-2 bottom-24 z-[120] mx-auto max-w-xl rounded-3xl border border-pink-200 bg-white/95 p-4 shadow-2xl  dark:border-violet-800 dark:bg-[#1a1725]/95 md:bottom-4",
       },
       h(
         "div",

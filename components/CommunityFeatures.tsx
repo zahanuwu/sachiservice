@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, type FormEvent } from "react";
 import {
@@ -315,7 +315,7 @@ export function GiftReveal({
 }) {
   if (!gift) return null;
   return (
-    <div className="fixed inset-0 z-[130] flex items-center justify-center bg-[#211337]/75 p-4 backdrop-blur-md" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-[130] flex items-center justify-center bg-[#211337]/75 p-4 " onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section role="dialog" aria-modal="true" className="gift-reveal stream-panel w-full max-w-sm rounded-[2rem] bg-white p-7 text-center dark:bg-[#1a1725]">
         <div className="text-6xl">🎊</div><p className="mt-3 text-[10px] font-black tracking-widest text-pink-600 dark:text-violet-300">YOU GOT A GIFT</p><h2 className="mt-2 text-xl font-black">{gift.recipient || "Bạn"} ơi, có quà nè!</h2><p className="mt-3 text-sm font-bold">{gift.productName}</p><p className="mt-2 text-xs italic text-zinc-500">“{gift.message}”</p><p className="mt-4 text-[9px] text-zinc-500">Hộp quà minh họa · sản phẩm chưa được thanh toán hoặc giao thật.</p><button onClick={onClose} className="mt-5 w-full rounded-xl bg-pink-600 py-3 text-xs font-bold text-white dark:bg-violet-600">Mở quà demo</button>
       </section>
