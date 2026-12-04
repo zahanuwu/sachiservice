@@ -60,11 +60,29 @@ export default function AuthDialog({
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [referralCode, setReferralCode] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(false);
-  const [orderLookupDraft, setOrderLookupDraft] = useState("");
-  const [searchedOrderId, setSearchedOrderId] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
+  const [savedDiscordProfile, setSavedDiscordProfile] = useState<{ globalName: string; username: string; avatarUrl: string } | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const item = localStorage.getItem("sachi_linked_discord_v1");
+        if (item) {
+          const parsed = JSON.parse(item);
+          if (parsed && typeof parsed.globalName === "string") {
+            setSavedDiscordProfile(parsed);
+          }
+        }
+      } catch {}
+    }
+  }, [open]);
 
   if (!open) return null;
 
@@ -73,12 +91,19 @@ export default function AuthDialog({
     setError("");
     setNotice("");
     setPassword("");
+    setConfirmPassword("");
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
     setNotice("");
+
+    if (mode === "register" && password !== confirmPassword) {
+      setError("Mật khẩu nhập lại không khớp.");
+      return;
+    }
+
     setPending(true);
 
     try {
@@ -97,7 +122,7 @@ export default function AuthDialog({
           ? await supabase.auth.signUp({
               email: loginEmail,
               password,
-              options: { data: { display_name: displayName.trim() } },
+              options: { data: { display_name: displayName.trim(), referral_code: referralCode.trim() } },
             })
           : await supabase.auth.signInWithPassword({
               email: loginEmail,
@@ -125,6 +150,7 @@ export default function AuthDialog({
       }
 
       setPassword("");
+      setConfirmPassword("");
       onClose();
     } catch (caughtError) {
       setError(
