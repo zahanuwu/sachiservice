@@ -1481,18 +1481,62 @@ export function TopupView({
   const [discordName, setDiscordName] = useState("");
   const discordId = initialDiscordId;
   const [joinedServer, setJoinedServer] = useState(false);
-  const options = [50000, 100000, 200000, 500000, 1000000, 2000000];
+  const MIN_AMOUNT = 2000;
+  const options =;
+  const amountValid = Number.isFinite(amount) && amount >= MIN_AMOUNT;
   const transferContent = `${bank.transferPrefix} ${reference}`;
   const identityValid = discordName.trim().length > 1 && isDiscordId(discordId);
-  const unlocked = identityValid && joinedServer;
-  const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(bank.bankId)}-${encodeURIComponent(bank.accountNumber)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(transferContent)}&accountName=${encodeURIComponent(bank.accountName)}`;
+  const unlocked = identityValid && joinedServer && amountValid;
+  const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(bank.bankId)}-${encodeURIComponent(bank.accountNumber)}-compact2.png?amount=${amountValid ? amount : MIN_AMOUNT}&addInfo=${encodeURIComponent(transferContent)}&accountName=${encodeURIComponent(bank.accountName)}`;
+
+  const handleAmountInput = (raw: string) => {
+    const digitsOnly = raw.replace(/\D/g, "").slice(0, 10);
+    onAmountChange(digitsOnly ? Number(digitsOnly) : 0);
+  };
+
   return (
     <div className="space-y-5">
       <SectionHeading eyebrow="SIMPLE & SECURE" title="Nạp tiền VietQR" description="Quét QR để điền sẵn thông tin chuyển khoản." icon={<Wallet className="h-5 w-5" />} />
       <div data-stream-label="WALLET TOP-UP" className="stream-panel grid rounded-3xl border border-pink-100 bg-white dark:border-violet-900/50 dark:bg-[#1a1725] md:grid-cols-[1.05fr_0.95fr]">
         <div className="p-5 pt-7 sm:p-7">
-          <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">Chọn mệnh giá</p>
-          <div className="mt-3 grid grid-cols-3 gap-2">{options.map((value) => <button key={value} onClick={() => onAmountChange(value)} className={`rounded-xl border px-2 py-2.5 text-xs font-bold ${amount === value ? "border-pink-500 bg-pink-600 text-white dark:border-violet-500 dark:bg-violet-600" : "border-zinc-200 dark:border-zinc-800"}`}>{value.toLocaleString("vi-VN")}đ</button>)}</div>
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="topup-custom-amount" className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+              Nhập số tiền muốn nạp
+            </label>
+            <span className="text-[10px] font-bold text-pink-600 dark:text-violet-300">Tối thiểu 2.000đ</span>
+          </div>
+          <div className="relative mt-2.5">
+            <input
+              id="topup-custom-amount"
+              type="text"
+              inputMode="numeric"
+              value={amount > 0 ? amount.toLocaleString("vi-VN") : ""}
+              onChange={(event) => handleAmountInput(event.target.value)}
+              placeholder="Ví dụ: 2.345 hoặc 50.000"
+              aria-invalid={!amountValid}
+              className={`${inputClass} pr-12 text-base font-black text-pink-600 dark:text-violet-300`}
+            />
+            <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-zinc-400">
+              VNĐ
+            </span>
+          </div>
+          {!amountValid && (
+            <p role="alert" className="mt-1.5 text-[10px] font-bold text-rose-600">
+              Vui lòng nhập số tiền tối thiểu từ 2.000đ trở lên (có thể nhập số lẻ tùy ý).
+            </p>
+          )}
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {options.map((value) => (
+              <button
+                type="button"
+                key={value}
+                onClick={() => onAmountChange(value)}
+                className={`rounded-xl border px-2 py-2 text-xs font-bold ${amount === value ? "border-pink-500 bg-pink-600 text-white dark:border-violet-500 dark:bg-violet-600" : "border-zinc-200 dark:border-zinc-800"}`}
+              >
+                {value.toLocaleString("vi-VN")}đ
+              </button>
+            ))}
+          </div>
           <div className="mt-5 space-y-3 rounded-2xl bg-zinc-50 p-4 dark:bg-[#12101a]">
             <BankRow label="Ngân hàng" value={bank.bankName} />
             <BankRow label="Số tài khoản" value={bank.accountNumber} onCopy={() => onCopy(bank.accountNumber, "số tài khoản")} />
@@ -1522,7 +1566,7 @@ export function TopupView({
             <p className="mt-3 text-xs font-bold">Quét mã bằng ứng dụng ngân hàng</p>
             <p className="mt-1 text-[10px] text-zinc-500">{discordName} · {discordId}</p>
             <button onClick={onNewReference} className="mt-2 text-[9px] font-bold text-pink-600 underline dark:text-violet-300">Tạo mã chuyển khoản mới</button>
-          </div> : <div className="stream-widget w-full max-w-xs rounded-3xl border border-white bg-white p-8 text-center dark:border-violet-900/60 dark:bg-[#171420]"><span className="text-4xl">🔒</span><p className="mt-3 text-sm font-bold">Hoàn tất thông tin Discord để mở QR</p><p className="mt-1 text-[10px] text-zinc-500">Tên Discord, ID 17–20 số và xác nhận tham gia server.</p></div>}
+          </div> : <div className="stream-widget w-full max-w-xs rounded-3xl border border-white bg-white p-8 text-center dark:border-violet-900/60 dark:bg-[#171420]"><span className="text-4xl">🔒</span><p className="mt-3 text-sm font-bold">Hoàn tất thông tin để mở QR</p><p className="mt-1 text-[10px] text-zinc-500">Số tiền từ 2.000đ, tên Discord, ID 17–20 số và xác nhận tham gia server.</p></div>}
           {unlocked && <button onClick={() => onDemoTopup({ discordName: discordName.trim(), discordId })} className="mt-4 w-full max-w-xs rounded-xl border border-zinc-300 bg-white px-4 py-3 text-xs font-bold dark:border-zinc-700 dark:bg-white/5">Mô phỏng nạp tiền (chỉ giao diện)</button>}
           <p className="mt-2 max-w-xs text-center text-[10px] leading-4 text-zinc-500">Không xác nhận khoản chuyển khoản thật.</p>
         </div>
