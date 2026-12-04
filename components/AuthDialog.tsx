@@ -361,6 +361,7 @@ export default function AuthDialog({
 <p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
 <p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
             </form>
+<p className="mt-3 text-center text-[11px] font-semibold text-zinc-400">Hoặc nhanh hơn với Discord</p><button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#4752C4] active:scale-98">Đăng ký / Đăng nhập bằng Discord</button>
 
             <div className="mt-4 flex flex-wrap justify-between gap-2 text-[10px]">
               {mode === "register" ? (
