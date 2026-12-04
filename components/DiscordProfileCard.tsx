@@ -38,7 +38,7 @@ export function DiscordProfileCard(props: any) {
   return (
     <div className="mx-auto w-full max-w-[345px] text-left text-white">
       <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-[#2b2d31] px-3 py-1.5 text-[11px]">
-        <span className="truncate">{linked ? `✓ ${linked.name}`` : "Chưa liên kết Discord"}</span>
+        <span className="truncate">{linked ? ("✓ " + linked.name) : "Chưa liên kết Discord"}</span>
         <button type="button" onClick={() => setOpenLink(!openLink)} className="shrink-0 rounded-lg bg-[c5865F2] px-2.5 py-1 text-[10px] font-bold text-white">{linked ? "Đổi ID" : "Liên kết Discord"}</button>
       </div>
       <button type="button" onClick={fetchDiscord} className="hidden" />
