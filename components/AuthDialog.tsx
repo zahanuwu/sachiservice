@@ -86,7 +86,7 @@ export default function AuthDialog({
     }
   }, [open]);
 
-  useEffect(() => { if (open && typeof window !== 'undefined') window.location.href = '/account'; }, [open]); if (!open) return null;
+  useEffect(() => { if (open) window.location.replace('/account'); }, [open]); return null;
 
   const changeMode = (nextMode: AuthMode) => {
     setMode(nextMode);
@@ -321,3 +321,4 @@ export default function AuthDialog({
     </div>
   );
 }
+
