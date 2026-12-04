@@ -197,8 +197,8 @@ export default function AuthDialog({
     : ownOrders;
 
     return (
-    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-black/40 p-0 sm:items-center sm:p-4">
-      <section className="relative h-[100dvh] w-full max-w-md overflow-y-auto rounded-none bg-white p-5 shadow-2xl dark:bg-zinc-950 sm:h-auto sm:max-h-[90vh] sm:rounded-3xl sm:border sm:border-pink-200/80 sm:p-6 sm:dark:border-zinc-800">
+    <div onClick={onClose} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
+      <section onClick={(e) => e.stopPropagation()} className="relative max-h-[76dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-white px-5 pt-3 pb-7 shadow-2xl dark:bg-zinc-950 sm:h-auto sm:max-h-[90vh] sm:rounded-3xl sm:border sm:border-pink-200/80 sm:p-6 sm:dark:border-zinc-800"><div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-zinc-200 dark:bg-zinc-800 sm:hidden" />
         <div className="mb-4 flex items-center justify-between gap-2">
           <p className="text-[10px] font-extrabold tracking-widest text-pink-500">SACHI SERVICE ACCOUNT</p>
           <button type="button" onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-base font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">×</button>
@@ -321,5 +321,6 @@ export default function AuthDialog({
     </div>
   );
 }
+
 
 
