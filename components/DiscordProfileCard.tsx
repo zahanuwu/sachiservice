@@ -26,7 +26,7 @@ export function DiscordProfileCard(props: any) {
   const raw = [(product?.decorType || ""), (product?.name || ""), (product?.tag || "")].join(" ").toLowerCase();
   const isBanner = raw.includes("pr5") || raw.includes("banner") || raw.includes("dau profile") || raw.includes("đầu profile");
   const isNameplate = raw.includes("nameplate") || raw.includes("cảng tên") || raw.includes("yule");
-  const isEffect = raw.includes("profile-effect") || raw.includes("hiệu ứng hồ sâ ) || raw.includes("snowed");
+  const isEffect = raw.includes("profile-effect") || raw.includes("snowed") || raw.includes("hieu ung");
   const isFrame = !isBanner && !isNameplate && !isEffect;
 
   const name = linked?.name || profileName || "nhớ em? thì nhắn cho em đi.";
