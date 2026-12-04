@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 export async function GET(req: Request) {
   const { origin, searchParams } = new URL(req.url);
   const code = searchParams.get("code");
