@@ -296,6 +296,7 @@ function isSyncedDiscordProduct(value: unknown): value is CatalogProduct {
   );
 }
 
+if (typeof window !== "undefined") { const u = new URL(window.location.href); const lp = u.searchParams.get("linked_profile"); if (lp) { try { localStorage.setItem("sachi_linked_discord_v1", lp); u.searchParams.delete("linked_profile"); window.history.replaceState({}, "", u.toString()); } catch {} } }
 export default function SachiServiceApp() {
   const [activeTab, setActiveTab] = useState<TabKey>("overview");
   const darkMode = useSyncExternalStore(
