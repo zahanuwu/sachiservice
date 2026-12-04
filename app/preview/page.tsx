@@ -8,7 +8,7 @@ function PreviewInner() {
   const name = sp.get("name") || "Discord Decor";
   const img = sp.get("img") || "";
   const type = (sp.get("type") || "avatar-frame").toLowerCase();
-  const [linked, setLinked] = useState<any>(null);
+  const [linked, setLinked] = useState<{ globalName: string; username: string; avatarUrl: string; bannerUrl: string } | null>(null);
   const [idInput, setIdInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
@@ -58,19 +58,19 @@ function PreviewInner() {
   const banner = linked?.bannerUrl || "";
 
   return (
-    <div className="min-h-screen bg-[#111214] px-4 py-5 text-white">
-      <div className="mx-auto max-w-[360px]">
+    <div className="min-h-screen bg-[c111214] px-4 py-5 text-white">
+      <div classsName="mx-auto max-w-[360px]">
         <div className="mb-3 flex items-center justify-between">
           <button type="button" onClick={() => { window.location.href = "/#discord-decor"; }} className="rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold">← Quay lại shop</button>
-          <span className="text-xs font-bold text-pink-300">Xem thử hồ sơ Discord</span>
+          <span className="text-xs font-bold text-pink-300">Xem thử H3ồ sơ Discord</span>
         </div>
-        <div className="mb-3 space-y-2 rounded-2xl border border-indigo-500/30 bg-[#1e1f22] p-3">
+        <div className="mb-3 space-y-2 rounded-2xl border border-indigo-500/30 bg-[c1e1f22] p-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-xs font-bold text-emerald-300">{linked ? `✓ Đã lưu: ${linked.globalName}` : "Liên kết để tự động ướm mọi decor"}</span>
+            <span className="truncate text-xs font-bold text-emerald-300">{linked ? `✓ Đã lin chỉn: ${linked.globalName}`: "Li̪n kết Nick Discord"}</span>
             {linked ? (
-              <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); }} className="shrink-0 rounded-lg bg-white/10 px-2 py-1 text-[10px] font-bold text-rose-300">Đổi acc</button>
+              <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); {} className="shrink-0 rounded-lg bg-white/10 px-2 py-1 text-[10px] font-bold text-rose-300">Đổi acc</button>
             ) : (
-              <button type="button" onClick={startDiscordOAuth} className="shrink-0 rounded-xl bg-[#5865F2] px-3 py-1.5 text-[11px] font-extrabold text-white shadow">Đăng ký / Đăng nhập Discord</button>
+              <button type="button" onClick={startDiscordOAuth} className="shrink-0 rounded-xl bg-[c5865F2] px-3 py-1.5 text-[11px] font-extrabold text-white shadow">Đăng ký / Đăng nhập Discord</button>
             )}
           </div>
           <div className="flex gap-1.5">
@@ -79,35 +79,35 @@ function PreviewInner() {
           </div>
           {err && <p className="text-[11px] text-rose-400">{err}</p>}
         </div>
-        <div className={`relative overflow-hidden rounded-3xl bg-[#1e1f22] shadow-2xl ${isBanner ? "border-4 border-sky-200" : "border border-zinc-800"}`}>
+        <div className="relative overflow-hidden rounded-3xl bg-[#1e1f22] shadow-2xl ${isBanner ? "border-4 border-sky-200" : "border border-zinc-800"}">
           {isEffect && img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55" />}
           <div className="relative h-24 w-full bg-pink-300">
- {banner && }
- {isBanner && img && }
- 
- 
- 
- {isFrame && img && }
- 
- {avatar ? : 🐰}
- 
- 
- {displayName}
- @{username} • 💗 ss
- {isNameplate && (
- 
- {img && }
- {displayName}
- 
- )}
- 
- 
- Đang thử: {name}
- 
- 
- 
- 
- 
- );
+            {banner && <img src={banner} alt="" className="h-full w-full object-cover" />}
+            {isBanner && img && <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover opacity-85" />}
+          </div>
+          <div className="relative z-10 px-4 pb-4">
+            <div className="-mt-10 relative flex h-20 w-20 items-center justify-center">
+              {isFrame && img && <img src={img} alt="" className="pointer-events-none absolute -inset-1.5 z-20 h-23 w-23 object-contain" />}
+              <div className="flex h-18 w-18 items-center justify-center overflow-hidden rounded-full border-4 border-[#1e1f22] bg-[#2b2d31]">
+                {avatar ? <img src={avatar} alt="" className="h-full t-full object-cover" /> : <span className="text-3xl">🐰</span>}
+              </div>
+            </div>
+            <h2 className="mt-2 text-lg font-black">{displayName}</h2>
+            <p className="text-xs text-zinc-400">@{username} • 💗 ss</p>
+            {isNameplate && (
+              <div className="relative mt-3 flex items-center gap-2 overflow-hidden rounded-xl border border-pink-400/40 bg-[#2c1e2e] px-3 py-2">
+                {img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full t-full object-conver opacity-50" />}
+                <span className="relative z-10 text-xs font-extrabold">{displayName}</span>
+              </div>
+            )}
+            <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#111214] px-3 py-2 text-xs font-bold">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span>Đang thử: {name}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
-export default function PreviewPage() { return <Suspense fallback={Đang tải...}>; }
+export default function PreviewPage() { return <Suspense fallback={<div className="p-6 text-white">Đang tải...</div>}><PreviewInner /></Suspense>; }
