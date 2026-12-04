@@ -224,33 +224,8 @@ export default function AccountPage() {
               {mode === "register" ? "Tạo tài khoản để mua hàng, nạp ví và theo dõi đơn." : "Tiếp tục với tài khoản Sachi Service của bạn."}
             </p>
 
-            {mode !== "admin-pin" && (
-              <div className="mt-4 space-y-2.5">
-                {linkedDiscord && (
-                  <div className="space-y-1.5">
-                    <a
-                      href="/api/auth/discord/login?returnTo=%2Faccount"
-                      className="flex w-full items-center justify-between gap-3 rounded-2xl border border-pink-200 bg-[#FFF5F9] px-3.5 py-2.5 text-left shadow-sm"
-                    >
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        {linkedDiscord.avatarUrl ? (
-                          <img src={linkedDiscord.avatarUrl} alt="" className="h-9 w-9 rounded-full object-cover" />
-                        ) : (
-                          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#5865F2] text-sm text-white">D</span>
-                        )}
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-extrabold text-zinc-900">Tiếp tục với {linkedDiscord.globalName}</p>
-                          <p className="text-[11px] text-zinc-500">qua Discord</p>
-→
-
-<button
-type="button"
-onClick={() => { setLinkedDiscord(null); localStorage.removeItem("sachi_linked_discord_v1"); }}
-className="block w-full text-center text-[11px] font-semibold text-zinc-500"
->
-Không phải bạn? Dùng tài khoản khác</button></div>)}
-<div className="grid grid-cols-2 gap-2.5"><a href="/api/auth/discord/login?returnTo=%2Faccount" className="flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white py-2.5 text-xs font-extrabold text-zinc-800 shadow-sm">Discord</a><button type="button" onClick={handleGoogle} className="flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white py-2.5 text-xs font-extrabold text-zinc-800 shadow-sm">Google</button></div>
-</div>)}
+{mode !== "admin-pin" && (<div className="mt-4 grid grid-cols-2 gap-2.5"><a href="/api/auth/discord/login?returnTo=%2Faccount" className="flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white py-2.5 text-xs font-extrabold text-zinc-800 shadow-sm">Discord</a><button type="button" onClick={handleGoogle} className="flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white py-2.5 text-xs font-extrabold text-zinc-800 shadow-sm">Google</button></div>)}
+<form onSubmit={handleSubmit} className="mt-3 space-y-3">
 {mode === "register" && (
 Họ và tên *
 )}
