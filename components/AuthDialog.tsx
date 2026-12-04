@@ -217,7 +217,7 @@ export default function AuthDialog({
                   <p className="text-xs font-extrabold text-indigo-900 dark:text-indigo-200">Liên kết hồ sơ Discord</p>
                   <p className="text-[11px] text-zinc-500">{linkedDiscord ? `Đã lien kết: ${linkedDiscord.globalName}` : "Lien kết để tự dũtng tớm thử Decor"}</p>
                 </div>
-                <button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2F"; }} className="shrink-0 rounded-xl bg-[#5865F2] px-3.5 py-2 text-xs font-extrabold text-white shadow">{linkedDiscord ? "Đổi acc" : "Liên kết 1 cam"}</button>
+                <button type="button" onClick={async () => { if (!supabaseConfigured) { setError("Chưa cấu hình Supabase"); return; } const supabase = createClient(); await supabase.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: window.location.origin } }); }} className="shrink-0 rounded-xl bg-[#5865F2] px-3.5 py-2 text-xs font-extrabold text-white shadow">{linkedDiscord ? "Đổi acc" : "Liên kết 1 cam"}</button>
               </div>
               <div className="mt-3 flex gap-2">
                 <input value={discordId} onChange={(e) => onDiscordIdChange(e.target.value)} placeholder="Hoặc nhập Discord ID (18 số)" className="min-w-0 flex-1 rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs dark:border-zinc-700 dark:bg-zinc-900" />
@@ -246,7 +246,7 @@ export default function AuthDialog({
               <div className="mt-4 space-y-2.5">
                 {linkedDiscord && (
                   <div className="space-y-1.5">
-                    <button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2F"; }} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-pink-200 bg-[#FFF5F9] px-3.5 py-2.5 text-left shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                    <button type="button" onClick={async () => { if (!supabaseConfigured) { setError("Chưa cấu hình Supabase"); return; } const supabase = createClient(); await supabase.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: window.location.origin } }); }} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-pink-200 bg-[#FFF5F9] px-3.5 py-2.5 text-left shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                       <div className="flex min-w-0 items-center gap-2.5">
                         {linkedDiscord.avatarUrl ? <img src={linkedDiscord.avatarUrl} alt="" className="h-9 w-9 rounded-full object-cover" /> : <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#5865F2] text-sm text-white">🐰</span>}
                         <div className="min-w-0">
@@ -261,7 +261,7 @@ export default function AuthDialog({
                 )}
 
                 <div className="grid grid-cols-2 gap-2.5">
-                  <button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2F"; }} className="flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white py-2.5 text-xs font-extrabold text-zinc-800 shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+                  <button type="button" onClick={async () => { if (!supabaseConfigured) { setError("Chưa cấu hình Supabase"); return; } const supabase = createClient(); await supabase.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: window.location.origin } }); }} className="flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white py-2.5 text-xs font-extrabold text-zinc-800 shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
                     <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[c5865F2] text-[10px] font-black text-white">D</span>
                     <span>Discord</span>
                   </button>
@@ -321,6 +321,7 @@ export default function AuthDialog({
     </div>
   );
 }
+
 
 
 
