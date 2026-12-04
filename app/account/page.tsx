@@ -248,9 +248,9 @@ onClick={() => { setLinkedDiscord(null); localStorage.removeItem("sachi_linked_d
 className="block w-full text-center text-[11px] font-semibold text-zinc-500"
 >
 Không phải bạn? Dùng tài khoản khác
-
-
-)}
+                    </button>
+                  </div>
+                )}
 D
 Discord
 
