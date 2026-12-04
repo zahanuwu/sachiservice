@@ -57,6 +57,7 @@ export default function AuthDialog({
   onDiscordIdChange,
 }: AuthDialogProps) {
   var [linkedDiscord, setLinkedDiscord] = useState<any>(null); useEffect(() => { try { const s = localStorage.getItem("sachi_linked_discord_v1"); if (s) setLinkedDiscord(JSON.parse(s)); } catch {} }, []); var clearLinkedDiscord = () => { setLinkedDiscord(null); try { localStorage.removeItem("sachi_linked_discord_v1"); } catch {} };
+  const [searchedOrderId, setSearchedOrderId] = useState("");
   const [mode, setMode] = useState<AuthMode>("login");
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
