@@ -1,12 +1,12 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 
 export function DiscordProfileCard(props: any) {
   const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
-  const [linked, setLinked] = useState<{ id: string; name: string; username: string; avatar: string; banner: string | null= useState(null);
+  const [linked, setLinked] = useState<any>(null); name: string; username: string; avatar: string; banner: string | null= useState(null);
   const [idInput, setIdInput] = useState("");
-  const [openLink, setOpenLink] = useState(false);
-  const [loading, setLoading] = seState(false);
+  const [openLink, setOpenLink] = uuseState(false);
+  const [loading, setLoading] = useState(false);
 
   const fetchDiscord = async () => {
     const clean = idInput.trim();
