@@ -1,6 +1,8 @@
 ﻿"use client";
 import React from "react";
 import { DiscordProfileCard } from "./DiscordProfileCard";
+import React from "react";
+import { DiscordProfileCard } from "./DiscordProfileCard";
 
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import {
@@ -146,7 +148,7 @@ export function ProductCard({
             {product.emoji}
           </span>
         )}
-        <span className="absolute left-2.5 top-2.5 rounded-full border border-white/10 bg-black/35 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur">
+        <span className="absolute left-2.5 top-2.5 rounded-full border border-white/10 bg-black/35 px-2.5 py-1 text-[10px] font-bold text-white ">
           {product.tag}
         </span>
         <div className="absolute left-2.5 top-11 flex flex-wrap gap-1">
@@ -475,7 +477,7 @@ export function DiscordDecorShop({
       setQuickOrderPending(false);
     }
   };
-  const profileCard = (product: CatalogProduct | null) => (
+  const profileCard = (product: CatalogProduct | null) => true ? React.createElement(DiscordProfileCard, { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }) : (
     <div className="relative overflow-hidden rounded-3xl border border-[#3b3d43] bg-[#313338] p-5 text-left text-white shadow-2xl">
       {product?.decorType === "profile-effect" && <div className="absolute inset-0 bg-gradient-to-br from-pink-400/30 via-violet-400/25 to-sky-300/20" />}
       <div className="relative z-10 flex items-start gap-4">
@@ -565,7 +567,7 @@ export function DiscordDecorShop({
           <article key={product.id} className="stream-widget rounded-3xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725]">
             <div className="flex items-start gap-3"><button type="button" onClick={onDetail ? () => onDetail(product) : undefined} aria-label={`Mở chi tiết ${product.name}`} className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 text-3xl dark:from-pink-950/30 dark:to-violet-950/40">{product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : product.emoji}</button><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold">{onDetail ? <button onClick={() => onDetail(product)} className="text-left">{product.name}</button> : product.name}</h3><p className="mt-1 text-[9px] text-zinc-500">SKU {product.sku ?? product.id} · {typeNames[product.decorType ?? "avatar-frame"]}</p><p className="mt-1 line-clamp-1 text-[8px] text-zinc-400">{product.tag.split(" · ").slice(1).join(" · ")}</p></div></div>
             {onDetail && <button onClick={() => onDetail(product)} className="mt-2 w-full rounded-lg border border-pink-200 px-3 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Trang chi tiết</button>}
-            <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => setPreviewProduct(product)} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">Xem thử hồ sơ</button><a href="#copy" onClick={(e) => { e.preventDefault(); e.stopPropagation(); const u = product.discordShopUrl ?? "https://discord.com"; if (navigator.clipboard) navigator.clipboard.writeText(u); alert("Đã copy link: " + u); }}  className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">Xem trên Discord ↗</a></div>
+            <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => setPreviewProduct(product)} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">Xem thử hồ sơ</button><a href="#copy" onClick={(e) => { e.preventDefault(); e.stopPropagation(); const u = product.discordShopUrl ?? "https://discord.com"; if (navigator.clipboard) navigator.clipboard.writeText(u); alert("Đã copy link: " + u); }}  className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">📋 Copy link Discord</a></div>
             <div className="mt-3 grid grid-cols-3 gap-1.5">
               {(product.decorOptions ?? []).map((option) => {
                 const saving = Math.max(0, Math.round((1 - option.price / option.originalPrice) * 100));
@@ -1275,7 +1277,7 @@ export function ShopProfileFeed({
         <div className="relative h-40 bg-gradient-to-r from-pink-300 via-violet-300 to-sky-300 sm:h-56">
           {ownerBannerUrl && <img src={ownerBannerUrl} alt="Ảnh bìa Sachi Service" className="h-full w-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-          <button onClick={() => setNotificationsOpen((open) => !open)} className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/30 px-3 py-2 text-xs font-bold text-white backdrop-blur" aria-label="Thông báo bài viết mới">
+          <button onClick={() => setNotificationsOpen((open) => !open)} className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/30 px-3 py-2 text-xs font-bold text-white " aria-label="Thông báo bài viết mới">
             <span aria-hidden="true">🔔</span>{latestPosts.length > 0 && <span>{latestPosts.length}</span>}
           </button>
           {notificationsOpen && <div className="absolute right-4 top-14 z-10 max-w-xs rounded-xl bg-white p-3 text-xs text-zinc-800 shadow-xl dark:bg-[#1a1725] dark:text-white"><strong>Bài viết mới</strong>{latestPosts.length ? latestPosts.slice(0, 3).map((post) => <p key={post.id} className="mt-2 line-clamp-2 text-[10px]">{post.text || "Sachi vừa đăng ảnh mới"}</p>) : <p className="mt-2 text-[10px]">Chưa có bài mới trong 7 ngày.</p>}</div>}
@@ -1996,7 +1998,7 @@ export function BookingDialog({
   ];
   const selectedPackage = packages.find((item) => item.name === selectedPackageName) ?? packages[0];
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-zinc-950/55 p-0 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-zinc-950/55 p-0  sm:items-center sm:p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section role="dialog" aria-modal="true" aria-labelledby="talent-dialog-title" data-stream-label="CREATOR CARD" className="stream-panel max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-[2rem] border border-white/10 bg-white p-6 pt-8 shadow-2xl dark:bg-[#1a1725] sm:rounded-[2rem]">
         <div className="flex items-start justify-between"><div className="flex items-center gap-3"><span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-50 text-3xl dark:bg-violet-950/50">{talent.avatarEmoji}</span><div><h2 id="talent-dialog-title" className="font-extrabold">{talent.name}</h2><p className="mt-1 flex items-center gap-1 text-xs text-zinc-500"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />{talent.rating.toFixed(1)} · {talent.reviewsCount} đánh giá</p></div></div><button onClick={onClose} aria-label="Đóng hồ sơ" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><ChevronRight className="h-5 w-5 rotate-90" /></button></div>
         <p className="mt-5 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{talent.bio}</p>
