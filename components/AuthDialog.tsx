@@ -86,7 +86,7 @@ export default function AuthDialog({
     }
   }, [open]);
 
-  useEffect(() => { if (open) window.location.replace('/account'); }, [open]); return null;
+  if (!open) return null;
 
   const changeMode = (nextMode: AuthMode) => {
     setMode(nextMode);
@@ -321,4 +321,5 @@ export default function AuthDialog({
     </div>
   );
 }
+
 
