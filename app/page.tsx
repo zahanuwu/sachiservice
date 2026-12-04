@@ -1469,11 +1469,11 @@ export default function SachiServiceApp() {
       <main className="relative z-10 mx-auto max-w-7xl space-y-10 px-4 pt-6 sm:px-6 sm:pt-8">
         {activeTab === "overview" && (
           <>
-            <section data-stream-label="✨ SACHI LIVE · 24/7" className="stream-panel hero-overlay relative isolate rounded-[2rem] border border-pink-200/80 bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 p-6 shadow-sm dark:border-violet-900/60 dark:from-[#281b39] dark:via-[#211a31] dark:to-[#302034] sm:p-10">
+            <section data-stream-label="✨ SACHI LIVE · 24/7" className="stream-panel hero-overlay relative isolate rounded-[2rem] border border-pink-200/80 bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 p-3.5 shadow-sm dark:border-violet-900/60 dark:from-[#281b39] dark:via-[#211a31] dark:to-[#302034] sm:p-10">
               <span className="absolute right-7 top-6 rounded-full border border-emerald-300/60 bg-emerald-50/85 px-3 py-1.5 text-[9px] font-black tracking-widest text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300">
                 <span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> OPEN 24/7
               </span>
-              <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
+              <div className="grid items-center gap-2 md:grid-cols-[1fr_auto] md:gap-8">
                 <div className="max-w-3xl">
                   <span className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/70 px-3 py-1.5 text-[10px] font-black tracking-wide text-pink-700 dark:border-violet-700/50 dark:bg-black/20 dark:text-violet-200">
                     <Sparkles className="h-3.5 w-3.5" /> KAWAII CLOUD SHOP
@@ -1512,7 +1512,7 @@ export default function SachiServiceApp() {
                     {settings.heroImageUrl ? (
                       <img src={settings.heroImageUrl} alt="Ảnh đại diện Sachi" className="h-full w-full object-cover" />
                     ) : (
-                      <span className="text-7xl" aria-hidden="true">🐰</span>
+                      <span className="text-5xl sm:text-7xl" aria-hidden="true">🐰</span>
                     )}
                   </div>
                   {settings.characterImageUrl && <img src={settings.characterImageUrl} alt="" className="absolute -right-2 top-1 z-10 h-12 w-12 rounded-2xl border-2 border-white object-cover shadow-lg dark:border-violet-800" />}
@@ -1520,7 +1520,7 @@ export default function SachiServiceApp() {
                   <span className="absolute bottom-4 left-0 rounded-2xl border border-pink-100 bg-white px-3 py-2 text-2xl shadow-lg dark:border-violet-800 dark:bg-[#1b1726]">🎀</span>
                 </div>
               </div>
-              <div className="mt-8 grid grid-cols-3 gap-3 border-t border-pink-200/70 pt-5 dark:border-violet-800/50 sm:max-w-xl">
+              <div className="mt-2 grid grid-cols-3 gap-2 border-t border-pink-200/70 pt-3 sm:mt-8 sm:gap-3 sm:pt-5 dark:border-violet-800/50 sm:max-w-xl">
                 {[[`${settings.products.filter((product) => product.category === "discord").length}`, "Gói Discord"], [`${settings.products.filter((product) => product.category === "premium").length}`, "Gói Premium"], ["24/7", "Luôn sẵn sàng"]].map(([value, label]) => (
                   <div key={label}><p className="text-xl font-black text-pink-600 dark:text-violet-300">{value}</p><p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">{label}</p></div>
                 ))}
