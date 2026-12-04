@@ -79,7 +79,7 @@ function PreviewInner() {
           </div>
           {err && <p className="text-[11px] text-rose-400">{err}</p>}
         </div>
-        <div className="relative overflow-hidden rounded-3xl bg-[#1e1f22] shadow-2xl ${isBanner ? "border-4 border-sky-200" : "border border-zinc-800"}">
+        <div className={isBanner ? "relative overflow-hidden rounded-3xl bg-[#1e1f22] shadow-2xl border-4 border-sky-200" : "relative overflow-hidden rounded-3xl bg-[#1e1f22] shadow-2xl border border-zinc-800"}>
           {isEffect && img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55" />}
           <div className="relative h-24 w-full bg-pink-300">
             {banner && <img src={banner} alt="" className="h-full w-full object-cover" />}
