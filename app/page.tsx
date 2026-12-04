@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   useCallback,
@@ -125,7 +125,7 @@ function getThemeSnapshot() {
     fallbackTheme = window.localStorage.getItem(THEME_STORAGE_KEY) === "dark";
   } catch (error) {
     if (!themeStorageUnavailable) {
-      console.error("KhÃ´ng thá»ƒ táº£i cháº¿ Ä‘á»™ mÃ u Ä‘Ã£ lÆ°u:", error);
+      console.error("Không thể tải chế độ màu đã lưu:", error);
       themeStorageUnavailable = true;
     }
   }
@@ -141,8 +141,8 @@ const DISCORD_CATALOG: CatalogProduct[] = DISCORD_PRODUCTS.map((product) => ({
   ...product,
   category: "discord",
   stock: 12,
-  warranty: "Há»— trá»£ cÃ i Ä‘áº·t theo Ä‘Æ¡n",
-  description: "GÃ³i trang trÃ­ profile Discord Â· áº£nh minh há»a cÃ³ thá»ƒ cáº­p nháº­t tá»« Admin Studio.",
+  warranty: "Hỗ trợ cài đặt theo đơn",
+  description: "Gói trang trí profile Discord · ảnh minh họa có thể cập nhật từ Admin Studio.",
 }));
 const BUFF_CATALOG: CatalogProduct[] = BUFF_SERVICES.map((service) => ({
   id: service.id,
@@ -153,27 +153,27 @@ const BUFF_CATALOG: CatalogProduct[] = BUFF_SERVICES.map((service) => ({
   price: service.pricePer1k,
   originalPrice: service.originalPricePer1k ?? Math.round(service.pricePer1k * 1.2),
   stock: 10000,
-  warranty: "TÃ¹y ná»n táº£ng vÃ  cháº¥t lÆ°á»£ng link",
-  description: `${service.name} Â· Ä‘Æ¡n giÃ¡ theo 1.000 lÆ°á»£t.`,
-  usageNotes: "Chá»‰ nháº­p Ä‘Æ°á»ng dáº«n ná»™i dung cÃ´ng khai. KhÃ´ng chia sáº» thÃ´ng tin Ä‘Äƒng nháº­p.",
+  warranty: "Tùy nền tảng và chất lượng link",
+  description: `${service.name} · đơn giá theo 1.000 lượt.`,
+  usageNotes: "Chỉ nhập đường dẫn nội dung công khai. Không chia sẻ thông tin đăng nhập.",
   detailKind: "buff",
   variants: service.variants,
-  overview: `${service.name}. Chá»n Ä‘Ãºng server/gÃ³i trÆ°á»›c khi gá»­i yÃªu cáº§u.`,
-  longDescription: `${service.name}\n\nGiÃ¡ Ã¡p dá»¥ng cho má»—i 1.000 lÆ°á»£t. Chá»n server phÃ¹ há»£p, nháº­p Ä‘Æ°á»ng dáº«n ná»™i dung cÃ´ng khai vÃ  chá»n sá»‘ lÆ°á»£ng trong trang chi tiáº¿t. Tá»‘c Ä‘á»™ vÃ  káº¿t quáº£ phá»¥ thuá»™c ná»n táº£ng, cháº¥t lÆ°á»£ng liÃªn káº¿t vÃ  chÃ­nh sÃ¡ch hiá»‡n hÃ nh.`,
+  overview: `${service.name}. Chọn đúng server/gói trước khi gửi yêu cầu.`,
+  longDescription: `${service.name}\n\nGiá áp dụng cho mỗi 1.000 lượt. Chọn server phù hợp, nhập đường dẫn nội dung công khai và chọn số lượng trong trang chi tiết. Tốc độ và kết quả phụ thuộc nền tảng, chất lượng liên kết và chính sách hiện hành.`,
 }));
 const EVENT_CATALOG: CatalogProduct[] = EVENT_SERVICES.map((service) => ({
   id: `event-${service.id}`,
   name: service.name,
   category: "events",
-  tag: service.category === "ssm" ? "SSM" : "Sá»± kiá»‡n",
-  emoji: service.category === "ssm" ? "ðŸ“˜" : "ðŸŒŸ",
+  tag: service.category === "ssm" ? "SSM" : "Sự kiện",
+  emoji: service.category === "ssm" ? "📘" : "🌟",
   price: service.price,
   originalPrice: service.price,
   stock: 100,
-  warranty: "GÃ³i dá»‹ch vá»¥ demo",
+  warranty: "Gói dịch vụ demo",
   description: service.detail,
   overview: service.detail,
-  usageNotes: "KhÃ´ng nháº­p máº­t kháº©u hoáº·c mÃ£ xÃ¡c thá»±c trong prototype.",
+  usageNotes: "Không nhập mật khẩu hoặc mã xác thực trong prototype.",
   detailKind: "event",
   staffId: service.talentId,
 }));
@@ -181,9 +181,9 @@ const EVENT_CATALOG: CatalogProduct[] = EVENT_SERVICES.map((service) => ({
 const INITIAL_SETTINGS: ShopSettings = {
   shopTitle: `${SITE_CONFIG.brandFirst} ${SITE_CONFIG.brandSecond}`,
   heroSlogan:
-    "GhÃ© Sachi Ä‘á»ƒ tÃ¬m mÃ³n decor tháº­t xinh, dá»‹ch vá»¥ sá»‘ tiá»‡n lá»£i vÃ  ngÆ°á»i báº¡n Ä‘á»“ng hÃ nh cho nhá»¯ng giá» chill.",
+    "Ghé Sachi để tìm món decor thật xinh, dịch vụ số tiện lợi và người bạn đồng hành cho những giờ chill.",
   marquee:
-    "â˜ï¸ Sachi Cloud Shop Â· Discord decor Â· TÃ i khoáº£n Premium Â· Buff MXH Â· Game, Tarot & Des Â· Há»— trá»£ má»—i ngÃ y Â·",
+    "☁️ Sachi Cloud Shop · Discord decor · Tài khoản Premium · Buff MXH · Game, Tarot & Des · Hỗ trợ mỗi ngày ·",
   heroImageUrl: "",
   characterImageUrl: "",
   backgroundImageUrl: "",
@@ -207,7 +207,7 @@ const INITIAL_SETTINGS: ShopSettings = {
   gameTopupSettings: { ...DEFAULT_GAME_TOPUP_SETTINGS },
   gameTopupGames: DEFAULT_GAME_TOPUP_GAMES.map((game) => ({ ...game, packages: game.packages.map((item) => ({ ...item })) })),
   gameCardProducts: DEFAULT_GAME_CARD_PRODUCTS.map((product) => ({ ...product, packages: product.packages.map((item) => ({ ...item })) })),
-  ownerBio: "Dá»‹ch vá»¥ sá»‘, cá»™ng Ä‘á»“ng gaming vÃ  nhá»¯ng gÃ³c nhá» tháº­t dá»… thÆ°Æ¡ng.",
+  ownerBio: "Dịch vụ số, cộng đồng gaming và những góc nhỏ thật dễ thương.",
   ownerBannerUrl: "",
   ownerAvatarUrl: "",
   socialPosts: [],
@@ -276,7 +276,7 @@ type DiscordWebhookPayload =
   | { type: "test-bank" }
   | { type: "test-points"; discordId: string };
 
-const currency = (amount: number) => `${amount.toLocaleString("vi-VN")}Ä‘`;
+const currency = (amount: number) => `${amount.toLocaleString("vi-VN")}đ`;
 
 function isSyncedDiscordProduct(value: unknown): value is CatalogProduct {
   if (typeof value !== "object" || value === null) return false;
@@ -313,7 +313,7 @@ export default function SachiServiceApp() {
           fallbackTheme ? "dark" : "light",
         );
       } catch (error) {
-        console.error("KhÃ´ng thá»ƒ lÆ°u cháº¿ Ä‘á»™ mÃ u:", error);
+        console.error("Không thể lưu chế độ màu:", error);
       }
       window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
     },
@@ -326,7 +326,7 @@ export default function SachiServiceApp() {
   const [orders, setOrders] = useState<StoreOrder[]>([]);
   const [points, setPoints] = useState(0);
   const [totalSpend, setTotalSpend] = useState(0);
-  const [memberName, setMemberName] = useState("KhÃ¡ch Sachi");
+  const [memberName, setMemberName] = useState("Khách Sachi");
   const [customerDiscordId, setCustomerDiscordId] = useState("");
   const [cardTransactions, setCardTransactions] = useState<CardTopupTransaction[]>([]);
   const [withdrawalRequests, setWithdrawalRequests] = useState<WithdrawalRequest[]>([]);
@@ -389,7 +389,7 @@ export default function SachiServiceApp() {
         "error" in payload &&
         typeof payload.error === "string"
           ? payload.error
-          : "KhÃ´ng thá»ƒ táº£i há»“ sÆ¡ tÃ i khoáº£n.";
+          : "Không thể tải hồ sơ tài khoản.";
       throw new Error(message);
     }
 
@@ -399,7 +399,7 @@ export default function SachiServiceApp() {
       !("user" in payload) ||
       !isAuthenticatedUser(payload.user)
     ) {
-      throw new Error("MÃ¡y chá»§ tráº£ vá» há»“ sÆ¡ tÃ i khoáº£n khÃ´ng há»£p lá»‡.");
+      throw new Error("Máy chủ trả về hồ sơ tài khoản không hợp lệ.");
     }
 
     setAuthUser(payload.user);
@@ -435,15 +435,15 @@ export default function SachiServiceApp() {
           "error" in result &&
           typeof result.error === "string"
             ? result.error
-            : `Webhook tráº£ vá» HTTP ${response.status}.`;
+            : `Webhook trả về HTTP ${response.status}.`;
         throw new Error(message);
       }
       return true;
     } catch (error) {
-      console.error("KhÃ´ng gá»­i Ä‘Æ°á»£c thÃ´ng bÃ¡o Discord:", error);
+      console.error("Không gửi được thông báo Discord:", error);
       showToast(
-        `ÄÃ£ lÆ°u dá»¯ liá»‡u demo trÃªn thiáº¿t bá»‹ nhÆ°ng thÃ´ng bÃ¡o Discord tháº¥t báº¡i: ${
-          error instanceof Error ? error.message : "lá»—i káº¿t ná»‘i"
+        `Đã lưu dữ liệu demo trên thiết bị nhưng thông báo Discord thất bại: ${
+          error instanceof Error ? error.message : "lỗi kết nối"
         }`,
       );
       return false;
@@ -461,10 +461,10 @@ export default function SachiServiceApp() {
     if (accepted) {
       showToast(
         target === "order"
-          ? "ÄÃ£ gá»­i thá»­ cáº§u ná»‘i ÄÆ¡n hÃ ng."
+          ? "Đã gửi thử cầu nối Đơn hàng."
           : target === "bank"
-            ? "ÄÃ£ gá»­i thá»­ cáº§u ná»‘i Log Bank Auto."
-            : "ÄÃ£ gá»­i thá»­ Inventor; thÃ´ng bÃ¡o test sáº½ cá»™ng 1 Ä‘iá»ƒm.",
+            ? "Đã gửi thử cầu nối Log Bank Auto."
+            : "Đã gửi thử Inventor; thông báo test sẽ cộng 1 điểm.",
       );
     }
   }, [notifyDiscordWebhook, showToast]);
@@ -483,7 +483,7 @@ export default function SachiServiceApp() {
           "error" in payload &&
           typeof payload.error === "string"
             ? payload.error
-            : "KhÃ´ng thá»ƒ táº£i danh má»¥c Discord Shop.";
+            : "Không thể tải danh mục Discord Shop.";
         throw new Error(message);
       }
 
@@ -491,10 +491,10 @@ export default function SachiServiceApp() {
         ? payload.items.filter(isSyncedDiscordProduct)
         : [];
       if (syncedProducts.length === 0) {
-        throw new Error("API khÃ´ng tráº£ vá» sáº£n pháº©m Discord há»£p lá»‡.");
+        throw new Error("API không trả về sản phẩm Discord hợp lệ.");
       }
 
-      const source = "source" in payload && payload.source === "discord" ? "Discord Shop" : "bá»™ dá»¯ liá»‡u máº«u dá»± phÃ²ng";
+      const source = "source" in payload && payload.source === "discord" ? "Discord Shop" : "bộ dữ liệu mẫu dự phòng";
       const warning =
         "warning" in payload && typeof payload.warning === "string" ? ` ${payload.warning}` : "";
       const syncedIds = new Set(syncedProducts.map((product) => product.id));
@@ -510,12 +510,12 @@ export default function SachiServiceApp() {
         ],
       }));
 
-      const message = `ÄÃ£ Ä‘á»“ng bá»™ ${syncedProducts.length} sáº£n pháº©m tá»« ${source}.${warning}`;
+      const message = `Đã đồng bộ ${syncedProducts.length} sản phẩm từ ${source}.${warning}`;
       setDiscordCatalogSyncMessage(message);
-      showToast(`ÄÃ£ táº£i ${syncedProducts.length} máº«u Discord Decor.`);
+      showToast(`Đã tải ${syncedProducts.length} mẫu Discord Decor.`);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "KhÃ´ng thá»ƒ Ä‘á»“ng bá»™ Discord Shop.";
-      console.error("KhÃ´ng thá»ƒ Ä‘á»“ng bá»™ Discord Collectibles Catalog:", error);
+      const message = error instanceof Error ? error.message : "Không thể đồng bộ Discord Shop.";
+      console.error("Không thể đồng bộ Discord Collectibles Catalog:", error);
       setDiscordCatalogSyncMessage(message);
       showToast(message);
     } finally {
@@ -524,10 +524,10 @@ export default function SachiServiceApp() {
   }, [showToast]);
 
   useEffect(() => {
-    // Tá»± Ä‘á»™ng Ä‘á»“ng bá»™ Discord Shop khi á»©ng dá»¥ng khá»Ÿi Ä‘á»™ng
+    // Tự động đồng bộ Discord Shop khi ứng dụng khởi động
     const lastSync = window.localStorage.getItem("sachi-last-discord-sync");
     const now = Date.now();
-    // Äá»“ng bá»™ náº¿u chÆ°a Ä‘á»“ng bá»™ bao giá» hoáº·c Ä‘Ã£ quÃ¡ 1 giá»
+    // Đồng bộ nếu chưa đồng bộ bao giờ hoặc đã quá 1 giờ
     if (!lastSync || now - Number(lastSync) > 3600000) {
       void syncDiscordCatalog().then(() => {
         window.localStorage.setItem("sachi-last-discord-sync", String(now));
@@ -559,7 +559,7 @@ export default function SachiServiceApp() {
           !("pointsConfigured" in payload) ||
           typeof payload.pointsConfigured !== "boolean"
         ) {
-          throw new Error("Tráº¡ng thÃ¡i Webhook tráº£ vá» khÃ´ng há»£p lá»‡.");
+          throw new Error("Trạng thái Webhook trả về không hợp lệ.");
         }
         setDiscordWebhookStatus({
           orderConfigured: payload.orderConfigured,
@@ -569,7 +569,7 @@ export default function SachiServiceApp() {
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === "AbortError") return;
-        console.error("KhÃ´ng táº£i Ä‘Æ°á»£c tráº¡ng thÃ¡i Discord Webhook:", error);
+        console.error("Không tải được trạng thái Discord Webhook:", error);
       });
     return () => controller.abort();
   }, []);
@@ -580,8 +580,8 @@ export default function SachiServiceApp() {
     let active = true;
     const refresh = () => {
       void refreshAuthUser().catch((error: unknown) => {
-        console.error("KhÃ´ng thá»ƒ xÃ¡c minh tÃ i khoáº£n Supabase:", error);
-        if (active) showToast("KhÃ´ng thá»ƒ xÃ¡c minh tÃ i khoáº£n. HÃ£y táº£i láº¡i trang hoáº·c thá»­ láº¡i sau.");
+        console.error("Không thể xác minh tài khoản Supabase:", error);
+        if (active) showToast("Không thể xác minh tài khoản. Hãy tải lại trang hoặc thử lại sau.");
       });
     };
 
@@ -601,7 +601,7 @@ export default function SachiServiceApp() {
       if (!giftId) return;
       try {
         const saved = JSON.parse(window.localStorage.getItem("sachi-gifts-demo") ?? "[]");
-        if (!Array.isArray(saved)) throw new Error("Há»™p quÃ  Ä‘Ã£ lÆ°u khÃ´ng Ä‘Ãºng Ä‘á»‹nh dáº¡ng.");
+        if (!Array.isArray(saved)) throw new Error("Hộp quà đã lưu không đúng định dạng.");
         const gift = saved.find(
           (item): item is GiftData =>
             typeof item === "object" &&
@@ -613,8 +613,8 @@ export default function SachiServiceApp() {
         );
         if (gift) setGiftReveal(gift);
       } catch (error) {
-        console.error("KhÃ´ng thá»ƒ má»Ÿ há»™p quÃ  demo:", error);
-        showToast("KhÃ´ng Ä‘á»c Ä‘Æ°á»£c há»™p quÃ  trÃªn thiáº¿t bá»‹ nÃ y.");
+        console.error("Không thể mở hộp quà demo:", error);
+        showToast("Không đọc được hộp quà trên thiết bị này.");
       }
     }, 0);
     return () => window.clearTimeout(timer);
@@ -627,7 +627,7 @@ export default function SachiServiceApp() {
         if (saved) {
           const parsed: unknown = JSON.parse(saved);
           if (!isPersistedDemo(parsed)) {
-            throw new Error("Dá»¯ liá»‡u Sachi Ä‘Ã£ lÆ°u khÃ´ng Ä‘Ãºng Ä‘á»‹nh dáº¡ng.");
+            throw new Error("Dữ liệu Sachi đã lưu không đúng định dạng.");
           }
           setSettings({
             ...INITIAL_SETTINGS,
@@ -660,8 +660,8 @@ export default function SachiServiceApp() {
           setWithdrawalRequests(parsed.withdrawalRequests ?? []);
         }
       } catch (error) {
-        console.error("KhÃ´ng thá»ƒ táº£i dá»¯ liá»‡u Sachi demo:", error);
-        showToast("KhÃ´ng Ä‘á»c Ä‘Æ°á»£c dá»¯ liá»‡u lÆ°u cÅ©; Ä‘ang má»Ÿ dá»¯ liá»‡u máº«u.");
+        console.error("Không thể tải dữ liệu Sachi demo:", error);
+        showToast("Không đọc được dữ liệu lưu cũ; đang mở dữ liệu mẫu.");
       } finally {
         setIsReady(true);
       }
@@ -687,9 +687,9 @@ export default function SachiServiceApp() {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
       storageWarningShown.current = false;
     } catch (error) {
-      console.error("KhÃ´ng thá»ƒ lÆ°u dá»¯ liá»‡u Sachi demo:", error);
+      console.error("Không thể lưu dữ liệu Sachi demo:", error);
       if (!storageWarningShown.current) {
-        showToast("KhÃ´ng thá»ƒ lÆ°u thÃªm dá»¯ liá»‡u. CÃ³ thá»ƒ bá»™ nhá»› trÃ¬nh duyá»‡t Ä‘Ã£ Ä‘áº§y.");
+        showToast("Không thể lưu thêm dữ liệu. Có thể bộ nhớ trình duyệt đã đầy.");
         storageWarningShown.current = true;
       }
     }
@@ -711,14 +711,14 @@ export default function SachiServiceApp() {
   }, []);
 
   useEffect(() => {
-    const demoNames = ["NaNa", "Mochi", "Báº¯p Rang", "Luna"];
+    const demoNames = ["NaNa", "Mochi", "Bắp Rang", "Luna"];
     const demoProducts = settings.products.slice(0, 6);
     if (demoProducts.length === 0) return;
     let index = 0;
     const timer = setInterval(() => {
       const product = demoProducts[index % demoProducts.length];
       const name = demoNames[index % demoNames.length];
-      setLiveNotice(`${name} vá»«a quan tÃ¢m ${product.name} Â· hoáº¡t Ä‘á»™ng minh há»a`);
+      setLiveNotice(`${name} vừa quan tâm ${product.name} · hoạt động minh họa`);
       index += 1;
     }, 32000);
     return () => clearInterval(timer);
@@ -761,13 +761,13 @@ export default function SachiServiceApp() {
 
   const addToCart = (product: CatalogProduct, quantity: number, openCart = true) => {
     if (product.stock <= 0) {
-      showToast("Sáº£n pháº©m hiá»‡n Ä‘Ã£ háº¿t hÃ ng.");
+      showToast("Sản phẩm hiện đã hết hàng.");
       return false;
     }
     const existingQuantity =
       cart.find((line) => line.product.id === product.id)?.quantity ?? 0;
     if (existingQuantity + quantity > product.stock) {
-      showToast(`Kho hiá»‡n cÃ²n ${product.stock} sáº£n pháº©m.`);
+      showToast(`Kho hiện còn ${product.stock} sản phẩm.`);
       return false;
     }
     setCart((current) => {
@@ -781,7 +781,7 @@ export default function SachiServiceApp() {
         : [...current, { product, quantity }];
     });
     if (openCart) setCartOpen(true);
-    showToast(`ÄÃ£ thÃªm ${quantity} Ã— ${product.name} vÃ o giá».`);
+    showToast(`Đã thêm ${quantity} × ${product.name} vào giỏ.`);
     return true;
   };
 
@@ -808,10 +808,10 @@ export default function SachiServiceApp() {
   const copyText = async (value: string, label: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      showToast(`ÄÃ£ sao chÃ©p ${label}.`);
+      showToast(`Đã sao chép ${label}.`);
     } catch (error) {
-      console.error("KhÃ´ng thá»ƒ sao chÃ©p:", error);
-      showToast("KhÃ´ng thá»ƒ sao chÃ©p. HÃ£y thá»­ trÃªn káº¿t ná»‘i HTTPS.");
+      console.error("Không thể sao chép:", error);
+      showToast("Không thể sao chép. Hãy thử trên kết nối HTTPS.");
     }
   };
 
@@ -819,7 +819,7 @@ export default function SachiServiceApp() {
     items: string[],
     total: number,
     voucher = "",
-    status: StoreOrder["status"] = "Chá» duyá»‡t",
+    status: StoreOrder["status"] = "Chờ duyệt",
     details: {
       orderId?: string;
       discordName?: string;
@@ -846,7 +846,7 @@ export default function SachiServiceApp() {
       coinsEarned,
       deliveryNote:
         details.deliveryNote ??
-        "ÄÆ¡n demo: chÆ°a káº¿t ná»‘i kho giao hÃ ng. KhÃ´ng gá»­i thÃ´ng tin tÃ i khoáº£n tháº­t trong prototype.",
+        "Đơn demo: chưa kết nối kho giao hàng. Không gửi thông tin tài khoản thật trong prototype.",
       deliveredCredentials: details.deliveredCredentials ?? [],
       deliveryCredentials: details.deliveryCredentials,
       discordName: details.discordName ?? authUser?.displayName ?? memberName,
@@ -863,9 +863,9 @@ export default function SachiServiceApp() {
       orderId: id,
       discordId: isDiscordId(order.discordId) ? order.discordId : "guest",
       customerName: order.discordName,
-      itemTitle: items.join(" Â· "),
+      itemTitle: items.join(" · "),
       amount: Math.round(total),
-      paymentMethod: details.paymentMethod ?? "VÃ­ Sachi",
+      paymentMethod: details.paymentMethod ?? "Ví Sachi",
       note: details.webhookNote ?? (voucher ? `Voucher ${voucher}` : "none"),
     });
     return order;
@@ -880,7 +880,7 @@ export default function SachiServiceApp() {
       return current ? current.stock < line.quantity : line.product.stock < line.quantity;
     });
     if (outOfStock) {
-      showToast(`${outOfStock.product.name} khÃ´ng cÃ²n Ä‘á»§ sá»‘ lÆ°á»£ng trong kho.`);
+      showToast(`${outOfStock.product.name} không còn đủ số lượng trong kho.`);
       return;
     }
     const inventoryShortage = cart.find(
@@ -889,7 +889,7 @@ export default function SachiServiceApp() {
         (settings.products.find((product) => product.id === (line.product.inventoryId ?? line.product.id))?.autoDeliveryData ?? line.product.autoDeliveryData ?? []).length < line.quantity,
     );
     if (inventoryShortage) {
-      showToast("Kho demo chÆ°a cÃ³ Ä‘á»§ mÃ£ giáº£ Ä‘á»ƒ tá»± giao Ä‘Æ¡n nÃ y.");
+      showToast("Kho demo chưa có đủ mã giả để tự giao đơn này.");
       return;
     }
     setCheckoutOrderId(newOrderId());
@@ -903,7 +903,7 @@ export default function SachiServiceApp() {
     orderId,
   }: CheckoutUser) => {
     const items = cart.map(
-      (line) => `${line.quantity} Ã— ${line.product.name}`,
+      (line) => `${line.quantity} × ${line.product.name}`,
     );
     const deliveredCredentials = cart.flatMap((line) =>
       line.product.category === "accounts"
@@ -935,7 +935,7 @@ export default function SachiServiceApp() {
       items,
       cartTotal,
       appliedVoucher?.code ?? "",
-      "Chá» duyá»‡t",
+      "Chờ duyệt",
       {
         orderId,
         discordName,
@@ -947,8 +947,8 @@ export default function SachiServiceApp() {
         paymentMethod: "VietQR",
         deliveryNote:
           deliveredCredentials.length > 0
-            ? "MÃ£ giáº£ dÃ¹ng riÃªng Ä‘á»ƒ kiá»ƒm tra Auto-Delivery. KhÃ´ng dÃ¹ng tÃ i khoáº£n tháº­t trong prototype."
-            : "ÄÆ¡n demo Ä‘Ã£ ghi nháº­n. ChÆ°a káº¿t ná»‘i há»‡ thá»‘ng giao hÃ ng tháº­t.",
+            ? "Mã giả dùng riêng để kiểm tra Auto-Delivery. Không dùng tài khoản thật trong prototype."
+            : "Đơn demo đã ghi nhận. Chưa kết nối hệ thống giao hàng thật.",
       },
     );
     void notifyDiscordWebhook({
@@ -958,34 +958,34 @@ export default function SachiServiceApp() {
       discordId: isDiscordId(discordId) ? discordId : "guest",
       customerName: discordName,
       amount: Math.round(cartTotal),
-      bankOrCardInfo: `${settings.bank.bankName}; ná»™i dung ${settings.bank.transferPrefix} ${orderId.replace(/^SACHI-/i, "")}`,
-      status: "KhÃ¡ch bÃ¡o Ä‘Ã£ chuyá»ƒn Â· chá» xÃ¡c minh",
+      bankOrCardInfo: `${settings.bank.bankName}; nội dung ${settings.bank.transferPrefix} ${orderId.replace(/^SACHI-/i, "")}`,
+      status: "Khách báo đã chuyển · chờ xác minh",
     });
     setCart([]);
     setAppliedVoucher(null);
     setVoucherText("");
     setCheckoutOpen(false);
     setActiveTab("orders");
-    showToast("ÄÃ£ mÃ´ phá»ng thanh toÃ¡n Ä‘á»§ 100% vÃ  táº¡o Ä‘Æ¡n demo.");
+    showToast("Đã mô phỏng thanh toán đủ 100% và tạo đơn demo.");
   };
 
   const handleVoucher = () => {
     const code = voucherText.trim().toUpperCase();
     if (code === "SACHI10") {
       setAppliedVoucher({ code, percent: 0.1, flat: 0 });
-      showToast("Ãp dá»¥ng voucher SACHI10 Â· giáº£m 10% demo.");
+      showToast("Áp dụng voucher SACHI10 · giảm 10% demo.");
     } else if (code === "NEWBIE") {
       setAppliedVoucher({ code, percent: 0, flat: 10000 });
-      showToast("Ãp dá»¥ng voucher NEWBIE Â· giáº£m 10.000Ä‘ demo.");
+      showToast("Áp dụng voucher NEWBIE · giảm 10.000đ demo.");
     } else {
       setAppliedVoucher(null);
-      showToast("MÃ£ voucher khÃ´ng há»£p lá»‡.");
+      showToast("Mã voucher không hợp lệ.");
     }
   };
 
   const handleBuffOrder = (service: (typeof BUFF_SERVICES)[number], link: string, quantity: number) => {
     if (!link.trim()) {
-      showToast("HÃ£y chá»n dá»‹ch vá»¥ vÃ  nháº­p link hoáº·c username.");
+      showToast("Hãy chọn dịch vụ và nhập link hoặc username.");
       return;
     }
     const safeQuantity = Math.min(10000, Math.max(100, quantity));
@@ -993,19 +993,19 @@ export default function SachiServiceApp() {
     const cost = Math.round((safeQuantity / 1000) * service.pricePer1k * (1 - discount));
     if (balance < cost) {
       setActiveTab("topup");
-      showToast("Sá»‘ dÆ° demo chÆ°a Ä‘á»§.");
+      showToast("Số dư demo chưa đủ.");
       return;
     }
     setBalance((current) => current - cost);
     createOrder(
-      [`${service.name} Â· ${safeQuantity.toLocaleString("vi-VN")} Â· ${link.trim()}`],
+      [`${service.name} · ${safeQuantity.toLocaleString("vi-VN")} · ${link.trim()}`],
       cost,
-      discount ? `Sá»‘ lÆ°á»£ng giáº£m ${Math.round(discount * 100)}%` : "",
-      "Äang xá»­ lÃ½",
-      { productIds: [service.id], paymentMethod: "VÃ­ Sachi" },
+      discount ? `Số lượng giảm ${Math.round(discount * 100)}%` : "",
+      "Đang xử lý",
+      { productIds: [service.id], paymentMethod: "Ví Sachi" },
     );
     setActiveTab("orders");
-    showToast("ÄÃ£ táº¡o Ä‘Æ¡n Buff demo.");
+    showToast("Đã tạo đơn Buff demo.");
   };
 
   const handleDemoTopup = (identity: { discordName: string; discordId: string }) => {
@@ -1019,10 +1019,10 @@ export default function SachiServiceApp() {
       discordId: isDiscordId(identity.discordId) ? identity.discordId : "guest",
       customerName: identity.discordName,
       amount: topupAmount,
-      bankOrCardInfo: `${settings.bank.bankName}; ná»™i dung ${settings.bank.transferPrefix} ${reference}`,
-      status: "KhÃ¡ch bÃ¡o náº¡p Â· chá» xÃ¡c minh",
+      bankOrCardInfo: `${settings.bank.bankName}; nội dung ${settings.bank.transferPrefix} ${reference}`,
+      status: "Khách báo nạp · chờ xác minh",
     });
-    showToast(`MÃ´ phá»ng cá»™ng ${currency(topupAmount)} vÃ o vÃ­ trÃªn trÃ¬nh duyá»‡t.`);
+    showToast(`Mô phỏng cộng ${currency(topupAmount)} vào ví trên trình duyệt.`);
   };
 
   const bookTalent = (
@@ -1033,7 +1033,7 @@ export default function SachiServiceApp() {
   ) => {
     const product: CatalogProduct = {
       id: `booking-${talent.id}-${servicePackage.name}-${slot}`,
-      name: `Booking ${talent.name} Â· ${servicePackage.name} Â· ${slot}${note ? ` Â· ${note}` : ""}`,
+      name: `Booking ${talent.name} · ${servicePackage.name} · ${slot}${note ? ` · ${note}` : ""}`,
       category: "booking",
       tag: talent.type === "tarot" ? "Tarot" : talent.type === "design" ? "Design" : talent.type === "chill" ? "Chill" : "Game",
       emoji: talent.avatarEmoji,
@@ -1041,8 +1041,8 @@ export default function SachiServiceApp() {
       originalPrice: servicePackage.originalPrice ?? servicePackage.price,
       stock: 20,
       staffId: talent.id,
-      warranty: "Äáº·t lá»‹ch trá»±c tiáº¿p vá»›i nhÃ¢n viÃªn",
-      description: `${servicePackage.description} Â· Háº¹n ${slot}. ${talent.bio}`,
+      warranty: "Đặt lịch trực tiếp với nhân viên",
+      description: `${servicePackage.description} · Hẹn ${slot}. ${talent.bio}`,
     };
     addToCart(product, 1);
     setSelectedTalent(null);
@@ -1057,18 +1057,18 @@ export default function SachiServiceApp() {
 
   const handleSpin = (blindBox = false) => {
     const prizes = blindBox
-      ? ["Voucher 10.000Ä‘ demo", "Voucher 20.000Ä‘ demo", "1 lÆ°á»£t Tarot demo", "Há»™p quÃ  chÆ°a má»Ÿ"]
-      : ["Voucher 10.000Ä‘ demo", "Voucher 30.000Ä‘ demo", "1 lÆ°á»£t Tarot demo", "MÃ£ giáº£m giÃ¡ 50.000Ä‘ demo"];
+      ? ["Voucher 10.000đ demo", "Voucher 20.000đ demo", "1 lượt Tarot demo", "Hộp quà chưa mở"]
+      : ["Voucher 10.000đ demo", "Voucher 30.000đ demo", "1 lượt Tarot demo", "Mã giảm giá 50.000đ demo"];
     const prize = prizes[Math.floor(Math.random() * prizes.length)];
     setRewardMessage(prize);
     setMyRewards((current) => [prize, ...current].slice(0, 5));
-    showToast(`Báº¡n nháº­n Ä‘Æ°á»£c: ${prize}`);
+    showToast(`Bạn nhận được: ${prize}`);
   };
 
   const handleHiring = (role: string, contact: string, message: string) => {
-    const submission = `á»¨ng tuyá»ƒn: ${role}\nLiÃªn há»‡: ${contact}\nGiá»›i thiá»‡u: ${message}`;
-    void copyText(submission, "ná»™i dung á»©ng tuyá»ƒn");
-    showToast("ÄÃ£ chuáº©n bá»‹ ná»™i dung á»©ng tuyá»ƒn Ä‘á»ƒ báº¡n gá»­i tá»›i Discord.");
+    const submission = `Ứng tuyển: ${role}\nLiên hệ: ${contact}\nGiới thiệu: ${message}`;
+    void copyText(submission, "nội dung ứng tuyển");
+    showToast("Đã chuẩn bị nội dung ứng tuyển để bạn gửi tới Discord.");
   };
 
   const handleRankOrder = (service: RankService) => {
@@ -1076,13 +1076,13 @@ export default function SachiServiceApp() {
       id: `rank-${service.id}-${service.game}-${service.price}`,
       name: service.name,
       category: "booking",
-      tag: "CÃ y thuÃª",
-      emoji: "ðŸŽ®",
+      tag: "Cày thuê",
+      emoji: "🎮",
       price: service.price,
       originalPrice: service.price,
       stock: 20,
-      warranty: "Tiáº¿n Ä‘á»™ mÃ´ phá»ng; xÃ¡c nháº­n yÃªu cáº§u trÆ°á»›c khi triá»ƒn khai tháº­t",
-      description: `${service.game} Â· ${service.duration} Â· ${service.booster}. ThÃ´ng tin nháº¡y cáº£m khÃ´ng Ä‘Æ°á»£c lÆ°u trong giá».`,
+      warranty: "Tiến độ mô phỏng; xác nhận yêu cầu trước khi triển khai thật",
+      description: `${service.game} · ${service.duration} · ${service.booster}. Thông tin nhạy cảm không được lưu trong giỏ.`,
       staffId: service.talentId,
       detailKind: "rank",
     };
@@ -1095,7 +1095,7 @@ export default function SachiServiceApp() {
     const product = settings.products.find((item) => item.id === `event-${service.id}`)
       ?? EVENT_CATALOG.find((item) => item.id === `event-${service.id}`);
     if (!product) {
-      showToast("KhÃ´ng tÃ¬m tháº¥y gÃ³i SSM/Sá»± kiá»‡n.");
+      showToast("Không tìm thấy gói SSM/Sự kiện.");
       return;
     }
     addToCart(product, 1);
@@ -1114,14 +1114,14 @@ export default function SachiServiceApp() {
       price: service.pricePer1k,
       originalPrice: service.originalPricePer1k ?? Math.round(service.pricePer1k * 1.2),
       stock: 10000,
-      warranty: "TÃ¹y ná»n táº£ng vÃ  cháº¥t lÆ°á»£ng link",
-      description: `${service.name} Â· Ä‘Æ¡n giÃ¡ theo 1.000 lÆ°á»£t.`,
-      usageNotes: "Kiá»ƒm tra ká»¹ link cÃ´ng khai vÃ  chÃ­nh sÃ¡ch ná»n táº£ng trÆ°á»›c khi Ä‘áº·t.",
+      warranty: "Tùy nền tảng và chất lượng link",
+      description: `${service.name} · đơn giá theo 1.000 lượt.`,
+      usageNotes: "Kiểm tra kỹ link công khai và chính sách nền tảng trước khi đặt.",
       detailKind: "buff",
       soldCount: 0,
       variants: service.variants,
-      overview: `${service.name}. Chá»n Ä‘Ãºng server/gÃ³i trÆ°á»›c khi gá»­i yÃªu cáº§u.`,
-      longDescription: `${service.name}\n\nGiÃ¡ Ã¡p dá»¥ng cho má»—i 1.000 lÆ°á»£t. Chá»n server phÃ¹ há»£p, nháº­p Ä‘Æ°á»ng dáº«n ná»™i dung cÃ´ng khai vÃ  chá»n sá»‘ lÆ°á»£ng trong trang chi tiáº¿t.`,
+      overview: `${service.name}. Chọn đúng server/gói trước khi gửi yêu cầu.`,
+      longDescription: `${service.name}\n\nGiá áp dụng cho mỗi 1.000 lượt. Chọn server phù hợp, nhập đường dẫn nội dung công khai và chọn số lượng trong trang chi tiết.`,
     };
     setDetailProduct(savedProduct
       ? {
@@ -1140,7 +1140,7 @@ export default function SachiServiceApp() {
     const product = settings.products.find((item) => item.id === `event-${service.id}`)
       ?? EVENT_CATALOG.find((item) => item.id === `event-${service.id}`);
     if (!product) {
-      showToast("KhÃ´ng tÃ¬m tháº¥y gÃ³i SSM/Sá»± kiá»‡n.");
+      showToast("Không tìm thấy gói SSM/Sự kiện.");
       return;
     }
     setDetailProduct(product);
@@ -1154,7 +1154,7 @@ export default function SachiServiceApp() {
     const customized = {
       ...product,
       id: `${product.id}-${Date.now().toString(36)}`,
-      name: note ? `${product.name} Â· ${note}` : product.name,
+      name: note ? `${product.name} · ${note}` : product.name,
     };
     if (addToCart(customized, quantity)) setDetailProduct(null);
   };
@@ -1167,7 +1167,7 @@ export default function SachiServiceApp() {
     const customized = {
       ...product,
       id: `${product.id}-${Date.now().toString(36)}`,
-      name: note ? `${product.name} Â· ${note}` : product.name,
+      name: note ? `${product.name} · ${note}` : product.name,
     };
     if (!addToCart(customized, quantity, false)) return;
     setDetailProduct(null);
@@ -1184,7 +1184,7 @@ export default function SachiServiceApp() {
       amount: details.amount,
       realAmount: details.realAmount,
       gameInfo: details.gameInfo,
-      status: "Äang xá»­ lÃ½",
+      status: "Đang xử lý",
       createdAt: new Date().toISOString(),
     };
     setCardTransactions((current) => [transaction, ...current]);
@@ -1195,15 +1195,15 @@ export default function SachiServiceApp() {
       discordId: isDiscordId(transaction.discordId) ? transaction.discordId : "guest",
       customerName: authUser?.displayName ?? memberName,
       amount: transaction.amount,
-      bankOrCardInfo: `Tháº» cÃ o ${transaction.telco}; sá»‘ dÆ° dá»± kiáº¿n ${transaction.realAmount.toLocaleString("vi-VN")}Ä‘${transaction.gameInfo ? `; ${transaction.gameInfo}` : ""}`,
-      status: "YÃªu cáº§u Ä‘á»•i tháº» Â· chá» xÃ¡c minh",
+      bankOrCardInfo: `Thẻ cào ${transaction.telco}; số dư dự kiến ${transaction.realAmount.toLocaleString("vi-VN")}đ${transaction.gameInfo ? `; ${transaction.gameInfo}` : ""}`,
+      status: "Yêu cầu đổi thẻ · chờ xác minh",
     });
-    showToast(`ÄÃ£ táº¡o yÃªu cáº§u náº¡p demo ${transaction.id}; khÃ´ng gá»­i tháº» tháº­t.`);
+    showToast(`Đã tạo yêu cầu nạp demo ${transaction.id}; không gửi thẻ thật.`);
   };
 
   const updateCardTransaction = (id: string, status: CardTopupTransaction["status"]) => {
     const transaction = cardTransactions.find((item) => item.id === id);
-    if (transaction?.status === "Äang xá»­ lÃ½" && status === "ÄÃ£ duyá»‡t") {
+    if (transaction?.status === "Đang xử lý" && status === "Đã duyệt") {
       setBalance((current) => current + transaction.realAmount);
     }
     setCardTransactions((current) => current.map((transaction) => transaction.id === id ? { ...transaction, status } : transaction));
@@ -1211,7 +1211,7 @@ export default function SachiServiceApp() {
 
   const createWithdrawalRequest = (details: { amount: number; payoutMethod: string; discordId: string }) => {
     if (details.amount <= 0 || details.amount > balance) {
-      showToast("Sá»‘ tiá»n rÃºt khÃ´ng há»£p lá»‡ hoáº·c vÆ°á»£t quÃ¡ sá»‘ dÆ° vÃ­.");
+      showToast("Số tiền rút không hợp lệ hoặc vượt quá số dư ví.");
       return;
     }
     const request: WithdrawalRequest = {
@@ -1220,7 +1220,7 @@ export default function SachiServiceApp() {
       discordId: isDiscordId(details.discordId) ? details.discordId : undefined,
       amount: details.amount,
       payoutMethod: details.payoutMethod,
-      status: "Chá» duyá»‡t",
+      status: "Chờ duyệt",
       createdAt: new Date().toISOString(),
     };
     setBalance((current) => current - details.amount);
@@ -1232,22 +1232,22 @@ export default function SachiServiceApp() {
       discordId: request.discordId ?? "guest",
       customerName: request.memberName,
       amount: request.amount,
-      bankOrCardInfo: `KÃªnh nháº­n ${request.payoutMethod}; khÃ´ng kÃ¨m sá»‘ tÃ i khoáº£n`,
-      status: "YÃªu cáº§u rÃºt Â· chá» Admin duyá»‡t",
+      bankOrCardInfo: `Kênh nhận ${request.payoutMethod}; không kèm số tài khoản`,
+      status: "Yêu cầu rút · chờ Admin duyệt",
     });
-    showToast(`ÄÃ£ lÆ°u yÃªu cáº§u ${request.id} trÃªn thiáº¿t bá»‹; shop cáº§n xÃ¡c minh riÃªng trÆ°á»›c khi chuyá»ƒn tiá»n.`);
+    showToast(`Đã lưu yêu cầu ${request.id} trên thiết bị; shop cần xác minh riêng trước khi chuyển tiền.`);
   };
 
   const updateWithdrawalRequest = (id: string, status: WithdrawalRequest["status"]) => {
     const request = withdrawalRequests.find((item) => item.id === id);
-    if (!request || request.status !== "Chá» duyá»‡t") return;
-    if (status === "Tá»« chá»‘i") setBalance((current) => current + request.amount);
+    if (!request || request.status !== "Chờ duyệt") return;
+    if (status === "Từ chối") setBalance((current) => current + request.amount);
     setWithdrawalRequests((current) => current.map((item) => item.id === id ? { ...item, status } : item));
   };
 
   const updateOrderStatus = (id: string, status: StoreOrder["status"]) => {
     if (!isAdmin && authUser?.role !== "staff") {
-      showToast("Chá»‰ nhÃ¢n viÃªn hoáº·c Admin má»›i Ä‘Æ°á»£c cáº­p nháº­t tráº¡ng thÃ¡i Ä‘Æ¡n demo.");
+      showToast("Chỉ nhân viên hoặc Admin mới được cập nhật trạng thái đơn demo.");
       return;
     }
     const order = orders.find((item) => item.id === id);
@@ -1256,8 +1256,8 @@ export default function SachiServiceApp() {
     if (
       isAdmin &&
       order &&
-      normalizedStatus === "HoÃ n thÃ nh" &&
-      normalizeOrderStatus(order.status) !== "HoÃ n thÃ nh" &&
+      normalizedStatus === "Hoàn thành" &&
+      normalizeOrderStatus(order.status) !== "Hoàn thành" &&
       !order.pointsAwarded &&
       isDiscordId(order.discordId) &&
       Math.floor(order.total / 1000) > 0
@@ -1280,7 +1280,7 @@ export default function SachiServiceApp() {
     deliveryCredentials: NonNullable<StoreOrder["deliveryCredentials"]>,
   ) => {
     if (!isAdmin) {
-      showToast("Chá»‰ Admin má»›i Ä‘Æ°á»£c nháº­p thÃ´ng tin bÃ n giao.");
+      showToast("Chỉ Admin mới được nhập thông tin bàn giao.");
       return;
     }
     setOrders((current) =>
@@ -1291,21 +1291,21 @@ export default function SachiServiceApp() {
   };
 
   const submitCustomerFeedback = (entry: Omit<NonNullable<ShopSettings["feedback"]>[number], "id" | "approvalStatus"> & { orderId: string }) => {
-    const completedOrder = orders.find((order) => order.id.toLowerCase() === entry.orderId.trim().toLowerCase() && normalizeOrderStatus(order.status) === "HoÃ n thÃ nh");
+    const completedOrder = orders.find((order) => order.id.toLowerCase() === entry.orderId.trim().toLowerCase() && normalizeOrderStatus(order.status) === "Hoàn thành");
     if (!completedOrder) {
-      showToast("Chá»‰ mÃ£ Ä‘Æ¡n Ä‘Ã£ hoÃ n thÃ nh trong lá»‹ch sá»­ má»›i gá»­i Ä‘Æ°á»£c Feedback.");
+      showToast("Chỉ mã đơn đã hoàn thành trong lịch sử mới gửi được Feedback.");
       return;
     }
     if (entry.productId && !(completedOrder.productIds ?? []).includes(entry.productId)) {
-      showToast("MÃ£ Ä‘Æ¡n khÃ´ng chá»©a sáº£n pháº©m nÃ y.");
+      showToast("Mã đơn không chứa sản phẩm này.");
       return;
     }
     if (entry.staffId && !(completedOrder.staffIds ?? []).includes(entry.staffId)) {
-      showToast("MÃ£ Ä‘Æ¡n khÃ´ng gáº¯n vá»›i há»“ sÆ¡ nhÃ¢n viÃªn nÃ y.");
+      showToast("Mã đơn không gắn với hồ sơ nhân viên này.");
       return;
     }
     if (entry.productGroup && !orderMatchesFeedbackGroup(completedOrder, entry.productGroup, settings.products, BUFF_SERVICES)) {
-      showToast("MÃ£ Ä‘Æ¡n khÃ´ng thuá»™c danh má»¥c Feedback Ä‘Ã£ chá»n.");
+      showToast("Mã đơn không thuộc danh mục Feedback đã chọn.");
       return;
     }
     if ((settings.feedback ?? []).some((feedback) =>
@@ -1313,7 +1313,7 @@ export default function SachiServiceApp() {
       feedback.productId === entry.productId &&
       feedback.staffId === entry.staffId,
     )) {
-      showToast("Má»—i Ä‘Æ¡n hÃ ng chá»‰ gá»­i Ä‘Æ°á»£c má»™t Feedback.");
+      showToast("Mỗi đơn hàng chỉ gửi được một Feedback.");
       return;
     }
     setSettings((current) => ({
@@ -1325,7 +1325,7 @@ export default function SachiServiceApp() {
         approvalStatus: "pending",
       }, ...(current.feedback ?? [])],
     }));
-    showToast("Feedback Ä‘Ã£ gá»­i vÃ o hÃ ng chá» Admin duyá»‡t.");
+    showToast("Feedback đã gửi vào hàng chờ Admin duyệt.");
   };
 
   const updateFeedbackStatus = (id: string, status: "approved" | "rejected") => {
@@ -1340,7 +1340,7 @@ export default function SachiServiceApp() {
 
   const updateTalentPosts = (talentId: string, posts: ShopSocialPost[]) => {
     if (!isAdmin && !(authUser?.role === "staff" && authUser.staffId === talentId)) {
-      showToast("Chá»‰ nhÃ¢n viÃªn Ä‘Æ°á»£c gÃ¡n Ä‘Ãºng há»“ sÆ¡ hoáº·c Admin má»›i Ä‘Æ°á»£c Ä‘Äƒng bÃ i.");
+      showToast("Chỉ nhân viên được gán đúng hồ sơ hoặc Admin mới được đăng bài.");
       return;
     }
     setSettings((current) => ({
@@ -1361,7 +1361,7 @@ export default function SachiServiceApp() {
         ...current.marketplace,
       ],
     }));
-    showToast("ÄÃ£ gá»­i yÃªu cáº§u kÃ½ gá»­i Ä‘á»ƒ Admin duyá»‡t.");
+    showToast("Đã gửi yêu cầu ký gửi để Admin duyệt.");
   };
 
   const completeTip = (
@@ -1369,13 +1369,13 @@ export default function SachiServiceApp() {
     amount: number,
   ) => {
     if (!Number.isFinite(amount) || amount < 1000) {
-      showToast("Má»©c tip tá»‘i thiá»ƒu lÃ  1.000Ä‘.");
+      showToast("Mức tip tối thiểu là 1.000đ.");
       return;
     }
     setPoints((current) => current + Math.floor(amount / 1000));
     setTotalSpend((current) => current + amount);
     setTipOpen(false);
-    showToast(`ÄÃ£ mÃ´ phá»ng tip ${currency(amount)} cho ${staff.name}.`);
+    showToast(`Đã mô phỏng tip ${currency(amount)} cho ${staff.name}.`);
   };
 
   const openGift = (product: CatalogProduct) => {
@@ -1386,7 +1386,7 @@ export default function SachiServiceApp() {
   const tipStaffById = (staffId: string) => {
     const staff = (settings.staff ?? []).find((member) => member.id === staffId);
     if (!staff) {
-      showToast("ChÆ°a tÃ¬m tháº¥y nhÃ¢n viÃªn nháº­n tip.");
+      showToast("Chưa tìm thấy nhân viên nhận tip.");
       return;
     }
     setTipStaff(staff);
@@ -1401,16 +1401,16 @@ export default function SachiServiceApp() {
     return (
       <div className="stream-world flex min-h-screen items-center justify-center px-4 py-10 text-zinc-900 dark:text-zinc-100">
         <section className="stream-panel w-full max-w-xl rounded-[2rem] border border-pink-200 bg-white/90 p-7 text-center shadow-xl dark:border-violet-900/60 dark:bg-[#1a1725]/95 sm:p-10">
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-pink-50 text-4xl dark:bg-violet-950/40">ðŸ› ï¸</div>
-          <p className="mt-5 text-[10px] font-black tracking-[0.24em] text-pink-600 dark:text-violet-300">SACHI SERVICE Â· Báº¢O TRÃŒ</p>
-          <h1 className="mt-3 text-2xl font-black sm:text-3xl">BÃ© web Ä‘ang Ä‘Æ°á»£c chá»‹ XÄƒ yÃªu tÃºt tÃ¡t nhan sáº¯c âœ¨</h1>
-          <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">Shop sáº½ sá»›m trá»Ÿ láº¡i. Trong lÃºc chá», báº¡n cÃ³ thá»ƒ liÃªn há»‡ Sachi qua cÃ¡c kÃªnh bÃªn dÆ°á»›i nhÃ©.</p>
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-pink-50 text-4xl dark:bg-violet-950/40">🛠️</div>
+          <p className="mt-5 text-[10px] font-black tracking-[0.24em] text-pink-600 dark:text-violet-300">SACHI SERVICE · BẢO TRÌ</p>
+          <h1 className="mt-3 text-2xl font-black sm:text-3xl">Bé web đang được chị Xă yêu tút tát nhan sắc ✨</h1>
+          <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">Shop sẽ sớm trở lại. Trong lúc chờ, bạn có thể liên hệ Sachi qua các kênh bên dưới nhé.</p>
           <div className="mt-6 grid gap-2 sm:grid-cols-3">
-            <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-3 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">LiÃªn há»‡ Zalo</a>
+            <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-3 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Liên hệ Zalo</a>
             <a href={SITE_CONFIG.supportZaloOrFb} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-3 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Facebook</a>
             <a href="https://discord.gg/sachiservice" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-3 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Server Discord</a>
           </div>
-          <button type="button" onClick={() => setAccountDialogOpen(true)} className="mt-6 rounded-full bg-pink-600 px-6 py-3 text-xs font-extrabold text-white dark:bg-violet-600">ÄÄƒng nháº­p Admin</button>
+          <button type="button" onClick={() => setAccountDialogOpen(true)} className="mt-6 rounded-full bg-pink-600 px-6 py-3 text-xs font-extrabold text-white dark:bg-violet-600">Đăng nhập Admin</button>
         </section>
         <AuthDialog open={accountDialogOpen} user={authUser} orders={orders} discordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onCopy={(value, label) => void copyText(value, label)} onClose={() => setAccountDialogOpen(false)} onRefreshUser={refreshAuthUser} onSignOut={handleSignOut} darkMode={darkMode} onToggleDarkMode={() => setDarkMode((value) => !value)} />
       </div>
@@ -1421,11 +1421,11 @@ export default function SachiServiceApp() {
     <div className="stream-world min-h-screen pb-28 text-zinc-900 transition-colors duration-300 dark:text-zinc-100 md:pb-12" style={bgStyle}>
       {ambientEnabled && <AmbientParticles darkMode={darkMode} />}
       <div className="stream-sparkles" aria-hidden="true">
-        <span>âœ¦</span><span>âœ¦</span><span>âœ§</span><span>âœ¦</span><span>âœ§</span><span>âœ¦</span>
+        <span>✦</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
       </div>
-      <span className="hanging-star hanging-star-one" aria-hidden="true">â˜†</span>
-      <span className="hanging-star hanging-star-two" aria-hidden="true">âœ¦</span>
-      <span className="hanging-star hanging-star-three" aria-hidden="true">â˜†</span>
+      <span className="hanging-star hanging-star-one" aria-hidden="true">☆</span>
+      <span className="hanging-star hanging-star-two" aria-hidden="true">✦</span>
+      <span className="hanging-star hanging-star-three" aria-hidden="true">☆</span>
       <svg className="cloud-band cloud-band-top" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 74c78-60 163-47 222-3 53-62 150-69 207-14 60-83 191-75 245 5 69-49 164-25 194 23 62-70 168-66 223-6 69-56 170-39 212 11 43-40 93-47 137-25v85H0z" fill="currentColor" />
         <path d="M0 104c84-44 157-35 222-1 67-47 148-37 204 0 69-52 169-43 218 6 65-42 152-26 196 10 69-43 157-31 209 6 60-46 145-38 203-3 67-33 137-29 188-3v55H0z" fill="currentColor" opacity=".56" />
@@ -1453,12 +1453,12 @@ export default function SachiServiceApp() {
       />
 
       <div className="announcement-bar relative z-20 overflow-hidden">
-        <div className="announcement-track" aria-label="ThÃ´ng bÃ¡o cá»­a hÃ ng">
+        <div className="announcement-track" aria-label="Thông báo cửa hàng">
           {[0, 1].map((copy) => (
             <span key={copy}>
               {settings.marquee || settings.shopTitle}
-              {orders[0] ? `ã€€âœ¦ã€€Má»›i ghi nháº­n mÃ£ Ä‘Æ¡n ${orders[0].id} Â· ${orders[0].items.length} sáº£n pháº©m` : ""}
-              {"ã€€âœ¦ã€€"}
+              {orders[0] ? `　✦　Mới ghi nhận mã đơn ${orders[0].id} · ${orders[0].items.length} sản phẩm` : ""}
+              {"　✦　"}
             </span>
           ))}
         </div>
@@ -1469,7 +1469,7 @@ export default function SachiServiceApp() {
       <main className="relative z-10 mx-auto max-w-7xl space-y-10 px-4 pt-6 sm:px-6 sm:pt-8">
         {activeTab === "overview" && (
           <>
-            <section data-stream-label="STARTING SOON Â· SACHI LIVE" className="stream-panel hero-overlay relative isolate rounded-[2rem] border border-pink-200/80 bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 p-6 shadow-sm dark:border-violet-900/60 dark:from-[#281b39] dark:via-[#211a31] dark:to-[#302034] sm:p-10">
+            <section data-stream-label="STARTING SOON · SACHI LIVE" className="stream-panel hero-overlay relative isolate rounded-[2rem] border border-pink-200/80 bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 p-6 shadow-sm dark:border-violet-900/60 dark:from-[#281b39] dark:via-[#211a31] dark:to-[#302034] sm:p-10">
               <span className="absolute right-7 top-6 rounded-full border border-emerald-300/60 bg-emerald-50/85 px-3 py-1.5 text-[9px] font-black tracking-widest text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300">
                 <span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> OPEN 24/7
               </span>
@@ -1480,29 +1480,29 @@ export default function SachiServiceApp() {
                   </span>
                   <h1 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
                     {settings.shopTitle}
-                    <span className="ml-2 text-pink-500 dark:text-violet-300">âœ¦</span>
+                    <span className="ml-2 text-pink-500 dark:text-violet-300">✦</span>
                   </h1>
                   <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-600 dark:text-zinc-300 sm:text-base">
                     {settings.heroSlogan}
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <button onClick={() => setActiveTab("discord")} className="kawaii-button-primary inline-flex items-center gap-2 px-5 py-3 text-sm shadow-lg shadow-pink-600/20">
-                      KhÃ¡m phÃ¡ cá»­a hÃ ng <ArrowRight className="h-4 w-4" />
+                      Khám phá cửa hàng <ArrowRight className="h-4 w-4" />
                     </button>
                     <button onClick={() => setActiveTab("booking")} className="cloud-button inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-zinc-700 dark:text-zinc-200">
-                      ðŸŽ® TÃ¬m báº¡n Ä‘á»“ng hÃ nh
+                      🎮 Tìm bạn đồng hành
                     </button>
                     <button onClick={() => setActiveTab("game-topup")} className="cloud-button inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-zinc-700 dark:text-zinc-200">
-                      ðŸŽ® Náº¡p Game & Tháº» CÃ o
+                      🎮 Nạp Game & Thẻ Cào
                     </button>
                     <button onClick={() => setActiveTab("rewards")} className="cloud-button inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-zinc-700 dark:text-zinc-200">
-                      <Gift className="h-4 w-4" /> Tháº» & quÃ 
+                      <Gift className="h-4 w-4" /> Thẻ & quà
                     </button>
                   </div>
                   <div className="mt-7 flex flex-wrap gap-2 text-[10px] font-bold text-zinc-600 dark:text-zinc-300">
-                    <span className="rounded-full border border-pink-200 bg-white/70 px-3 py-1.5 dark:border-violet-900 dark:bg-white/5"><ShieldCheck className="mr-1 inline h-3.5 w-3.5 text-emerald-500" /> Huy hiá»‡u & chÃ­nh sÃ¡ch rÃµ rÃ ng</span>
-                    <span className="rounded-full border border-pink-200 bg-white/70 px-3 py-1.5 dark:border-violet-900 dark:bg-white/5"><Clock3 className="mr-1 inline h-3.5 w-3.5 text-pink-500 dark:text-violet-300" /> Há»— trá»£ má»—i ngÃ y</span>
-                    <span className="rounded-full border border-amber-200 bg-amber-50/80 px-3 py-1.5 text-amber-800 dark:border-amber-900 dark:bg-amber-950/20 dark:text-amber-200">DEMO Â· dá»¯ liá»‡u lÆ°u trÃªn thiáº¿t bá»‹</span>
+                    <span className="rounded-full border border-pink-200 bg-white/70 px-3 py-1.5 dark:border-violet-900 dark:bg-white/5"><ShieldCheck className="mr-1 inline h-3.5 w-3.5 text-emerald-500" /> Huy hiệu & chính sách rõ ràng</span>
+                    <span className="rounded-full border border-pink-200 bg-white/70 px-3 py-1.5 dark:border-violet-900 dark:bg-white/5"><Clock3 className="mr-1 inline h-3.5 w-3.5 text-pink-500 dark:text-violet-300" /> Hỗ trợ mỗi ngày</span>
+                    <span className="rounded-full border border-amber-200 bg-amber-50/80 px-3 py-1.5 text-amber-800 dark:border-amber-900 dark:bg-amber-950/20 dark:text-amber-200">DEMO · dữ liệu lưu trên thiết bị</span>
                   </div>
                 </div>
                 <div className="relative mx-auto flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56">
@@ -1510,18 +1510,18 @@ export default function SachiServiceApp() {
                   <div className="absolute inset-7 rotate-6 rounded-[2rem] bg-gradient-to-br from-pink-300/70 to-amber-200/70 dark:from-violet-500/30 dark:to-pink-500/20" />
                   <div className="avatar-glow relative z-10 flex h-28 w-28 items-center justify-center overflow-hidden rounded-[2rem] border border-white/90 bg-white/85 dark:border-violet-200/20 dark:bg-[#211b38] sm:h-32 sm:w-32">
                     {settings.heroImageUrl ? (
-                      <img src={settings.heroImageUrl} alt="áº¢nh Ä‘áº¡i diá»‡n Sachi" className="h-full w-full object-cover" />
+                      <img src={settings.heroImageUrl} alt="Ảnh đại diện Sachi" className="h-full w-full object-cover" />
                     ) : (
-                      <span className="text-7xl" aria-hidden="true">ðŸ°</span>
+                      <span className="text-7xl" aria-hidden="true">🐰</span>
                     )}
                   </div>
                   {settings.characterImageUrl && <img src={settings.characterImageUrl} alt="" className="absolute -right-2 top-1 z-10 h-12 w-12 rounded-2xl border-2 border-white object-cover shadow-lg dark:border-violet-800" />}
-                  <span className="absolute right-2 top-5 rounded-2xl border border-pink-100 bg-white px-3 py-2 text-2xl shadow-lg dark:border-violet-800 dark:bg-[#1b1726]">ðŸ”®</span>
-                  <span className="absolute bottom-4 left-0 rounded-2xl border border-pink-100 bg-white px-3 py-2 text-2xl shadow-lg dark:border-violet-800 dark:bg-[#1b1726]">ðŸŽ€</span>
+                  <span className="absolute right-2 top-5 rounded-2xl border border-pink-100 bg-white px-3 py-2 text-2xl shadow-lg dark:border-violet-800 dark:bg-[#1b1726]">🔮</span>
+                  <span className="absolute bottom-4 left-0 rounded-2xl border border-pink-100 bg-white px-3 py-2 text-2xl shadow-lg dark:border-violet-800 dark:bg-[#1b1726]">🎀</span>
                 </div>
               </div>
               <div className="mt-8 grid grid-cols-3 gap-3 border-t border-pink-200/70 pt-5 dark:border-violet-800/50 sm:max-w-xl">
-                {[[`${settings.products.filter((product) => product.category === "discord").length}`, "GÃ³i Discord"], [`${settings.products.filter((product) => product.category === "premium").length}`, "GÃ³i Premium"], ["24/7", "LuÃ´n sáºµn sÃ ng"]].map(([value, label]) => (
+                {[[`${settings.products.filter((product) => product.category === "discord").length}`, "Gói Discord"], [`${settings.products.filter((product) => product.category === "premium").length}`, "Gói Premium"], ["24/7", "Luôn sẵn sàng"]].map(([value, label]) => (
                   <div key={label}><p className="text-xl font-black text-pink-600 dark:text-violet-300">{value}</p><p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">{label}</p></div>
                 ))}
               </div>
@@ -1543,28 +1543,28 @@ export default function SachiServiceApp() {
         )}
 
         {activeTab === "nitro" && (
-          <CatalogView eyebrow="DISCORD MEMBERSHIP" title="Discord Nitro" description="Nitro Boost vÃ  Basic theo gÃ³i thÃ¡ng/nÄƒm, vá»›i hÃ¬nh thá»©c nháº­n Ä‘Æ°á»£c ghi rÃµ trÃªn tá»«ng sáº£n pháº©m." category="nitro" products={filteredCatalog("nitro")} onAdd={addToCart} onGift={openGift} onDetail={openProductDetail} quantities={quantities} onQuantityChange={(id, value) => setQuantities((current) => ({ ...current, [id]: value }))} />
+          <CatalogView eyebrow="DISCORD MEMBERSHIP" title="Discord Nitro" description="Nitro Boost và Basic theo gói tháng/năm, với hình thức nhận được ghi rõ trên từng sản phẩm." category="nitro" products={filteredCatalog("nitro")} onAdd={addToCart} onGift={openGift} onDetail={openProductDetail} quantities={quantities} onQuantityChange={(id, value) => setQuantities((current) => ({ ...current, [id]: value }))} />
         )}
         {activeTab === "discord" && (
           <DiscordDecorShop products={filteredCatalog("discord")} query={query} onQueryChange={setQuery} onAdd={addToCart} onGift={openGift} onDetail={openProductDetail} />
         )}
         {activeTab === "premium" && (
-          <CatalogView eyebrow="PREMIUM CORNER" title="TÃ i khoáº£n Premium" description="CÃ¡c gÃ³i tiá»‡n Ã­ch sá»‘ máº«u. Kiá»ƒm tra mÃ´ táº£, thá»i háº¡n vÃ  tÃ¬nh tráº¡ng kho trÆ°á»›c khi Ä‘áº·t." category="premium" products={filteredCatalog("premium")} onAdd={addToCart} onGift={openGift} onDetail={openProductDetail} quantities={quantities} onQuantityChange={(id, value) => setQuantities((current) => ({ ...current, [id]: value }))} />
+          <CatalogView eyebrow="PREMIUM CORNER" title="Tài khoản Premium" description="Các gói tiện ích số mẫu. Kiểm tra mô tả, thời hạn và tình trạng kho trước khi đặt." category="premium" products={filteredCatalog("premium")} onAdd={addToCart} onGift={openGift} onDetail={openProductDetail} quantities={quantities} onQuantityChange={(id, value) => setQuantities((current) => ({ ...current, [id]: value }))} />
         )}
         {activeTab === "accounts" && (
-          <CatalogView eyebrow="ACCOUNT SHELF" title="Clone & Gmail" description="ThÃ´ng tin tá»“n kho vÃ  chÃ­nh sÃ¡ch báº£o hÃ nh hiá»ƒn thá»‹ rÃµ trÃªn tá»«ng sáº£n pháº©m." category="accounts" products={filteredCatalog("accounts")} onAdd={addToCart} onDetail={openProductDetail} quantities={quantities} onQuantityChange={(id, value) => setQuantities((current) => ({ ...current, [id]: value }))} />
+          <CatalogView eyebrow="ACCOUNT SHELF" title="Clone & Gmail" description="Thông tin tồn kho và chính sách bảo hành hiển thị rõ trên từng sản phẩm." category="accounts" products={filteredCatalog("accounts")} onAdd={addToCart} onDetail={openProductDetail} quantities={quantities} onQuantityChange={(id, value) => setQuantities((current) => ({ ...current, [id]: value }))} />
         )}
         {activeTab === "buff" && (
           <BuffView services={BUFF_SERVICES} onDetail={openBuffDetail} />
         )}
         {activeTab === "grind" && (
-          <BoostingView services={RANK_SERVICES} talents={settings.talents ?? BOOKING_TALENTS} orders={orders} onOrder={handleRankOrder} onOfflineNotice={() => showToast("NhÃ¢n viÃªn nÃ y hiá»‡n Ä‘ang off, báº¡n cÃ³ thá»ƒ Ä‘á»ƒ láº¡i tin nháº¯n hoáº·c Ä‘áº·t lá»‹ch trÆ°á»›c")} onOpenProfile={(talentId) => setSelectedTalent((settings.talents ?? []).find((talent) => talent.id === talentId) ?? null)} />
+          <BoostingView services={RANK_SERVICES} talents={settings.talents ?? BOOKING_TALENTS} orders={orders} onOrder={handleRankOrder} onOfflineNotice={() => showToast("Nhân viên này hiện đang off, bạn có thể để lại tin nhắn hoặc đặt lịch trước")} onOpenProfile={(talentId) => setSelectedTalent((settings.talents ?? []).find((talent) => talent.id === talentId) ?? null)} />
         )}
         {activeTab === "events" && (
           <EventServiceView services={EVENT_SERVICES} onOrder={handleEventOrder} onDetail={openEventDetail} />
         )}
         {activeTab === "booking" && (
-          <BookingView talents={settings.talents ?? BOOKING_TALENTS} onMessage={openChatForStaff} onTip={tipStaffById} onBook={setSelectedTalent} onOfflineNotice={() => showToast("NhÃ¢n viÃªn nÃ y hiá»‡n Ä‘ang off, báº¡n cÃ³ thá»ƒ Ä‘á»ƒ láº¡i tin nháº¯n hoáº·c Ä‘áº·t lá»‹ch trÆ°á»›c")} />
+          <BookingView talents={settings.talents ?? BOOKING_TALENTS} onMessage={openChatForStaff} onTip={tipStaffById} onBook={setSelectedTalent} onOfflineNotice={() => showToast("Nhân viên này hiện đang off, bạn có thể để lại tin nhắn hoặc đặt lịch trước")} />
         )}
         {activeTab === "feedback" && <ShopProfileFeed feedback={settings.feedback ?? []} orders={orders} products={settings.products ?? []} buffServices={BUFF_SERVICES} memberName={memberName} ownerBio={settings.ownerBio} ownerBannerUrl={settings.ownerBannerUrl} ownerAvatarUrl={settings.ownerAvatarUrl} posts={settings.socialPosts ?? []} isAdmin={isAdmin} onPostsChange={(socialPosts: ShopSocialPost[]) => setSettings((current) => ({ ...current, socialPosts }))} onSubmit={submitCustomerFeedback} />}
         {activeTab === "marketplace" && (
@@ -1577,7 +1577,7 @@ export default function SachiServiceApp() {
           <div className="space-y-4">
             <RewardsView memberName={memberName} onMemberNameChange={setMemberName} totalSpend={totalSpend} points={points} reward={rewardMessage} onSpin={() => handleSpin()} onBlindBox={() => handleSpin(true)} />
             <CommunityPerks onCopy={(value, label) => void copyText(value, label)} onAddPoints={(earned) => setPoints((current) => current + earned)} onSevenDay={() => handleSpin(true)} />
-            {myRewards.length > 0 && <div className="stream-panel rounded-2xl bg-white p-4 dark:bg-[#1a1725]"><p className="text-xs font-extrabold">Pháº§n thÆ°á»Ÿng demo gáº§n Ä‘Ã¢y</p><div className="mt-2 flex flex-wrap gap-2">{myRewards.map((reward, index) => <span key={`${reward}-${index}`} className="rounded-full bg-amber-50 px-3 py-1.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/20 dark:text-amber-200">{reward}</span>)}</div></div>}
+            {myRewards.length > 0 && <div className="stream-panel rounded-2xl bg-white p-4 dark:bg-[#1a1725]"><p className="text-xs font-extrabold">Phần thưởng demo gần đây</p><div className="mt-2 flex flex-wrap gap-2">{myRewards.map((reward, index) => <span key={`${reward}-${index}`} className="rounded-full bg-amber-50 px-3 py-1.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/20 dark:text-amber-200">{reward}</span>)}</div></div>}
           </div>
         )}
         {activeTab === "orders" && (
@@ -1596,15 +1596,15 @@ export default function SachiServiceApp() {
         {activeTab === "topup" && (
           <div className="space-y-5">
             <header className="stream-panel flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725]">
-              <div><p className="text-[9px] font-black tracking-[0.16em] text-pink-600 dark:text-violet-300">SACHI WALLET</p><h1 className="mt-1 text-lg font-black">Náº¡p tiá»n / Sá»‘ dÆ° vÃ­</h1></div>
-              <p className="rounded-full bg-pink-50 px-4 py-2 text-sm font-black text-pink-700 dark:bg-violet-950/30 dark:text-violet-200">{balance.toLocaleString("vi-VN")}Ä‘</p>
+              <div><p className="text-[9px] font-black tracking-[0.16em] text-pink-600 dark:text-violet-300">SACHI WALLET</p><h1 className="mt-1 text-lg font-black">Nạp tiền / Số dư ví</h1></div>
+              <p className="rounded-full bg-pink-50 px-4 py-2 text-sm font-black text-pink-700 dark:bg-violet-950/30 dark:text-violet-200">{balance.toLocaleString("vi-VN")}đ</p>
             </header>
-            <nav aria-label="Thao tÃ¡c vÃ­" className="grid grid-cols-2 gap-2">
-              <button type="button" aria-pressed={walletTab === "deposit"} onClick={() => setWalletTab("deposit")} className={`${walletTab === "deposit" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-3 text-xs`}>Náº¡p Tiá»n VÃ o VÃ­</button>
-              <button type="button" aria-pressed={walletTab === "withdraw"} onClick={() => setWalletTab("withdraw")} className={`${walletTab === "withdraw" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-3 text-xs`}>RÃºt / HoÃ n Tiá»n Vá» NgÃ¢n HÃ ng</button>
+            <nav aria-label="Thao tác ví" className="grid grid-cols-2 gap-2">
+              <button type="button" aria-pressed={walletTab === "deposit"} onClick={() => setWalletTab("deposit")} className={`${walletTab === "deposit" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-3 text-xs`}>Nạp Tiền Vào Ví</button>
+              <button type="button" aria-pressed={walletTab === "withdraw"} onClick={() => setWalletTab("withdraw")} className={`${walletTab === "withdraw" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-3 text-xs`}>Rút / Hoàn Tiền Về Ngân Hàng</button>
             </nav>
             {walletTab === "deposit" ? <div className="space-y-5">
-              <div className="flex flex-wrap gap-2"><button onClick={() => setTopupMethod("vietqr")} className={`${topupMethod === "vietqr" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-2 text-xs`}>VietQR Timo</button><button onClick={() => setTopupMethod("card")} className={`${topupMethod === "card" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-2 text-xs`}>Tháº» cÃ o</button></div>
+              <div className="flex flex-wrap gap-2"><button onClick={() => setTopupMethod("vietqr")} className={`${topupMethod === "vietqr" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-2 text-xs`}>VietQR Timo</button><button onClick={() => setTopupMethod("card")} className={`${topupMethod === "card" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-2 text-xs`}>Thẻ cào</button></div>
               {topupMethod === "vietqr"
                 ? <TopupView bank={settings.bank} amount={topupAmount} onAmountChange={setTopupAmount} onCopy={(value, label) => void copyText(value, label)} onDemoTopup={handleDemoTopup} discordInvite={SITE_CONFIG.discordInvite} reference={topupReference} initialDiscordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onNewReference={() => setTopupReference(newTopupReference())} />
                 : <CardTopupView discounts={settings.cardTopupDiscounts} transactions={cardTransactions} initialDiscordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onSubmit={handleCardTopup} />}
@@ -1613,18 +1613,18 @@ export default function SachiServiceApp() {
         )}
 
         <footer className="flex flex-col gap-3 border-t border-pink-100 pb-24 pt-6 text-xs text-zinc-500 dark:border-violet-900/40 dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between md:pb-8">
-          <div><p className="font-extrabold text-zinc-800 dark:text-zinc-200">{settings.shopTitle} <span className="text-pink-500">âœ¦</span></p><p className="mt-1">{SITE_CONFIG.subTitle}</p></div>
-          <p className="max-w-xl text-[10px] leading-4">ÄÄƒng nháº­p vÃ  vai trÃ² Ä‘Æ°á»£c xÃ¡c thá»±c qua Supabase. ÄÆ¡n hÃ ng, bÃ i Ä‘Äƒng vÃ  cáº¥u hÃ¬nh shop váº«n lÆ°u trong localStorage; quyá»n trÃªn dá»¯ liá»‡u chÆ°a Ä‘Æ°á»£c báº£o vá»‡ á»Ÿ mÃ¡y chá»§.</p>
+          <div><p className="font-extrabold text-zinc-800 dark:text-zinc-200">{settings.shopTitle} <span className="text-pink-500">✦</span></p><p className="mt-1">{SITE_CONFIG.subTitle}</p></div>
+          <p className="max-w-xl text-[10px] leading-4">Đăng nhập và vai trò được xác thực qua Supabase. Đơn hàng, bài đăng và cấu hình shop vẫn lưu trong localStorage; quyền trên dữ liệu chưa được bảo vệ ở máy chủ.</p>
         </footer>
       </main>
 
       {isAdmin && (
         <button
           onClick={() => setAdminOpen(true)}
-          title="Má»Ÿ Admin Studio"
+          title="Mở Admin Studio"
           className="fixed bottom-24 left-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-pink-200/90 bg-white/95 px-2.5 py-1.5 text-[10px] font-extrabold text-pink-700 shadow-md backdrop-blur transition hover:scale-105 dark:border-violet-800 dark:bg-[#211b38]/95 dark:text-violet-200 md:bottom-5"
         >
-          <span>âš™ï¸</span>
+          <span>⚙️</span>
           <span className="hidden sm:inline">Admin Studio</span>
           <span className="sm:hidden">Admin</span>
         </button>
@@ -1634,7 +1634,7 @@ export default function SachiServiceApp() {
 
       {liveNotice && activeTab === "overview" && (
         <div className="live-order-toast fixed right-3 top-24 z-30 max-w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-pink-200 bg-white/95 p-3 shadow-xl backdrop-blur dark:border-violet-800 dark:bg-[#211b38]/95">
-          <div className="flex items-start gap-2"><span className="text-lg">ðŸ›ï¸</span><div><p className="text-[9px] font-black tracking-widest text-pink-600 dark:text-violet-300">CLOUD ACTIVITY Â· DEMO</p><p className="mt-1 text-[10px] font-semibold leading-4">{liveNotice}</p></div><button onClick={() => setLiveNotice("")} aria-label="ÄÃ³ng thÃ´ng bÃ¡o" className="ml-1 text-zinc-400"><X className="h-3.5 w-3.5" /></button></div>
+          <div className="flex items-start gap-2"><span className="text-lg">🛍️</span><div><p className="text-[9px] font-black tracking-widest text-pink-600 dark:text-violet-300">CLOUD ACTIVITY · DEMO</p><p className="mt-1 text-[10px] font-semibold leading-4">{liveNotice}</p></div><button onClick={() => setLiveNotice("")} aria-label="Đóng thông báo" className="ml-1 text-zinc-400"><X className="h-3.5 w-3.5" /></button></div>
         </div>
       )}
 
@@ -1642,25 +1642,25 @@ export default function SachiServiceApp() {
         <div className="fixed inset-0 z-[80] flex justify-end bg-zinc-950/50 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}>
           <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]">
             <header className="flex items-center justify-between border-b border-zinc-100 px-5 py-5 dark:border-zinc-800">
-              <div><h2 id="cart-title" className="font-extrabold">Giá» hÃ ng</h2><p className="text-xs text-zinc-500">{cartCount} sáº£n pháº©m Â· sá»‘ dÆ° {currency(balance)}</p></div>
-              <button onClick={() => setCartOpen(false)} aria-label="ÄÃ³ng giá» hÃ ng" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><X className="h-5 w-5" /></button>
+              <div><h2 id="cart-title" className="font-extrabold">Giỏ hàng</h2><p className="text-xs text-zinc-500">{cartCount} sản phẩm · số dư {currency(balance)}</p></div>
+              <button onClick={() => setCartOpen(false)} aria-label="Đóng giỏ hàng" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><X className="h-5 w-5" /></button>
             </header>
             <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
-              {cart.length === 0 ? <p className="py-12 text-center text-sm text-zinc-500">Giá» hÃ ng Ä‘ang trá»‘ng.</p> : cart.map((line) => {
+              {cart.length === 0 ? <p className="py-12 text-center text-sm text-zinc-500">Giỏ hàng đang trống.</p> : cart.map((line) => {
                 const discountRate = line.product.category === "accounts" ? line.quantity >= 10 ? 0.1 : line.quantity >= 5 ? 0.05 : 0 : 0;
                 const lineTotal = Math.round(line.product.price * line.quantity * (1 - discountRate));
-                return <article key={line.product.id} className="rounded-2xl border border-zinc-100 p-4 dark:border-zinc-800"><div className="flex justify-between gap-3"><p className="text-xs font-bold">{line.product.name}</p><strong className="shrink-0 text-xs text-pink-600 dark:text-violet-300">{currency(lineTotal)}</strong></div><div className="mt-3 flex items-center justify-between"><span className="text-[10px] text-zinc-500">{currency(line.product.price)} / mÃ³n {discountRate > 0 ? `Â· giáº£m ${Math.round(discountRate * 100)}%` : ""}</span><div className="flex items-center gap-2"><button onClick={() => updateCartQuantity(line.product.id, line.quantity - 1)} aria-label="Giáº£m sá»‘ lÆ°á»£ng" className="rounded-lg border border-zinc-200 p-1.5 dark:border-zinc-700">{line.quantity === 1 ? <Trash2 className="h-3.5 w-3.5" /> : <Minus className="h-3.5 w-3.5" />}</button><span className="w-5 text-center text-xs font-bold">{line.quantity}</span><button onClick={() => updateCartQuantity(line.product.id, line.quantity + 1)} aria-label="TÄƒng sá»‘ lÆ°á»£ng" className="rounded-lg border border-zinc-200 p-1.5 dark:border-zinc-700"><Plus className="h-3.5 w-3.5" /></button></div></div></article>;
+                return <article key={line.product.id} className="rounded-2xl border border-zinc-100 p-4 dark:border-zinc-800"><div className="flex justify-between gap-3"><p className="text-xs font-bold">{line.product.name}</p><strong className="shrink-0 text-xs text-pink-600 dark:text-violet-300">{currency(lineTotal)}</strong></div><div className="mt-3 flex items-center justify-between"><span className="text-[10px] text-zinc-500">{currency(line.product.price)} / món {discountRate > 0 ? `· giảm ${Math.round(discountRate * 100)}%` : ""}</span><div className="flex items-center gap-2"><button onClick={() => updateCartQuantity(line.product.id, line.quantity - 1)} aria-label="Giảm số lượng" className="rounded-lg border border-zinc-200 p-1.5 dark:border-zinc-700">{line.quantity === 1 ? <Trash2 className="h-3.5 w-3.5" /> : <Minus className="h-3.5 w-3.5" />}</button><span className="w-5 text-center text-xs font-bold">{line.quantity}</span><button onClick={() => updateCartQuantity(line.product.id, line.quantity + 1)} aria-label="Tăng số lượng" className="rounded-lg border border-zinc-200 p-1.5 dark:border-zinc-700"><Plus className="h-3.5 w-3.5" /></button></div></div></article>;
               })}
             </div>
             {cart.length > 0 && (
               <footer className="border-t border-zinc-100 p-5 dark:border-zinc-800">
-                <div className="mb-2 flex justify-between text-[10px] text-zinc-500"><span>Táº¡m tÃ­nh</span><span>{currency(cartSubtotal)}</span></div>
-                {bulkSavings > 0 && <div className="mb-2 flex justify-between text-[10px] text-emerald-600"><span>Giáº£m giÃ¡ mua sá»‰</span><span>âˆ’{currency(bulkSavings)}</span></div>}
-                {appliedVoucher && <div className="mb-2 flex justify-between text-[10px] text-emerald-600"><span>Voucher {appliedVoucher.code}</span><span>âˆ’{currency(voucherSavings)}</span></div>}
-                <div className="mb-4 flex justify-between border-t border-dashed border-zinc-200 pt-3 text-sm font-extrabold dark:border-zinc-700"><span>Tá»•ng cá»™ng</span><span className="text-pink-600 dark:text-violet-300">{currency(cartTotal)}</span></div>
-                <div className="mb-3 flex gap-2"><input value={voucherText} onChange={(event) => setVoucherText(event.target.value)} placeholder="MÃ£ SACHI10 / NEWBIE" className="min-w-0 flex-1 rounded-xl border border-zinc-200 bg-transparent px-3 py-2 text-[10px] dark:border-zinc-700" /><button onClick={handleVoucher} className="rounded-xl border border-pink-200 px-3 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Ãp dá»¥ng</button></div>
-                <button onClick={checkout} className="w-full rounded-xl bg-pink-600 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-pink-700 dark:bg-violet-600 dark:hover:bg-violet-500">Tiáº¿p tá»¥c thanh toÃ¡n VietQR Â· 100%</button>
-                <p className="mt-2 text-center text-[9px] text-zinc-500">QR vÃ  xÃ¡c nháº­n thanh toÃ¡n chá»‰ mÃ´ phá»ng; khÃ´ng xÃ¡c minh ngÃ¢n hÃ ng.</p>
+                <div className="mb-2 flex justify-between text-[10px] text-zinc-500"><span>Tạm tính</span><span>{currency(cartSubtotal)}</span></div>
+                {bulkSavings > 0 && <div className="mb-2 flex justify-between text-[10px] text-emerald-600"><span>Giảm giá mua sỉ</span><span>−{currency(bulkSavings)}</span></div>}
+                {appliedVoucher && <div className="mb-2 flex justify-between text-[10px] text-emerald-600"><span>Voucher {appliedVoucher.code}</span><span>−{currency(voucherSavings)}</span></div>}
+                <div className="mb-4 flex justify-between border-t border-dashed border-zinc-200 pt-3 text-sm font-extrabold dark:border-zinc-700"><span>Tổng cộng</span><span className="text-pink-600 dark:text-violet-300">{currency(cartTotal)}</span></div>
+                <div className="mb-3 flex gap-2"><input value={voucherText} onChange={(event) => setVoucherText(event.target.value)} placeholder="Mã SACHI10 / NEWBIE" className="min-w-0 flex-1 rounded-xl border border-zinc-200 bg-transparent px-3 py-2 text-[10px] dark:border-zinc-700" /><button onClick={handleVoucher} className="rounded-xl border border-pink-200 px-3 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Áp dụng</button></div>
+                <button onClick={checkout} className="w-full rounded-xl bg-pink-600 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-pink-700 dark:bg-violet-600 dark:hover:bg-violet-500">Tiếp tục thanh toán VietQR · 100%</button>
+                <p className="mt-2 text-center text-[9px] text-zinc-500">QR và xác nhận thanh toán chỉ mô phỏng; không xác minh ngân hàng.</p>
               </footer>
             )}
           </aside>
@@ -1668,7 +1668,7 @@ export default function SachiServiceApp() {
       )}
 
       {detailProduct && <ProductDetailView product={detailProduct} feedback={settings.feedback ?? []} orders={orders} faqs={settings.faqs ?? []} relatedProducts={availableProducts} saleTime={saleClock} adminUnlocked={isAdmin} onAdminEdit={() => { if (isAdmin) setAdminOpen(true); }} onBack={() => setDetailProduct(null)} onAdd={addProductDetailToCart} onBuyNow={buyProductDetailNow} onFeedback={submitCustomerFeedback} onSelectRelated={setDetailProduct} />}
-      {activeTalent && <StaffProfileView key={activeTalent.id} talent={activeTalent} staffFeedback={settings.feedback ?? []} orders={orders} rankServices={RANK_SERVICES.filter((service) => service.talentId === activeTalent.id)} onRankOrder={handleRankOrder} onBack={() => setSelectedTalent(null)} onAdd={bookTalent} onMessage={(talent) => { setSelectedTalent(null); openChatForStaff(talent.staffId ?? "support"); }} onTip={tipStaffById} onFeedback={submitCustomerFeedback} canEditSections={[]} isStaffAuthenticated={false} canPost={authUser?.role === "staff" && authUser.staffId === activeTalent.id} isAdmin={isAdmin} memberName={memberName} onPostsChange={updateTalentPosts} onOfflineAction={() => showToast("NhÃ¢n viÃªn nÃ y hiá»‡n Ä‘ang off, báº¡n cÃ³ thá»ƒ Ä‘á»ƒ láº¡i tin nháº¯n hoáº·c Ä‘áº·t lá»‹ch trÆ°á»›c")} staffTipAccount={settings.staff.find((member) => member.id === activeTalent.staffId)} />}
+      {activeTalent && <StaffProfileView key={activeTalent.id} talent={activeTalent} staffFeedback={settings.feedback ?? []} orders={orders} rankServices={RANK_SERVICES.filter((service) => service.talentId === activeTalent.id)} onRankOrder={handleRankOrder} onBack={() => setSelectedTalent(null)} onAdd={bookTalent} onMessage={(talent) => { setSelectedTalent(null); openChatForStaff(talent.staffId ?? "support"); }} onTip={tipStaffById} onFeedback={submitCustomerFeedback} canEditSections={[]} isStaffAuthenticated={false} canPost={authUser?.role === "staff" && authUser.staffId === activeTalent.id} isAdmin={isAdmin} memberName={memberName} onPostsChange={updateTalentPosts} onOfflineAction={() => showToast("Nhân viên này hiện đang off, bạn có thể để lại tin nhắn hoặc đặt lịch trước")} staffTipAccount={settings.staff.find((member) => member.id === activeTalent.staffId)} />}
       <AdminStudio open={adminOpen} isAdmin={isAdmin} settings={settings} orders={orders} cardTransactions={cardTransactions} withdrawalRequests={withdrawalRequests} totalSpend={totalSpend} onCardTransactionStatus={updateCardTransaction} onWithdrawalStatus={updateWithdrawalRequest} onFeedbackStatus={updateFeedbackStatus} onOrderStatus={updateOrderStatus} onOrderCredentialsChange={updateOrderCredentials} onSyncDiscordCatalog={syncDiscordCatalog} discordOrderWebhookConfigured={discordWebhookStatus.orderConfigured} discordBankWebhookConfigured={discordWebhookStatus.bankConfigured} discordPointsWebhookConfigured={discordWebhookStatus.pointsConfigured} onTestDiscordWebhook={testDiscordWebhook} discordCatalogSyncing={discordCatalogSyncing} discordCatalogSyncMessage={discordCatalogSyncMessage} onClose={() => setAdminOpen(false)} onSave={setSettings} notify={showToast} />
       <AuthDialog open={accountDialogOpen} user={authUser} orders={orders} discordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onCopy={(value, label) => void copyText(value, label)} onClose={() => setAccountDialogOpen(false)} onRefreshUser={refreshAuthUser} onSignOut={handleSignOut} darkMode={darkMode} onToggleDarkMode={() => setDarkMode((value) => !value)} />
       <LiveChat open={chatOpen} preferredStaffId={preferredStaffId} staff={settings.staff ?? []} onOpen={() => setChatOpen(true)} onClose={() => setChatOpen(false)} />
@@ -1719,9 +1719,9 @@ function isWithdrawalRequest(value: unknown): value is WithdrawalRequest {
     typeof request.amount === "number" &&
     Number.isFinite(request.amount) &&
     typeof request.payoutMethod === "string" &&
-    (request.status === "Chá» duyá»‡t" ||
-      request.status === "ÄÃ£ chuyá»ƒn khoáº£n" ||
-      request.status === "Tá»« chá»‘i") &&
+    (request.status === "Chờ duyệt" ||
+      request.status === "Đã chuyển khoản" ||
+      request.status === "Từ chối") &&
     typeof request.createdAt === "string"
   );
 }
@@ -1737,7 +1737,7 @@ function isCardTopupTransaction(value: unknown): value is CardTopupTransaction {
     typeof transaction.amount === "number" &&
     typeof transaction.realAmount === "number" &&
     (transaction.gameInfo === undefined || typeof transaction.gameInfo === "string") &&
-    (transaction.status === "Äang xá»­ lÃ½" || transaction.status === "ÄÃ£ duyá»‡t" || transaction.status === "Tá»« chá»‘i") &&
+    (transaction.status === "Đang xử lý" || transaction.status === "Đã duyệt" || transaction.status === "Từ chối") &&
     typeof transaction.createdAt === "string"
   );
 }
@@ -1816,13 +1816,13 @@ function isStoreOrder(value: unknown): value is StoreOrder {
   return (
     typeof order.id === "string" &&
     typeof order.createdAt === "string" &&
-    (order.status === "Chá» duyá»‡t" ||
-      order.status === "Äang xá»­ lÃ½" ||
-      order.status === "HoÃ n thÃ nh" ||
-      order.status === "Chá» thanh toÃ¡n" ||
-      order.status === "Chá» xá»­ lÃ½" ||
-      order.status === "ÄÃ£ giao demo" ||
-      order.status === "ÄÃ£ hoÃ n thÃ nh") &&
+    (order.status === "Chờ duyệt" ||
+      order.status === "Đang xử lý" ||
+      order.status === "Hoàn thành" ||
+      order.status === "Chờ thanh toán" ||
+      order.status === "Chờ xử lý" ||
+      order.status === "Đã giao demo" ||
+      order.status === "Đã hoàn thành") &&
     Array.isArray(order.items) &&
     typeof order.total === "number" &&
     typeof order.voucher === "string" &&
@@ -1849,9 +1849,9 @@ function isStoreOrder(value: unknown): value is StoreOrder {
 }
 
 function normalizeOrderStatus(status: StoreOrder["status"]): StoreOrder["status"] {
-  if (status === "Chá» duyá»‡t" || status === "Chá» thanh toÃ¡n") return "Chá» duyá»‡t";
-  if (status === "Äang xá»­ lÃ½" || status === "Chá» xá»­ lÃ½") return "Äang xá»­ lÃ½";
-  return "HoÃ n thÃ nh";
+  if (status === "Chờ duyệt" || status === "Chờ thanh toán") return "Chờ duyệt";
+  if (status === "Đang xử lý" || status === "Chờ xử lý") return "Đang xử lý";
+  return "Hoàn thành";
 }
 
 function newOrderId() {
@@ -1891,7 +1891,7 @@ function orderMatchesFeedbackGroup(
     }
   }
   const summary = order.items.join(" ").toLocaleLowerCase("vi");
-  if (group === "ssm") return /sá»• sá»© má»‡nh|\bssm\b|sá»± kiá»‡n/.test(summary);
+  if (group === "ssm") return /sổ sứ mệnh|\bssm\b|sự kiện/.test(summary);
   if (group === "buff") return /buff|tiktok|instagram|fanpage/.test(summary);
   if (group === "accounts") return /clone|gmail/.test(summary);
   if (group === "premium") return /spotify|netflix|canva|youtube premium/.test(summary);
