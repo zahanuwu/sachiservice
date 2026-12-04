@@ -1611,26 +1611,25 @@ export default function SachiServiceApp() {
           </div>
         )}
 
-        <footer className="flex flex-col gap-3 border-t border-pink-100 py-6 text-xs text-zinc-500 dark:border-violet-900/40 dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
+        <footer className="flex flex-col gap-3 border-t border-pink-100 pb-24 pt-6 text-xs text-zinc-500 dark:border-violet-900/40 dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between md:pb-8">
           <div><p className="font-extrabold text-zinc-800 dark:text-zinc-200">{settings.shopTitle} <span className="text-pink-500">✦</span></p><p className="mt-1">{SITE_CONFIG.subTitle}</p></div>
           <p className="max-w-xl text-[10px] leading-4">Đăng nhập và vai trò được xác thực qua Supabase. Đơn hàng, bài đăng và cấu hình shop vẫn lưu trong localStorage; quyền trên dữ liệu chưa được bảo vệ ở máy chủ.</p>
         </footer>
       </main>
 
       {isAdmin && (
-        <button onClick={() => setAdminOpen(true)} className="fixed bottom-20 left-3 z-40 rounded-full border border-pink-200 bg-white/90 px-3 py-2 text-[10px] font-extrabold text-pink-700 shadow-lg backdrop-blur dark:border-violet-900 dark:bg-[#211b38]/90 dark:text-violet-200 md:bottom-5">
-          ⚙ Admin Studio
+        <button
+          onClick={() => setAdminOpen(true)}
+          title="Mở Admin Studio"
+          className="fixed bottom-20 left-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-pink-200/90 bg-white/95 px-2.5 py-1.5 text-[10px] font-extrabold text-pink-700 shadow-md backdrop-blur transition hover:scale-105 dark:border-violet-800 dark:bg-[#211b38]/95 dark:text-violet-200 md:bottom-5"
+        >
+          <span>⚙️</span>
+          <span className="hidden sm:inline">Admin Studio</span>
+          <span className="sm:hidden">Admin</span>
         </button>
       )}
 
       <AmbientGifStickers stickers={settings.ambientStickers} />
-      {settings.mascotEnabled !== false && (
-        <ChibiMascot
-          imageUrl={settings.mascotImageUrl}
-          greetings={settings.mascotGreetings ?? DEFAULT_MASCOT_GREETINGS}
-          onOpenChat={() => setChatOpen(true)}
-        />
-      )}
 
       {liveNotice && activeTab === "overview" && (
         <div className="live-order-toast fixed right-3 top-24 z-30 max-w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-pink-200 bg-white/95 p-3 shadow-xl backdrop-blur dark:border-violet-800 dark:bg-[#211b38]/95">
