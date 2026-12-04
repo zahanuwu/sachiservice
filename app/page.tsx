@@ -1,4 +1,12 @@
-"use client";
+{isAdmin && }
+ 
+ {settings.mascotEnabled !== false && (
+ <ChibiMascot
+ imageUrl={settings.mascotImageUrl}
+ greetings={settings.mascotGreetings ?? DEFAULT_MASCOT_GREETINGS}
+ onOpenChat={() => setChatOpen(true)}
+ />
+ )}"use client";
 
 import {
   useCallback,
@@ -21,6 +29,7 @@ import {
   X,
 } from "lucide-react";
 import AdminStudio from "@/components/AdminStudio";
+import VisualLiveEditor from "@/components/VisualLiveEditor";
 import AuthDialog from "@/components/AuthDialog";
 import AmbientParticles from "@/components/AmbientParticles";
 import { AmbientGifStickers, ChibiMascot } from "@/components/ChibiMascot";
@@ -1621,7 +1630,7 @@ export default function SachiServiceApp() {
         <button
           onClick={() => setAdminOpen(true)}
           title="Mở Admin Studio"
-          className="fixed bottom-20 left-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-pink-200/90 bg-white/95 px-2.5 py-1.5 text-[10px] font-extrabold text-pink-700 shadow-md backdrop-blur transition hover:scale-105 dark:border-violet-800 dark:bg-[#211b38]/95 dark:text-violet-200 md:bottom-5"
+          className="fixed bottom-24 left-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-pink-200/90 bg-white/95 px-2.5 py-1.5 text-[10px] font-extrabold text-pink-700 shadow-md backdrop-blur transition hover:scale-105 dark:border-violet-800 dark:bg-[#211b38]/95 dark:text-violet-200 md:bottom-5"
         >
           <span>⚙️</span>
           <span className="hidden sm:inline">Admin Studio</span>

@@ -205,7 +205,7 @@ export default function Navbar({
 
         <nav
           aria-label="Danh mục cửa hàng"
-          className="desktop-nav mx-auto hidden max-w-7xl gap-1 overflow-x-auto px-3.5 pb-2.5 sm:px-6 md:flex"
+          className="desktop-nav mx-auto hidden max-w-7xl gap-1 overflow-x-auto touch-pan-x py-1.5 px-3.5 pb-2.5 sm:px-6 md:flex"
         >
           {navItems.map((item) => (
             <button
@@ -227,7 +227,7 @@ export default function Navbar({
 
       <nav
         aria-label="Điều hướng di động"
-        className="site-mobile-nav fixed inset-x-2 bottom-2 z-40 flex gap-1 overflow-x-auto rounded-2xl px-1.5 py-1.5 md:hidden"
+        className="site-mobile-nav fixed inset-x-2 bottom-2 z-40 flex gap-1 overflow-x-auto touch-pan-x py-1.5 rounded-2xl px-1.5 py-1.5 md:hidden"
       >
         {navItems.map((item) => (
           <button
