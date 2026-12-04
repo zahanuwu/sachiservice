@@ -384,9 +384,9 @@ export function DiscordDecorShop({
   onGift: (product: CatalogProduct) => void;
   onDetail?: (product: CatalogProduct) => void;
 }) {
-  const [typeFilter, setTypeFilter] = useState<string>("all");
-  const [modeFilter, setModeFilter] = useState<string>("all");
-  const [priceFilter, setPriceFilter] = useState<string>("");
+  const [typeFilter, setTypeFilter] = useState("all");
+  const [modeFilter, setModeFilter] = useState("all");
+  const [priceFilter, setPriceFilter] = useState("");
   const [comparisonOpen, setComparisonOpen] = useState(false);
   const [previewProduct, setPreviewProduct] = useState<CatalogProduct | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -508,28 +508,28 @@ export function DiscordDecorShop({
         if (!response.ok) throw new Error("Không thể tải danh mục Discord Shop. Vui lòng thử lại sau.");
         product = getCatalogProducts(payload).find((item) => item.sku === sku);
       }
- if (!product) throw new Error("Không tìm thấy SKU trong danh mục hiện có. Hãy kiểm tra link hoặc thử lại sau.");
- const option = (product.decorOptions ?? []).find((item) => item.id === quickOrderOption);
- if (!option) throw new Error("Sản phẩm chưa có mức giá phù hợp để đặt nhanh.");
- onAdd(optionProduct(product, option), 1);
- setQuickOrderLink("");
- } catch (error) {
- setQuickOrderError(error instanceof Error ? error.message : "Không thể đặt sản phẩm từ link này.");
- } finally {
- setQuickOrderPending(false);
- }
- };
- const profileCard = (product: CatalogProduct | null) => {
- const kind = product ? getProductDecorKind(product) : null;
- const isFrame = kind === "avatar-frame";
- const isEffect = kind === "profile-effect";
- const isNameplate = kind === "nameplate";
- const isBanner = kind === "profile-banner";
- const nameplateBoxClass = "mt-3 rounded-2xl p-3 " + (isNameplate ? "relative overflow-hidden border border-pink-300/60 bg-gradient-to-r from-pink-500/35 via-violet-500/35 to-sky-500/35 shadow-[0_0_20px_rgba(236,72,153,0.35)]" : "bg-[#111214]/65");
- return (
- 
- {isEffect && (
- 
+      if (!product) throw new Error("Không tìm thấy SKU trong danh mục hiện có. Hãy kiểm tra link hoặc thử lại sau.");
+      const option = (product.decorOptions ?? []).find((item) => item.id === quickOrderOption);
+      if (!option) throw new Error("Sản phẩm chưa có mức giá phù hợp để đặt nhanh.");
+      onAdd(optionProduct(product, option), 1);
+      setQuickOrderLink("");
+    } catch (error) {
+      setQuickOrderError(error instanceof Error ? error.message : "Không thể đặt sản phẩm từ link này.");
+    } finally {
+      setQuickOrderPending(false);
+    }
+  };
+  const profileCard = (product: CatalogProduct | null) => {
+    const kind = product ? getProductDecorKind(product) : null;
+    const isFrame = kind === "avatar-frame";
+    const isEffect = kind === "profile-effect";
+    const isNameplate = kind === "nameplate";
+    const isBanner = kind === "profile-banner";
+    const nameplateBoxClass = "mt-3 rounded-2xl p-3 " + (isNameplate ? "relative overflow-hidden border border-pink-300/60 bg-gradient-to-r from-pink-500/35 via-violet-500/35 to-sky-500/35 shadow-[0_0_20px_rgba(236,72,153,0.35)]" : "bg-[#111214]/65");
+    return (
+      <div className="relative overflow-hidden rounded-3xl border border-[#3b3d43] bg-[#232428] text-left text-white shadow-2xl">
+        {isEffect && (
+          <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
  
  ✨
  🌸
