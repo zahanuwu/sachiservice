@@ -1,7 +1,16 @@
-import { getDiscordWebhookUrl, parseDiscordWebhook } from "@/lib/discord/webhook";
+import {
+  getBankWebhookUrl,
+  getOrderWebhookUrl,
+  getPointsWebhookUrl,
+  parseDiscordWebhook,
+} from "@/lib/discord/webhook";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   return Response.json({
-    configured: Boolean(parseDiscordWebhook(getDiscordWebhookUrl())),
-  });
+    orderConfigured: Boolean(parseDiscordWebhook(getOrderWebhookUrl())),
+    bankConfigured: Boolean(parseDiscordWebhook(getBankWebhookUrl())),
+    pointsConfigured: Boolean(parseDiscordWebhook(getPointsWebhookUrl())),
+  }, { headers: { "Cache-Control": "no-store" } });
 }

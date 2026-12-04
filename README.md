@@ -20,9 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Discord webhook
+## Discord webhook bridges
 
-Copy `.env.example` to `.env.local` and set `DISCORD_WEBHOOK_URL` to a private Discord webhook URL. Keep it server-side; never use a `NEXT_PUBLIC_` prefix. Admin Studio only reports whether the server variable is configured; it never stores or returns the URL. The webhook receives minimal order, booking, VietQR, card top-up, and game top-up notifications. Card requests do not collect card serials or PINs, and payments are not verified automatically; the shop must reconcile them before processing. `DISCORD_GAME_TOPUP_WEBHOOK_URL` remains a backwards-compatible fallback for existing deployments.
+Configure `DISCORD_WEBHOOK_ORDER_URL`, `DISCORD_WEBHOOK_BANK_URL`, and `DISCORD_WEBHOOK_POINTS_URL` in `.env.local` or deployment secrets. The order bridge falls back to `DISCORD_WEBHOOK_URL`, then the legacy `DISCORD_GAME_TOPUP_WEBHOOK_URL`. Keep all webhook URLs server-side; Admin Studio shows only each channel's configured status and protected test actions, never the URLs themselves.
+
+The order channel sends `NEW_ORDER|orderId|discordId-or-guest|customerName|itemTitle|amount|paymentMethod|note` plus an embed for product/service orders and bookings. Financial events—including customer-reported VietQR payments, wallet top-ups, card exchanges, game top-ups, and withdrawal requests—go to the bank channel as `BANK_LOG|txType|orderId|discordId-or-guest|customerName|amount|bankOrCardInfo|status` plus a reconciliation embed. All payment statuses are reports awaiting manual verification; this prototype does not verify bank transfers or card payments.
+
+The points channel sends `ADD_POINTS|discordId|points|orderId|amount` (1,000đ = 1 point, rounded down) when an Admin confirms an order as completed; it requires a valid Discord ID and a server-verified Admin session. The test action intentionally grants 1 point to the entered ID.
+
+Payments and order storage remain browser-local demo flows and are not verified against a bank. Do not treat demo checkout as proof of payment; Admin confirmation is the current trusted point-award trigger. Card requests do not collect card serials or PINs, and the shop must reconcile payment separately.
 
 ## Supabase accounts and roles
 
@@ -39,6 +45,8 @@ where lower(email) = lower('owner@example.com');
 Assign a staff account and its matching booking profile by setting its role and `staff_id` in `public.profiles`. Use the existing talent ID from the app data. Do not grant roles based on an email containing a word such as `admin`. The Admin quick-login form uses the Supabase Auth password for the exact configured Admin email; choose a strong, unique password and do not use the example PIN `240899`.
 
 This project still stores shop settings, orders, and posts in browser `localStorage`. Supabase authenticates accounts and supplies the role shown in the UI, but this prototype does not enforce Admin/staff permissions on shared server-side shop data. Do not use it as production data or financial access control until those writes are moved behind server authorization and database policies.
+
+Mascot/GIF settings and order delivery fields are also stored in that browser-local demo data. Do not enter real account passwords, 2FA secrets, or activation keys until order storage is moved to a server-side database with per-customer authorization. The Discord webhook URL is the exception: it must remain in the server environment and is never saved in `localStorage` or returned to the browser.
 
 ## Learn More
 

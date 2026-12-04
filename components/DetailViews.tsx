@@ -30,6 +30,7 @@ import type {
   StoreFaq,
 } from "@/data/sachiData";
 import type { StoreOrder } from "@/components/storefrontTypes";
+import { getOrderStage } from "@/components/OrderTrackingCard";
 import {
   getPresenceLabel,
   getPresenceStatus,
@@ -164,7 +165,7 @@ export function StaffProfileView({
     if (filter === "all") return true;
     return (item.stars ?? 5) === Number(filter);
   });
-  const completedOrders = safeOrders.filter((order) => order.status === "Đã hoàn thành" && (order.staffIds ?? []).includes(talent.id));
+  const completedOrders = safeOrders.filter((order) => getOrderStage(order.status) === 2 && (order.staffIds ?? []).includes(talent.id));
   const portfolio = [
     ...(talent.portfolioImages ?? []).map((imageUrl) => ({ imageUrl, title: "Mẫu portfolio" })),
     ...(talent.portfolio ?? []).filter((item) => !/^https?:\/\//i.test(item)).map((title) => ({ title, imageUrl: "" })),
@@ -545,7 +546,7 @@ export function ProductDetailView({
   const safeFeedback = (feedback ?? []).filter((item) => item.productId === product.id && (!item.approvalStatus || item.approvalStatus === "approved"));
   const safeOrders = orders ?? [];
   const related = (relatedProducts ?? []).filter((item) => item.id !== product.id && item.category === product.category).slice(0, 4);
-  const reviewOrders = safeOrders.filter((order) => order.status === "Đã hoàn thành" && (order.productIds ?? []).includes(product.id));
+  const reviewOrders = safeOrders.filter((order) => getOrderStage(order.status) === 2 && (order.productIds ?? []).includes(product.id));
   const average = safeFeedback.length ? safeFeedback.reduce((sum, item) => sum + (item.stars ?? 5), 0) / safeFeedback.length : 5;
   const counts = [5, 4, 3, 2, 1].map((stars) => safeFeedback.filter((item) => (item.stars ?? 5) === stars).length);
   const filteredFeedback = safeFeedback.filter((item) => {

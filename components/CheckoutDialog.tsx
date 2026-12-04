@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, ShieldAlert, X } from "lucide-react";
 import type { ShopSettings } from "@/components/storefrontTypes";
+import { isDiscordId } from "@/lib/discord/identity";
 
 interface CheckoutIdentity {
   discordName: string;
@@ -18,6 +19,8 @@ interface CheckoutDialogProps {
   discordInvite: string;
   onClose: () => void;
   onConfirmDemoPayment: (identity: CheckoutIdentity) => void;
+  initialDiscordId: string;
+  onDiscordIdChange: (value: string) => void;
 }
 
 export default function CheckoutDialog({
@@ -28,12 +31,14 @@ export default function CheckoutDialog({
   discordInvite,
   onClose,
   onConfirmDemoPayment,
+  initialDiscordId,
+  onDiscordIdChange,
 }: CheckoutDialogProps) {
   const [discordName, setDiscordName] = useState("");
-  const [discordId, setDiscordId] = useState("");
   const [joinedServer, setJoinedServer] = useState(false);
   const [qrUnlocked, setQrUnlocked] = useState(false);
   const [error, setError] = useState("");
+  const discordId = initialDiscordId;
 
   if (!open) return null;
 
@@ -43,8 +48,8 @@ export default function CheckoutDialog({
       setError("Nhập tên Discord của bạn.");
       return;
     }
-    if (!/^\d{18}$/.test(discordId.trim())) {
-      setError("Discord ID cần gồm đúng 18 chữ số.");
+    if (!isDiscordId(discordId.trim())) {
+      setError("Discord ID cần gồm 17–20 chữ số.");
       return;
     }
     if (!joinedServer) {
@@ -97,8 +102,9 @@ export default function CheckoutDialog({
               <input required value={discordName} onChange={(event) => setDiscordName(event.target.value)} placeholder="username" className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3 py-3 text-sm outline-none focus:border-pink-400 dark:border-zinc-700 dark:bg-[#12101c]" />
             </label>
             <label className="block text-xs font-bold">
-              Discord ID · 18 chữ số
-              <input required inputMode="numeric" pattern="[0-9]{18}" maxLength={18} value={discordId} onChange={(event) => setDiscordId(event.target.value.replace(/\D/g, "").slice(0, 18))} placeholder="000000000000000000" className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3 py-3 text-sm outline-none focus:border-pink-400 dark:border-zinc-700 dark:bg-[#12101c]" />
+              Discord ID · 17–20 chữ số
+              <input required inputMode="numeric" pattern="[0-9]{17,20}" maxLength={20} value={discordId} onChange={(event) => onDiscordIdChange(event.target.value.replace(/\D/g, "").slice(0, 20))} placeholder="000000000000000000" className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3 py-3 text-sm outline-none focus:border-pink-400 dark:border-zinc-700 dark:bg-[#12101c]" />
+              <span className="mt-1 block text-[9px] font-normal leading-4 text-zinc-500">Bật Chế độ nhà phát triển trong Discord → bấm chuột phải/nhấn giữ Avatar → Sao chép ID người dùng.</span>
             </label>
             <a href={discordInvite} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 underline dark:text-indigo-300">
               Tham gia Server Discord Sachi <ArrowRight className="h-3 w-3" />

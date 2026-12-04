@@ -38,6 +38,7 @@ export function ChibiMascot({
   onOpenChat: () => void;
 }) {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileGreetingOpen, setMobileGreetingOpen] = useState(false);
   const [failedImageUrl, setFailedImageUrl] = useState("");
   const [greeting, setGreeting] = useState(greetings.morning);
   const showCustomImage = Boolean(imageUrl && imageUrl !== failedImageUrl);
@@ -57,11 +58,19 @@ export function ChibiMascot({
   }, [greetings]);
 
   return (
-    <aside aria-label="Mascot hỗ trợ Sachi" className="fixed bottom-[9.25rem] right-3 z-30 flex max-w-[calc(100vw-1.5rem)] items-end gap-2 sm:right-5 md:bottom-[5.5rem]">
+    <aside aria-label="Mascot hỗ trợ Sachi" className="fixed bottom-24 right-3 z-30 flex max-w-[calc(100vw-1.5rem)] items-end gap-2 sm:right-5">
       {!collapsed && (
-        <div className="relative max-w-[min(13rem,calc(100vw-6rem))] rounded-2xl border border-pink-200 bg-white/95 px-3 py-2.5 pr-8 text-[10px] font-semibold leading-4 text-zinc-700 shadow-lg backdrop-blur dark:border-violet-800 dark:bg-[#211b38]/95 dark:text-violet-100">
+        <div className="relative hidden max-w-[min(13rem,calc(100vw-6rem))] rounded-2xl border border-pink-200 bg-white/95 px-3 py-2.5 pr-8 text-[10px] font-semibold leading-4 text-zinc-700 shadow-lg backdrop-blur dark:border-violet-800 dark:bg-[#211b38]/95 dark:text-violet-100 sm:block">
           {greeting}
           <button type="button" onClick={() => setCollapsed(true)} aria-label="Thu gọn lời chào" className="absolute right-1.5 top-1.5 rounded-full p-1 text-zinc-400 hover:bg-pink-50 dark:hover:bg-white/10">
+            <Minus className="h-3 w-3" />
+          </button>
+        </div>
+      )}
+      {mobileGreetingOpen && (
+        <div className="absolute bottom-full right-0 mb-2 w-[min(13rem,calc(100vw-3rem))] rounded-2xl border border-pink-200 bg-white/95 px-3 py-2.5 pr-8 text-[10px] font-semibold leading-4 text-zinc-700 shadow-lg backdrop-blur dark:border-violet-800 dark:bg-[#211b38]/95 dark:text-violet-100 sm:hidden">
+          {greeting}
+          <button type="button" onClick={() => setMobileGreetingOpen(false)} aria-label="Thu gọn lời chào" className="absolute right-1.5 top-1.5 rounded-full p-1 text-zinc-400 hover:bg-pink-50 dark:hover:bg-white/10">
             <Minus className="h-3 w-3" />
           </button>
         </div>
@@ -78,6 +87,14 @@ export function ChibiMascot({
           <MessageCircle className="h-3 w-3" />
         </button>
       )}
+      <button
+        type="button"
+        onClick={() => setMobileGreetingOpen((open) => !open)}
+        aria-label={mobileGreetingOpen ? "Thu gọn lời chào" : "Mở lời chào mascot"}
+        className="absolute -left-1 -top-1 rounded-full border border-pink-200 bg-white p-1.5 text-pink-700 shadow sm:hidden dark:border-violet-800 dark:bg-[#211b38] dark:text-violet-200"
+      >
+        <MessageCircle className="h-3 w-3" />
+      </button>
     </aside>
   );
 }

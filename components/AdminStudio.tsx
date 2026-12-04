@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState, type ChangeEvent } from "react";
 import {
@@ -40,6 +40,7 @@ import {
   type ShopSettings,
   type StoreOrder,
 } from "@/components/storefrontTypes";
+import { isDiscordId } from "@/lib/discord/identity";
 
 interface AdminStudioProps {
   open: boolean;
@@ -60,7 +61,10 @@ interface AdminStudioProps {
     credentials: NonNullable<StoreOrder["deliveryCredentials"]>,
   ) => void;
   onSyncDiscordCatalog: () => Promise<void>;
-  discordWebhookConfigured: boolean;
+  discordOrderWebhookConfigured: boolean;
+  discordBankWebhookConfigured: boolean;
+  discordPointsWebhookConfigured: boolean;
+  onTestDiscordWebhook: (target: "order" | "bank" | "points", discordId: string) => Promise<void>;
   discordCatalogSyncing: boolean;
   discordCatalogSyncMessage: string;
   notify: (message: string) => void;
@@ -128,7 +132,10 @@ export default function AdminStudio({
   onOrderStatus,
   onOrderCredentialsChange,
   onSyncDiscordCatalog,
-  discordWebhookConfigured,
+  discordOrderWebhookConfigured,
+  discordBankWebhookConfigured,
+  discordPointsWebhookConfigured,
+  onTestDiscordWebhook,
   discordCatalogSyncing,
   discordCatalogSyncMessage,
   notify,
@@ -183,6 +190,8 @@ export default function AdminStudio({
   const [feedbackCategory, setFeedbackCategory] = useState<CustomerFeedback["category"]>("tarot");
   const [feedbackImage, setFeedbackImage] = useState("");
   const [newStickerUrl, setNewStickerUrl] = useState("");
+  const [testDiscordId, setTestDiscordId] = useState("");
+  const [webhookTest, setWebhookTest] = useState<"order" | "points" | "bank" | null>(null);
 
   const productCount = (settings.products ?? []).length;
   const tabs: { id: StudioTab; label: string }[] = [
@@ -203,6 +212,19 @@ export default function AdminStudio({
 
   const closeStudio = () => {
     onClose();
+  };
+
+  const sendWebhookTest = async (target: "order" | "bank" | "points") => {
+    if (target === "points" && !isDiscordId(testDiscordId)) {
+      notify("Nhập Discord ID hợp lệ gồm 17–20 chữ số để thử cầu nối Inventor.");
+      return;
+    }
+    setWebhookTest(target);
+    try {
+      await onTestDiscordWebhook(target, testDiscordId);
+    } finally {
+      setWebhookTest(null);
+    }
   };
 
   const handleImageFile = (
@@ -911,14 +933,43 @@ export default function AdminStudio({
           {tab === "connections" && (
             <section className="space-y-4 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700">
               <div>
-                <h3 className="text-sm font-extrabold">Discord Webhook</h3>
-                <p className="mt-1 text-[10px] leading-5 text-zinc-500">URL được cấu hình trong môi trường máy chủ, không lưu trong trình duyệt và không hiển thị lại tại đây.</p>
+                <h3 className="text-sm font-extrabold">Ba kênh Webhook Discord</h3>
+                <p className="mt-1 text-[10px] leading-5 text-zinc-500">URL chỉ lưu trong biến môi trường server, không dán vào trình duyệt. Mỗi kênh có trạng thái riêng; sau khi đổi biến môi trường cần khởi động lại ứng dụng.</p>
               </div>
-              <div role="status" className={`rounded-xl p-3 text-xs font-bold ${discordWebhookConfigured ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/25 dark:text-emerald-200" : "bg-amber-50 text-amber-900 dark:bg-amber-950/20 dark:text-amber-200"}`}>
-                {discordWebhookConfigured ? "Đã cấu hình webhook trên máy chủ." : "Chưa cấu hình webhook trên máy chủ."}
+              <div className="grid gap-3 md:grid-cols-3">
+                <div role="status" className={`rounded-xl p-3 text-xs font-bold ${discordOrderWebhookConfigured ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/25 dark:text-emerald-200" : "bg-amber-50 text-amber-900 dark:bg-amber-950/20 dark:text-amber-200"}`}>
+                  Đơn hàng & QR: {discordOrderWebhookConfigured ? "đã cấu hình" : "chưa cấu hình"}
+                  <p className="mt-1 break-all font-mono text-[9px]">DISCORD_WEBHOOK_ORDER_URL</p>
+                </div>
+                <div role="status" className={`rounded-xl p-3 text-xs font-bold ${discordBankWebhookConfigured ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/25 dark:text-emerald-200" : "bg-amber-50 text-amber-900 dark:bg-amber-950/20 dark:text-amber-200"}`}>
+                  Log Bank Auto: {discordBankWebhookConfigured ? "đã cấu hình" : "chưa cấu hình"}
+                  <p className="mt-1 break-all font-mono text-[9px]">DISCORD_WEBHOOK_BANK_URL</p>
+                </div>
+                <div role="status" className={`rounded-xl p-3 text-xs font-bold ${discordPointsWebhookConfigured ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/25 dark:text-emerald-200" : "bg-amber-50 text-amber-900 dark:bg-amber-950/20 dark:text-amber-200"}`}>
+                  Inventor tích điểm: {discordPointsWebhookConfigured ? "đã cấu hình" : "chưa cấu hình"}
+                  <p className="mt-1 break-all font-mono text-[9px]">DISCORD_WEBHOOK_POINTS_URL</p>
+                </div>
               </div>
-              <div className="rounded-xl bg-zinc-50 p-3 text-[10px] leading-5 text-zinc-600 dark:bg-white/5 dark:text-zinc-300">
-                Thêm <code>DISCORD_WEBHOOK_URL</code> vào biến môi trường deploy (hoặc dùng <code>DISCORD_GAME_TOPUP_WEBHOOK_URL</code> cũ), sau đó khởi động lại ứng dụng. Không dùng tiền tố <code>NEXT_PUBLIC_</code>.
+              <div className="space-y-3 rounded-xl bg-zinc-50 p-3 text-[10px] leading-5 text-zinc-600 dark:bg-white/5 dark:text-zinc-300">
+                <p>Đặt <code>DISCORD_WEBHOOK_ORDER_URL</code>, <code>DISCORD_WEBHOOK_BANK_URL</code> và <code>DISCORD_WEBHOOK_POINTS_URL</code> ở môi trường server. Nếu chưa đặt URL đơn hàng, hệ thống dùng <code>DISCORD_WEBHOOK_URL</code> (sau đó là biến legacy <code>DISCORD_GAME_TOPUP_WEBHOOK_URL</code>). Không dùng tiền tố <code>NEXT_PUBLIC_</code>.</p>
+                <div><p className="font-bold">Cầu nối Đơn hàng</p><code className="break-all">NEW_ORDER|orderId|discordId/guest|customerName|itemTitle|amount|paymentMethod|note</code></div>
+                <div><p className="font-bold">Log Bank Auto</p><code className="break-all">BANK_LOG|txType|orderId|discordId/guest|customerName|amount|bankOrCardInfo|status</code></div>
+                <div><p className="font-bold">Inventor Tích điểm</p><code className="break-all">ADD_POINTS|discordId|points|orderId|amount</code><p>1.000đ = 1 điểm, làm tròn xuống. Điểm gửi khi Admin xác nhận hoàn thành đơn. Thanh toán hiện tại là bản demo và chưa được ngân hàng xác minh.</p></div>
+                <button type="button" disabled={!discordOrderWebhookConfigured || webhookTest !== null} onClick={() => void sendWebhookTest("order")} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-800 disabled:opacity-50 dark:border-violet-800 dark:text-violet-200">
+                  {webhookTest === "order" ? "Đang gửi..." : "Gửi thử cầu nối Đơn hàng"}
+                </button>
+                <button type="button" disabled={!discordBankWebhookConfigured || webhookTest !== null} onClick={() => void sendWebhookTest("bank")} className="ml-2 rounded-xl border border-teal-200 px-3 py-2 text-[10px] font-bold text-teal-800 disabled:opacity-50 dark:border-teal-800 dark:text-teal-200">
+                  {webhookTest === "bank" ? "Đang gửi..." : "Gửi thử cầu nối Log Bank Auto"}
+                </button>
+                <div className="space-y-2 rounded-xl border border-zinc-200 p-3 dark:border-zinc-700">
+                  <label className="block font-bold">Discord ID kiểm thử (17–20 chữ số)
+                    <input inputMode="numeric" maxLength={20} value={testDiscordId} onChange={(event) => setTestDiscordId(event.target.value.replace(/\D/g, "").slice(0, 20))} className={`${inputClass} mt-1.5`} />
+                  </label>
+                  <p className="text-amber-700 dark:text-amber-300">Lưu ý: gửi thử sẽ cộng thực tế 1 điểm cho ID đã nhập.</p>
+                  <button type="button" disabled={!discordPointsWebhookConfigured || webhookTest !== null || !isDiscordId(testDiscordId)} onClick={() => void sendWebhookTest("points")} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-800 disabled:opacity-50 dark:border-violet-800 dark:text-violet-200">
+                    {webhookTest === "points" ? "Đang gửi..." : "Gửi thử cầu nối Inventor Tích điểm"}
+                  </button>
+                </div>
               </div>
             </section>
           )}
@@ -1520,3 +1571,4 @@ function downloadFile(filename: string, contents: string, mimeType: string) {
 function createLocalId(prefix: string) {
   return `${prefix}-${crypto.randomUUID()}`;
 }
+

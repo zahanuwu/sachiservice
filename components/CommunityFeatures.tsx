@@ -20,6 +20,7 @@ import type {
   ChatStaff,
 } from "@/data/sachiData";
 import type { StoreOrder } from "@/components/storefrontTypes";
+import { getOrderStage } from "@/components/OrderTrackingCard";
 import {
   getPresenceLabel,
   getPresenceStatus,
@@ -150,8 +151,8 @@ export function BoostingView({
           {tracked ? (
             <div className="mt-5 space-y-3">
               <div className="flex justify-between text-xs"><strong>{tracked.id}</strong><span className="text-emerald-600 dark:text-emerald-300">{tracked.status}</span></div>
-              <div className="h-2 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-pink-500 to-violet-500" style={{ width: `${tracked.status === "Chờ xử lý" ? 5 : 100}%` }} /></div>
-              <ol className="space-y-2 text-[10px] text-zinc-500"><li>✓ Đã nhận đơn</li><li>{tracked.status === "Chờ xử lý" ? "◌ Đang chờ Booster nhận đơn" : "✓ Đang cày · Booster đã cập nhật"}</li><li>{tracked.status === "Đã giao demo" ? "✓ Hoàn thành demo" : "◌ Chờ hoàn thành"}</li></ol>
+              <div className="h-2 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-pink-500 to-violet-500" style={{ width: `${getOrderStage(tracked.status) === 0 ? 5 : getOrderStage(tracked.status) === 1 ? 50 : 100}%` }} /></div>
+              <ol className="space-y-2 text-[10px] text-zinc-500"><li>✓ Đã nhận đơn</li><li>{getOrderStage(tracked.status) >= 1 ? "✓ Đang xử lý · Booster đã cập nhật" : "◌ Chờ xử lý"}</li><li>{getOrderStage(tracked.status) === 2 ? "✓ Hoàn thành" : "◌ Chờ hoàn thành"}</li></ol>
               <p className="rounded-xl bg-amber-50 p-2 text-[9px] text-amber-800 dark:bg-amber-950/20 dark:text-amber-200">Tiến độ và trạng thái chỉ là mô phỏng, chưa đồng bộ với Booster thật.</p>
             </div>
           ) : <p className="mt-6 text-center text-xs text-zinc-400">{trackingCode ? "Chưa tìm thấy mã đơn này." : "Tiến độ đơn sẽ hiển thị tại đây."}</p>}

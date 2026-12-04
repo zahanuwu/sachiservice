@@ -1,0 +1,23 @@
+{
+  "name": "Sachi Service",
+  "short_name": "Sachi",
+  "description": "Discord decor, Buff MXH & Booking Services",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f472b6",
+  "icons": [
+    {
+      "src": "https://cdn.discordapp.com/emojis/1215283731362021437.webp?size=192&quality=lossless",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn.discordapp.com/emojis/1215283731362021437.webp?size=512&quality=lossless",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "maskable"
+    }
+  ]
+}

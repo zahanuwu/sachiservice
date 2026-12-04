@@ -55,6 +55,7 @@ export interface GameCardProduct {
 export interface WithdrawalRequest {
   id: string;
   memberName: string;
+  discordId?: string;
   amount: number;
   payoutMethod: string;
   status: "Chờ duyệt" | "Đã chuyển khoản" | "Từ chối";
@@ -216,6 +217,7 @@ export interface StoreOrder {
   productIds?: string[];
   staffIds?: string[];
   customerUserId?: string;
+  pointsAwarded?: boolean;
   deliveryCredentials?: {
     gmail?: string;
     password?: string;

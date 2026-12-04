@@ -81,6 +81,7 @@ import {
   RANK_SERVICES,
   STORE_FAQ,
 } from "@/data/sachiData";
+import { isDiscordId } from "@/lib/discord/identity";
 import { BANK_CONFIG, SITE_CONFIG } from "@/config/siteConfig";
 import type {
   CartLine,
@@ -223,6 +224,7 @@ interface PersistedDemo {
   points: number;
   totalSpend: number;
   memberName: string;
+  customerDiscordId?: string;
   cardTransactions: CardTopupTransaction[];
   withdrawalRequests?: WithdrawalRequest[];
 }
@@ -248,16 +250,30 @@ interface Voucher {
 }
 
 type DiscordWebhookPayload =
-  | { type: "order" | "booking"; orderId: string; itemCount: number; total: number }
-  | { type: "wallet-topup"; reference: string; amount: number }
   | {
-      type: "card-topup";
-      transactionId: string;
-      telco: CardTelco;
+      type: "order" | "booking";
+      orderId: string;
+      discordId: string;
+      customerName: string;
+      itemTitle: string;
       amount: number;
-      realAmount: number;
-      gameInfo?: string;
-    };
+      paymentMethod: string;
+      note?: string;
+    }
+  | {
+      type: "bank-log";
+      txType: "VIETQR_CONFIRM" | "WALLET_TOPUP" | "CARD_EXCHANGE" | "WITHDRAWAL" | "GAME_TOPUP";
+      orderId: string;
+      discordId: string;
+      customerName: string;
+      amount: number;
+      bankOrCardInfo: string;
+      status: string;
+    }
+  | { type: "points"; orderId: string; discordId: string; amount: number }
+  | { type: "test-order" }
+  | { type: "test-bank" }
+  | { type: "test-points"; discordId: string };
 
 const currency = (amount: number) => `${amount.toLocaleString("vi-VN")}đ`;
 
@@ -310,6 +326,7 @@ export default function SachiServiceApp() {
   const [points, setPoints] = useState(0);
   const [totalSpend, setTotalSpend] = useState(0);
   const [memberName, setMemberName] = useState("Khách Sachi");
+  const [customerDiscordId, setCustomerDiscordId] = useState("");
   const [cardTransactions, setCardTransactions] = useState<CardTopupTransaction[]>([]);
   const [withdrawalRequests, setWithdrawalRequests] = useState<WithdrawalRequest[]>([]);
   const [isReady, setIsReady] = useState(false);
@@ -319,7 +336,11 @@ export default function SachiServiceApp() {
   const [accountDialogOpen, setAccountDialogOpen] = useState(false);
   const [discordCatalogSyncing, setDiscordCatalogSyncing] = useState(false);
   const [discordCatalogSyncMessage, setDiscordCatalogSyncMessage] = useState("");
-  const [discordWebhookConfigured, setDiscordWebhookConfigured] = useState(false);
+  const [discordWebhookStatus, setDiscordWebhookStatus] = useState({
+    orderConfigured: false,
+    bankConfigured: false,
+    pointsConfigured: false,
+  });
   const [chatOpen, setChatOpen] = useState(false);
   const [preferredStaffId, setPreferredStaffId] = useState("support");
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -416,6 +437,7 @@ export default function SachiServiceApp() {
             : `Webhook trả về HTTP ${response.status}.`;
         throw new Error(message);
       }
+      return true;
     } catch (error) {
       console.error("Không gửi được thông báo Discord:", error);
       showToast(
@@ -423,8 +445,28 @@ export default function SachiServiceApp() {
           error instanceof Error ? error.message : "lỗi kết nối"
         }`,
       );
+      return false;
     }
   }, [showToast]);
+
+  const testDiscordWebhook = useCallback(async (target: "order" | "bank" | "points", discordId: string) => {
+    const accepted = await notifyDiscordWebhook(
+      target === "order"
+        ? { type: "test-order" }
+        : target === "bank"
+          ? { type: "test-bank" }
+          : { type: "test-points", discordId },
+    );
+    if (accepted) {
+      showToast(
+        target === "order"
+          ? "Đã gửi thử cầu nối Đơn hàng."
+          : target === "bank"
+            ? "Đã gửi thử cầu nối Log Bank Auto."
+            : "Đã gửi thử Inventor; thông báo test sẽ cộng 1 điểm.",
+      );
+    }
+  }, [notifyDiscordWebhook, showToast]);
 
   const syncDiscordCatalog = useCallback(async () => {
     setDiscordCatalogSyncing(true);
@@ -481,6 +523,19 @@ export default function SachiServiceApp() {
   }, [showToast]);
 
   useEffect(() => {
+    // Tự động đồng bộ Discord Shop khi ứng dụng khởi động
+    const lastSync = window.localStorage.getItem("sachi-last-discord-sync");
+    const now = Date.now();
+    // Đồng bộ nếu chưa đồng bộ bao giờ hoặc đã quá 1 giờ
+    if (!lastSync || now - Number(lastSync) > 3600000) {
+      void syncDiscordCatalog().then(() => {
+        window.localStorage.setItem("sachi-last-discord-sync", String(now));
+      });
+    }
+  }, [syncDiscordCatalog]);
+
+
+  useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
@@ -493,10 +548,23 @@ export default function SachiServiceApp() {
       .then(async (response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload: unknown = await response.json();
-        if (typeof payload !== "object" || payload === null || !("configured" in payload) || typeof payload.configured !== "boolean") {
+        if (
+          typeof payload !== "object" ||
+          payload === null ||
+          !("orderConfigured" in payload) ||
+          typeof payload.orderConfigured !== "boolean" ||
+          !("bankConfigured" in payload) ||
+          typeof payload.bankConfigured !== "boolean" ||
+          !("pointsConfigured" in payload) ||
+          typeof payload.pointsConfigured !== "boolean"
+        ) {
           throw new Error("Trạng thái Webhook trả về không hợp lệ.");
         }
-        setDiscordWebhookConfigured(payload.configured);
+        setDiscordWebhookStatus({
+          orderConfigured: payload.orderConfigured,
+          bankConfigured: payload.bankConfigured,
+          pointsConfigured: payload.pointsConfigured,
+        });
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === "AbortError") return;
@@ -586,6 +654,7 @@ export default function SachiServiceApp() {
           setPoints(parsed.points);
           setTotalSpend(parsed.totalSpend);
           setMemberName(parsed.memberName);
+          setCustomerDiscordId(parsed.customerDiscordId ?? "");
           setCardTransactions(parsed.cardTransactions ?? []);
           setWithdrawalRequests(parsed.withdrawalRequests ?? []);
         }
@@ -609,6 +678,7 @@ export default function SachiServiceApp() {
       points,
       totalSpend,
       memberName,
+      customerDiscordId,
       cardTransactions,
       withdrawalRequests,
     };
@@ -622,7 +692,7 @@ export default function SachiServiceApp() {
         storageWarningShown.current = true;
       }
     }
-  }, [isReady, settings, cart, balance, orders, points, totalSpend, memberName, cardTransactions, withdrawalRequests, showToast]);
+  }, [isReady, settings, cart, balance, orders, points, totalSpend, memberName, customerDiscordId, cardTransactions, withdrawalRequests, showToast]);
 
   useEffect(
     () => () => {
@@ -759,10 +829,12 @@ export default function SachiServiceApp() {
       staffIds?: string[];
       deliveryCredentials?: StoreOrder["deliveryCredentials"];
       webhookType?: "order" | "booking";
+      paymentMethod?: string;
+      webhookNote?: string;
     } = {},
   ) => {
     const id = details.orderId ?? newOrderId();
-    const coinsEarned = Math.floor(total / 10000);
+    const coinsEarned = Math.floor(total / 1000);
     const order: StoreOrder = {
       id,
       createdAt: new Date().toISOString(),
@@ -776,8 +848,8 @@ export default function SachiServiceApp() {
         "Đơn demo: chưa kết nối kho giao hàng. Không gửi thông tin tài khoản thật trong prototype.",
       deliveredCredentials: details.deliveredCredentials ?? [],
       deliveryCredentials: details.deliveryCredentials,
-      discordName: details.discordName ?? "",
-      discordId: details.discordId ?? "",
+      discordName: details.discordName ?? authUser?.displayName ?? memberName,
+      discordId: details.discordId || customerDiscordId,
       productIds: details.productIds ?? [],
       staffIds: details.staffIds ?? [],
       customerUserId: authUser?.id,
@@ -788,8 +860,12 @@ export default function SachiServiceApp() {
     void notifyDiscordWebhook({
       type: details.webhookType ?? "order",
       orderId: id,
-      itemCount: items.length,
-      total,
+      discordId: isDiscordId(order.discordId) ? order.discordId : "guest",
+      customerName: order.discordName,
+      itemTitle: items.join(" · "),
+      amount: Math.round(total),
+      paymentMethod: details.paymentMethod ?? "Ví Sachi",
+      note: details.webhookNote ?? (voucher ? `Voucher ${voucher}` : "none"),
     });
     return order;
   };
@@ -867,12 +943,23 @@ export default function SachiServiceApp() {
         productIds: cart.map((line) => line.product.reviewProductId ?? line.product.id),
         staffIds: [...new Set(cart.flatMap((line) => line.product.staffId ? [line.product.staffId] : []))],
         webhookType: cart.some((line) => line.product.category === "booking") ? "booking" : "order",
+        paymentMethod: "VietQR",
         deliveryNote:
           deliveredCredentials.length > 0
             ? "Mã giả dùng riêng để kiểm tra Auto-Delivery. Không dùng tài khoản thật trong prototype."
             : "Đơn demo đã ghi nhận. Chưa kết nối hệ thống giao hàng thật.",
       },
     );
+    void notifyDiscordWebhook({
+      type: "bank-log",
+      txType: "VIETQR_CONFIRM",
+      orderId,
+      discordId: isDiscordId(discordId) ? discordId : "guest",
+      customerName: discordName,
+      amount: Math.round(cartTotal),
+      bankOrCardInfo: `${settings.bank.bankName}; nội dung ${settings.bank.transferPrefix} ${orderId.replace(/^SACHI-/i, "")}`,
+      status: "Khách báo đã chuyển · chờ xác minh",
+    });
     setCart([]);
     setAppliedVoucher(null);
     setVoucherText("");
@@ -914,20 +1001,25 @@ export default function SachiServiceApp() {
       cost,
       discount ? `Số lượng giảm ${Math.round(discount * 100)}%` : "",
       "Đang xử lý",
-      { productIds: [service.id] },
+      { productIds: [service.id], paymentMethod: "Ví Sachi" },
     );
     setActiveTab("orders");
     showToast("Đã tạo đơn Buff demo.");
   };
 
-  const handleDemoTopup = () => {
+  const handleDemoTopup = (identity: { discordName: string; discordId: string }) => {
     const reference = topupReference;
     setBalance((current) => current + topupAmount);
     setTopupReference(newOrderId());
     void notifyDiscordWebhook({
-      type: "wallet-topup",
-      reference,
+      type: "bank-log",
+      txType: "WALLET_TOPUP",
+      orderId: reference,
+      discordId: isDiscordId(identity.discordId) ? identity.discordId : "guest",
+      customerName: identity.discordName,
       amount: topupAmount,
+      bankOrCardInfo: `${settings.bank.bankName}; nội dung ${settings.bank.transferPrefix} ${reference}`,
+      status: "Khách báo nạp · chờ xác minh",
     });
     showToast(`Mô phỏng cộng ${currency(topupAmount)} vào ví trên trình duyệt.`);
   };
@@ -1096,12 +1188,14 @@ export default function SachiServiceApp() {
     };
     setCardTransactions((current) => [transaction, ...current]);
     void notifyDiscordWebhook({
-      type: "card-topup",
-      transactionId: transaction.id,
-      telco: transaction.telco,
+      type: "bank-log",
+      txType: "CARD_EXCHANGE",
+      orderId: transaction.id,
+      discordId: isDiscordId(transaction.discordId) ? transaction.discordId : "guest",
+      customerName: authUser?.displayName ?? memberName,
       amount: transaction.amount,
-      realAmount: transaction.realAmount,
-      gameInfo: transaction.gameInfo,
+      bankOrCardInfo: `Thẻ cào ${transaction.telco}; số dư dự kiến ${transaction.realAmount.toLocaleString("vi-VN")}đ${transaction.gameInfo ? `; ${transaction.gameInfo}` : ""}`,
+      status: "Yêu cầu đổi thẻ · chờ xác minh",
     });
     showToast(`Đã tạo yêu cầu nạp demo ${transaction.id}; không gửi thẻ thật.`);
   };
@@ -1114,7 +1208,7 @@ export default function SachiServiceApp() {
     setCardTransactions((current) => current.map((transaction) => transaction.id === id ? { ...transaction, status } : transaction));
   };
 
-  const createWithdrawalRequest = async (details: { amount: number; payoutMethod: string }) => {
+  const createWithdrawalRequest = (details: { amount: number; payoutMethod: string; discordId: string }) => {
     if (details.amount <= 0 || details.amount > balance) {
       showToast("Số tiền rút không hợp lệ hoặc vượt quá số dư ví.");
       return;
@@ -1122,6 +1216,7 @@ export default function SachiServiceApp() {
     const request: WithdrawalRequest = {
       id: newOrderId(),
       memberName,
+      discordId: isDiscordId(details.discordId) ? details.discordId : undefined,
       amount: details.amount,
       payoutMethod: details.payoutMethod,
       status: "Chờ duyệt",
@@ -1129,21 +1224,17 @@ export default function SachiServiceApp() {
     };
     setBalance((current) => current - details.amount);
     setWithdrawalRequests((current) => [request, ...current]);
-    try {
-      const response = await fetch("/api/game-topup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "withdrawal", requestId: request.id, amount: request.amount }),
-      });
-      if (!response.ok) {
-        showToast(`Đã lưu ${request.id} trên thiết bị; webhook không nhận được (HTTP ${response.status}).`);
-        return;
-      }
-      showToast(`Đã gửi mã yêu cầu ${request.id} và số tiền tới shop; thông tin ngân hàng cần xác minh riêng.`);
-    } catch (error) {
-      console.error("Không gửi được thông báo yêu cầu rút:", error);
-      showToast(`Đã lưu ${request.id} trên thiết bị nhưng không gửi được webhook.`);
-    }
+    void notifyDiscordWebhook({
+      type: "bank-log",
+      txType: "WITHDRAWAL",
+      orderId: request.id,
+      discordId: request.discordId ?? "guest",
+      customerName: request.memberName,
+      amount: request.amount,
+      bankOrCardInfo: `Kênh nhận ${request.payoutMethod}; không kèm số tài khoản`,
+      status: "Yêu cầu rút · chờ Admin duyệt",
+    });
+    showToast(`Đã lưu yêu cầu ${request.id} trên thiết bị; shop cần xác minh riêng trước khi chuyển tiền.`);
   };
 
   const updateWithdrawalRequest = (id: string, status: WithdrawalRequest["status"]) => {
@@ -1158,7 +1249,29 @@ export default function SachiServiceApp() {
       showToast("Chỉ nhân viên hoặc Admin mới được cập nhật trạng thái đơn demo.");
       return;
     }
-    setOrders((current) => current.map((order) => order.id === id ? { ...order, status: normalizeOrderStatus(status) } : order));
+    const order = orders.find((item) => item.id === id);
+    const normalizedStatus = normalizeOrderStatus(status);
+    setOrders((current) => current.map((item) => item.id === id ? { ...item, status: normalizedStatus } : item));
+    if (
+      isAdmin &&
+      order &&
+      normalizedStatus === "Hoàn thành" &&
+      normalizeOrderStatus(order.status) !== "Hoàn thành" &&
+      !order.pointsAwarded &&
+      isDiscordId(order.discordId) &&
+      Math.floor(order.total / 1000) > 0
+    ) {
+      void notifyDiscordWebhook({
+        type: "points",
+        orderId: order.id,
+        discordId: order.discordId,
+        amount: Math.round(order.total),
+      }).then((accepted) => {
+        if (accepted) {
+          setOrders((current) => current.map((item) => item.id === id ? { ...item, pointsAwarded: true } : item));
+        }
+      });
+    }
   };
 
   const updateOrderCredentials = (
@@ -1298,7 +1411,7 @@ export default function SachiServiceApp() {
           </div>
           <button type="button" onClick={() => setAccountDialogOpen(true)} className="mt-6 rounded-full bg-pink-600 px-6 py-3 text-xs font-extrabold text-white dark:bg-violet-600">Đăng nhập Admin</button>
         </section>
-        <AuthDialog open={accountDialogOpen} user={authUser} orders={orders} onCopy={(value, label) => void copyText(value, label)} onClose={() => setAccountDialogOpen(false)} onRefreshUser={refreshAuthUser} onSignOut={handleSignOut} darkMode={darkMode} onToggleDarkMode={() => setDarkMode((value) => !value)} />
+        <AuthDialog open={accountDialogOpen} user={authUser} orders={orders} discordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onCopy={(value, label) => void copyText(value, label)} onClose={() => setAccountDialogOpen(false)} onRefreshUser={refreshAuthUser} onSignOut={handleSignOut} darkMode={darkMode} onToggleDarkMode={() => setDarkMode((value) => !value)} />
       </div>
     );
   }
@@ -1470,12 +1583,12 @@ export default function SachiServiceApp() {
           <OrdersView orders={orders} canManageStatuses={authUser?.role === "staff"} onOrderStatus={updateOrderStatus} voucher={voucherText} onVoucherChange={setVoucherText} onApplyVoucher={handleVoucher} onCopy={(value, label) => void copyText(value, label)} onOpenPolicy={() => setPolicyOpen(true)} />
         )}
         {activeTab === "hiring" && <HiringView onApply={handleHiring} isOpen={settings.hiringOpen} />}
-        {activeTab === "game-topup" && <GameTopupView games={settings.gameTopupGames} cardProducts={settings.gameCardProducts} settings={settings.gameTopupSettings ?? DEFAULT_GAME_TOPUP_SETTINGS} bank={settings.bank} cardDiscounts={settings.cardTopupDiscounts} cardTransactions={cardTransactions} onCardPurchase={(product, quantity) => { addToCart(product, quantity); }} onCardExchange={handleCardTopup} onCardRequest={(details) => {
+        {activeTab === "game-topup" && <GameTopupView games={settings.gameTopupGames} cardProducts={settings.gameCardProducts} settings={settings.gameTopupSettings ?? DEFAULT_GAME_TOPUP_SETTINGS} bank={settings.bank} cardDiscounts={settings.cardTopupDiscounts} cardTransactions={cardTransactions} initialDiscordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} customerName={authUser?.displayName ?? memberName} onCardPurchase={(product, quantity) => { addToCart(product, quantity); }} onCardExchange={handleCardTopup} onCardRequest={(details) => {
           handleCardTopup({
             telco: details.telco,
             amount: details.faceValue,
             realAmount: details.chargedAmount,
-            discordId: "",
+            discordId: details.discordId,
             gameInfo: details.gameInfo,
           });
         }} />}
@@ -1492,9 +1605,9 @@ export default function SachiServiceApp() {
             {walletTab === "deposit" ? <div className="space-y-5">
               <div className="flex flex-wrap gap-2"><button onClick={() => setTopupMethod("vietqr")} className={`${topupMethod === "vietqr" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-2 text-xs`}>VietQR Timo</button><button onClick={() => setTopupMethod("card")} className={`${topupMethod === "card" ? "kawaii-button-primary" : "kawaii-button-secondary"} px-4 py-2 text-xs`}>Thẻ cào</button></div>
               {topupMethod === "vietqr"
-                ? <TopupView bank={settings.bank} amount={topupAmount} onAmountChange={setTopupAmount} onCopy={(value, label) => void copyText(value, label)} onDemoTopup={handleDemoTopup} discordInvite={SITE_CONFIG.discordInvite} reference={topupReference} onNewReference={() => setTopupReference(newTopupReference())} />
-                : <CardTopupView discounts={settings.cardTopupDiscounts} transactions={cardTransactions} onSubmit={handleCardTopup} />}
-            </div> : <WalletWithdrawalView balance={balance} memberName={memberName} withdrawalRequests={withdrawalRequests} onWithdrawalRequest={createWithdrawalRequest} />}
+                ? <TopupView bank={settings.bank} amount={topupAmount} onAmountChange={setTopupAmount} onCopy={(value, label) => void copyText(value, label)} onDemoTopup={handleDemoTopup} discordInvite={SITE_CONFIG.discordInvite} reference={topupReference} initialDiscordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onNewReference={() => setTopupReference(newTopupReference())} />
+                : <CardTopupView discounts={settings.cardTopupDiscounts} transactions={cardTransactions} initialDiscordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onSubmit={handleCardTopup} />}
+            </div> : <WalletWithdrawalView balance={balance} memberName={memberName} discordId={customerDiscordId} withdrawalRequests={withdrawalRequests} onWithdrawalRequest={createWithdrawalRequest} />}
           </div>
         )}
 
@@ -1556,10 +1669,10 @@ export default function SachiServiceApp() {
 
       {detailProduct && <ProductDetailView product={detailProduct} feedback={settings.feedback ?? []} orders={orders} faqs={settings.faqs ?? []} relatedProducts={availableProducts} saleTime={saleClock} adminUnlocked={isAdmin} onAdminEdit={() => { if (isAdmin) setAdminOpen(true); }} onBack={() => setDetailProduct(null)} onAdd={addProductDetailToCart} onBuyNow={buyProductDetailNow} onFeedback={submitCustomerFeedback} onSelectRelated={setDetailProduct} />}
       {activeTalent && <StaffProfileView key={activeTalent.id} talent={activeTalent} staffFeedback={settings.feedback ?? []} orders={orders} rankServices={RANK_SERVICES.filter((service) => service.talentId === activeTalent.id)} onRankOrder={handleRankOrder} onBack={() => setSelectedTalent(null)} onAdd={bookTalent} onMessage={(talent) => { setSelectedTalent(null); openChatForStaff(talent.staffId ?? "support"); }} onTip={tipStaffById} onFeedback={submitCustomerFeedback} canEditSections={[]} isStaffAuthenticated={false} canPost={authUser?.role === "staff" && authUser.staffId === activeTalent.id} isAdmin={isAdmin} memberName={memberName} onPostsChange={updateTalentPosts} onOfflineAction={() => showToast("Nhân viên này hiện đang off, bạn có thể để lại tin nhắn hoặc đặt lịch trước")} staffTipAccount={settings.staff.find((member) => member.id === activeTalent.staffId)} />}
-      <AdminStudio open={adminOpen} isAdmin={isAdmin} settings={settings} orders={orders} cardTransactions={cardTransactions} withdrawalRequests={withdrawalRequests} totalSpend={totalSpend} onCardTransactionStatus={updateCardTransaction} onWithdrawalStatus={updateWithdrawalRequest} onFeedbackStatus={updateFeedbackStatus} onOrderStatus={updateOrderStatus} onOrderCredentialsChange={updateOrderCredentials} onSyncDiscordCatalog={syncDiscordCatalog} discordWebhookConfigured={discordWebhookConfigured} discordCatalogSyncing={discordCatalogSyncing} discordCatalogSyncMessage={discordCatalogSyncMessage} onClose={() => setAdminOpen(false)} onSave={setSettings} notify={showToast} />
-      <AuthDialog open={accountDialogOpen} user={authUser} orders={orders} onCopy={(value, label) => void copyText(value, label)} onClose={() => setAccountDialogOpen(false)} onRefreshUser={refreshAuthUser} onSignOut={handleSignOut} darkMode={darkMode} onToggleDarkMode={() => setDarkMode((value) => !value)} />
+      <AdminStudio open={adminOpen} isAdmin={isAdmin} settings={settings} orders={orders} cardTransactions={cardTransactions} withdrawalRequests={withdrawalRequests} totalSpend={totalSpend} onCardTransactionStatus={updateCardTransaction} onWithdrawalStatus={updateWithdrawalRequest} onFeedbackStatus={updateFeedbackStatus} onOrderStatus={updateOrderStatus} onOrderCredentialsChange={updateOrderCredentials} onSyncDiscordCatalog={syncDiscordCatalog} discordOrderWebhookConfigured={discordWebhookStatus.orderConfigured} discordBankWebhookConfigured={discordWebhookStatus.bankConfigured} discordPointsWebhookConfigured={discordWebhookStatus.pointsConfigured} onTestDiscordWebhook={testDiscordWebhook} discordCatalogSyncing={discordCatalogSyncing} discordCatalogSyncMessage={discordCatalogSyncMessage} onClose={() => setAdminOpen(false)} onSave={setSettings} notify={showToast} />
+      <AuthDialog open={accountDialogOpen} user={authUser} orders={orders} discordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onCopy={(value, label) => void copyText(value, label)} onClose={() => setAccountDialogOpen(false)} onRefreshUser={refreshAuthUser} onSignOut={handleSignOut} darkMode={darkMode} onToggleDarkMode={() => setDarkMode((value) => !value)} />
       <LiveChat open={chatOpen} preferredStaffId={preferredStaffId} staff={settings.staff ?? []} onOpen={() => setChatOpen(true)} onClose={() => setChatOpen(false)} />
-      <CheckoutDialog open={checkoutOpen} orderId={checkoutOrderId} amount={cartTotal} bank={settings.bank} discordInvite={SITE_CONFIG.discordInvite} onClose={() => setCheckoutOpen(false)} onConfirmDemoPayment={completeCheckout} />
+      <CheckoutDialog open={checkoutOpen} orderId={checkoutOrderId} amount={cartTotal} bank={settings.bank} discordInvite={SITE_CONFIG.discordInvite} initialDiscordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onClose={() => setCheckoutOpen(false)} onConfirmDemoPayment={completeCheckout} />
       <TipDialog staff={tipStaff} open={tipOpen} onClose={() => setTipOpen(false)} onTip={completeTip} />
       <GiftDialog product={giftProduct} open={giftOpen} onClose={() => setGiftOpen(false)} onCopy={(value, label) => void copyText(value, label)} />
       <GiftReveal gift={giftReveal} onClose={() => setGiftReveal(null)} />
@@ -1587,6 +1700,8 @@ function isPersistedDemo(value: unknown): value is PersistedDemo {
     typeof candidate.points === "number" &&
     typeof candidate.totalSpend === "number" &&
     typeof candidate.memberName === "string" &&
+    (candidate.customerDiscordId === undefined ||
+      (typeof candidate.customerDiscordId === "string" && /^\d{0,20}$/.test(candidate.customerDiscordId))) &&
     (candidate.cardTransactions === undefined ||
       (Array.isArray(candidate.cardTransactions) && candidate.cardTransactions.every(isCardTopupTransaction))) &&
     (candidate.withdrawalRequests === undefined ||
@@ -1600,6 +1715,7 @@ function isWithdrawalRequest(value: unknown): value is WithdrawalRequest {
   return (
     typeof request.id === "string" &&
     typeof request.memberName === "string" &&
+    (request.discordId === undefined || typeof request.discordId === "string") &&
     typeof request.amount === "number" &&
     Number.isFinite(request.amount) &&
     typeof request.payoutMethod === "string" &&
@@ -1721,6 +1837,7 @@ function isStoreOrder(value: unknown): value is StoreOrder {
     (order.progress === undefined || typeof order.progress === "number") &&
     (order.booster === undefined || typeof order.booster === "string") &&
     (order.customerUserId === undefined || typeof order.customerUserId === "string") &&
+    (order.pointsAwarded === undefined || typeof order.pointsAwarded === "boolean") &&
     (order.deliveryCredentials === undefined ||
       (typeof order.deliveryCredentials === "object" &&
         order.deliveryCredentials !== null &&

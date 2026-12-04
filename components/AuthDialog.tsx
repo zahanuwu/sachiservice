@@ -7,6 +7,7 @@ import type { StoreOrder } from "@/components/storefrontTypes";
 import type { AuthenticatedUser } from "@/lib/auth/types";
 import { adminLoginEmail, supabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/client";
+import { isDiscordId } from "@/lib/discord/identity";
 
 type AuthMode = "login" | "register" | "admin-pin";
 
@@ -20,6 +21,8 @@ interface AuthDialogProps {
   onToggleDarkMode: () => void;
   orders: StoreOrder[];
   onCopy: (value: string, label: string) => void;
+  discordId: string;
+  onDiscordIdChange: (value: string) => void;
 }
 
 const roleDetails = {
@@ -50,6 +53,8 @@ export default function AuthDialog({
   onToggleDarkMode,
   orders,
   onCopy,
+  discordId,
+  onDiscordIdChange,
 }: AuthDialogProps) {
   const [mode, setMode] = useState<AuthMode>("login");
   const [displayName, setDisplayName] = useState("");
@@ -215,6 +220,20 @@ export default function AuthDialog({
                 Quyền nhân viên: đăng bài trên hồ sơ được gán và cập nhật trạng thái đơn demo.
               </p>
             )}
+            <section className="space-y-2 rounded-xl border border-pink-100 p-3 dark:border-violet-900/50">
+              <label htmlFor="profile-discord-id" className="block text-xs font-extrabold">Discord ID · 17–20 chữ số</label>
+              <input
+                id="profile-discord-id"
+                inputMode="numeric"
+                maxLength={20}
+                value={discordId}
+                onChange={(event) => onDiscordIdChange(event.target.value.replace(/\D/g, "").slice(0, 20))}
+                placeholder="000000000000000000"
+                aria-invalid={Boolean(discordId) && !isDiscordId(discordId)}
+                className="w-full rounded-xl border border-pink-200 bg-transparent px-3 py-2.5 text-xs outline-none focus:border-pink-500 dark:border-violet-800"
+              />
+              <p className="text-[9px] leading-4 text-zinc-500">Bật Chế độ nhà phát triển trong Discord → bấm chuột phải/nhấn giữ Avatar → Sao chép ID người dùng. Lưu trên thiết bị này để gắn với yêu cầu tiếp theo.</p>
+            </section>
             <button
               type="button"
               onClick={onToggleDarkMode}

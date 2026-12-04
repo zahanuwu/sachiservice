@@ -23,7 +23,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import OrderTrackingCard from "@/components/OrderTrackingCard";
+import OrderTrackingCard, { getOrderStage } from "@/components/OrderTrackingCard";
 import type {
   BookingTalent,
   BuffService,
@@ -51,6 +51,7 @@ import type {
   StoreOrder,
   WithdrawalRequest,
 } from "@/components/storefrontTypes";
+import { isDiscordId } from "@/lib/discord/identity";
 
 export function SectionHeading({
   eyebrow,
@@ -952,7 +953,7 @@ export function FeedbackView({
   };
   const submitFeedback = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const order = safeOrders.find((item) => item.id.toLowerCase() === orderId.trim().toLowerCase() && item.status === "Đã hoàn thành");
+    const order = safeOrders.find((item) => item.id.toLowerCase() === orderId.trim().toLowerCase() && getOrderStage(item.status) === 2);
     if (!order) {
       setFormError("Mã đơn không tồn tại hoặc đơn chưa hoàn thành.");
       return;
@@ -1133,7 +1134,7 @@ export function ShopProfileFeed({
     return feedbackGroupForEntry(item, safeProducts) === filter;
   });
   const eligibleOrders = safeOrders.filter(
-    (order) => order.status === "Đã hoàn thành" && productGroupForOrder(order, safeProducts, safeBuffServices) !== null,
+    (order) => getOrderStage(order.status) === 2 && productGroupForOrder(order, safeProducts, safeBuffServices) !== null,
   );
   const selectedOrder = eligibleOrders.find((order) => order.id === orderId);
   const selectedGroup = selectedOrder
@@ -1463,22 +1464,26 @@ export function TopupView({
   discordInvite,
   reference,
   onNewReference,
+  initialDiscordId,
+  onDiscordIdChange,
 }: {
   bank: ShopSettings["bank"];
   amount: number;
   onAmountChange: (value: number) => void;
   onCopy: (value: string, label: string) => void;
-  onDemoTopup: () => void;
+  onDemoTopup: (identity: { discordName: string; discordId: string }) => void;
   discordInvite: string;
   reference: string;
   onNewReference: () => void;
+  initialDiscordId: string;
+  onDiscordIdChange: (value: string) => void;
 }) {
   const [discordName, setDiscordName] = useState("");
-  const [discordId, setDiscordId] = useState("");
+  const discordId = initialDiscordId;
   const [joinedServer, setJoinedServer] = useState(false);
   const options = [50000, 100000, 200000, 500000, 1000000, 2000000];
   const transferContent = `${bank.transferPrefix} ${reference}`;
-  const identityValid = discordName.trim().length > 1 && /^\d{18}$/.test(discordId);
+  const identityValid = discordName.trim().length > 1 && isDiscordId(discordId);
   const unlocked = identityValid && joinedServer;
   const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(bank.bankId)}-${encodeURIComponent(bank.accountNumber)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(transferContent)}&accountName=${encodeURIComponent(bank.accountName)}`;
   return (
@@ -1498,7 +1503,8 @@ export function TopupView({
             <p className="text-xs font-extrabold">Liên kết Discord trước khi tạo QR</p>
             <a href={discordInvite} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[10px] font-bold text-indigo-600 underline dark:text-indigo-300">Tham gia server Sachi</a>
             <input value={discordName} onChange={(event) => setDiscordName(event.target.value)} placeholder="Tên Discord" className={`${inputClass} mt-3`} />
-            <input inputMode="numeric" maxLength={18} value={discordId} onChange={(event) => setDiscordId(event.target.value.replace(/\D/g, "").slice(0, 18))} placeholder="Discord ID (18 chữ số)" className={`${inputClass} mt-2`} />
+            <label className="mt-2 block text-[10px] font-bold">Discord ID · 17–20 chữ số<input inputMode="numeric" maxLength={20} value={discordId} onChange={(event) => onDiscordIdChange(event.target.value.replace(/\D/g, "").slice(0, 20))} placeholder="000000000000000000" className={`${inputClass} mt-1.5`} /></label>
+            <p className="mt-1 text-[9px] leading-4 text-zinc-500">Bật Chế độ nhà phát triển trong Discord → bấm chuột phải/nhấn giữ Avatar → Sao chép ID người dùng.</p>
             <label className="mt-3 flex items-start gap-2 text-[10px] leading-4 text-zinc-600 dark:text-zinc-300">
               <input type="checkbox" checked={joinedServer} onChange={(event) => setJoinedServer(event.target.checked)} className="mt-0.5 accent-pink-600" />
               Tôi xác nhận đã tham gia server Discord Sachi.
@@ -1516,8 +1522,8 @@ export function TopupView({
             <p className="mt-3 text-xs font-bold">Quét mã bằng ứng dụng ngân hàng</p>
             <p className="mt-1 text-[10px] text-zinc-500">{discordName} · {discordId}</p>
             <button onClick={onNewReference} className="mt-2 text-[9px] font-bold text-pink-600 underline dark:text-violet-300">Tạo mã chuyển khoản mới</button>
-          </div> : <div className="stream-widget w-full max-w-xs rounded-3xl border border-white bg-white p-8 text-center dark:border-violet-900/60 dark:bg-[#171420]"><span className="text-4xl">🔒</span><p className="mt-3 text-sm font-bold">Hoàn tất thông tin Discord để mở QR</p><p className="mt-1 text-[10px] text-zinc-500">Tên Discord, ID 18 số và xác nhận tham gia server.</p></div>}
-          {unlocked && <button onClick={onDemoTopup} className="mt-4 w-full max-w-xs rounded-xl border border-zinc-300 bg-white px-4 py-3 text-xs font-bold dark:border-zinc-700 dark:bg-white/5">Mô phỏng nạp tiền (chỉ giao diện)</button>}
+          </div> : <div className="stream-widget w-full max-w-xs rounded-3xl border border-white bg-white p-8 text-center dark:border-violet-900/60 dark:bg-[#171420]"><span className="text-4xl">🔒</span><p className="mt-3 text-sm font-bold">Hoàn tất thông tin Discord để mở QR</p><p className="mt-1 text-[10px] text-zinc-500">Tên Discord, ID 17–20 số và xác nhận tham gia server.</p></div>}
+          {unlocked && <button onClick={() => onDemoTopup({ discordName: discordName.trim(), discordId })} className="mt-4 w-full max-w-xs rounded-xl border border-zinc-300 bg-white px-4 py-3 text-xs font-bold dark:border-zinc-700 dark:bg-white/5">Mô phỏng nạp tiền (chỉ giao diện)</button>}
           <p className="mt-2 max-w-xs text-center text-[10px] leading-4 text-zinc-500">Không xác nhận khoản chuyển khoản thật.</p>
         </div>
       </div>
@@ -1532,6 +1538,9 @@ export function GameTopupView({
   bank,
   cardDiscounts,
   cardTransactions,
+  initialDiscordId,
+  onDiscordIdChange,
+  customerName,
   onCardRequest,
   onCardExchange,
   onCardPurchase,
@@ -1542,11 +1551,15 @@ export function GameTopupView({
   bank: ShopSettings["bank"];
   cardDiscounts: ShopSettings["cardTopupDiscounts"];
   cardTransactions: CardTopupTransaction[];
+  initialDiscordId: string;
+  onDiscordIdChange: (value: string) => void;
+  customerName: string;
   onCardRequest: (details: {
     gameInfo: string;
     telco: CardTelco;
     faceValue: number;
     chargedAmount: number;
+    discordId: string;
   }) => void;
   onCardExchange: (details: {
     telco: CardTelco;
@@ -1561,6 +1574,7 @@ export function GameTopupView({
   const [packageId, setPackageId] = useState("");
   const [uid, setUid] = useState("");
   const [server, setServer] = useState("");
+  const discordId = initialDiscordId;
   const [orderId, setOrderId] = useState("");
   const [requestSent, setRequestSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -1635,6 +1649,10 @@ export function GameTopupView({
       setError("Nhập UID (2–80 ký tự) và Server/khu vực (1–80 ký tự).");
       return;
     }
+    if (!isDiscordId(discordId)) {
+      setError("Nhập Discord ID hợp lệ gồm 17–20 chữ số để nhận điểm.");
+      return;
+    }
     setOrderId(`GAME-${Math.random().toString(36).slice(2, 8).toUpperCase()}`);
     setRequestSent(false);
     setError("");
@@ -1651,6 +1669,8 @@ export function GameTopupView({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           orderId,
+          discordId,
+          customerName,
           gameId: game.id,
           gameName: game.name,
           packageId: selectedPackage.id,
@@ -1674,6 +1694,7 @@ export function GameTopupView({
           telco,
           faceValue: cardFaceValue,
           chargedAmount: bankPrice,
+          discordId,
         });
       }
       setRequestSent(true);
@@ -1708,6 +1729,8 @@ export function GameTopupView({
             <div><p className="mb-2 text-[10px] font-bold">Chọn gói nhận {game.currencyName}</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{game.packages.map((item) => <button key={item.id} type="button" onClick={() => { setPackageId(item.id); setOrderId(""); setRequestSent(false); }} className={`rounded-xl border p-2.5 text-left ${selectedPackage?.id === item.id ? "border-pink-400 bg-pink-50 dark:border-violet-500 dark:bg-violet-950/20" : "border-zinc-200 dark:border-zinc-700"}`}><strong className="block text-xs">{item.coinAmount.toLocaleString("vi-VN")} {game.currencyName}</strong><span className="mt-1 block text-[9px] text-zinc-500">Giá gốc <s>{item.originalPrice.toLocaleString("vi-VN")}đ</s></span><span className="block text-[10px] font-bold text-pink-600 dark:text-violet-300">CK {item.bankPrice.toLocaleString("vi-VN")}đ</span><span className="block text-[9px] text-violet-600 dark:text-violet-300">Thẻ cần khoảng {(Math.ceil(item.bankPrice / Math.max(0.1, 1 - telcoSetting.discountPercent / 100) / 1000) * 1000).toLocaleString("vi-VN")}đ</span></button>)}</div></div>
             <label className="block text-[10px] font-bold">UID nhân vật<input required minLength={2} maxLength={80} value={uid} onChange={(event) => { setUid(event.target.value); setOrderId(""); setRequestSent(false); }} placeholder="Nhập UID / ID người chơi" className={`${inputClass} mt-1.5`} /></label>
             <label className="block text-[10px] font-bold">Server / khu vực<input required maxLength={80} value={server} onChange={(event) => { setServer(event.target.value); setOrderId(""); setRequestSent(false); }} placeholder="Ví dụ: Asia, Global, server 1..." className={`${inputClass} mt-1.5`} /></label>
+            <label className="block text-[10px] font-bold">Discord ID · 17–20 chữ số<input required inputMode="numeric" maxLength={20} value={discordId} onChange={(event) => { onDiscordIdChange(event.target.value.replace(/\D/g, "").slice(0, 20)); setOrderId(""); setRequestSent(false); }} placeholder="000000000000000000" className={`${inputClass} mt-1.5`} /></label>
+            <p className="text-[9px] leading-4 text-zinc-500">Bật Chế độ nhà phát triển trong Discord → bấm chuột phải/nhấn giữ Avatar → Sao chép ID người dùng.</p>
             <fieldset className="space-y-2"><legend className="text-[10px] font-bold">Phương thức thanh toán</legend><div className="grid grid-cols-2 gap-2"><button type="button" onClick={() => { setPaymentMethod("vietqr"); setOrderId(""); setRequestSent(false); }} className={`rounded-xl border p-2.5 text-[10px] font-bold ${paymentMethod === "vietqr" ? "border-pink-400 bg-pink-50 text-pink-700 dark:border-violet-500 dark:bg-violet-950/20 dark:text-violet-200" : "border-zinc-200 dark:border-zinc-700"}`}>VietQR Timo · {config.discountPercent}%</button><button type="button" onClick={() => { setPaymentMethod("card"); setOrderId(""); setRequestSent(false); }} className={`rounded-xl border p-2.5 text-[10px] font-bold ${paymentMethod === "card" ? "border-pink-400 bg-pink-50 text-pink-700 dark:border-violet-500 dark:bg-violet-950/20 dark:text-violet-200" : "border-zinc-200 dark:border-zinc-700"}`}>Thẻ cào</button></div></fieldset>
             {paymentMethod === "card" && <div className="space-y-2 rounded-xl border border-pink-100 p-3 dark:border-violet-900/50"><p className="text-[10px] font-bold">Nhà mạng · mức quy đổi tham khảo</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{(availableTelcos.length ? availableTelcos : (Object.keys(cardDiscounts) as CardTelco[])).map((carrier) => { const setting = cardDiscounts[carrier]; return <button key={carrier} type="button" disabled={!setting?.enabled} onClick={() => { setTelco(carrier); setOrderId(""); setRequestSent(false); }} className={`rounded-lg border p-2 text-left text-[9px] disabled:opacity-40 ${telco === carrier ? "border-pink-400 bg-pink-50 dark:border-violet-500 dark:bg-violet-950/20" : "border-zinc-200 dark:border-zinc-700"}`}><strong className="block">{carrier}</strong><span className="text-zinc-500">CK {setting?.discountPercent ?? 0}% · nhận {Math.round(faceValue * (1 - (setting?.discountPercent ?? 0) / 100)).toLocaleString("vi-VN")}đ</span></button>; })}</div><p className="text-[9px] leading-4 text-amber-700 dark:text-amber-300">Chỉ tạo yêu cầu chờ shop đối soát. Không nhập hoặc gửi serial/PIN thẻ tại website.</p></div>}
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[10px] leading-5 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-200">Gói nhận <strong>{selectedPackage?.name ?? "chưa chọn"}</strong> · giá gốc <s>{faceValue.toLocaleString("vi-VN")}đ</s> · giá CK <strong>{bankPrice.toLocaleString("vi-VN")}đ</strong> · {paymentMethod === "card" ? "mệnh giá thẻ dự kiến" : "thanh toán"} <strong>{paymentAmount.toLocaleString("vi-VN")}đ</strong>. Đơn chỉ được xử lý sau khi shop đối soát.</div>
@@ -1736,7 +1759,7 @@ export function GameTopupView({
           <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[10px] leading-5 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-200">Đây là giao diện prototype: không có kho mã thật, xác thực thanh toán hay tự giao mã. Không gửi code bí mật cho đến khi shop xác nhận kênh an toàn.</p>
         </>}
       </section>}
-      {hubTab === "exchange" && <CardTopupView discounts={cardDiscounts} transactions={cardTransactions} title="Đổi thẻ cào thành số dư" description="Chọn nhà mạng và mệnh giá; không nhập serial/PIN. Shop cần xác minh riêng trước khi cộng số dư." onSubmit={onCardExchange} />}
+      {hubTab === "exchange" && <CardTopupView discounts={cardDiscounts} transactions={cardTransactions} initialDiscordId={initialDiscordId} onDiscordIdChange={onDiscordIdChange} title="Đổi thẻ cào thành số dư" description="Chọn nhà mạng và mệnh giá; không nhập serial/PIN. Shop cần xác minh riêng trước khi cộng số dư." onSubmit={onCardExchange} />}
     </div>
   );
 }
@@ -1744,13 +1767,15 @@ export function GameTopupView({
 export function WalletWithdrawalView({
   balance,
   memberName,
+  discordId,
   withdrawalRequests,
   onWithdrawalRequest,
 }: {
   balance: number;
   memberName: string;
+  discordId: string;
   withdrawalRequests: WithdrawalRequest[];
-  onWithdrawalRequest: (details: { amount: number; payoutMethod: string }) => void;
+  onWithdrawalRequest: (details: { amount: number; payoutMethod: string; discordId: string }) => void;
 }) {
   const [amount, setAmount] = useState(10000);
   const [payoutMethod, setPayoutMethod] = useState("Vietcombank");
@@ -1770,7 +1795,7 @@ export function WalletWithdrawalView({
       setError("Số tiền yêu cầu vượt quá số dư ví.");
       return;
     }
-    onWithdrawalRequest({ amount, payoutMethod });
+    onWithdrawalRequest({ amount, payoutMethod, discordId });
     setError("");
   };
 
@@ -1802,18 +1827,22 @@ export function CardTopupView({
   onSubmit,
   title = "Nạp Thẻ Cào",
   description = "Bảng chiết khấu tham khảo; giao dịch không được gửi đến nhà mạng hoặc webhook.",
+  initialDiscordId = "",
+  onDiscordIdChange,
 }: {
   discounts: ShopSettings["cardTopupDiscounts"];
   transactions?: CardTopupTransaction[];
   onSubmit: (details: { telco: CardTelco; amount: number; realAmount: number; discordId: string }) => void;
   title?: string;
   description?: string;
+  initialDiscordId?: string;
+  onDiscordIdChange?: (value: string) => void;
 }) {
   const telcos: CardTelco[] = ["Viettel", "Mobifone", "Vinaphone", "Vietnamobile", "Zing", "Garena"];
   const amounts = [10000, 20000, 50000, 100000, 200000, 300000, 500000];
   const [telco, setTelco] = useState<CardTelco>("Viettel");
   const [amount, setAmount] = useState(50000);
-  const [discordId, setDiscordId] = useState("");
+  const discordId = initialDiscordId;
   const [error, setError] = useState("");
   const selectedDiscount = discounts?.[telco]?.discountPercent ?? 0;
   const enabled = discounts?.[telco]?.enabled ?? false;
@@ -1824,8 +1853,8 @@ export function CardTopupView({
       setError("Nhà mạng này hiện tạm ngưng nhận thẻ.");
       return;
     }
-    if (!/^\d{18}$/.test(discordId)) {
-      setError("Discord ID cần đủ 18 chữ số.");
+    if (!isDiscordId(discordId)) {
+      setError("Discord ID cần gồm 17–20 chữ số.");
       return;
     }
     onSubmit({ telco, amount, realAmount, discordId });
@@ -1838,7 +1867,8 @@ export function CardTopupView({
         <form onSubmit={submit} className="stream-panel space-y-3 rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725]">
           <label className="block text-xs font-bold">Nhà mạng<select value={telco} onChange={(event) => setTelco(event.target.value as CardTelco)} className={`${inputClass} mt-1.5`}>{telcos.map((item) => <option key={item} value={item} disabled={!discounts?.[item]?.enabled}>{item}{discounts?.[item]?.enabled ? "" : " · tạm ngưng"}</option>)}</select></label>
           <div className="grid grid-cols-3 gap-2">{amounts.map((value) => <button key={value} type="button" onClick={() => setAmount(value)} className={`rounded-xl border px-2 py-2 text-[10px] font-bold ${amount === value ? "border-pink-600 bg-pink-600 text-white dark:border-violet-500 dark:bg-violet-600" : "border-zinc-200 dark:border-zinc-700"}`}>{value.toLocaleString("vi-VN")}đ</button>)}</div>
-          <input required inputMode="numeric" maxLength={18} value={discordId} onChange={(event) => setDiscordId(event.target.value.replace(/\D/g, "").slice(0, 18))} placeholder="Discord ID (18 số)" className={inputClass} />
+          <label className="block text-xs font-bold">Discord ID · 17–20 chữ số<input required inputMode="numeric" maxLength={20} value={discordId} onChange={(event) => onDiscordIdChange?.(event.target.value.replace(/\D/g, "").slice(0, 20))} placeholder="000000000000000000" className={`${inputClass} mt-1.5`} /></label>
+          <p className="text-[9px] leading-4 text-zinc-500">Bật Chế độ nhà phát triển trong Discord → bấm chuột phải/nhấn giữ Avatar → Sao chép ID người dùng.</p>
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[10px] leading-5 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-200">
             Không nhập hoặc gửi số seri/mã thẻ trên website. Tạo yêu cầu để shop hướng dẫn đối soát qua kênh an toàn; trang này không xác thực giao dịch với nhà mạng.
           </div>
