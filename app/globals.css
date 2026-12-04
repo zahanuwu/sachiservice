@@ -718,11 +718,10 @@ input:focus-visible {
 .dark .site-mobile-nav { background: rgba(26, 23, 37, 0.18) !important; border-color: rgba(255, 255, 255, 0.2) !important; }
 
 
-body:has([role='dialog']) .site-mobile-nav, body:has([role='dialog']) header, body:has([role='dialog']) .fixed.bottom-28 { z-index: 10 !important; pointer-events: none !important; }
 
 
-body:has([role='dialog']) .site-mobile-nav, body:has([role='dialog']) header, body:has([role='dialog']) .sticky.top-0, body:has([role='dialog']) button.fixed, body:has([role='dialog']) div.fixed:not(:has([role='dialog'])) { z-index: 10 !important; pointer-events: none !important; }
+
+
 
 
 body:has([role='dialog']) main { z-index: 999 !important; }
-
