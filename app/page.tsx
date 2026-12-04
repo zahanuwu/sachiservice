@@ -1469,7 +1469,7 @@ export default function SachiServiceApp() {
       <main className="relative z-10 mx-auto max-w-7xl space-y-10 px-4 pt-6 sm:px-6 sm:pt-8">
         {activeTab === "overview" && (
           <>
-            <section data-stream-label="STARTING SOON · SACHI LIVE" className="stream-panel hero-overlay relative isolate rounded-[2rem] border border-pink-200/80 bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 p-6 shadow-sm dark:border-violet-900/60 dark:from-[#281b39] dark:via-[#211a31] dark:to-[#302034] sm:p-10">
+            <section data-stream-label="SACHI LIVE" className="stream-panel hero-overlay relative isolate rounded-[2rem] border border-pink-200/80 bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 p-6 shadow-sm dark:border-violet-900/60 dark:from-[#281b39] dark:via-[#211a31] dark:to-[#302034] sm:p-10">
               <span className="absolute right-7 top-6 rounded-full border border-emerald-300/60 bg-emerald-50/85 px-3 py-1.5 text-[9px] font-black tracking-widest text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300">
                 <span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> OPEN 24/7
               </span>
