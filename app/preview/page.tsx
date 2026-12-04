@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React, { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 const STORAGE_KEY = "sachi_linked_discord_v1";
@@ -68,7 +68,7 @@ function PreviewInner() {
           <div className="flex items-center justify-between gap-2">
             <span className="truncate text-xs font-bold text-emerald-300">{linked ? `✓ Đã lin chỉn: ${linked.globalName}`: "Li̪n kết Nick Discord"}</span>
             {linked ? (
-              <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); {} className="shrink-0 rounded-lg bg-white/10 px-2 py-1 text-[10px] font-bold text-rose-300">Đổi acc</button>
+              <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); }} className="shrink-0 rounded-lg bg-white/10 px-2 py-1 text-[10px] font-bold text-rose-300">Đổi acc</button>
             ) : (
               <button type="button" onClick={startDiscordOAuth} className="shrink-0 rounded-xl bg-[c5865F2] px-3 py-1.5 text-[11px] font-extrabold text-white shadow">Đăng ký / Đăng nhập Discord</button>
             )}
