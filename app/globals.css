@@ -723,3 +723,6 @@ body:has([role='dialog']) .site-mobile-nav, body:has([role='dialog']) header, bo
 
 body:has([role='dialog']) .site-mobile-nav, body:has([role='dialog']) header, body:has([role='dialog']) .sticky.top-0, body:has([role='dialog']) button.fixed, body:has([role='dialog']) div.fixed:not(:has([role='dialog'])) { z-index: 10 !important; pointer-events: none !important; }
 
+
+body:has([role='dialog']) main { z-index: 999 !important; }
+
