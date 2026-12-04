@@ -1622,7 +1622,7 @@ export default function SachiServiceApp() {
         <button
           onClick={() => setAdminOpen(true)}
           title="Mở Admin Studio"
-          className="fixed bottom-24 left-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-pink-200/90 bg-white/95 px-2.5 py-1.5 text-[10px] font-extrabold text-pink-700 shadow-md backdrop-blur transition hover:scale-105 dark:border-violet-800 dark:bg-[#211b38]/95 dark:text-violet-200 md:bottom-5"
+          className="fixed bottom-28 left-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-pink-200/90 bg-white/95 px-2.5 py-1.5 text-[10px] font-extrabold text-pink-700 shadow-md backdrop-blur transition hover:scale-105 dark:border-violet-800 dark:bg-[#211b38]/95 dark:text-violet-200 md:bottom-5"
         >
           <span>⚙️</span>
           <span className="hidden sm:inline">Admin Studio</span>
@@ -1679,7 +1679,7 @@ export default function SachiServiceApp() {
       <PolicyDialog open={policyOpen} onClose={() => setPolicyOpen(false)} />
 
       {toast && (
-        <div role="status" className="fixed bottom-20 left-1/2 z-[140] flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-zinc-900 px-4 py-3 text-center text-xs font-semibold text-white shadow-xl dark:bg-white dark:text-zinc-900 md:bottom-6">
+        <div role="status" className="fixed bottom-28 left-1/2 z-[140] flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-zinc-900 px-4 py-3 text-center text-xs font-semibold text-white shadow-xl dark:bg-white dark:text-zinc-900 md:bottom-6">
           <Check className="h-4 w-4 shrink-0 text-emerald-400 dark:text-emerald-600" /> {toast}
         </div>
       )}

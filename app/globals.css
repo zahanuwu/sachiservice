@@ -687,3 +687,30 @@ input:focus-visible {
     animation: none;
   }
 }
+
+/* Sakura petals boost */
+@keyframes sakuraFallBoost {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg) scale(1); opacity: 0; }
+  12% { opacity: 0.92; }
+  50% { transform: translate3d(28px, 48vh, 0) rotate(195deg) scale(1.2); opacity: 0.62; }
+  88% { opacity: 0.88; }
+  100% { transform: translate3d(-20px, 108vh, 0) rotate(360deg) scale(0.95); opacity: 0; }
+}
+.sakura-petal, [class*='sakura'], [class*='petal'] {
+  width: 22px !important;
+  height: 16px !important;
+  opacity: 0.82 !important;
+  filter: drop-shadow(0 2px 8px rgba(244, 114, 182, 0.65));
+  background: radial-gradient(circle at 30% 30%, #ffe4e6, #f472b6 62%, #db2777) !important;
+  animation-name: sakuraFallBoost !important;
+}
+.sakura-petal:nth-child(odd), [class*='petal']:nth-child(odd) {
+  width: 28px !important;
+  height: 20px !important;
+  opacity: 0.95 !important;
+}
+.sakura-petal:nth-child(even), [class*='petal']:nth-child(even) {
+  width: 16px !important;
+  height: 12px !important;
+  opacity: 0.48 !important;
+}
