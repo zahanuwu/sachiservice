@@ -218,7 +218,7 @@ export default function AuthDialog({
               <div className="space-y-1.5">
                 <button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2Fpreview"; }} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-pink-200 bg-[#FFF5F9] px-3.5 py-2.5 text-left shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    {linkedDiscord.avatarUrl ? <img src={linkedDiscord.avatarUrl?m=1} alt="" className="h-9 w-9 rounded-full object-cover" /> : <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#5865F2] text-sm text-white">🐰</span>}
+                    {linkedDiscord.avatarUrl ? <img src={linkedDiscord.avatarUrl} alt="" className="h-9 w-9 rounded-full object-cover" /> : <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#5865F2] text-sm text-white">🐰</span>}
                     <div className="min-w-0">
                       <p className="truncate text-xs font-extrabold text-zinc-900 dark:text-white">Tiếp tục v... {linkedDiscord.globalName}</p>
                       <p className="text-[11px] text-zinc-500">qua Discord</p>
