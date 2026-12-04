@@ -481,7 +481,7 @@ export function DiscordDecorShop({
       {product?.decorType === "profile-effect" && <div className="absolute inset-0 bg-gradient-to-br from-pink-400/30 via-violet-400/25 to-sky-300/20" />}
       <div className="relative z-10 flex items-start gap-4">
         <div className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-[5px] ${product?.decorType === "avatar-frame" ? "border-pink-300 shadow-[0_0_18px_rgba(244,114,182,.8)]" : "border-[#45474f]"}`}>
-          {avatarUrl ? <img src={avatarUrl} alt="Avatar hồ sơ" className="h-full w-full object-cover" /> : <span className="text-3xl">🐰</span>}
+          {avatarUrl ? <img loading="lazy" decoding="async" src={avatarUrl} alt="Avatar hồ sơ" className="h-full w-full object-cover" /> : <span className="text-3xl">🐰</span>}
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-black">{profileName || "Sachi Member"}</h3>
@@ -836,7 +836,7 @@ export function BookingView({
           <article key={talent.id} data-stream-label={talent.type.toUpperCase()} className="stream-widget flex flex-col rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725]">
             <div className="flex items-start gap-3">
               <button type="button" onClick={() => onBook(talent)} aria-label={`Mở hồ sơ ${talent.name}`} className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-pink-200 bg-pink-50 text-3xl dark:border-violet-800 dark:bg-violet-950/40">
-                {talent.avatarUrl ? <img src={talent.avatarUrl} alt={`Ảnh đại diện ${talent.name}`} className="h-full w-full object-cover" /> : talent.avatarEmoji}
+                {talent.avatarUrl ? <img loading="lazy" decoding="async" src={talent.avatarUrl} alt={`Ảnh đại diện ${talent.name}`} className="h-full w-full object-cover" /> : talent.avatarEmoji}
                 <PresenceIndicator status={getPresenceStatus(talent)} className="absolute -bottom-1 -right-1 h-5 w-5 border-2 border-white dark:border-[#1a1725]" />
               </button>
               <div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold"><button type="button" onClick={() => onBook(talent)} className="text-left hover:text-pink-600 dark:hover:text-violet-300">{talent.name}</button></h3><div className="mt-1 flex items-center gap-1 text-xs"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /><strong>{talent.rating.toFixed(1)}</strong><span className="text-zinc-500">({talent.reviewsCount} đánh giá)</span></div><span className="mt-1 inline-flex rounded-full bg-zinc-100 px-2 py-1 text-[9px] font-bold text-zinc-700 dark:bg-white/5 dark:text-zinc-200">{getPresenceLabel(getPresenceStatus(talent))}</span>{talent.customStatus?.trim() && <p className="mt-1 text-[9px] font-semibold text-pink-700 dark:text-violet-200">{talent.customStatus}</p>}</div>
@@ -988,7 +988,7 @@ export function FeedbackView({
         <select value={category} onChange={(event) => setCategory(event.target.value as CustomerFeedback["category"])} className={inputClass}><option value="tarot">Tarot & Bài Tây</option><option value="design">Des đồ</option><option value="rank">Cày thuê & SSM</option><option value="digital">Discord & Clone</option></select>
         <textarea required minLength={8} rows={3} value={quote} onChange={(event) => setQuote(event.target.value)} placeholder="Chia sẻ trải nghiệm của bạn" className={`${inputClass} sm:col-span-2`} />
         <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-pink-300 px-3 py-2 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200"><Upload className="h-4 w-4" />{imageUrl ? "Đã đính kèm ảnh" : "Tải ảnh bill / kết quả tùy chọn"}<input type="file" accept="image/*" className="sr-only" onChange={uploadFeedbackImage} /></label>
-        {imageUrl && <img src={imageUrl} alt="Xem trước Feedback" className="h-20 rounded-xl object-cover" />}
+        {imageUrl && <img loading="lazy" decoding="async" src={imageUrl} alt="Xem trước Feedback" className="h-20 rounded-xl object-cover" />}
         {formError && <p role="alert" className="text-xs font-bold text-rose-600 sm:col-span-2">{formError}</p>}
         <button className="rounded-xl bg-pink-600 px-4 py-3 text-xs font-bold text-white dark:bg-violet-600 sm:col-span-2">Gửi Admin duyệt</button>
       </form>
@@ -1022,7 +1022,7 @@ export function FeedbackView({
           })}
         </div>
       )}
-      {lightbox && <div role="dialog" aria-modal="true" aria-label="Ảnh Feedback phóng to" className="fixed inset-0 z-[130] flex items-center justify-center bg-black/85 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setLightbox(""); }}><button onClick={() => setLightbox("")} className="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white" aria-label="Đóng ảnh"><X className="h-5 w-5" /></button><img src={lightbox} alt="Feedback phóng to" className="max-h-[90vh] max-w-full rounded-xl object-contain" /></div>}
+      {lightbox && <div role="dialog" aria-modal="true" aria-label="Ảnh Feedback phóng to" className="fixed inset-0 z-[130] flex items-center justify-center bg-black/85 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setLightbox(""); }}><button onClick={() => setLightbox("")} className="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white" aria-label="Đóng ảnh"><X className="h-5 w-5" /></button><img loading="lazy" decoding="async" src={lightbox} alt="Feedback phóng to" className="max-h-[90vh] max-w-full rounded-xl object-contain" /></div>}
     </div>
   );
 }
@@ -1264,7 +1264,7 @@ export function ShopProfileFeed({
     <div className="space-y-6">
       <section className="stream-panel overflow-hidden rounded-[2rem] border border-pink-200 bg-white shadow-xl dark:border-violet-900/50 dark:bg-[#1a1725]">
         <div className="relative h-40 bg-gradient-to-r from-pink-300 via-violet-300 to-sky-300 sm:h-56">
-          {ownerBannerUrl && <img src={ownerBannerUrl} alt="Ảnh bìa Sachi Service" className="h-full w-full object-cover" />}
+          {ownerBannerUrl && <img loading="lazy" decoding="async" src={ownerBannerUrl} alt="Ảnh bìa Sachi Service" className="h-full w-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
           <button onClick={() => setNotificationsOpen((open) => !open)} className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/30 px-3 py-2 text-xs font-bold text-white backdrop-blur" aria-label="Thông báo bài viết mới">
             <span aria-hidden="true">🔔</span>{latestPosts.length > 0 && <span>{latestPosts.length}</span>}
@@ -1273,7 +1273,7 @@ export function ShopProfileFeed({
         </div>
         <div className="relative px-5 pb-5 sm:px-7">
           <div className="-mt-12 flex flex-wrap items-end gap-4">
-            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-pink-100 text-4xl shadow-lg dark:border-[#1a1725]">{ownerAvatarUrl ? <img src={ownerAvatarUrl} alt="Avatar Sachi Service" className="h-full w-full object-cover" /> : "🐰"}</div>
+            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-pink-100 text-4xl shadow-lg dark:border-[#1a1725]">{ownerAvatarUrl ? <img loading="lazy" decoding="async" src={ownerAvatarUrl} alt="Avatar Sachi Service" className="h-full w-full object-cover" /> : "🐰"}</div>
             <div className="flex-1 pb-1"><h1 className="text-2xl font-black">Page Admin Sachi</h1><p className="mt-1 text-[10px] font-bold text-pink-600 dark:text-violet-300">Sachi Service · Chủ Shop Social Feed</p></div>
           </div>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">{ownerBio || "Cộng đồng dịch vụ số, gaming và những góc nhỏ thật dễ thương."}</p>
@@ -1290,13 +1290,13 @@ export function ShopProfileFeed({
             <span className="text-[9px] text-zinc-500">{postImages.length}/5 ảnh · tối đa 700 KB mỗi ảnh</span>
             <button className="kawaii-button-primary ml-auto px-4 py-2.5 text-xs">Đăng bài</button>
           </div>
-          {postImages.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{postImages.map((url, index) => <button key={`${url.slice(0, 20)}-${index}`} type="button" onClick={() => setPostImages((current) => current.filter((_, itemIndex) => itemIndex !== index))} className="relative h-16 w-16 overflow-hidden rounded-lg"><img src={url} alt={`Ảnh bài viết ${index + 1}`} className="h-full w-full object-cover" /><span className="absolute right-1 top-1 rounded-full bg-black/60 px-1 text-white">×</span></button>)}</div>}
+          {postImages.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{postImages.map((url, index) => <button key={`${url.slice(0, 20)}-${index}`} type="button" onClick={() => setPostImages((current) => current.filter((_, itemIndex) => itemIndex !== index))} className="relative h-16 w-16 overflow-hidden rounded-lg"><img loading="lazy" decoding="async" src={url} alt={`Ảnh bài viết ${index + 1}`} className="h-full w-full object-cover" /><span className="absolute right-1 top-1 rounded-full bg-black/60 px-1 text-white">×</span></button>)}</div>}
           {postError && <p role="alert" className="mt-2 text-xs text-rose-600">{postError}</p>}
         </form>}
         {safePosts.length ? <div className="space-y-4">{safePosts.map((post) => {
           const liked = (post.likedBy ?? []).includes("local-visitor");
           return <article key={post.id} className="stream-widget rounded-3xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725] sm:p-5">
-            <header className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-pink-100">{ownerAvatarUrl ? <img src={ownerAvatarUrl} alt="" className="h-full w-full object-cover" /> : "🐰"}</span><div><h3 className="text-xs font-extrabold">Sachi Service</h3><time dateTime={post.createdAt} className="text-[9px] text-zinc-500">{new Date(post.createdAt).toLocaleString("vi-VN")}</time></div></header>
+            <header className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-pink-100">{ownerAvatarUrl ? <img loading="lazy" decoding="async" src={ownerAvatarUrl} alt="" className="h-full w-full object-cover" /> : "🐰"}</span><div><h3 className="text-xs font-extrabold">Sachi Service</h3><time dateTime={post.createdAt} className="text-[9px] text-zinc-500">{new Date(post.createdAt).toLocaleString("vi-VN")}</time></div></header>
             {post.text && <p className="mt-4 whitespace-pre-wrap text-xs leading-5">{post.text}</p>}
             {(post.imageUrls ?? []).length > 0 && <div className={`mt-3 grid gap-2 ${(post.imageUrls ?? []).length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>{(post.imageUrls ?? []).map((url, index) => <button key={`${post.id}-${index}`} onClick={() => setLightbox(url)} className="max-h-80 overflow-hidden rounded-xl"><img src={url} alt={`Ảnh bài viết Sachi ${index + 1}`} className="max-h-80 w-full object-cover" loading="lazy" /></button>)}</div>}
             <div className="mt-3 flex items-center justify-between border-b border-zinc-100 pb-3 text-[10px] dark:border-zinc-800"><span>{post.likes} lượt thích</span><span>{(post.comments ?? []).length} bình luận</span></div>
@@ -1315,7 +1315,7 @@ export function ShopProfileFeed({
           <p className="self-center text-[10px] font-bold text-pink-700 dark:text-violet-200">{selectedGroup ? feedbackGroupLabels[selectedGroup] : "Nhóm dịch vụ sẽ lấy theo đơn"}</p>
           <textarea required minLength={8} rows={3} value={quote} onChange={(event) => setQuote(event.target.value)} placeholder="Chia sẻ trải nghiệm" className={`${inputClass} sm:col-span-2`} />
           <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-pink-300 px-3 py-2 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200"><Upload className="h-4 w-4" />{imageUrl ? "Đã đính kèm ảnh" : "Tải ảnh bill (tùy chọn)"}<input type="file" accept="image/*" className="sr-only" onChange={(event) => void uploadFeedbackImage(event)} /></label>
-          {imageUrl && <img src={imageUrl} alt="Xem trước ảnh Feedback" className="h-20 rounded-xl object-cover" />}
+          {imageUrl && <img loading="lazy" decoding="async" src={imageUrl} alt="Xem trước ảnh Feedback" className="h-20 rounded-xl object-cover" />}
           {formError && <p role="alert" className="text-xs font-bold text-rose-600 sm:col-span-2">{formError}</p>}
           <button disabled={eligibleOrders.length === 0} className="rounded-xl bg-pink-600 px-4 py-3 text-xs font-bold text-white disabled:opacity-50 dark:bg-violet-600 sm:col-span-2">Gửi Admin duyệt</button>
           {eligibleOrders.length === 0 && <p className="text-[9px] text-zinc-500 sm:col-span-2">Chưa có đơn hoàn thành thuộc các danh mục này.</p>}
@@ -1331,7 +1331,7 @@ export function ShopProfileFeed({
           </article>;
         })}</div>}
       </section>
-      {lightbox && <div role="dialog" aria-modal="true" aria-label="Ảnh phóng to" className="fixed inset-0 z-[130] flex items-center justify-center bg-black/85 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setLightbox(""); }}><button onClick={() => setLightbox("")} className="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white" aria-label="Đóng ảnh"><X className="h-5 w-5" /></button><img src={lightbox} alt="Ảnh phóng to" className="max-h-[90vh] max-w-full rounded-xl object-contain" /></div>}
+      {lightbox && <div role="dialog" aria-modal="true" aria-label="Ảnh phóng to" className="fixed inset-0 z-[130] flex items-center justify-center bg-black/85 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setLightbox(""); }}><button onClick={() => setLightbox("")} className="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white" aria-label="Đóng ảnh"><X className="h-5 w-5" /></button><img loading="lazy" decoding="async" src={lightbox} alt="Ảnh phóng to" className="max-h-[90vh] max-w-full rounded-xl object-contain" /></div>}
     </div>
   );
 }
@@ -1555,7 +1555,7 @@ export function TopupView({
         <div className="flex flex-col items-center justify-center border-t border-pink-100 bg-gradient-to-br from-pink-50/80 to-amber-50/60 p-5 dark:border-violet-900/50 dark:from-violet-950/20 dark:to-[#211a2d] sm:p-7 md:border-l md:border-t-0">
           {unlocked ? <div data-stream-label="SCAN TO TRANSFER" className="stream-widget w-full max-w-xs rounded-3xl border border-white bg-white p-4 pt-7 text-center shadow-lg shadow-pink-900/5 dark:border-violet-900/60 dark:bg-[#171420] dark:shadow-none">
             <div className="mb-3 flex items-center justify-between text-left"><div><p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Số tiền chuyển</p><p className="mt-0.5 text-xl font-black text-pink-600 dark:text-violet-300">{amount.toLocaleString("vi-VN")}đ</p></div><span className="rounded-lg bg-blue-50 px-2 py-1 text-[10px] font-black text-blue-700 dark:bg-blue-950/50 dark:text-blue-300">VietQR</span></div>
-            <img src={qrUrl} alt={`Mã VietQR chuyển ${amount.toLocaleString("vi-VN")} đồng tới ${bank.bankName}`} className="mx-auto aspect-square w-full rounded-2xl bg-white object-contain" />
+            <img loading="lazy" decoding="async" src={qrUrl} alt={`Mã VietQR chuyển ${amount.toLocaleString("vi-VN")} đồng tới ${bank.bankName}`} className="mx-auto aspect-square w-full rounded-2xl bg-white object-contain" />
             <p className="mt-3 text-xs font-bold">Quét mã bằng ứng dụng ngân hàng</p>
             <p className="mt-1 text-[10px] text-zinc-500">{discordName} · {discordId}</p>
             <button onClick={onNewReference} className="mt-2 text-[9px] font-bold text-pink-600 underline dark:text-violet-300">Tạo mã chuyển khoản mới</button>
@@ -1771,7 +1771,7 @@ export function GameTopupView({
             <fieldset className="space-y-2"><legend className="text-[10px] font-bold">Phương thức thanh toán</legend><div className="grid grid-cols-2 gap-2"><button type="button" onClick={() => { setPaymentMethod("vietqr"); setOrderId(""); setRequestSent(false); }} className={`rounded-xl border p-2.5 text-[10px] font-bold ${paymentMethod === "vietqr" ? "border-pink-400 bg-pink-50 text-pink-700 dark:border-violet-500 dark:bg-violet-950/20 dark:text-violet-200" : "border-zinc-200 dark:border-zinc-700"}`}>VietQR Timo · {config.discountPercent}%</button><button type="button" onClick={() => { setPaymentMethod("card"); setOrderId(""); setRequestSent(false); }} className={`rounded-xl border p-2.5 text-[10px] font-bold ${paymentMethod === "card" ? "border-pink-400 bg-pink-50 text-pink-700 dark:border-violet-500 dark:bg-violet-950/20 dark:text-violet-200" : "border-zinc-200 dark:border-zinc-700"}`}>Thẻ cào</button></div></fieldset>
             {paymentMethod === "card" && <div className="space-y-2 rounded-xl border border-pink-100 p-3 dark:border-violet-900/50"><p className="text-[10px] font-bold">Nhà mạng · mức quy đổi tham khảo</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{(availableTelcos.length ? availableTelcos : (Object.keys(cardDiscounts) as CardTelco[])).map((carrier) => { const setting = cardDiscounts[carrier]; return <button key={carrier} type="button" disabled={!setting?.enabled} onClick={() => { setTelco(carrier); setOrderId(""); setRequestSent(false); }} className={`rounded-lg border p-2 text-left text-[9px] disabled:opacity-40 ${telco === carrier ? "border-pink-400 bg-pink-50 dark:border-violet-500 dark:bg-violet-950/20" : "border-zinc-200 dark:border-zinc-700"}`}><strong className="block">{carrier}</strong><span className="text-zinc-500">CK {setting?.discountPercent ?? 0}% · nhận {Math.round(faceValue * (1 - (setting?.discountPercent ?? 0) / 100)).toLocaleString("vi-VN")}đ</span></button>; })}</div><p className="text-[9px] leading-4 text-amber-700 dark:text-amber-300">Chỉ tạo yêu cầu chờ shop đối soát. Không nhập hoặc gửi serial/PIN thẻ tại website.</p></div>}
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[10px] leading-5 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-200">Gói nhận <strong>{selectedPackage?.name ?? "chưa chọn"}</strong> · giá gốc <s>{faceValue.toLocaleString("vi-VN")}đ</s> · giá CK <strong>{bankPrice.toLocaleString("vi-VN")}đ</strong> · {paymentMethod === "card" ? "mệnh giá thẻ dự kiến" : "thanh toán"} <strong>{paymentAmount.toLocaleString("vi-VN")}đ</strong>. Đơn chỉ được xử lý sau khi shop đối soát.</div>
-            {!orderId ? <button type="button" disabled={!config.enabled || (paymentMethod === "card" && !telcoSetting.enabled)} onClick={createPaymentRequest} className="kawaii-button-primary w-full px-4 py-3 text-xs">{paymentMethod === "vietqr" ? "Tạo QR thanh toán" : "Tạo yêu cầu nạp thẻ"}</button> : <><div className="rounded-2xl border border-pink-100 p-4 text-center dark:border-violet-900/50"><p className="text-[10px] font-bold">Đơn {orderId} · {game.name}</p>{paymentMethod === "vietqr" ? <><p className="mt-1 text-[10px] text-zinc-500">{bank.bankName} · {bank.accountNumber} · {transferNote}</p><img src={qrUrl} alt={`VietQR thanh toán ${paymentAmount.toLocaleString("vi-VN")} đồng cho đơn ${orderId}`} className="mx-auto mt-3 aspect-square w-full max-w-64 rounded-xl bg-white object-contain" /><p className="mt-2 text-xs font-black text-pink-600 dark:text-violet-300">{paymentAmount.toLocaleString("vi-VN")}đ</p></> : <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-300">{telco} · mệnh giá {faceValue.toLocaleString("vi-VN")}đ · nhận dự kiến {paymentAmount.toLocaleString("vi-VN")}đ</p>}</div><button disabled={submitting || requestSent} className="kawaii-button-primary w-full px-4 py-3 text-xs">{requestSent ? "Đã gửi shop đối soát" : submitting ? "Đang gửi..." : paymentMethod === "vietqr" ? "Tôi đã chuyển khoản · Gửi đơn cho shop" : "Gửi yêu cầu nạp cho shop"}</button></>}
+            {!orderId ? <button type="button" disabled={!config.enabled || (paymentMethod === "card" && !telcoSetting.enabled)} onClick={createPaymentRequest} className="kawaii-button-primary w-full px-4 py-3 text-xs">{paymentMethod === "vietqr" ? "Tạo QR thanh toán" : "Tạo yêu cầu nạp thẻ"}</button> : <><div className="rounded-2xl border border-pink-100 p-4 text-center dark:border-violet-900/50"><p className="text-[10px] font-bold">Đơn {orderId} · {game.name}</p>{paymentMethod === "vietqr" ? <><p className="mt-1 text-[10px] text-zinc-500">{bank.bankName} · {bank.accountNumber} · {transferNote}</p><img loading="lazy" decoding="async" src={qrUrl} alt={`VietQR thanh toán ${paymentAmount.toLocaleString("vi-VN")} đồng cho đơn ${orderId}`} className="mx-auto mt-3 aspect-square w-full max-w-64 rounded-xl bg-white object-contain" /><p className="mt-2 text-xs font-black text-pink-600 dark:text-violet-300">{paymentAmount.toLocaleString("vi-VN")}đ</p></> : <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-300">{telco} · mệnh giá {faceValue.toLocaleString("vi-VN")}đ · nhận dự kiến {paymentAmount.toLocaleString("vi-VN")}đ</p>}</div><button disabled={submitting || requestSent} className="kawaii-button-primary w-full px-4 py-3 text-xs">{requestSent ? "Đã gửi shop đối soát" : submitting ? "Đang gửi..." : paymentMethod === "vietqr" ? "Tôi đã chuyển khoản · Gửi đơn cho shop" : "Gửi yêu cầu nạp cho shop"}</button></>}
             {orderId && paymentMethod === "card" && <p className="rounded-xl border border-zinc-200 p-3 text-[10px] leading-5 text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">Đối với thẻ cào, gửi yêu cầu trước; shop sẽ hướng dẫn kênh nạp an toàn và đối soát riêng. Không gửi thông tin thẻ qua biểu mẫu này.</p>}
             {requestSent && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-[10px] leading-5 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">Đã gửi đơn tới shop để đối soát. Đây chưa phải xác nhận thanh toán tự động; shop sẽ kiểm tra giao dịch trước khi xử lý.</p>}
             {error && <p role="alert" className="text-[10px] font-bold text-rose-600">{error}</p>}
@@ -2029,6 +2029,7 @@ function CircleHelpIcon() {
 }
 
 const inputClass = "w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-3 text-sm outline-none transition placeholder:text-zinc-400 focus:border-pink-400 dark:border-zinc-800 dark:bg-[#12101a] dark:focus:border-violet-500";
+
 
 
 
