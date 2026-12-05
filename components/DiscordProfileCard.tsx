@@ -6,32 +6,48 @@ export function DiscordProfileCard(props: any) {
   const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
   const [linked, setLinked] = useState<any>(null);
   const [idInput, setIdInput] = useState("");
-  const [openLink, setOpenLink] = useState(false);
   const [loading, setLoading] = useState(false);
   const [linkError, setLinkError] = useState("");
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("sachi_linked_discord_v1");
-      if (saved) {
+    const syncProfile = (event?: Event) => {
+      try {
+        const detail = event instanceof CustomEvent ? event.detail : null;
+        const saved = detail ? JSON.stringify(detail) : localStorage.getItem("sachi_linked_discord_v1");
+        if (!saved) return;
         const profile = JSON.parse(saved);
         setLinked({ id: profile.id, name: profile.globalName, username: profile.username, avatar: profile.avatarUrl, banner: profile.bannerUrl });
+      } catch (error) {
+        console.error("Không thể đọc hồ sơ Discord đã lưu:", error);
       }
-    } catch { /* ignore invalid local profile */ }
+    };
+    syncProfile();
+    window.addEventListener("sachi-discord-linked", syncProfile);
+    window.addEventListener("storage", syncProfile);
+    return () => {
+      window.removeEventListener("sachi-discord-linked", syncProfile);
+      window.removeEventListener("storage", syncProfile);
+    };
   }, []);
 
   const fetchDiscord = async () => {
     const clean = idInput.trim();
-    if (!clean) return;
+    if (!/^\d{17,20}$/.test(clean)) {
+      setLinkError("Nhập Discord UID gồm 17–20 chữ số.");
+      return;
+    }
+    setLinkError("");
     setLoading(true);
     try {
       const r = await fetch(`/api/discord-profile?id=${encodeURIComponent(clean)}`);
       const d = await r.json();
-      if (r.ok) {
-        setLinked({ id: d.id, name: d.globalName, username: d.username, avatar: d.avatarUrl, banner: d.bannerUrl });
-        setOpenLink(false);
-      }
-    } catch {}
-    setLoading(false);
+      if (!r.ok) throw new Error(d.error || "Không tìm thấy hồ sơ Discord.");
+      localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(d));
+      window.dispatchEvent(new CustomEvent("sachi-discord-linked", { detail: d }));
+    } catch (error) {
+      setLinkError(error instanceof Error ? error.message : "Không thể tra cứu Discord UID.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const raw = [(product?.decorType || ""), (product?.name || ""), (product?.tag || "")].join(" ").toLowerCase();
@@ -50,17 +66,10 @@ export function DiscordProfileCard(props: any) {
     <div className="mx-auto w-full max-w-[345px] text-left text-zinc-900 dark:text-white">
       <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-pink-300 bg-pink-100 px-3 py-1.5 text-[11px] text-pink-950 dark:border-pink-500/25 dark:bg-[#241d2b] dark:text-pink-100">
         <span className="truncate">{linked ? ("✓ " + linked.name) : "Chưa liên kết Discord"}</span>
-        <button type="button" onClick={async () => { try { const result = await linkDiscordAccount(); if (result.error) setLinkError(result.error.message); } catch (error) { setLinkError(error instanceof Error ? error.message : "Không thể liên kết Discord."); } setOpenLink(!openLink); }} className="shrink-0 rounded-lg bg-[#5865F2] px-2.5 py-1 text-[10px] font-bold text-white">{linked ? "Đổi ID" : "Liên kết Discord"}</button>
+        <button type="button" onClick={async () => { try { const result = await linkDiscordAccount(); if (result.error) setLinkError(result.error.message); } catch (error) { setLinkError(error instanceof Error ? error.message : "Không thể liên kết Discord."); } }} className="shrink-0 rounded-lg bg-[#5865F2] px-2.5 py-1 text-[10px] font-bold text-white">{linked ? "Đổi acc" : "Liên kết Discord"}</button>
       </div>
       {linkError && <p className="mb-2 rounded-lg bg-rose-50 px-2 py-1 text-[10px] text-rose-700">{linkError}</p>}
-      {!linked && <div className="mb-2 flex gap-1.5 rounded-xl border border-pink-200 bg-pink-50 p-2 dark:border-violet-800 dark:bg-[#241d2b]"><input value={idInput} onChange={(e) => setIdInput(e.target.value)} inputMode="numeric" placeholder="Nhập Discord UID (18 số)" className="min-w-0 flex-1 rounded-lg border border-pink-200 bg-white px-2.5 py-1 text-xs text-zinc-900 dark:border-violet-800 dark:bg-[#141019] dark:text-white" /><button type="button" onClick={fetchDiscord} className="rounded-lg bg-[#5865F2] px-3 py-1 text-[11px] font-bold text-white">{loading ? "..." : "Lấy ID"}</button></div>}
-      <button type="button" onClick={fetchDiscord} className="hidden" />
-      {openLink && (
-        <div className="mb-2 flex gap-1.5 rounded-xl bg-[#2b2d31] p-2">
-          <input value={idInput} onChange={(e) => setIdInput(e.target.value)} placeholder="Nhập Discord User ID 18 số" className="min-w-0 flex-1 rounded-lg border border-pink-300 bg-white px-2.5 py-1 text-xs text-zinc-900 dark:border-pink-500/30 dark:bg-[#141019] dark:text-white" />
-          <button type="button" onClick={fetchDiscord} className="rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 px-3 py-1 text-[11px] font-bold text-white">{loading ? "..." : "Lấy PR5"}</button>
-        </div>
-      )}
+      <div className="mb-2 flex gap-1.5 rounded-xl border border-pink-200 bg-pink-50 p-2 dark:border-violet-800 dark:bg-[#241d2b]"><input value={idInput} onChange={(e) => setIdInput(e.target.value.replace(/\D/g, "").slice(0, 20))} inputMode="numeric" placeholder="Nhập Discord UID (17–20 số)" className="min-w-0 flex-1 rounded-lg border border-pink-200 bg-white px-2.5 py-1 text-xs text-zinc-900 dark:border-violet-800 dark:bg-[#141019] dark:text-white" /><button type="button" disabled={loading} onClick={fetchDiscord} className="rounded-lg bg-[#5865F2] px-3 py-1 text-[11px] font-bold text-white disabled:opacity-50">{loading ? "..." : "Lấy ID"}</button></div>
       <div className={isBanner ? "relative overflow-hidden rounded-2xl border-4 border-pink-200 bg-white shadow-lg dark:border-sky-200 dark:bg-[#1e1f22]" : "relative overflow-hidden rounded-2xl border border-pink-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-[#1e1f22]"}>
         {isEffect && img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50" />}
         <div className="relative h-20 w-full bg-pink-200 dark:bg-pink-300">

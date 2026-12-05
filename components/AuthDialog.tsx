@@ -76,6 +76,27 @@ export default function AuthDialog({
 
   useEffect(() => {
     if (typeof window !== "undefined") {
+      const syncLinkedProfile = (event?: Event) => {
+        try {
+          const profile =
+            event instanceof CustomEvent
+              ? event.detail
+              : JSON.parse(localStorage.getItem("sachi_linked_discord_v1") ?? "null");
+          if (profile && typeof profile.globalName === "string") {
+            setLinkedDiscord(profile);
+            setSavedDiscordProfile(profile);
+          }
+        } catch (caught) {
+          console.error("Không thể đọc hồ sơ Discord đã lưu:", caught);
+        }
+      };
+      syncLinkedProfile();
+      window.addEventListener("sachi-discord-linked", syncLinkedProfile);
+      window.addEventListener("storage", syncLinkedProfile);
+      const cleanup = () => {
+        window.removeEventListener("sachi-discord-linked", syncLinkedProfile);
+        window.removeEventListener("storage", syncLinkedProfile);
+      };
       try {
         const item = localStorage.getItem("sachi_linked_discord_v1");
         if (item) {
@@ -84,7 +105,7 @@ export default function AuthDialog({
             setSavedDiscordProfile(parsed);
           }
         }
-      } catch {}
+      } catch {      }
       if (open && supabaseConfigured) {
         void createClient().auth.getUserIdentities().then(({ data }) => {
           const identity = data?.identities?.find((item) => item.provider === "discord");
@@ -96,6 +117,7 @@ export default function AuthDialog({
           setSavedDiscordProfile({ globalName: profile.globalName, username: profile.username, avatarUrl: profile.avatarUrl });
         }).catch(() => undefined);
       }
+      return cleanup;
     }
   }, [open]);
 

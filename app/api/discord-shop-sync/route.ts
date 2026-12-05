@@ -40,27 +40,64 @@ function getText(record: JsonRecord, keys: string[]) {
   return "";
 }
 
-function collectItems(value: unknown, inheritedCategory = "", depth = 0): CategorizedItem[] {
-  if (depth > 8) return [];
-  if (Array.isArray(value)) {
-    return value.flatMap((entry) => collectItems(entry, inheritedCategory, depth + 1));
-  }
-  if (!isRecord(value)) return [];
+function collectItems(value: unknown): CategorizedItem[] {
+  const items: CategorizedItem[] = [];
+  const visited = new WeakSet<object>();
+  const pending: Array<{
+    value: unknown;
+    category: string;
+    parentProduct?: JsonRecord;
+  }> = [{ value, category: "" }];
+  const categoryKeys = new Set(["categories", "collectibles_categories", "collectible_categories"]);
+  const childKeys = [
+    ...categoryKeys,
+    "items",
+    "collectibles",
+    "products",
+    "entries",
+    "data",
+    "variants",
+    "product_variants",
+    "skus",
+  ];
 
-  const sku = getText(value, ["sku_id", "skuId", "sku"]);
-  if (sku) {
-    return [{ item: value, category: inheritedCategory || getText(value, ["category_name", "category"]) }];
-  }
+  while (pending.length > 0) {
+    const current = pending.pop();
+    if (!current) continue;
 
-  const category = getText(value, ["name", "title", "category_name"]) || inheritedCategory;
-  const nested: CategorizedItem[] = [];
-  for (const key of ["categories", "collectibles_categories", "collectible_categories", "items", "collectibles", "products", "entries", "data"]) {
-    const child = value[key];
-    if (Array.isArray(child) || isRecord(child)) {
-      nested.push(...collectItems(child, category, depth + 1));
+    if (Array.isArray(current.value)) {
+      for (const entry of current.value) {
+        pending.push({ ...current, value: entry });
+      }
+      continue;
+    }
+    if (!isRecord(current.value) || visited.has(current.value)) continue;
+    visited.add(current.value);
+
+    const sku = getText(current.value, ["sku_id", "skuId", "sku"]);
+    const item = current.parentProduct
+      ? { ...current.parentProduct, ...current.value }
+      : current.value;
+    const category = getText(item, ["category_name", "category"]) || current.category;
+
+    if (sku) items.push({ item, category });
+
+    for (const key of childKeys) {
+      const child = current.value[key];
+      if (!Array.isArray(child) && !isRecord(child)) continue;
+
+      const childCategory = categoryKeys.has(key)
+        ? getText(current.value, ["name", "title", "category_name"]) || current.category
+        : category;
+      pending.push({
+        value: child,
+        category: childCategory,
+        parentProduct: sku ? item : current.parentProduct,
+      });
     }
   }
-  return nested;
+
+  return items;
 }
 
 function parseUsdPrice(item: JsonRecord): number | null {
@@ -94,45 +131,80 @@ function parseUsdPrice(item: JsonRecord): number | null {
   return null;
 }
 
-function getDecorType(item: JsonRecord, category: string): NonNullable<CatalogProduct["decorType"]> {
+function getDecorType(item: JsonRecord, category: string): NonNullable<CatalogProduct["decorType"]> | null {
   const value = [
-    getText(item, ["type", "kind", "product_type", "collectible_type"]),
+    getText(item, ["type", "kind", "product_type", "collectible_type", "item_type", "sku_type"]),
+    getText(item, ["name", "title"]),
     category,
   ].join(" ").toLowerCase().replace(/[_-]+/g, " ");
 
   if (value.includes("nameplate")) return "nameplate";
   if (value.includes("profile effect") || value.includes("effect")) return "profile-effect";
-  return "avatar-frame";
+  if (value.includes("avatar decoration") || value.includes("avatar frame")) return "avatar-frame";
+  return null;
 }
 
 function getAsset(item: JsonRecord) {
-  const value = item.asset ?? item.asset_hash ?? item.asset_id ?? item.preview_asset;
+  const value =
+    item.asset ??
+    item.asset_hash ??
+    item.asset_id ??
+    item.preview_asset ??
+    item.avatar_decoration_asset ??
+    item.profile_effect_asset ??
+    item.nameplate_asset ??
+    item.image_asset;
   if (typeof value === "string") return value.trim();
-  if (isRecord(value)) return getText(value, ["url", "asset", "hash", "id"]);
+  if (isRecord(value)) return getText(value, ["url", "src", "asset", "hash", "id"]);
   return "";
 }
 
-function getPreviewUrl(item: JsonRecord, type: NonNullable<CatalogProduct["decorType"]>) {
-  const direct = getText(item, ["thumbnailPreviewSrc", "reducedMotionSrc", "preview_url", "image_url"]);
+function getPreviewUrl(item: JsonRecord, type: NonNullable<CatalogProduct["decorType"]>, sku: string) {
+  const direct = getText(item, [
+    "thumbnailPreviewSrc",
+    "preview_url",
+    "previewUrl",
+    "image_url",
+    "imageUrl",
+    "thumbnail_url",
+    "thumbnailUrl",
+  ]);
   if (direct && /^https:\/\//i.test(direct)) return direct;
-  if (type === "profile-effect" && Array.isArray(item.effects)) {
-    const effectUrl = item.effects.find((entry) => typeof entry === "string" && /^https:\/\//i.test(entry));
-    if (typeof effectUrl === "string") return effectUrl;
-  }
-  const asset = getAsset(item);
-  if (!asset) return undefined;
-  if (/^https:\/\//i.test(asset)) {
-    try {
-      const url = new URL(asset);
-      return url.hostname === "cdn.discordapp.com" ? url.toString() : undefined;
-    } catch {
-      return undefined;
+
+  const effectValues = [item.effects, item.effect, item.profile_effect];
+  for (const value of effectValues) {
+    const entries = Array.isArray(value) ? value : [value];
+    for (const entry of entries) {
+      if (typeof entry === "string" && /^https:\/\//i.test(entry)) return entry;
+      if (isRecord(entry)) {
+        const url = getText(entry, ["thumbnailPreviewSrc", "preview_url", "image_url", "url", "src"]);
+        if (url && /^https:\/\//i.test(url)) return url;
+      }
     }
   }
 
-  const safeAsset = asset.split("/").map(encodeURIComponent).join("/");
+  const asset = getAsset(item);
+  if (!asset) return getFallbackImageUrl(sku);
+  if (/^https:\/\//i.test(asset)) {
+    try {
+      const url = new URL(asset);
+      return ["cdn.discordapp.com", "media.discordapp.net"].includes(url.hostname)
+        ? url.toString()
+        : getFallbackImageUrl(sku);
+    } catch {
+      return getFallbackImageUrl(sku);
+    }
+  }
+
+  const safeAsset = asset.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
+  const filename = /\.(?:png|jpe?g|gif|webp|avif)$/i.test(safeAsset) ? safeAsset : `${safeAsset}.png`;
   const path = type === "avatar-frame" ? "avatar-decoration-presets" : type === "profile-effect" ? "profile-effects" : "collectibles";
-  return `https://cdn.discordapp.com/${path}/${safeAsset}.png?size=240&passthrough=true`;
+  return `https://cdn.discordapp.com/${path}/${filename}?size=240&passthrough=true`;
+}
+
+function getFallbackImageUrl(sku: string) {
+  const numericSku = /^\d+$/.test(sku) ? BigInt(sku) : BigInt(sku.split("").reduce((hash, character) => (hash * 31 + character.charCodeAt(0)) >>> 0, 0));
+  return `https://cdn.discordapp.com/embed/avatars/${numericSku % BigInt(6)}.png`;
 }
 
 function getPriceOptions(priceUsd: number): DecorPriceOption[] {
@@ -163,6 +235,7 @@ function toCatalogProduct({ item, category }: CategorizedItem): CatalogProduct |
   if (!sku || !name || priceUsd === null) return null;
 
   const decorType = getDecorType(item, category);
+  if (!decorType) return null;
   const decorOptions = getPriceOptions(priceUsd);
   const [keepOption, , giftOption] = decorOptions;
   const categoryName = category || "Discord Collectibles";
@@ -183,7 +256,7 @@ function toCatalogProduct({ item, category }: CategorizedItem): CatalogProduct |
     stock: 99,
     warranty: "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     description: `${categoryName} · ${typeLabel} · giá tham khảo quy đổi từ $${priceUsd.toFixed(2)}.`,
-    imageUrl: getPreviewUrl(item, decorType),
+    imageUrl: getPreviewUrl(item, decorType, sku),
     sku,
     decorType,
     collectionCategory: categoryName,

@@ -83,6 +83,7 @@ import {
   STORE_FAQ,
 } from "@/data/sachiData";
 import { isDiscordId } from "@/lib/discord/identity";
+import { completeDiscordLinkCallback } from "@/lib/discord/link";
 import { BANK_CONFIG, SITE_CONFIG } from "@/config/siteConfig";
 import type {
   CartLine,
@@ -297,7 +298,7 @@ type DiscordWebhookPayload =
 const currency = (amount: number) => `${amount.toLocaleString("vi-VN")}đ`;
 
 function removeSeedFeedback(feedback: CustomerFeedback[] | undefined) {
-  return (feedback ?? []).filter((item) => !["feedback-001", "feedback-002", "feedback-003", "feedback-004", "feedback-005"].includes(item.id ?? ""));
+  return (feedback ?? []).filter((item) => item.approvalStatus === "approved");
 }
 
 function isSyncedDiscordProduct(value: unknown): value is CatalogProduct {
@@ -318,7 +319,6 @@ function isSyncedDiscordProduct(value: unknown): value is CatalogProduct {
   );
 }
 
-if (typeof window !== "undefined") { const u = new URL(window.location.href); const lp = u.searchParams.get("linked_profile"); if (lp) { try { localStorage.setItem("sachi_linked_discord_v1", lp); u.searchParams.delete("linked_profile"); window.history.replaceState({}, "", u.toString()); } catch {} } }
 export default function SachiServiceApp() {
   const [activeTab, setActiveTab] = useState<TabKey>("overview");
   const darkMode = useSyncExternalStore(
@@ -398,6 +398,33 @@ export default function SachiServiceApp() {
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const storageWarningShown = useRef(false);
   const isAdmin = authUser?.role === "admin";
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const legacyProfile = url.searchParams.get("linked_profile");
+    if (legacyProfile) {
+      try {
+        const profile = JSON.parse(legacyProfile);
+        window.localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(profile));
+        window.dispatchEvent(new CustomEvent("sachi-discord-linked", { detail: profile }));
+        url.searchParams.delete("linked_profile");
+        window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
+      } catch (error) {
+        console.error("Không thể đọc hồ sơ Discord được chuyển về:", error);
+      }
+    }
+
+    void completeDiscordLinkCallback()
+      .then((profile) => {
+        if (profile) void refreshAuthUser().catch((error: unknown) => {
+          console.error("Không thể khôi phục hồ sơ sau khi liên kết Discord:", error);
+        });
+      })
+      .catch((error: unknown) => {
+        console.error("Không thể hoàn tất liên kết Discord:", error);
+        showToast(error instanceof Error ? error.message : "Không thể hoàn tất liên kết Discord.");
+      });
+  }, []);
 
   const refreshAuthUser = useCallback(async () => {
     const response = await fetch("/api/auth/me", { cache: "no-store" });
@@ -1595,7 +1622,7 @@ export default function SachiServiceApp() {
 
             <OverviewView
               products={availableProducts}
-              reviews={(settings.feedback ?? []).filter((review) => !review.approvalStatus || review.approvalStatus === "approved")}
+              reviews={(settings.feedback ?? []).filter((review) => review.approvalStatus === "approved")}
               faqs={settings.faqs}
               query={query}
               onQueryChange={setQuery}
@@ -1706,7 +1733,7 @@ export default function SachiServiceApp() {
 
       {cartOpen && (
         <div className="fixed inset-0 z-[80] flex justify-end bg-zinc-950/50 " onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}>
-            <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]" style={{ paddingTop: "max(env(safe-area-inset-top), 48px)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+            <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]" style={{ paddingTop: "max(calc(env(safe-area-inset-top, 0px) + 24px), 72px)", paddingBottom: "env(safe-area-inset-bottom)" }}>
             <header className="flex shrink-0 items-center justify-between border-b border-zinc-100 px-5 pb-5 pt-3 dark:border-zinc-800">
               <div><h2 id="cart-title" className="font-extrabold">Giỏ hàng</h2><p className="text-xs text-zinc-500">{cartCount} sản phẩm · số dư {currency(balance)}</p></div>
               <button onClick={() => setCartOpen(false)} aria-label="Đóng giỏ hàng" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><X className="h-5 w-5" /></button>

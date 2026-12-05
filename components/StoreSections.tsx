@@ -3,7 +3,6 @@ import React from "react";
 import { createPortal } from "react-dom";
 import { DiscordProfileCard } from "./DiscordProfileCard";
 import ImageCropper from "./ImageCropper";
-import { linkDiscordAccount } from "@/lib/discord/link";
 
 import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import {
@@ -459,10 +458,23 @@ export function DiscordDecorShop({
   const [bannerUrl, setBannerUrl] = useState("");
   const [linkedDiscord, setLinkedDiscord] = useState<{ globalName?: string; username?: string; avatarUrl?: string; bannerUrl?: string } | null>(null);
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem("sachi_linked_discord_v1");
-      if (saved) setLinkedDiscord(JSON.parse(saved));
-    } catch { /* ignore malformed local profile */ }
+    const syncLinkedDiscord = (event?: Event) => {
+      try {
+        const profile = event instanceof CustomEvent
+          ? event.detail
+          : JSON.parse(window.localStorage.getItem("sachi_linked_discord_v1") ?? "null");
+        if (profile && typeof profile === "object") setLinkedDiscord(profile);
+      } catch (error) {
+        console.error("Không thể đọc hồ sơ Discord đã lưu:", error);
+      }
+    };
+    syncLinkedDiscord();
+    window.addEventListener("sachi-discord-linked", syncLinkedDiscord);
+    window.addEventListener("storage", syncLinkedDiscord);
+    return () => {
+      window.removeEventListener("sachi-discord-linked", syncLinkedDiscord);
+      window.removeEventListener("storage", syncLinkedDiscord);
+    };
   }, [profileOpen]);
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {
@@ -637,15 +649,14 @@ export function DiscordDecorShop({
       </div>
       {filtered.length === 0 && <EmptyState message="Không tìm thấy gói Decor phù hợp." />}
       {previewProduct && (
-            typeof document !== "undefined" ? createPortal(React.createElement("div", { id: "decor-preview-box", className: "fixed inset-0 z-[120] flex items-center justify-center bg-zinc-950/55 p-3 backdrop-blur-sm" }, React.createElement("div", { className: "w-full max-w-[360px] rounded-3xl border border-pink-300/60 bg-[#18191c] p-3.5 shadow-2xl" }, React.createElement("div", { className: "mb-2 flex justify-end" }, React.createElement("button", { type: "button", onClick: () => setPreviewProduct(null), className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white" }, "✕")), React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }), React.createElement("div", { className: "mt-2.5 grid grid-cols-3 gap-1.5" }, (previewProduct.decorOptions ?? []).map((opt) => React.createElement("button", { key: opt.id, type: "button", onClick: () => { onAdd(optionProduct(previewProduct, opt), 1); setPreviewProduct(null); }, className: "rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white" }, React.createElement("p", { className: "truncate text-[10px] font-bold" }, opt.label), React.createElement("p", { className: "text-[11px] font-black" }, (opt.price.toLocaleString("vi-VN") + "đ"))))), React.createElement("p", { className: "mt-2 text-center text-[11px] text-white/85" }, "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."))), document.body) : null
+            typeof document !== "undefined" ? createPortal(React.createElement("div", { id: "decor-preview-box", className: "fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md" }, React.createElement("div", { className: "w-full max-w-[360px] rounded-3xl border border-pink-300/60 bg-[#18191c] p-3.5 shadow-2xl" }, React.createElement("div", { className: "mb-2 flex justify-end" }, React.createElement("button", { type: "button", onClick: () => setPreviewProduct(null), className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white" }, "✕")), React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }), React.createElement("div", { className: "mt-2.5 grid grid-cols-3 gap-1.5" }, (previewProduct.decorOptions ?? []).map((opt) => React.createElement("button", { key: opt.id, type: "button", onClick: () => { onAdd(optionProduct(previewProduct, opt), 1); setPreviewProduct(null); }, className: "rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white" }, React.createElement("p", { className: "truncate text-[10px] font-bold" }, opt.label), React.createElement("p", { className: "text-[11px] font-black" }, (opt.price.toLocaleString("vi-VN") + "đ"))))), React.createElement("p", { className: "mt-2 text-center text-[11px] text-white/85" }, "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."))), document.body) : null
       )}
       {profileOpen && typeof document !== "undefined" && createPortal((
-        <div className="fixed inset-0 z-[210] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
+        <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
           <section role="dialog" aria-modal="true" className="stream-panel w-full max-w-md space-y-3 rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
             <h2 className="font-black">Hồ sơ của tôi · bản xem trước</h2>
-            {linkedDiscord ? <DiscordProfileCard profileName={linkedDiscord.globalName} profileBadge="Đã liên kết Discord" avatarUrl={linkedDiscord.avatarUrl} bannerUrl={linkedDiscord.bannerUrl} /> : <div className="rounded-2xl bg-pink-50 p-3 text-xs text-pink-800 dark:bg-violet-950/20 dark:text-violet-200"><p>Chưa liên kết Discord.</p><button type="button" onClick={() => void linkDiscordAccount()} className="mt-2 inline-flex rounded-xl bg-[#5865F2] px-3 py-2 font-bold text-white">Liên kết Discord</button></div>}
-            {!linkedDiscord && <><input value={profileName} onChange={(event) => setProfileName(event.target.value)} placeholder="Tên hiển thị" className={inputClass} /><input value={avatarUrl} onChange={(event) => setAvatarUrl(event.target.value)} placeholder="URL Avatar (tuỳ chọn)" className={inputClass} /><textarea value={profileBio} onChange={(event) => setProfileBio(event.target.value)} rows={2} placeholder="Bio" className={inputClass} /><input value={profileBadge} onChange={(event) => setProfileBadge(event.target.value)} placeholder="Huy hiệu" className={inputClass} />{profileCard(null)}</>}
-            <button onClick={() => setProfileOpen(false)} className="w-full rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Lưu xem trước</button>
+            <DiscordProfileCard profileName={linkedDiscord?.globalName ?? profileName} profileBadge={linkedDiscord ? "Đã liên kết Discord" : profileBadge} avatarUrl={linkedDiscord?.avatarUrl ?? avatarUrl} bannerUrl={linkedDiscord?.bannerUrl ?? bannerUrl} profileBio={profileBio} />
+            <button onClick={() => setProfileOpen(false)} className="w-full rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Đóng</button>
           </section>
         </div>
       ), document.body)}
@@ -891,7 +902,7 @@ export function BookingView({
                 <span className="h-full w-full overflow-hidden rounded-full">{talent.avatarUrl ? <img src={talent.avatarUrl} alt={`Ảnh đại diện ${talent.name}`} className="h-full w-full object-cover" /> : talent.avatarEmoji}</span>
                 <PresenceIndicator status={getPresenceStatus(talent)} className="absolute -bottom-0.5 -right-0.5 z-20 h-5 w-5 border-2 border-white ring-[3px] ring-white dark:border-[#1a1725] dark:ring-[#1a1725]" />
               </button>
-              <div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold"><button type="button" onClick={() => onBook(talent)} className="text-left hover:text-pink-600 dark:hover:text-violet-300">{talent.name}</button></h3><div className="mt-1 flex items-center gap-1 text-xs"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /><strong>{talent.rating.toFixed(1)}</strong><span className="text-zinc-500">({talent.reviewsCount} đánh giá)</span></div><span className="mt-1 inline-flex rounded-full bg-zinc-100 px-2 py-1 text-[9px] font-bold text-zinc-700 dark:bg-white/5 dark:text-zinc-200">{getPresenceLabel(getPresenceStatus(talent))}</span>{talent.customStatus?.trim() && <p className="mt-1 text-[9px] font-semibold text-pink-700 dark:text-violet-200">{talent.customStatus}</p>}</div>
+              <div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold"><button type="button" onClick={() => onBook(talent)} className="text-left hover:text-pink-600 dark:hover:text-violet-300">{talent.name}</button></h3><span className="mt-1 inline-flex rounded-full bg-zinc-100 px-2 py-1 text-[9px] font-bold text-zinc-700 dark:bg-white/5 dark:text-zinc-200">{getPresenceLabel(getPresenceStatus(talent))}</span>{talent.customStatus?.trim() && <p className="mt-1 text-[9px] font-semibold text-pink-700 dark:text-violet-200">{talent.customStatus}</p>}</div>
             </div>
             <p className="mt-4 min-h-10 text-xs leading-5 text-zinc-600 dark:text-zinc-300">{talent.bio}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">{(talent.badges ?? []).map((badge) => <span key={badge} className="rounded-full bg-pink-50 px-2.5 py-1 text-[9px] font-semibold text-pink-700 dark:bg-violet-950/40 dark:text-violet-200">{badge}</span>)}</div>
@@ -973,7 +984,7 @@ export function FeedbackView({
   const [lightbox, setLightbox] = useState("");
   const safeFeedback = feedback ?? [];
   const safeOrders = orders ?? [];
-  const visibleFeedback = safeFeedback.filter((item) => !item.approvalStatus || item.approvalStatus === "approved");
+  const visibleFeedback = safeFeedback.filter((item) => item.approvalStatus === "approved");
   const filtered = visibleFeedback.filter((item) => filter === "all" || item.category === filter);
   const uploadFeedbackImage = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -1179,7 +1190,7 @@ export function ShopProfileFeed({
   const safeProducts = products ?? [];
   const safeBuffServices = buffServices ?? [];
   const safePosts = posts ?? [];
-  const visibleFeedback = safeFeedback.filter((item) => !item.approvalStatus || item.approvalStatus === "approved");
+  const visibleFeedback = safeFeedback.filter((item) => item.approvalStatus === "approved");
   const filteredFeedback = visibleFeedback.filter((item) => {
     if (filter === "all") return true;
     return feedbackGroupForEntry(item, safeProducts) === filter;
@@ -2049,13 +2060,12 @@ export function BookingDialog({
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-zinc-950/55 p-0 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section role="dialog" aria-modal="true" aria-labelledby="talent-dialog-title" data-stream-label="CREATOR CARD" className="stream-panel max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-[2rem] border border-white/10 bg-white p-6 pt-8 shadow-2xl dark:bg-[#1a1725] sm:rounded-[2rem]">
-        <div className="flex items-start justify-between"><div className="flex items-center gap-3"><span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-50 text-3xl dark:bg-violet-950/50">{talent.avatarEmoji}</span><div><h2 id="talent-dialog-title" className="font-extrabold">{talent.name}</h2><p className="mt-1 flex items-center gap-1 text-xs text-zinc-500"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />{talent.rating.toFixed(1)} · {talent.reviewsCount} đánh giá</p></div></div><button onClick={onClose} aria-label="Đóng hồ sơ" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><ChevronRight className="h-5 w-5 rotate-90" /></button></div>
+        <div className="flex items-start justify-between"><div className="flex items-center gap-3"><span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-50 text-3xl dark:bg-violet-950/50">{talent.avatarEmoji}</span><div><h2 id="talent-dialog-title" className="font-extrabold">{talent.name}</h2><p className="mt-1 text-xs text-zinc-500">Đánh giá thật sẽ hiển thị sau khi được duyệt.</p></div></div><button onClick={onClose} aria-label="Đóng hồ sơ" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><ChevronRight className="h-5 w-5 rotate-90" /></button></div>
         <p className="mt-5 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{talent.bio}</p>
         {talent.decks && <label className="mt-5 block text-xs font-bold">Chọn bộ bài Tarot<select value={deck} onChange={(event) => onDeckChange(event.target.value)} className={`${inputClass} mt-2`}>{talent.decks.map((item) => <option key={item}>{item}</option>)}</select></label>}
         {packages.length > 0 && <div className="mt-5 space-y-2"><h3 className="text-xs font-extrabold">Bảng giá & gói dịch vụ</h3>{packages.map((item) => <label key={item.name} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 ${selectedPackage.name === item.name ? "border-pink-400 bg-pink-50 dark:border-violet-500 dark:bg-violet-950/25" : "border-zinc-200 dark:border-zinc-700"}`}><input type="radio" name="talent-package" checked={selectedPackage.name === item.name} onChange={() => setSelectedPackageName(item.name)} className="mt-1 accent-pink-600" /><span className="min-w-0 flex-1"><span className="block text-xs font-bold">{item.name} · {item.unit}</span><span className="mt-1 block text-[10px] text-zinc-500">{item.description}</span></span><strong className="shrink-0 text-xs text-pink-600 dark:text-violet-300">{item.price.toLocaleString("vi-VN")}đ</strong></label>)}</div>}
         {talent.type === "design" && (talent.portfolio ?? []).length > 0 && <div className="mt-5"><h3 className="mb-2 text-xs font-extrabold">Portfolio mini · mẫu minh họa</h3><div className="grid grid-cols-2 gap-2">{(talent.portfolio ?? []).map((item, index) => <button key={item} onClick={() => setPortfolioPreview(item)} className={`flex aspect-[4/3] items-end rounded-xl bg-gradient-to-br p-3 text-left text-[10px] font-black text-white shadow-inner ${["from-pink-400 to-rose-700", "from-violet-400 to-indigo-800", "from-sky-400 to-blue-800", "from-amber-300 to-orange-700"][index % 4]}`}>{item}</button>)}</div></div>}
         <label className="mt-5 block text-xs font-bold">Chọn khung giờ hẹn<select value={slot} onChange={(event) => setSlot(event.target.value)} className={`${inputClass} mt-2`}><option>Sáng 9h-12h</option><option>Chiều 14h-17h</option><option>Tối 20h-23h</option></select></label>
-        <blockquote className="mt-5 rounded-2xl bg-pink-50 p-4 text-xs italic leading-5 text-zinc-600 dark:bg-violet-950/30 dark:text-zinc-300">“{talent.sampleReview}”</blockquote>
         <div className="mt-5 grid grid-cols-2 gap-2"><button onClick={() => onMessage(talent, slot)} className="rounded-xl border border-pink-200 px-3 py-3 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Nhắn riêng · {slot}</button><button onClick={() => onAdd(talent, deck, selectedPackage, slot)} className="rounded-xl bg-pink-600 px-3 py-3 text-xs font-bold text-white dark:bg-violet-600">Thêm vào giỏ · {selectedPackage.price.toLocaleString("vi-VN")}đ</button></div>
       </section>
       {portfolioPreview && <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/75 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setPortfolioPreview(""); }}><div role="dialog" aria-modal="true" className="w-full max-w-2xl"><div className="flex aspect-video items-center justify-center rounded-3xl bg-gradient-to-br from-pink-400 via-violet-500 to-indigo-900 p-8 text-center text-3xl font-black text-white">{portfolioPreview}</div><p className="mt-2 text-center text-xs text-white/80">Mẫu thiết kế minh họa · {talent.name}</p></div></div>}

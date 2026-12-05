@@ -155,11 +155,11 @@ export function StaffProfileView({
   const canUpdatePresence = isAdmin || isStaffAuthenticated;
   const packages = talent.packages ?? [];
   const selectedPackage = packages.find((item) => item.name === selectedPackageId) ?? packages[0];
-  const safeFeedback = (staffFeedback ?? []).filter((item) => item.staffId === talent.id && (!item.approvalStatus || item.approvalStatus === "approved"));
+  const safeFeedback = (staffFeedback ?? []).filter((item) => item.staffId === talent.id && item.approvalStatus === "approved");
   const safeOrders = orders ?? [];
   const average = safeFeedback.length
     ? safeFeedback.reduce((sum, item) => sum + (item.stars ?? 5), 0) / safeFeedback.length
-    : talent.rating;
+    : 0;
   const filteredFeedback = safeFeedback.filter((item) => {
     if (filter === "photo") return Boolean(item.imageUrl);
     if (filter === "all") return true;
@@ -293,7 +293,9 @@ export function StaffProfileView({
     setReviewImage("");
     setReviewError("");
   };
-  const achievements = talent.achievements ?? talent.badges ?? [];
+  const achievements = (talent.achievements ?? talent.badges ?? []).filter(
+    (item) => !/\b\d+\s+lượt đánh giá\b/i.test(item),
+  );
   const editableSections = canEditSections ?? [];
   const rankSteps = Math.max(0, ["Đồng", "Bạc", "Vàng", "Bạch Kim", "Kim Cương", "Cao Thủ"].indexOf(rankTo) - ["Đồng", "Bạc", "Vàng", "Bạch Kim", "Kim Cương", "Cao Thủ"].indexOf(rankFrom));
   const selectedRankService = rankServices.find((service) => service.id === selectedRankServiceId) ?? rankServices[0];
@@ -373,7 +375,7 @@ export function StaffProfileView({
                 </button>
                 {customStatusEditing && canUpdatePresence && <form onSubmit={saveCustomStatus} className="absolute left-0 top-full z-20 mt-2 flex w-64 gap-2 rounded-2xl border border-pink-100 bg-white p-2 shadow-xl dark:border-violet-800 dark:bg-[#211b38]"><input autoFocus maxLength={80} value={draftCustomStatus} onChange={(event) => setDraftCustomStatus(event.target.value)} placeholder="Đặt trạng thái tùy chỉnh" className={`${fieldClass} min-w-0 flex-1`} /><button className="kawaii-button-primary px-3 py-2 text-[9px]">Lưu</button></form>}
               </div>
-              <div className="min-w-[12rem] flex-1 pb-1"><div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-black sm:text-3xl">{talent.name}</h1><span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-[10px] font-bold text-zinc-700 dark:bg-white/5 dark:text-zinc-200"><PresenceIndicator status={presenceStatus} className="h-4 w-4" />{getPresenceLabel(presenceStatus)}</span></div><div className="mt-2 flex flex-wrap items-center gap-2"><StarRating rating={average} /><span className="text-[10px] text-zinc-500">{safeFeedback.length || talent.reviewsCount} đánh giá</span>{(talent.badges ?? []).map((badge) => <span key={badge} className="rounded-full border border-pink-200 bg-white/70 px-2.5 py-1 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:bg-white/5 dark:text-violet-200">{badge}</span>)}</div></div>
+              <div className="min-w-[12rem] flex-1 pb-1"><div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-black sm:text-3xl">{talent.name}</h1><span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-[10px] font-bold text-zinc-700 dark:bg-white/5 dark:text-zinc-200"><PresenceIndicator status={presenceStatus} className="h-4 w-4" />{getPresenceLabel(presenceStatus)}</span></div><div className="mt-2 flex flex-wrap items-center gap-2">{safeFeedback.length > 0 && <><StarRating rating={average} /><span className="text-[10px] text-zinc-500">{safeFeedback.length} đánh giá</span></>}{(talent.badges ?? []).map((badge) => <span key={badge} className="rounded-full border border-pink-200 bg-white/70 px-2.5 py-1 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:bg-white/5 dark:text-violet-200">{badge}</span>)}</div></div>
             </div>
             <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_auto]">
               <div><h2 className="text-xs font-black uppercase tracking-widest text-pink-600 dark:text-violet-300">About me</h2><p className="mt-2 max-w-3xl text-sm leading-7 text-zinc-600 dark:text-zinc-300">{talent.about || talent.bio}</p><div className="mt-4 flex flex-wrap gap-2">{achievements.map((item) => <span key={item} className="inline-flex items-center gap-1 rounded-xl bg-white/75 px-3 py-2 text-[10px] font-bold dark:bg-white/5"><BadgeCheck className="h-3.5 w-3.5 text-pink-500" />{item}</span>)}</div>{(talent.socialLinks ?? []).length > 0 && <div className="mt-4 flex flex-wrap gap-2">{(talent.socialLinks ?? []).map((link) => <a key={`${link.label}-${link.url}`} href={link.url}  className="rounded-full border border-pink-200 bg-white/70 px-3 py-1.5 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:bg-white/5 dark:text-violet-200">{link.label}</a>)}</div>}</div>
@@ -543,11 +545,11 @@ export function ProductDetailView({
   const [profileBadge, setProfileBadge] = useState("☁️");
   const [profileAvatar, setProfileAvatar] = useState("");
   const selectedVariant = variants.find((variant) => variant.id === variantId) ?? variants[0];
-  const safeFeedback = (feedback ?? []).filter((item) => item.productId === product.id && (!item.approvalStatus || item.approvalStatus === "approved"));
+  const safeFeedback = (feedback ?? []).filter((item) => item.productId === product.id && item.approvalStatus === "approved");
   const safeOrders = orders ?? [];
   const related = (relatedProducts ?? []).filter((item) => item.id !== product.id && item.category === product.category).slice(0, 4);
   const reviewOrders = safeOrders.filter((order) => getOrderStage(order.status) === 2 && (order.productIds ?? []).includes(product.id));
-  const average = safeFeedback.length ? safeFeedback.reduce((sum, item) => sum + (item.stars ?? 5), 0) / safeFeedback.length : 5;
+  const average = safeFeedback.length ? safeFeedback.reduce((sum, item) => sum + (item.stars ?? 5), 0) / safeFeedback.length : 0;
   const counts = [5, 4, 3, 2, 1].map((stars) => safeFeedback.filter((item) => (item.stars ?? 5) === stars).length);
   const filteredFeedback = safeFeedback.filter((item) => {
     if (reviewFilter === "photo") return Boolean(item.imageUrl);

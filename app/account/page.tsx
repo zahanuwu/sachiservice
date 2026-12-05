@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client"; import { supabaseConfigured } from "@/lib/supabase/config";
+import { linkDiscordAccount } from "@/lib/discord/link";
 
 export default function AccountPage() {
   const router = useRouter();
@@ -10,7 +11,6 @@ export default function AccountPage() {
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [discordId, setDiscordId] = useState("");
   const [linkedDiscord, setLinkedDiscord] = useState<any>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -25,7 +25,6 @@ export default function AccountPage() {
         const parsed = JSON.parse(saved);
         localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(parsed));
         setLinkedDiscord(parsed);
-        if (parsed?.id) setDiscordId(parsed.id);
         document.cookie = "sachi_discord_oauth=; path=/; max-age=0";
         window.history.replaceState({}, "", "/account");
       }
@@ -104,22 +103,6 @@ export default function AccountPage() {
     });
   };
 
-  const handleSaveDiscordId = async () => {
-    if (!discordId.trim()) return;
-    setError("");
-    setNotice("");
-    try {
-      const res = await fetch(`/api/discord-profile?id=${encodeURIComponent(discordId.trim())}`);
-      const d = await res.json();
-      if (!res.ok) throw new Error(d.error || "ID không hợp lệ");
-      localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(d));
-      setLinkedDiscord(d);
-      setNotice("Đã liên kết Discord thành công!");
-    } catch (err: any) {
-      setError(err?.message || "Không tìm thấy hồ sơ Discord");
-    }
-  };
-
   const handleSignOut = async () => {
     if (supabaseConfigured) {
       const supabase = createClient();
@@ -158,29 +141,22 @@ export default function AccountPage() {
                     {linkedDiscord ? `✓ Đã liên kết: ${linkedDiscord.globalName}` : "Liên kết để tự động xem thử Decor"}
                   </p>
                 </div>
-                <a
-                  href="/api/auth/discord/login?returnTo=%2Faccount"
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const result = await linkDiscordAccount();
+                      if (result.error) setError(result.error.message);
+                    } catch (caught) {
+                      setError(caught instanceof Error ? caught.message : "Không thể liên kết Discord.");
+                    }
+                  }}
                   className="shrink-0 rounded-xl bg-[#5865F2] px-3.5 py-2 text-xs font-extrabold text-white shadow"
                 >
                   {linkedDiscord ? "Đổi acc" : "Liên kết 1 chạm"}
-                </a>
-              </div>
-
-              <div className="mt-3 flex gap-2">
-                <input
-                  value={discordId}
-                  onChange={(e) => setDiscordId(e.target.value)}
-                  placeholder="Hoặc nhập Discord ID (18 số)"
-                  className="min-w-0 flex-1 rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs dark:border-zinc-700 dark:bg-zinc-900"
-                />
-                <button
-                  type="button"
-                  onClick={handleSaveDiscordId}
-                  className="rounded-xl bg-zinc-900 px-3.5 py-2 text-xs font-extrabold text-white dark:bg-white dark:text-zinc-900"
-                >
-                  Lưu ID
                 </button>
               </div>
+
             </div>
 
             {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-600">{error}</p>}

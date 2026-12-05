@@ -32,6 +32,6 @@ export async function writeSharedSettings(value: Partial<ShopSettings>) {
   const payload = JSON.stringify(value);
   const storageResult = await supabase.storage.from(SETTINGS_BUCKET).upload(SETTINGS_OBJECT, new Blob([payload], { type: "application/json" }), { upsert: true, contentType: "application/json" });
   const { error } = await supabase.from("site_settings").upsert({ key: SITE_SETTINGS_KEY, value, updated_at: new Date().toISOString() });
-  if (storageResult.error && error) throw new Error(`${storageResult.error.message}; ${error.message}`);
+  if (storageResult.error) throw new Error(storageResult.error.message);
   if (error) throw error;
 }
