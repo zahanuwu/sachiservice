@@ -89,8 +89,8 @@ export function DiscordProfileCard(props: any) {
     };
   }, []);
 
-  const decorType = String(product?.decorType || "").toLowerCase();
-  const raw = [decorType, (product?.name || ""), (product?.tag || "")].join(" ").toLowerCase();
+  const decorType = String(resolvedProduct?.decorType || "").toLowerCase();
+  const raw = [decorType, (resolvedProduct?.name || ""), (resolvedProduct?.tag || "")].join(" ").toLowerCase();
 
   const catalogItems: any[] = Array.isArray(catalogData) ? catalogData : ((catalogData as any)?.items || []);
   const normW = (s: string) =>
@@ -103,10 +103,10 @@ export function DiscordProfileCard(props: any) {
       .filter((w) => w.length >= 2);
 
   const matchedCatalogItem = product
-    ? catalogItems.find((c: any) => (product.id && c.id === product.id) || (product.name && c.name === product.name))
+    ? catalogItems.find((c: any) => (resolvedProduct.id && c.id === resolvedProduct.id) || (resolvedProduct.name && c.name === resolvedProduct.name))
     : null;
 
-  const bp: any = { ...(matchedCatalogItem?.bundleParts || {}), ...(product?.bundleParts || {}) };
+  const bp: any = { ...(matchedCatalogItem?.bundleParts || {}), ...(resolvedProduct?.bundleParts || {}) };
   if (
     product &&
     (decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle")) &&
@@ -127,7 +127,7 @@ export function DiscordProfileCard(props: any) {
       if (st.includes("nameplate") && !bp.nameplateUrl) bp.nameplateUrl = su;
     }
 
-    const bw = normW(String(product.name || ""));
+    const bw = normW(String(resolvedProduct.name || ""));
     for (const c of catalogItems) {
       const ct = String(c.decorType || "").toLowerCase();
       if (!ct || ct.includes("bundle")) continue;
@@ -149,12 +149,12 @@ export function DiscordProfileCard(props: any) {
   const isBanner = !isBundle && !isProfileFrame && (decorType === "banner" || raw.includes("banner"));
   const isNameplate = !isBundle && (decorType === "nameplate" || raw.includes("nameplate") || raw.includes("cảng tên"));
   const isEffect = !isBundle && (decorType === "profile-effect" || raw.includes("profile-effect") || raw.includes("profile effect"));
-  const isAvatarFrame = Boolean(product) && !isBundle && !isProfileFrame && !isBanner && !isNameplate && !isEffect;
+  const isAvatarFrame = Boolean(resolvedProduct) && !isBundle && !isProfileFrame && !isBanner && !isNameplate && !isEffect;
 
-  const rawStaticImg = normalizeAssetUrl(product?.imageUrl || "", "other");
+  const rawStaticImg = normalizeAssetUrl(resolvedProduct?.imageUrl || "", "other");
   const staticImg = (decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle")) ? "" : rawStaticImg;
   const animImg = normalizeAssetUrl(
-    product?.animationUrl || product?.imageUrl || "",
+    resolvedProduct?.animationUrl || resolvedProduct?.imageUrl || "",
     isNameplate ? "nameplate" : "other",
   );
 
@@ -166,12 +166,12 @@ export function DiscordProfileCard(props: any) {
   const activeProfileFrame = isBundle
     ? normalizeAssetUrl(bp.profileFrameUrl || "", "nameplate")
     : isProfileFrame
-      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "nameplate")
+      ? normalizeAssetUrl(resolvedProduct?.animationUrl || resolvedProduct?.imageUrl || "", "nameplate")
       : "";
   const activeEffect = isBundle
     ? normalizeAssetUrl(bp.effectUrl || "", "nameplate")
     : isEffect
-      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "nameplate")
+      ? normalizeAssetUrl(resolvedProduct?.animationUrl || resolvedProduct?.imageUrl || "", "nameplate")
       : "";
   const activeNameplate = isBundle
     ? normalizeAssetUrl(bp.nameplateUrl || "", "nameplate")
@@ -180,7 +180,7 @@ export function DiscordProfileCard(props: any) {
       : "";
   const videoImg = activeNameplate && activeNameplate.endsWith("/animated")
     ? activeNameplate.replace(new RegExp("/animated$", "i"), "/video")
-    : (product?.videoUrl || "");
+    : (resolvedProduct?.videoUrl || "");
 
   const fetchDiscord = async () => {
     const clean = idInput.trim();
@@ -310,7 +310,7 @@ linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 tex
 h(
 "div",
 { className: "relative mt-14 overflow-visible" },
-activeProfileFrame && !activeProfileFrame.includes("bundle-fg") &&
+activeProfileFrame && !activeProfileFrame.includes("bundle-fg") && !activeProfileFrame.includes("1572013") &&
         renderAnimatedImage(
           activeProfileFrame,
           "",
@@ -323,7 +323,7 @@ h(
 className: "relative overflow-hidden rounded-[24px] border border-white/20 shadow-2xl transition-all duration-300",
 style: { background: "linear-gradient(180deg, " + primaryColor + " 0%, " + accentColor + " 58%, #0f1014 100%)" },
 },
-activeEffect && !activeEffect.includes("bundle-fg") &&
+activeEffect && !activeEffect.includes("bundle-fg") && !activeEffect.includes("1572013") &&
           renderAnimatedImage(
             activeEffect,
             "",
@@ -440,7 +440,7 @@ h(
 "div",
 { className: "mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-black/35 px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm" },
 h("span", { className: "h-2 w-2 shrink-0 rounded-full bg-[#23a55a]" }),
-h("span", { className: "truncate" }, "Đang xem: " + product.name),
+h("span", { className: "truncate" }, "Đang xem: " + resolvedProduct.name),
 ),
 ),
 ),
