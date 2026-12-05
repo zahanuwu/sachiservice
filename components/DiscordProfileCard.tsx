@@ -113,18 +113,37 @@ export function DiscordProfileCard(props: any) {
   const badges: Array<{ id: string; description: string; iconUrl: string }> = Array.isArray(linked?.badges) ? linked.badges : [];
   const connections: Array<{ type: string; name: string; verified: boolean }> = Array.isArray(linked?.connections) ? linked.connections : [];
 
-  const staticImg = product?.imageUrl || "";
-  const rawAnim = (product?.animationUrl || staticImg || "").replace(/passthrough=false/gi, "passthrough=true");
-  const animImg = rawAnim ? rawAnim + (rawAnim.includes("?") ? "&" : "?") + "play=" + encodeURIComponent(String(product?.id || "1")) : "";
+  const staticImg = (product?.imageUrl || "").replace(/passthrough=false/gi, "passthrough=true");
+  const animImg = (product?.animationUrl || staticImg || "").replace(/passthrough=false/gi, "passthrough=true");
+  const effectLayers: string[] = Array.isArray(product?.effectLayers) && product.effectLayers.length > 0
+    ? product.effectLayers
+    : (animImg || staticImg ? [animImg || staticImg] : []);
   const userCurrentDeco = (linked?.avatarDecorationUrl || "").replace(/passthrough=false/gi, "passthrough=true");
   const frameSrc = isFrame ? (animImg || staticImg) : userCurrentDeco;
 
-  const renderMedia = (src: string, poster: string, cls: string) => {
+  const renderMedia = (src: string, poster: string, cls: string, keyPrefix: string) => {
     if (!src) return null;
-    if (src.includes(".webm")) {
-      return h("video", { key: src, src, poster, autoPlay: true, loop: true, muted: true, playsInline: true, className: cls });
+    if (src.includes(".webm") || src.endsWith("/animated")) {
+      return h("video", {
+        key: keyPrefix + "-" + src,
+        src,
+        poster,
+        autoPlay: true,
+        loop: true,
+        muted: true,
+        playsInline: true,
+        onError: (e: any) => {
+          if (poster && e?.currentTarget) {
+            const img = document.createElement("img");
+            img.src = poster;
+            img.className = cls;
+            e.currentTarget.replaceWith(img);
+          }
+        },
+        className: cls,
+      });
     }
-    return h("img", { key: src, src, alt: "", className: cls });
+    return h("img", { key: keyPrefix + "-" + src, src, alt: "", className: cls });
   };
 
   return h(
@@ -140,11 +159,7 @@ export function DiscordProfileCard(props: any) {
         placeholder: linked ? "UID: " + linked.id : "Nhập Discord UID (17–20 số)",
         className: "min-w-0 flex-1 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:border-violet-800 dark:bg-[#141019] dark:text-white",
       }),
-      h(
-        "button",
-        { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" },
-        loading ? "..." : "Lấy ID",
-      ),
+      h("button", { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" }, loading ? "..." : "Lấy ID"),
       h(
         "button",
         {
@@ -192,14 +207,16 @@ export function DiscordProfileCard(props: any) {
       "div",
       {
         className: "relative overflow-hidden rounded-[24px] border border-white/20 shadow-2xl transition-all duration-300",
-        style: { background: "linear-gradient(180deg, " + primaryColor + " 0%, " + accentColor + " 58%, #0f1014 100%)" },
-      },
-      isEffect && renderMedia(animImg || staticImg, staticImg, "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover opacity-95 animate-sachi-effect"),
-      h(
-        "div",
-        { className: "relative h-28 w-full overflow-hidden" },
-        ban ? h("img", { src: ban, alt: "", className: "h-full w-full object-cover" }) : h("div", { className: "h-full w-full", style: { backgroundColor: primaryColor } }),
-isBanner && renderMedia(animImg || staticImg, staticImg, "absolute inset-0 h-full w-full object-cover animate-sachi-effect"),
+style: { background: "linear-gradient(180deg, " + primaryColor + " 0%, " + accentColor + " 58%, #0f1014 100%)" },
+},
+isEffect && effectLayers.map((layerSrc, idx) =>
+renderMedia(layerSrc, staticImg, "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover", "ef-" + idx),
+),
+h(
+"div",
+{ className: "relative h-28 w-full overflow-hidden" },
+ban ? h("img", { src: ban, alt: "", className: "h-full w-full object-cover" }) : h("div", { className: "h-full w-full", style: { backgroundColor: primaryColor } }),
+isBanner && renderMedia(animImg || staticImg, staticImg, "absolute inset-0 h-full w-full object-cover", "ban"),
 h("div", { className: "pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/35 to-transparent" }),
 ),
 h(
@@ -213,15 +230,14 @@ h(
 { className: "flex h-[74px] w-[74px] items-center justify-center overflow-hidden rounded-full border-[4px] border-[#181b28] bg-[#2b2d31] shadow-lg" },
 ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "🐰"),
 ),
-frameSrc && renderMedia(frameSrc, staticImg, "pointer-events-none absolute inset-0 z-30 h-full w-full scale-[1.2] object-contain"),
+frameSrc && renderMedia(frameSrc, staticImg, "pointer-events-none absolute inset-0 z-30 h-full w-full scale-[1.2] object-contain", "frame"),
 h("span", { className: "absolute bottom-0.5 right-0.5 z-30 h-4 w-4 rounded-full border-[3px] border-[#181b28] bg-[#23a55a]" }),
 ),
 isNameplate &&
 h(
 "div",
 { className: "relative mt-2.5 flex items-center gap-2 overflow-hidden rounded-xl border border-white/25 bg-black/40 px-3 py-2 backdrop-blur-sm" },
-renderMedia(animImg || staticImg, staticImg, "pointer-events-none absolute inset-0 h-full w-full object-cover opacity-90 animate-sachi-effect"),
-h("div", { className: "pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sachi-shimmer" }),
+renderMedia(animImg || staticImg, staticImg, "pointer-events-none absolute inset-0 h-full w-full object-cover", "np"),
 h("span", { className: "relative z-10 text-xs font-extrabold text-white drop-shadow" }, name),
 ),
 h(
