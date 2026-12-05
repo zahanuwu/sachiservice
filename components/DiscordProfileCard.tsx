@@ -19,6 +19,9 @@ function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect
   const u = String(rawUrl || "").trim();
   if (!u) return "";
   if (u.includes("bundle-fg") || u.includes("bundle-bg") || u.includes("1572013")) return "";
+  if (u.includes("/media/v1/collectibles-shop/") && !u.includes("/static") && !u.includes("/animated")) {
+    return u.split("?")[0];
+  }
   if (kind === "nameplate" || kind === "frame") {
     if (/\/static(\?.*)?$/i.test(u)) {
       return u.replace(/\/static(\?.*)?$/i, "/animated");
@@ -303,13 +306,13 @@ setLinkError(error instanceof Error ? error.message : "Không thể liên kết 
 },
 className: "shrink-0 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-pink-700 hover:bg-pink-100 dark:border-violet-700 dark:bg-violet-950 dark:text-violet-200",
 },
-linked ? "Äá»•i acc" : "Login",
+linked ? "\u0110\u1ed5i acc" : "Login",
 ),
 ),
 h(
 "div",
 { className: "mb-2 flex items-center justify-between gap-1.5 rounded-2xl border border-pink-200/80 bg-pink-50/70 px-2.5 py-1.5 dark:border-violet-800/60 dark:bg-[#241d2b]/70" },
-h("span", { className: "text-[10px] font-bold text-pink-800 dark:text-violet-200" }, "2 mÃ u ná»n:"),
+h("span", { className: "text-[10px] font-bold text-pink-800 dark:text-violet-200" }, "2 m\u00e0u n\u1ec1n:"),
 h(
 "div",
 { className: "flex items-center gap-1" },
@@ -327,8 +330,8 @@ className: "h-4 w-4 rounded-full border border-white/80 shadow-xs transition hov
 h(
 "div",
 { className: "flex items-center gap-1" },
-h("input", { type: "color", value: primaryColor, onChange: (e: any) => setPrimaryColor(e.target.value), title: "MÃ u trÃªn", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
-h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentColor(e.target.value), title: "MÃ u dÆ°á»›i", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
+h("input", { type: "color", value: primaryColor, onChange: (e: any) => setPrimaryColor(e.target.value), title: "M\u00e0u tr\u00ean", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
+h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentColor(e.target.value), title: "M\u00e0u d\u01b0\u1edbi", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
 ),
 ),
 linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
@@ -436,19 +439,19 @@ bio &&
 h(
 "div",
 { className: "mt-3 text-[12px] leading-relaxed text-white/95" },
-h("p", { className: bioExpanded ? "whitespace-pre-line" : "line-clamp-3 whitespace-pre-line" }, bio),
+h("p", { className: bioExpanded ? "Thu g\u1ecdn" : "Xem th\u00eam" }, bio),
 bio.length > 90 &&
 h(
 "button",
 { type: "button", onClick: () => setBioExpanded((v) => !v), className: "mt-1 text-[11px] font-bold text-white/90 hover:underline" },
-bioExpanded ? "Thu gọn" : "Xem thêm",
+bioExpanded ? "Thu g\u1ecdn" : "Xem th\u00eam",
 ),
 ),
 connections.length > 0 &&
 h(
 "div",
 { className: "mt-3" },
-h("p", { className: "mb-1.5 text-[11px] font-bold text-white/80" }, "Liên kết"),
+h("p", { className: "mb-1.5 text-[11px] font-bold text-white/80" }, "Li\u00ean k\u1ebft"),
 h(
 "div",
 { className: "grid grid-cols-2 gap-1.5" },
@@ -472,7 +475,7 @@ h(
 "div",
 { className: "mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-black/35 px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm" },
 h("span", { className: "h-2 w-2 shrink-0 rounded-full bg-[#23a55a]" }),
-h("span", { className: "truncate" }, "Đang xem: " + resolvedProduct.name),
+h("span", { className: "truncate" }, "\u0110ang xem: " + resolvedProduct.name),
 ),
 ),
 ),
