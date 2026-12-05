@@ -311,12 +311,12 @@ h(
 "div",
 { className: "relative mt-8 overflow-visible" },
 activeProfileFrame && !activeProfileFrame.includes("bundle-fg") &&
-renderAnimatedImage(
-activeProfileFrame,
-staticImg,
-"pointer-events-none absolute -top-8 -inset-x-3 z-30 h-[calc(100%+40px)] w-[calc(100%+24px)] max-w-none object-fill drop-shadow-xl",
-"pf",
-),
+        renderAnimatedImage(
+          activeProfileFrame,
+          staticImg,
+          "pointer-events-none absolute -top-6 -inset-x-2 z-30 w-[calc(100%+16px)] max-w-none h-auto object-contain drop-shadow-xl",
+          "pf",
+        ),
 h(
 "div",
 {
@@ -324,12 +324,12 @@ className: "relative overflow-hidden rounded-[24px] border border-white/20 shado
 style: { background: "linear-gradient(180deg, " + primaryColor + " 0%, " + accentColor + " 58%, #0f1014 100%)" },
 },
 activeEffect &&
-renderAnimatedImage(
-activeEffect,
-staticImg,
-"pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
-"ef",
-),
+          renderAnimatedImage(
+            activeEffect,
+            staticImg,
+            "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
+            "ef",
+          ),
 h(
 "div",
 { className: "relative h-28 w-full overflow-hidden" },
