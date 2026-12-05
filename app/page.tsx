@@ -573,6 +573,7 @@ export default function SachiServiceApp() {
         throw new Error(message);
       }
 
+      // sachi_live_anim_v1
       const syncedProducts = Array.isArray(payload.items)
         ? payload.items.filter(isSyncedDiscordProduct)
         : [];
@@ -611,12 +612,10 @@ export default function SachiServiceApp() {
 
   useEffect(() => {
     // Tự động đồng bộ Discord Shop khi ứng dụng khởi động
-    const lastSync = window.localStorage.getItem("sachi-last-discord-sync");
-    const now = Date.now();
-    // Đồng bộ nếu chưa đồng bộ bao giờ hoặc đã quá 1 giờ
-    if (!lastSync || now - Number(lastSync) > 3600000) {
+    const lastSyncVer = window.localStorage.getItem("sachi-last-discord-sync-ver");
+    if (lastSyncVer !== "v3-live-anim") {
       void syncDiscordCatalog().then(() => {
-        window.localStorage.setItem("sachi-last-discord-sync", String(now));
+        window.localStorage.setItem("sachi-last-discord-sync-ver", "v3-live-anim");
       });
     }
   }, [syncDiscordCatalog]);
