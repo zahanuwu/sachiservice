@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { linkDiscordAccount } from "@/lib/discord/link";
+import catalogData from "@/data/discordCatalogCache.json";
 
 const h = React.createElement;
 const DISCORD_CDN = "https://" + "cdn" + ".discordapp" + ".com";
@@ -97,7 +98,11 @@ export function DiscordProfileCard(props: any) {
 
   const decorType = String(product?.decorType || "").toLowerCase();
   const raw = [decorType, (product?.name || ""), (product?.tag || "")].join(" ").toLowerCase();
-  const bp = product?.bundleParts || {};
+  const catalogItems: any[] = Array.isArray(catalogData) ? catalogData : ((catalogData as any)?.items || []);
+  const matchedCatalogItem = product
+    ? catalogItems.find((c: any) => (product.id && c.id === product.id) || (product.name && c.name === product.name))
+    : null;
+  const bp = product?.bundleParts || matchedCatalogItem?.bundleParts || {};
 
   const isBundle = decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle");
   const isProfileFrame = !isBundle && (decorType === "profile-frame" || raw.includes("profile-frame") || raw.includes("profile frame"));
@@ -378,18 +383,7 @@ c.verified && h("span", { className: "shrink-0 text-[10px] text-emerald-300" }, 
 ),
 ),
 ),
-isBundle &&
-!activeAvatarFrame &&
-!activeProfileFrame &&
-!activeEffect &&
-!activeNameplate &&
-(animImg || staticImg) &&
-h(
-"div",
-{ className: "mt-3 overflow-hidden rounded-2xl border border-white/20 bg-black/35 p-2 backdrop-blur-sm" },
-h("p", { className: "mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-pink-200" }, "✨ Xem trước trọn bộ Bundle"),
-renderAnimatedImage(animImg || staticImg, staticImg, "h-36 w-full rounded-xl object-contain bg-black/25", "bundle"),
-),
+
 product &&
 h(
 "div",
