@@ -71,6 +71,7 @@ export function DiscordProfileCard(props: any) {
   const [bioExpanded, setBioExpanded] = useState(false);
   const [primaryColor, setPrimaryColor] = useState("#5b79c6");
   const [accentColor, setAccentColor] = useState("#161b2e");
+  const [replayTick, setReplayTick] = useState(0);
 
   const enrichById = async (uid: string, baseObj?: any) => {
     if (!/^d{17,20}$/.test(uid)) return;
@@ -243,7 +244,7 @@ export function DiscordProfileCard(props: any) {
     if (src.endsWith(".webm") || src.endsWith("/video")) {
       const staticFallback = normalizeAssetUrl(product?.animationUrl || product?.imageUrl || fallback || "", "other");
       return h("video", {
-        key: keyPrefix + "-" + src,
+        key: keyPrefix + "-" + replayTick + "-" + src,
         src,
         poster: staticFallback,
         autoPlay: true,
@@ -351,6 +352,16 @@ linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 tex
 h(
 "div",
 { className: "relative mt-20 overflow-visible" },
+      (activeEffect || activeProfileFrame || activeAvatarFrame || activeNameplate) &&
+        h(
+          "button",
+          {
+            type: "button",
+            onClick: () => setReplayTick((t) => t + 1),
+            className: "absolute -top-9 right-1 z-40 rounded-full border border-white/25 bg-black/65 px-2.5 py-1 text-[10px] font-semibold text-white shadow backdrop-blur-sm active:scale-95",
+          },
+          "↻ Phát lại",
+        ),
 activeProfileFrame &&
         h(
           "div",
