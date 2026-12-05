@@ -15,12 +15,12 @@ const THEME_PRESETS = [
   { name: "Tối Chuẩn", c1: "#2b2d31", c2: "#111214" },
 ];
 
-function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "other" = "other") {
+function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect" | "other" = "other") {
   let u = String(rawUrl || "").trim();
   if (!u) return "";
-  if (kind === "nameplate") {
+  if (kind === "nameplate" || kind === "frame" || kind === "effect") {
     u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
-  } else if (u.includes("https://discordapp.com") && !u.includes("?")) {
+  } else if (u.includes("cdn.discordapp.com/avatar-decoration-presets/") && !u.includes("?")) {
     u = u + "?size=240&passthrough=true";
   }
   return u;
@@ -163,14 +163,14 @@ export function DiscordProfileCard(props: any) {
       ? (animImg || staticImg)
       : "";
   const activeProfileFrame = isBundle
-    ? normalizeAssetUrl(bp.profileFrameUrl || "", "other")
+    ? normalizeAssetUrl(bp.profileFrameUrl || "", "frame")
     : isProfileFrame
-      ? (animImg || staticImg)
+      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "frame")
       : "";
   const activeEffect = isBundle
-    ? normalizeAssetUrl(bp.effectUrl || "", "other")
+    ? normalizeAssetUrl(bp.effectUrl || "", "effect")
     : isEffect
-      ? (animImg || staticImg)
+      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "effect")
       : "";
   const activeNameplate = isBundle
     ? normalizeAssetUrl(bp.nameplateUrl || "", "nameplate")
@@ -234,8 +234,15 @@ export function DiscordProfileCard(props: any) {
       src,
       alt: "",
       onError: (e: any) => {
-        if (fallback && e?.currentTarget && e.currentTarget.src !== fallback) {
-          e.currentTarget.src = fallback;
+        const el = e?.currentTarget;
+        if (!el) return;
+        if (el.src.endsWith("/animated") && !el.dataset.triedStatic) {
+          el.dataset.triedStatic = "1";
+          el.src = el.src.replace(/\/animated$/, "/static?passthrough=true");
+          return;
+        }
+        if (fallback && el.src !== fallback) {
+          el.src = fallback;
         }
       },
       className: cls,
@@ -306,7 +313,7 @@ activeProfileFrame &&
 renderAnimatedImage(
 activeProfileFrame,
 staticImg,
-"pointer-events-none absolute -inset-2 z-30 h-[calc(100%+16px)] w-[calc(100%+16px)] object-fill drop-shadow-xl",
+"pointer-events-none absolute -top-7 -inset-x-3 z-30 h-[calc(100%+36px)] w-[calc(100%+24px)] object-fill drop-shadow-xl",
 "pf",
 ),
 h(
