@@ -82,8 +82,8 @@ for (const sec of sections) {
     };
 
     const imgs = it?.images && typeof it.images === "object" ? it.images : {};
-    let card = String(imgs.card || imgs.render || imgs.icon || imgs.thumbnail || "").trim().replace(/passthrough=false/gi, "passthrough=true");
-    let render = String(imgs.render || imgs.animated || card).trim().replace(/passthrough=false/gi, "passthrough=true");
+    let card = String(imgs.card || imgs.render || imgs.icon || imgs.thumbnail || "").trim().replace(/passthrough=true/gi, "passthrough=true");
+    let render = String(imgs.render || imgs.animated || card).trim().replace(/passthrough=true/gi, "passthrough=true");
     if (!card && !render) continue;
 
     const priceUsd = parseUsd(it?.price);
