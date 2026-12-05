@@ -184,15 +184,16 @@ export function DiscordProfileCard(props: any) {
     : isAvatarFrame
       ? (animImg || staticImg)
       : "";
+  const skuVideo = (it: any) => it?.videoUrl || (it?.sku && /^\d{15,22}$/.test(String(it.sku)) ? `${DISCORD_CDN}/media/v1/collectibles-shop/${it.sku}/video` : "");
   const activeProfileFrame = isBundle
-    ? normalizeAssetUrl(bp.profileFrameUrl || "", "nameplate")
+    ? normalizeAssetUrl(bp.profileFrameUrl || "", "frame")
     : isProfileFrame
-      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "nameplate")
+      ? normalizeAssetUrl(skuVideo(product) || skuVideo(matchedCatalogItem) || product?.animationUrl || product?.imageUrl || "", "frame")
       : "";
   const activeEffect = isBundle
-    ? normalizeAssetUrl(bp.effectUrl || "", "nameplate")
+    ? normalizeAssetUrl(bp.effectUrl || "", "effect")
     : isEffect
-      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "nameplate")
+      ? normalizeAssetUrl(skuVideo(product) || skuVideo(matchedCatalogItem) || product?.animationUrl || product?.imageUrl || "", "effect")
       : "";
   const activeNameplate = isBundle
     ? normalizeAssetUrl(bp.nameplateUrl || "", "nameplate")
@@ -240,14 +241,25 @@ export function DiscordProfileCard(props: any) {
   const renderAnimatedImage = (src: string, fallback: string, cls: string, keyPrefix: string) => {
     if (!src) return null;
     if (src.endsWith(".webm") || src.endsWith("/video")) {
+      const staticFallback = normalizeAssetUrl(product?.animationUrl || product?.imageUrl || fallback || "", "other");
       return h("video", {
         key: keyPrefix + "-" + src,
         src,
-        poster: fallback,
+        poster: staticFallback,
         autoPlay: true,
         loop: true,
         muted: true,
         playsInline: true,
+        onError: (e: any) => {
+          const v = e?.currentTarget;
+          if (v && staticFallback && !v.dataset.fellBack) {
+            v.dataset.fellBack = "1";
+            const img = document.createElement("img");
+            img.src = staticFallback;
+            img.className = cls;
+            v.replaceWith(img);
+          }
+        },
         className: cls,
       });
     }
