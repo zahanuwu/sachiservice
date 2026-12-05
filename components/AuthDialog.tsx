@@ -228,7 +228,7 @@ export default function AuthDialog({
             {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-600">{error}</p>}
             {notice && <p className="rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">{notice}</p>}
 
-            <button type="button" onClick={handleSignout} disabled={pending} className="w-full rounded-2xl border border-rose-200 bg-rose-50 py-3 text-xs font-extrabold text-rose-600">Đăng xuất</button>
+            <button type="button" onClick={handleSignOut} disabled={pending} className="w-full rounded-2xl border border-rose-200 bg-rose-50 py-3 text-xs font-extrabold text-rose-600">Đăng xuất</button>
           </div>
         ) : (
           <>

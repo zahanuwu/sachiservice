@@ -38,6 +38,7 @@ export function BoostingView({
   onOrder,
   onOpenProfile,
   onOfflineNotice,
+  onConsult,
 }: {
   services?: RankService[];
   talents?: BookingTalent[];
@@ -45,6 +46,7 @@ export function BoostingView({
   onOrder: (service: RankService) => void;
   onOpenProfile?: (talentId: string) => void;
   onOfflineNotice?: (talent: BookingTalent) => void;
+  onConsult?: (message: string) => void;
 }) {
   const safeServices = services ?? [];
   const safeOrders = orders ?? [];
@@ -72,7 +74,6 @@ export function BoostingView({
     if (talent && getPresenceStatus(talent) === "offline") onOfflineNotice?.(talent);
     onOpenProfile?.(talentId);
   };
-  const boosters = talents.filter((talent) => safeServices.some((service) => service.talentId === talent.id));
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (selected && player.trim() && password.trim() && server.trim() && estimatedStars > 0) {
@@ -94,25 +95,7 @@ export function BoostingView({
   return (
     <div className="space-y-5">
       <SectionHeading eyebrow="RANK-UP SERVICE" title="Cày thuê & kéo rank" description="Chọn gói, gửi thông tin game và tra cứu tiến độ bằng mã đơn." icon={<span>🎮</span>} />
-      <section className="space-y-3">
-        <div><h3 className="text-sm font-extrabold">Hồ sơ Booster</h3><p className="mt-1 text-[10px] text-zinc-500">Mở profile để xem bảng giá, Rank Calculator, portfolio và Feedback riêng.</p></div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {boosters.map((talent) => {
-            const status = getPresenceStatus(talent);
-            return <button key={talent.id} type="button" onClick={() => openBoosterProfile(talent.id)} className="stream-widget group overflow-hidden rounded-3xl border border-pink-100 bg-white text-left transition hover:-translate-y-1 hover:shadow-lg dark:border-violet-900/50 dark:bg-[#1a1725]">
-              <span className="relative block h-28 overflow-hidden bg-gradient-to-r from-pink-300 via-violet-300 to-sky-200 dark:from-violet-900 dark:via-purple-900 dark:to-indigo-950">
-                {talent.bannerUrl && <img src={talent.bannerUrl} alt={`Banner ${talent.name}`} className="h-full w-full object-cover" />}
-                <span className="absolute right-3 top-3 rounded-full bg-black/35 px-2.5 py-1 text-[9px] font-black text-white backdrop-blur">BOOSTER · SACHI</span>
-              </span>
-              <span className="flex items-start gap-3 px-4 pb-4">
-                <span className="-mt-8 relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-pink-100 text-2xl shadow dark:border-[#1a1725] dark:bg-violet-950/40">{talent.avatarUrl ? <img src={talent.avatarUrl} alt={talent.name} className="h-full w-full object-cover" /> : talent.avatarEmoji}<PresenceIndicator status={status} className="absolute bottom-0 right-0 h-5 w-5 border-2 border-white dark:border-[#1a1725]" /></span>
-                <span className="min-w-0 flex-1 pt-2"><span className="block text-sm font-extrabold">{talent.name}</span><span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-2 py-1 text-[9px] font-bold text-zinc-700 dark:bg-white/5 dark:text-zinc-200"><PresenceIndicator status={status} className="h-4 w-4" />{getPresenceLabel(status)}</span>{talent.customStatus?.trim() && <span className="mt-1 block text-[9px] font-semibold text-pink-700 dark:text-violet-200">{talent.customStatus}</span>}</span>
-              </span>
-              <span className="mx-4 mb-4 flex items-center justify-between border-t border-zinc-100 pt-3 text-[10px] dark:border-zinc-800"><span className="text-zinc-500">★ {talent.rating.toFixed(1)} · {talent.reviewsCount} đánh giá</span><strong className="text-pink-600 dark:text-violet-300">Xem hồ sơ →</strong></span>
-            </button>;
-          })}
-        </div>
-      </section>
+      <section className="overflow-hidden rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-100 via-violet-100 to-sky-100 p-5 dark:border-violet-800 dark:from-violet-950/60 dark:via-indigo-950/50 dark:to-slate-900"><p className="text-[10px] font-black tracking-[0.2em] text-pink-700 dark:text-violet-200">SACHI RANK SUPPORT</p><h3 className="mt-1 text-lg font-black">Chọn bậc rank theo màu · tư vấn riêng</h3><p className="mt-1 max-w-xl text-xs text-zinc-700 dark:text-zinc-300">Chọn game và bậc mục tiêu, Sachi tự ước tính sao + giá rồi mở chat để nhân viên tư vấn trước khi chốt.</p></section>
       <div className="grid gap-5 lg:grid-cols-[1fr_0.85fr]">
         <form onSubmit={submit} className="stream-panel space-y-3 rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725]">
           <h3 className="text-sm font-extrabold">Chọn gói kéo rank</h3>
@@ -122,10 +105,9 @@ export function BoostingView({
             return (
             <div key={service.id} className={`flex items-center gap-3 rounded-2xl border p-3 ${serviceId === service.id ? "border-pink-400 bg-pink-50 dark:border-violet-500 dark:bg-violet-950/25" : "border-zinc-200 dark:border-zinc-700"}`}>
               <input id={`rank-${service.id}`} aria-label={`Chọn ${service.name}`} type="radio" name="rank-service" checked={serviceId === service.id} onChange={() => setServiceId(service.id)} className="accent-pink-600" />
-              {talent && <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-pink-50 text-lg dark:bg-violet-950/40">{talent.avatarUrl ? <img src={talent.avatarUrl} alt={`Ảnh đại diện ${talent.name}`} className="h-full w-full object-cover" /> : talent.avatarEmoji}<PresenceIndicator status={presenceStatus ?? "offline"} className="absolute -bottom-0.5 -right-0.5 h-5 w-5 border-2 border-white dark:border-[#1a1725]" /></span>}
-              <div className="min-w-0 flex-1"><span className="block text-xs font-extrabold">{onOpenProfile && service.talentId ? <button type="button" onClick={() => openBoosterProfile(service.talentId ?? "")} className="text-left">{service.name} · {service.game}</button> : `${service.name} · ${service.game}`}</span><span className="mt-1 block text-[10px] text-zinc-500">{service.duration} · Booster: {service.booster}</span>{talent && presenceStatus && <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-2 py-1 text-[9px] font-semibold text-zinc-700 dark:bg-white/5 dark:text-zinc-200"><PresenceIndicator status={presenceStatus} className="h-4 w-4" />{getPresenceLabel(presenceStatus)}{talent.customStatus?.trim() ? ` · ${talent.customStatus}` : ""}</span>}</div>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg" style={{ backgroundColor: ["#86efac", "#93c5fd", "#fde68a", "#fca5a5"][safeServices.indexOf(service) % 4] }}>◆</span>
+              <div className="min-w-0 flex-1"><span className="block text-xs font-extrabold">{service.name} · {service.game}</span><span className="mt-1 block text-[10px] text-zinc-500">{service.duration} · Gói theo bậc rank</span></div>
               <strong className="text-xs text-pink-600 dark:text-violet-300">{service.price.toLocaleString("vi-VN")}đ</strong>
-              {service.talentId && onOpenProfile && <button type="button" onClick={() => openBoosterProfile(service.talentId ?? "")} className="rounded-lg border border-pink-200 px-2 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Hồ sơ</button>}
             </div>
             );
           })}
@@ -142,6 +124,7 @@ export function BoostingView({
           <textarea value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Ghi chú tướng tủ / yêu cầu thêm" rows={2} className={fieldClass} />
           <p className="rounded-xl bg-amber-50 p-2 text-[9px] leading-4 text-amber-900 dark:bg-amber-950/20 dark:text-amber-200">Prototype: mật khẩu chỉ tồn tại tạm trong biểu mẫu, không được lưu/gửi. Chỉ nhập dữ liệu giả.</p>
           <button disabled={!selected || estimatedStars === 0} className="w-full rounded-xl bg-pink-600 py-3 text-xs font-bold text-white disabled:opacity-50 dark:bg-violet-600">Thêm gói cày vào giỏ · {estimatedPrice.toLocaleString("vi-VN")}đ</button>
+          <button type="button" disabled={!selected || estimatedStars === 0} onClick={() => onConsult?.(`${game} · ${currentRank} → ${targetRank} · ${estimatedStars} sao · ${estimatedPrice.toLocaleString("vi-VN")}đ`)} className="w-full rounded-xl border border-pink-300 px-3 py-2.5 text-xs font-extrabold text-pink-700 disabled:opacity-50 dark:border-violet-700 dark:text-violet-200">Tư vấn gói này qua Chat</button>
         </form>
 
         <section className="stream-panel rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725]">

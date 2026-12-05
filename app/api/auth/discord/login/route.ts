@@ -5,9 +5,10 @@ export async function GET(req: Request) {
   if (!clientId) {
     return NextResponse.redirect(`${origin}/account?oauth_err=missing_discord_env`);
   }
-  const returnTo = searchParams.get("returnTo") || "/";
+  const requestedReturnTo = searchParams.get("returnTo") || "/account";
+  const returnTo = requestedReturnTo.startsWith("/") && !requestedReturnTo.startsWith("//") ? requestedReturnTo : "/account";
   const redirectUri = `${origin}/api/auth/discord/callback`;
-  const authUrl = `https://discord.com{encodeURIComponent(clientId)}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=identify&state=${encodeURIComponent(returnTo)}`;
+  const authUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=identify&state=${encodeURIComponent(returnTo)}`;
   return NextResponse.redirect(authUrl);
 }
 

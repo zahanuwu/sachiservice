@@ -2,14 +2,15 @@
 export async function GET(req: Request) {
   const { origin, searchParams } = new URL(req.url);
   const code = searchParams.get("code");
-  const state = searchParams.get("state") || "/preview";
+  const requestedState = searchParams.get("state") || "/account";
+  const state = requestedState.startsWith("/") && !requestedState.startsWith("//") ? requestedState : "/account";
   const clientId = process.env.DISCORD_CLIENT_ID || "";
   const clientSecret = process.env.DISCORD_CLIENT_SECRET || "";
   if (!code || !clientId || !clientSecret) {
     return NextResponse.redirect(`${origin}/preview?oauth_err=auth_failed`);
   }
   try {
-    const tokenRes = await fetch("https://discord.com", {
+    const tokenRes = await fetch("https://discord.com/api/oauth2/token", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
@@ -22,7 +23,7 @@ export async function GET(req: Request) {
     });
     const tokenData = await tokenRes.json();
     if (!tokenData.access_token) throw new Error("no token");
-    const userRes = await fetch("https://discord.com", {
+    const userRes = await fetch("https://discord.com/api/users/@me", {
       headers: { Authorization: `Bearer ${tokenData.access_token}` },
     });
     const u = await userRes.json();
@@ -32,11 +33,14 @@ export async function GET(req: Request) {
       id: u.id,
       username: u.username,
       globalName: u.global_name || u.username,
-      avatarUrl: u.avatar ? `https://discordapp.com{u.id}/${u.avatar}.${avExt}?size=256` : `https://discordapp.com`,
-      bannerUrl: u.banner ? `https://discordapp.com{u.id}/${u.banner}.${bnExt}?size=600` : "",
+      avatarUrl: u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${avExt}?size=256` : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(u.id) >> BigInt(22)) % 6}.png`,
+      bannerUrl: u.banner ? `https://cdn.discordapp.com/banners/${u.id}/${u.banner}.${bnExt}?size=600` : "",
     };
-    const sep = state.includes("?") ? "&" : "?";
-    const res = NextResponse.redirect(`${origin}${state}`); res.cookies.set("sachi_discord_oauth", JSON.stringify(profile), { path: "/", maxAge: 300, sameSite: "lax" }); return res;
+    const target = new URL(state, origin);
+    target.searchParams.set("linked_profile", JSON.stringify(profile));
+    const res = NextResponse.redirect(target);
+    res.cookies.set("sachi_discord_oauth", JSON.stringify(profile), { path: "/", maxAge: 300, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
+    return res;
   } catch {
     return NextResponse.redirect(`${origin}/preview?oauth_err=callback_error`);
   }

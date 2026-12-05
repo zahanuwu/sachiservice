@@ -18,11 +18,16 @@ export default function AccountPage() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("sachi_linked_discord_v1");
+      const queryProfile = new URLSearchParams(window.location.search).get("linked_profile");
+      const cookieProfile = document.cookie.match(/(?:^|;\s*)sachi_discord_oauth=([^;]+)/)?.[1];
+      const saved = queryProfile || (cookieProfile ? decodeURIComponent(cookieProfile) : null) || localStorage.getItem("sachi_linked_discord_v1");
       if (saved) {
         const parsed = JSON.parse(saved);
+        localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(parsed));
         setLinkedDiscord(parsed);
         if (parsed?.id) setDiscordId(parsed.id);
+        document.cookie = "sachi_discord_oauth=; path=/; max-age=0";
+        window.history.replaceState({}, "", "/account");
       }
     } catch {}
     if (!supabaseConfigured) return;
@@ -150,7 +155,7 @@ export default function AccountPage() {
                 <div>
                   <p className="text-xs font-extrabold text-indigo-900 dark:text-indigo-200">Liên kết hồ sơ Discord</p>
                   <p className="text-[11px] text-zinc-500">
-                    {linkedDiscord ? `Đã liên kết: ${linkedDiscord.globalName}` : "Liên kết để tự động ướm thử Decor"}
+                    {linkedDiscord ? `✓ Đã liên kết: ${linkedDiscord.globalName}` : "Liên kết để tự động ướm thử Decor"}
                   </p>
                 </div>
                 <a

@@ -44,7 +44,7 @@ function PreviewInner() {
 
   const startDiscordOAuth = () => {
     const currentPath = `/preview?name=${encodeURIComponent(name)}&img=${encodeURIComponent(img)}&type=${encodeURIComponent(type)}`;
-    try { sessionStorage.setItem("sachi_preview_return", currentPath); } catch {} window.location.href = "/api/auth/discord/login?returnTo=%2Faccount";
+    try { sessionStorage.setItem("sachi_preview_return", currentPath); } catch {} window.location.href = `/api/auth/discord/login?returnTo=${encodeURIComponent(currentPath)}`;
   };
 
   const isBanner = type.includes("pr5") || type.includes("banner");
@@ -59,18 +59,18 @@ function PreviewInner() {
 
   return (
     <div className="min-h-screen bg-[#FFF7FB] px-4 py-5 text-zinc-900 dark:bg-[#111214] dark:text-white">
-      <div classsName="mx-auto max-w-[360px]">
+      <div className="mx-auto max-w-[360px]">
         <div className="mb-3 flex items-center justify-between">
           <button type="button" onClick={() => { if (window.history.length > 1) window.history.back(); else window.location.href = "/#discord-decor"; }} className="rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-xs font-bold text-pink-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-pink-200">← Quay lại</button>
           <div className="flex items-center gap-2"><span className="text-xs font-bold text-pink-600 dark:text-pink-300">Xem thử Hồ sơ Discord</span><button type="button" onClick={() => { const d = document.documentElement.classList.toggle("dark"); try { localStorage.setItem("theme", d ? "dark" : "light"); } catch {} }} className="rounded-xl border border-pink-200 bg-white px-2.5 py-1 text-xs font-bold text-pink-700 shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-amber-300">🌙 / ☀️</button></div>
         </div>
         <div className="mb-3 space-y-2 rounded-2xl border border-indigo-500/30 bg-white/95 p-3 shadow-sm dark:bg-[#1e1f22]">
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-xs font-bold text-emerald-300">{linked ? `✓ Đã lin chỉn: ${linked.globalName}`: "Liên kết Nick Discord"}</span>
+            <span className="truncate text-xs font-bold text-emerald-700 dark:text-emerald-300">{linked ? `✓ Đã liên kết: ${linked.globalName}`: "Liên kết Nick Discord"}</span>
             {linked ? (
               <button type="button" onClick={() => { setLinked(null); localStorage.removeItem(STORAGE_KEY); }} className="shrink-0 rounded-lg bg-[#5865F2] text-white shadow-sm px-2 py-1 text-[10px] font-bold text-white">Đổi acc</button>
             ) : (
-              <a href="/account" className="rounded-xl bg-[#5865F2] px-3 py-1 text-xs font-bold text-white shadow-sm hover:bg-[#4752C4]">Đăng ký / Đăng nhập Discord</a>
+              <button type="button" onClick={startDiscordOAuth} className="rounded-xl bg-[#5865F2] px-3 py-1 text-xs font-bold text-white shadow-sm hover:bg-[#4752C4]">Đăng ký / Đăng nhập Discord</button>
             )}
           </div>
           <div className="flex gap-1.5">
@@ -89,14 +89,14 @@ function PreviewInner() {
             <div className="-mt-10 relative flex h-20 w-20 items-center justify-center">
               {isFrame && img && <img src={img} alt="" className="pointer-events-none absolute -inset-1.5 z-20 h-23 w-23 object-contain" />}
               <div className="flex h-18 w-18 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-pink-100 dark:border-[#1e1f22] dark:bg-[#2b2d31]">
-                {avatar ? <img src={avatar} alt="" className="h-full t-full object-cover" /> : <span className="text-3xl">🐰</span>}
+                {avatar ? <img src={avatar} alt="" className="h-full w-full object-cover" /> : <span className="text-3xl">🐰</span>}
               </div>
             </div>
             <h2 className="mt-2 text-lg font-black">{displayName}</h2>
             <p className="text-xs font-medium text-zinc-600 dark:text-zinc-300">@{username} • 💗 ss</p>
             {isNameplate && (
               <div className="relative mt-3 flex items-center gap-2 overflow-hidden rounded-xl border border-pink-400/40 bg-[#2c1e2e] px-3 py-2">
-                {img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full t-full object-conver opacity-50" />}
+                {img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50" />}
                 <span className="relative z-10 text-xs font-extrabold">{displayName}</span>
               </div>
             )}

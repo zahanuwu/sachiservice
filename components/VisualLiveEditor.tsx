@@ -284,7 +284,7 @@ h("input", {
 type: "file",
 accept: "image/*",
 className: "hidden",
-onChange: (e: React.ChangeEvent) => {
+onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
 const f = e.target.files?.[0];
 if (f) handlePickImage(item.key, item.aspect, f);
 e.target.value = "";
@@ -306,7 +306,7 @@ type: "range",
 min: 50,
 max: 200,
 value: draft.backgroundSize ?? 100,
-onChange: (e: React.ChangeEvent) => {
+onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
 const next = { ...draft, backgroundSize: Number(e.target.value) };
 setDraft(next);
 onSave(next);
@@ -323,7 +323,7 @@ type: "range",
 min: 0,
 max: 100,
 value: draft.backgroundOpacity ?? 24,
-onChange: (e: React.ChangeEvent) => {
+onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
 const next = { ...draft, backgroundOpacity: Number(e.target.value) };
 setDraft(next);
 onSave(next);
@@ -401,7 +401,7 @@ min: 0.5,
 max: 3,
 step: 0.05,
 value: cropZoom,
-onChange: (e: React.ChangeEvent) => setCropZoom(Number(e.target.value)),
+onChange: (e: React.ChangeEvent<HTMLInputElement>) => setCropZoom(Number(e.target.value)),
 className: "mt-1 w-full accent-pink-600",
 })
 ),

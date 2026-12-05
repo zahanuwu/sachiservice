@@ -203,6 +203,10 @@ const INITIAL_SETTINGS: ShopSettings = {
   lofiEnabled: false,
   cursorEffects: false,
   maintenanceMode: false,
+  maintenanceMessage: "Shop đang được bảo trì để nâng cấp trải nghiệm. Sachi sẽ quay lại thật sớm nhé!",
+  pwaIconUrl: "",
+  pwaSplashBackgroundUrl: "",
+  pwaSplashColor: "#FFF6F9",
   cardTopupDiscounts: { ...DEFAULT_CARD_TOPUP_DISCOUNTS },
   gameTopupSettings: { ...DEFAULT_GAME_TOPUP_SETTINGS },
   gameTopupGames: DEFAULT_GAME_TOPUP_GAMES.map((game) => ({ ...game, packages: game.packages.map((item) => ({ ...item })) })),
@@ -419,6 +423,35 @@ export default function SachiServiceApp() {
     setToast(message);
     if (toastTimer.current) clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(""), 2800);
+  }, []);
+
+  const saveSettingsShared = useCallback(async (next: ShopSettings) => {
+    setSettings(next);
+    if (!isAdmin) return;
+    try {
+      const response = await fetch("/api/site-settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+      if (!response.ok) throw new Error((await response.json()).error || "Không thể lưu máy chủ");
+    } catch (error) {
+      console.error("Không thể đồng bộ cấu hình shop:", error);
+      showToast(error instanceof Error ? error.message : "Không thể đồng bộ cấu hình shop.");
+    }
+  }, [isAdmin, showToast]);
+
+  useEffect(() => {
+    let disposed = false;
+    const loadSharedSettings = async () => {
+      try {
+        const response = await fetch("/api/site-settings", { cache: "no-store" });
+        if (!response.ok) return;
+        const payload: unknown = await response.json();
+        if (!disposed && typeof payload === "object" && payload !== null && "settings" in payload && typeof payload.settings === "object" && payload.settings !== null) {
+          setSettings((current) => ({ ...current, ...(payload.settings as Partial<ShopSettings>) }));
+        }
+      } catch (error) { console.warn("Không tải được cấu hình dùng chung:", error); }
+    };
+    void loadSharedSettings();
+    const timer = window.setInterval(loadSharedSettings, 15000);
+    return () => { disposed = true; window.clearInterval(timer); };
   }, []);
 
   const notifyDiscordWebhook = useCallback(async (payload: DiscordWebhookPayload) => {
@@ -1405,7 +1438,7 @@ export default function SachiServiceApp() {
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-pink-50 text-4xl dark:bg-violet-950/40">🛠️</div>
           <p className="mt-5 text-[10px] font-black tracking-[0.24em] text-pink-600 dark:text-violet-300">SACHI SERVICE · BẢO TRÌ</p>
           <h1 className="mt-3 text-2xl font-black sm:text-3xl">Bé web đang được chị Xă yêu tút tát nhan sắc ✨</h1>
-          <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">Shop sẽ sớm trở lại. Trong lúc chờ, bạn có thể liên hệ Sachi qua các kênh bên dưới nhé.</p>
+          <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{settings.maintenanceMessage || "Shop sẽ sớm trở lại. Trong lúc chờ, bạn có thể liên hệ Sachi qua các kênh bên dưới nhé."}</p>
           <div className="mt-6 grid gap-2 sm:grid-cols-3">
             <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-2 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Liên hệ Zalo</a>
             <a href={SITE_CONFIG.supportZaloOrFb} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-pink-200 px-4 py-2 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Facebook</a>
@@ -1559,7 +1592,7 @@ export default function SachiServiceApp() {
           <BuffView services={BUFF_SERVICES} onDetail={openBuffDetail} />
         )}
         {activeTab === "grind" && (
-          <BoostingView services={RANK_SERVICES} talents={settings.talents ?? BOOKING_TALENTS} orders={orders} onOrder={handleRankOrder} onOfflineNotice={() => showToast("Nhân viên này hiện đang off, bạn có thể để lại tin nhắn hoặc đặt lịch trước")} onOpenProfile={(talentId) => setSelectedTalent((settings.talents ?? []).find((talent) => talent.id === talentId) ?? null)} />
+          <BoostingView services={RANK_SERVICES} talents={settings.talents ?? BOOKING_TALENTS} orders={orders} onOrder={handleRankOrder} onConsult={(message) => { setPreferredStaffId("support"); setChatOpen(true); window.setTimeout(() => window.dispatchEvent(new CustomEvent("sachi-chat-prefill", { detail: message })), 0); }} onOfflineNotice={() => showToast("Nhân viên sẽ tư vấn trước khi chốt đơn")} />
         )}
         {activeTab === "events" && (
           <EventServiceView services={EVENT_SERVICES} onOrder={handleEventOrder} onDetail={openEventDetail} />
@@ -1641,7 +1674,7 @@ export default function SachiServiceApp() {
 
       {cartOpen && (
         <div className="fixed inset-0 z-[80] flex justify-end bg-zinc-950/50 " onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}>
-          <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]">
+          <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
             <header className="flex items-center justify-between border-b border-zinc-100 px-5 py-5 dark:border-zinc-800">
               <div><h2 id="cart-title" className="font-extrabold">Giỏ hàng</h2><p className="text-xs text-zinc-500">{cartCount} sản phẩm · số dư {currency(balance)}</p></div>
               <button onClick={() => setCartOpen(false)} aria-label="Đóng giỏ hàng" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><X className="h-5 w-5" /></button>
@@ -1661,6 +1694,8 @@ export default function SachiServiceApp() {
                 <div className="mb-4 flex justify-between border-t border-dashed border-zinc-200 pt-3 text-sm font-extrabold dark:border-zinc-700"><span>Tổng cộng</span><span className="text-pink-600 dark:text-violet-300">{currency(cartTotal)}</span></div>
                 <div className="mb-3 flex gap-2"><input value={voucherText} onChange={(event) => setVoucherText(event.target.value)} placeholder="Mã SACHI10 / NEWBIE" className="min-w-0 flex-1 rounded-xl border border-zinc-200 bg-transparent px-3 py-2 text-[10px] dark:border-zinc-700" /><button onClick={handleVoucher} className="rounded-xl border border-pink-200 px-3 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Áp dụng</button></div>
                 <button onClick={checkout} className="w-full rounded-xl bg-pink-600 px-4 py-2.5 text-xs sm:py-2 sm:text-sm font-bold text-white transition hover:bg-pink-700 dark:bg-violet-600 dark:hover:bg-violet-500">Tiếp tục thanh toán VietQR · 100%</button>
+                <button onClick={() => { if (balance < cartTotal) { showToast("Số dư ví chưa đủ, hãy nạp thêm trước nhé."); return; } setBalance((value) => value - cartTotal); setCart([]); setCartOpen(false); showToast(`Đã thanh toán ${currency(cartTotal)} bằng Ví.`); }} className="mt-2 w-full rounded-xl border border-pink-300 px-4 py-2.5 text-xs font-bold text-pink-700 dark:border-violet-700 dark:text-violet-200">Thanh toán bằng Ví · {currency(balance)}</button>
+                <button onClick={() => { setCartOpen(false); setActiveTab("topup"); setWalletTab("deposit"); }} className="mt-2 w-full text-[10px] font-extrabold text-pink-600 underline dark:text-violet-300">Nạp tiền vào Ví</button>
                 <p className="mt-2 text-center text-[9px] text-zinc-500">QR và xác nhận thanh toán chỉ mô phỏng; không xác minh ngân hàng.</p>
               </footer>
             )}
@@ -1670,7 +1705,7 @@ export default function SachiServiceApp() {
 
       {detailProduct && <ProductDetailView product={detailProduct} feedback={settings.feedback ?? []} orders={orders} faqs={settings.faqs ?? []} relatedProducts={availableProducts} saleTime={saleClock} adminUnlocked={isAdmin} onAdminEdit={() => { if (isAdmin) setAdminOpen(true); }} onBack={() => setDetailProduct(null)} onAdd={addProductDetailToCart} onBuyNow={buyProductDetailNow} onFeedback={submitCustomerFeedback} onSelectRelated={setDetailProduct} />}
       {activeTalent && <StaffProfileView key={activeTalent.id} talent={activeTalent} staffFeedback={settings.feedback ?? []} orders={orders} rankServices={RANK_SERVICES.filter((service) => service.talentId === activeTalent.id)} onRankOrder={handleRankOrder} onBack={() => setSelectedTalent(null)} onAdd={bookTalent} onMessage={(talent) => { setSelectedTalent(null); openChatForStaff(talent.staffId ?? "support"); }} onTip={tipStaffById} onFeedback={submitCustomerFeedback} canEditSections={[]} isStaffAuthenticated={false} canPost={authUser?.role === "staff" && authUser.staffId === activeTalent.id} isAdmin={isAdmin} memberName={memberName} onPostsChange={updateTalentPosts} onOfflineAction={() => showToast("Nhân viên này hiện đang off, bạn có thể để lại tin nhắn hoặc đặt lịch trước")} staffTipAccount={settings.staff.find((member) => member.id === activeTalent.staffId)} />}
-      <AdminStudio open={adminOpen} isAdmin={isAdmin} settings={settings} orders={orders} cardTransactions={cardTransactions} withdrawalRequests={withdrawalRequests} totalSpend={totalSpend} onCardTransactionStatus={updateCardTransaction} onWithdrawalStatus={updateWithdrawalRequest} onFeedbackStatus={updateFeedbackStatus} onOrderStatus={updateOrderStatus} onOrderCredentialsChange={updateOrderCredentials} onSyncDiscordCatalog={syncDiscordCatalog} discordOrderWebhookConfigured={discordWebhookStatus.orderConfigured} discordBankWebhookConfigured={discordWebhookStatus.bankConfigured} discordPointsWebhookConfigured={discordWebhookStatus.pointsConfigured} onTestDiscordWebhook={testDiscordWebhook} discordCatalogSyncing={discordCatalogSyncing} discordCatalogSyncMessage={discordCatalogSyncMessage} onClose={() => setAdminOpen(false)} onSave={setSettings} notify={showToast} />
+      <AdminStudio open={adminOpen} isAdmin={isAdmin} settings={settings} orders={orders} cardTransactions={cardTransactions} withdrawalRequests={withdrawalRequests} totalSpend={totalSpend} onCardTransactionStatus={updateCardTransaction} onWithdrawalStatus={updateWithdrawalRequest} onFeedbackStatus={updateFeedbackStatus} onOrderStatus={updateOrderStatus} onOrderCredentialsChange={updateOrderCredentials} onSyncDiscordCatalog={syncDiscordCatalog} discordOrderWebhookConfigured={discordWebhookStatus.orderConfigured} discordBankWebhookConfigured={discordWebhookStatus.bankConfigured} discordPointsWebhookConfigured={discordWebhookStatus.pointsConfigured} onTestDiscordWebhook={testDiscordWebhook} discordCatalogSyncing={discordCatalogSyncing} discordCatalogSyncMessage={discordCatalogSyncMessage} onClose={() => setAdminOpen(false)} onSave={(next) => void saveSettingsShared(next)} notify={showToast} />
       <AuthDialog open={accountDialogOpen} user={authUser} orders={orders} discordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onCopy={(value, label) => void copyText(value, label)} onClose={() => setAccountDialogOpen(false)} onRefreshUser={refreshAuthUser} onSignOut={handleSignOut} darkMode={darkMode} onToggleDarkMode={() => setDarkMode((value) => !value)} />
       <LiveChat open={chatOpen} preferredStaffId={preferredStaffId} staff={settings.staff ?? []} onOpen={() => setChatOpen(true)} onClose={() => setChatOpen(false)} />
       <CheckoutDialog open={checkoutOpen} orderId={checkoutOrderId} amount={cartTotal} bank={settings.bank} discordInvite={SITE_CONFIG.discordInvite} initialDiscordId={customerDiscordId} onDiscordIdChange={setCustomerDiscordId} onClose={() => setCheckoutOpen(false)} onConfirmDemoPayment={completeCheckout} />

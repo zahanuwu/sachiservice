@@ -86,7 +86,7 @@ export default function SplashScreen({ darkMode, mascotUrl }: SplashScreenProps)
           <img
             src={customMascot}
             alt="Linh vật Sachi"
-            className="relative z-10 h-24 w-24 animate-bounce object-contain p-1.5"
+          className="splash-mascot relative z-10 h-24 w-24 object-contain p-1.5"
           />
         ) : (
           <div className="relative z-10 text-center">

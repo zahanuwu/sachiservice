@@ -402,6 +402,7 @@ export function DiscordDecorShop({
   const [profileBio, setProfileBio] = useState("☁️ collecting little moments");
   const [profileBadge, setProfileBadge] = useState("Sachi Cloud");
   const [avatarUrl, setAvatarUrl] = useState("");
+  const [bannerUrl, setBannerUrl] = useState("");
   const safeProducts = products ?? [];
   const pricePresets = [
     { key: "79000-66000", label: "79.000đ / 66.000đ", original: 79000, price: 66000 },
@@ -505,7 +506,7 @@ export function DiscordDecorShop({
       {quickOrderOpen && (
         <form onSubmit={submitQuickOrder} className="grid gap-3 rounded-2xl border border-pink-200 bg-pink-50/70 p-4 dark:border-violet-900/50 dark:bg-violet-950/20 md:grid-cols-[1fr_auto_auto] md:items-end">
           <label className="text-[10px] font-bold">
-            Link Discord Shop
+            Ảnh chụp món Discord Decor
             <input
               required
               type="text"
@@ -514,7 +515,7 @@ export function DiscordDecorShop({
                 setQuickOrderLink(event.target.value);
                 setQuickOrderError("");
               }}
-              placeholder="https://discord.com/shop#itemSkuId=..."
+              placeholder="Dán SKU/link trong ảnh nếu có (tuỳ chọn)"
               className={`${inputClass} mt-1`}
             />
             {matchedQuickOrderProduct && (
@@ -546,7 +547,7 @@ export function DiscordDecorShop({
             disabled={quickOrderPending}
             className="kawaii-button-primary px-4 py-3 text-[10px] disabled:opacity-50"
           >
-            {quickOrderPending ? "Đang tìm SKU..." : "Thêm vào giỏ"}
+            {quickOrderPending ? "Đang tìm món..." : "Tìm & thêm vào giỏ"}
           </button>
           {quickOrderError && <p role="alert" className="text-[10px] font-semibold text-rose-600 md:col-span-3">{quickOrderError}</p>}
         </form>
@@ -566,7 +567,7 @@ export function DiscordDecorShop({
           <article key={product.id} className="stream-widget rounded-3xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725]">
             <div className="flex items-start gap-3"><button type="button" onClick={onDetail ? () => onDetail(product) : undefined} aria-label={`Mở chi tiết ${product.name}`} className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 text-3xl dark:from-pink-950/30 dark:to-violet-950/40">{product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : product.emoji}</button><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold">{onDetail ? <button onClick={() => onDetail(product)} className="text-left">{product.name}</button> : product.name}</h3><p className="mt-1 text-[9px] text-zinc-500">SKU {product.sku ?? product.id} · {typeNames[product.decorType ?? "avatar-frame"]}</p><p className="mt-1 line-clamp-1 text-[8px] text-zinc-400">{product.tag.split(" · ").slice(1).join(" · ")}</p></div></div>
             {onDetail && <button onClick={() => onDetail(product)} className="mt-2 w-full rounded-lg border border-pink-200 px-3 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Trang chi tiết</button>}
-            <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => { window.location.href = "/preview?name=" + encodeURIComponent(product.name) + "&img=" + encodeURIComponent(product.imageUrl || "") + "&type=" + encodeURIComponent(product.decorType || "avatar-frame"); }} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">Xem thử hồ sơ</button><a href="#copy" onClick={(e) => { e.preventDefault(); e.stopPropagation(); const u = product.discordShopUrl ?? "https://discord.com"; if (navigator.clipboard) navigator.clipboard.writeText(u); alert("Đã copy link: " + u); }}  className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">📋 Copy link Discord</a></div>
+            <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => setPreviewProduct(product)} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">Xem thử hồ sơ</button><a href="#copy" onClick={(e) => { e.preventDefault(); e.stopPropagation(); const u = product.discordShopUrl ?? "https://discord.com"; if (navigator.clipboard) navigator.clipboard.writeText(u); alert("Đã copy link: " + u); }}  className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">📋 Copy link Discord</a></div>
             <div className="mt-3 space-y-2">
               {(product.decorOptions ?? []).map((option) => {
                 const saving = Math.max(0, Math.round((1 - option.price / option.originalPrice) * 100));

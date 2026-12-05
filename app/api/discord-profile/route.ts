@@ -6,7 +6,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Discord ID cần 17-20 chữ số!" }, { status: 400 });
   }
   try {
-    const r = await fetch(`https://japi.rest{id}`, { cache: "no-store" });
+    const r = await fetch(`https://discordlookup.mesalytic.moe/v1/user/${encodeURIComponent(id)}`, { cache: "no-store" });
     if (r.ok) {
       const json = await r.json();
       const u = json.data || json;
@@ -15,7 +15,7 @@ export async function GET(req: Request) {
           id: u.id || id,
           username: u.username || "discord.user",
           globalName: u.global_name || u.username,
-          avatarUrl: u.avatarURL || u.avatar?.link || `https://discordapp.com{Number(BigInt(id) >> BigInt(22)) % 6}.png`,
+          avatarUrl: u.avatarURL || u.avatar?.link || `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(id) >> BigInt(22)) % 6}.png`,
           bannerUrl: u.bannerURL || u.banner?.link || "",
         });
       }

@@ -98,6 +98,15 @@ export default function LiveChat({
     return () => window.clearTimeout(timer);
   }, [open, preferredStaffId, staff]);
 
+  useEffect(() => {
+    const handlePrefill = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (typeof detail === "string") setDraft(`Mình muốn tư vấn gói: ${detail}`);
+    };
+    window.addEventListener("sachi-chat-prefill", handlePrefill);
+    return () => window.removeEventListener("sachi-chat-prefill", handlePrefill);
+  }, []);
+
   const customerThreadId = threadId(CUSTOMER_ID, selectedStaffId);
   const visibleThreads = useMemo(() => {
     if (role === "admin") return threads;

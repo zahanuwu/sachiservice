@@ -546,6 +546,7 @@ input:focus-visible {
   border: 1px dashed rgba(212, 139, 188, 0.72);
   background: rgba(255, 255, 255, 0.76);
   color: #a75483;
+  animation: splash-breathe 2.8s ease-in-out infinite;
 }
 
 .dark .splash-label {
@@ -597,12 +598,22 @@ input:focus-visible {
 .splash-progress-fill {
   background: repeating-linear-gradient(45deg, #f472b6 0 8px, #fbcfe8 8px 16px);
   box-shadow: 0 0 12px rgba(244, 114, 182, 0.45);
+  background-size: 32px 32px;
+  animation: splash-stripes 1.2s linear infinite;
 }
 
 .dark .splash-progress-fill {
   background: repeating-linear-gradient(45deg, #8b5cf6 0 8px, #c4a7ff 8px 16px);
   box-shadow: 0 0 14px rgba(167, 139, 250, 0.5);
 }
+
+.splash-mascot { animation: splash-float 2.6s ease-in-out infinite; will-change: transform; }
+.splash-sparkles { animation: splash-twinkle 2.4s ease-in-out infinite; }
+@keyframes splash-float { 0%, 100% { transform: translate3d(0, 3px, 0) rotate(-2deg); } 50% { transform: translate3d(0, -7px, 0) rotate(2deg); } }
+@keyframes splash-breathe { 0%, 100% { transform: scale(1); opacity: .86; } 50% { transform: scale(1.035); opacity: 1; } }
+@keyframes splash-stripes { to { background-position: 32px 0; } }
+@keyframes splash-twinkle { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .splash-mascot, .splash-sparkles, .splash-label, .splash-progress-fill { animation: none; } }
 
 .announcement-bar {
   border-bottom: 1px solid rgba(237, 177, 212, 0.56);

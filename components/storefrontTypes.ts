@@ -147,6 +147,10 @@ export interface ShopSettings {
     night: string;
   };
   ambientStickers?: AmbientSticker[];
+  maintenanceMessage?: string;
+  pwaIconUrl?: string;
+  pwaSplashBackgroundUrl?: string;
+  pwaSplashColor?: string;
 }
 
 export interface AmbientSticker {

@@ -5,7 +5,7 @@ export function DiscordProfileCard(props: any) {
   const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
   const [linked, setLinked] = useState<any>(null);
   const [idInput, setIdInput] = useState("");
-  const [openLink, setOpenLink] = uuseState(false);
+  const [openLink, setOpenLink] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const fetchDiscord = async () => {
@@ -39,24 +39,24 @@ export function DiscordProfileCard(props: any) {
     <div className="mx-auto w-full max-w-[345px] text-left text-white">
       <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-pink-300 bg-pink-100 px-3 py-1.5 text-[11px] text-pink-950 dark:border-pink-500/25 dark:bg-[#241d2b] dark:text-pink-100">
         <span className="truncate">{linked ? ("✓ " + linked.name) : "Chưa liên kết Discord"}</span>
-        <button type="button" onClick={() => setOpenLink(!openLink)} className="shrink-0 rounded-lg bg-[c5865F2] px-2.5 py-1 text-[10px] font-bold text-white">{linked ? "Đổi ID" : "Liên kết Discord"}</button>
+        <button type="button" onClick={() => setOpenLink(!openLink)} className="shrink-0 rounded-lg bg-[#5865F2] px-2.5 py-1 text-[10px] font-bold text-white">{linked ? "Đổi ID" : "Liên kết Discord"}</button>
       </div>
       <button type="button" onClick={fetchDiscord} className="hidden" />
       {openLink && (
-        <div className="mb-2 flex gap-1.5 rounded-xl bg-[#2b2d31] p.2">
+        <div className="mb-2 flex gap-1.5 rounded-xl bg-[#2b2d31] p-2">
           <input value={idInput} onChange={(e) => setIdInput(e.target.value)} placeholder="Nhập Discord User ID 18 số" className="min-w-0 flex-1 rounded-lg border border-pink-300 bg-white px-2.5 py-1 text-xs text-zinc-900 dark:border-pink-500/30 dark:bg-[#141019] dark:text-white" />
           <button type="button" onClick={fetchDiscord} className="rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 px-3 py-1 text-[11px] font-bold text-white">{loading ? "..." : "Lấy PR5"}</button>
         </div>
       )}
       <div className={isBanner ? "relative overflow-hidden rounded-2xl bg-[#1e1f22] shadow-lg border-4 border-sky-200" : "relative overflow-hidden rounded-2xl bg-[#1e1f22] shadow-lg border border-zinc-800"}>
-        {isEffect && img && <img src={img} alt="" className="pointer-events-none absolute inset-0 j-20 h-full wfull object-cover opacity-50" />}
+        {isEffect && img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50" />}
         <div className="relative h-20 w-full bg-pink-300">
           {ban && <img src={ban} alt="" className="h-full w-full object-cover" />}
-          {isBanner && img && <img src={img} alt="" className="absolute inset-0 h-full wfull object-cover opacity-80" />}
+          {isBanner && img && <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
         </div>
         <div className="relative z-10 px-4 pb-4">
           <div className="-mt-9 relative flex h-16 w-16 items-center justify-center">
-            {isFrame && img && <img src={img} alt="" className="pointer-events-none absolute -inset-1.5 z-20 h-[0x] w-[76x] object-contain" />}
+            {isFrame && img && <img src={img} alt="" className="pointer-events-none absolute -inset-1.5 z-20 h-[76px] w-[76px] object-contain" />}
             <div className="h-16 w-16 overflow-hidden rounded-full border-4 border-[#1e1f22] bg-[#2b2d31] flex items-center justify-center">
               {ava ? <img src={ava} alt="" className="h-full w-full object-cover" /> : <span className="text-2xl">🐰</span>}
             </div>

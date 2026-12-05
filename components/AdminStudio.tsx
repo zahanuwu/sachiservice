@@ -255,6 +255,15 @@ export default function AdminStudio({
     event.target.value = "";
   };
 
+  const handleDataImage = (event: ChangeEvent<HTMLInputElement>, field: "pwaIconUrl" | "pwaSplashBackgroundUrl") => {
+    const file = event.target.files?.[0];
+    if (!file || !file.type.startsWith("image/")) return;
+    if (file.size > 2 * 1024 * 1024) { notify("Ảnh tối đa 2 MB để Safari/PWA tải ổn định."); return; }
+    const reader = new FileReader();
+    reader.onload = () => updateSettings({ [field]: typeof reader.result === "string" ? reader.result : "" });
+    reader.readAsDataURL(file);
+  };
+
   const addSticker = (rawUrl: string, id: string) => {
     const url = rawUrl.trim();
     if (!url.startsWith("https://") && !url.startsWith("data:image/")) {
@@ -1316,6 +1325,21 @@ export default function AdminStudio({
                   <div><h3 className="text-sm font-extrabold">Chế độ bảo trì</h3><p className="text-[10px] text-zinc-500">Khi bật, khách chỉ thấy trang bảo trì cho đến khi Chủ Shop mở khóa.</p></div>
                   <button type="button" aria-pressed={settings.maintenanceMode} onClick={() => updateSettings({ maintenanceMode: !settings.maintenanceMode })} className={`rounded-full px-4 py-2 text-xs font-bold ${settings.maintenanceMode ? "bg-amber-600 text-white" : "bg-zinc-200 text-zinc-700 dark:bg-white/10 dark:text-zinc-300"}`}>{settings.maintenanceMode ? "ĐANG BẬT" : "ĐANG TẮT"}</button>
                 </div>
+                <Field label="Nội dung hiển thị khi bảo trì">
+                  <textarea value={settings.maintenanceMessage ?? ""} onChange={(event) => updateSettings({ maintenanceMessage: event.target.value })} rows={2} className={inputClass} placeholder="Shop đang được nâng cấp..." />
+                </Field>
+              </section>
+              <section className="space-y-3 rounded-2xl border border-pink-200 bg-pink-50/50 p-4 dark:border-violet-900/60 dark:bg-violet-950/10">
+                <div><h3 className="text-sm font-extrabold">PWA · Icon & nền khởi động</h3><p className="mt-1 text-[10px] text-zinc-500">Lưu trên máy chủ để manifest và Home Screen dùng cùng cấu hình mới nhất.</p></div>
+                <Field label="URL icon (PNG/JPG/WebP) hoặc tải ảnh">
+                  <input value={settings.pwaIconUrl ?? ""} onChange={(event) => updateSettings({ pwaIconUrl: event.target.value })} placeholder="https://.../icon.png" className={inputClass} />
+                  <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => handleDataImage(event, "pwaIconUrl")} className="mt-2 block w-full text-[10px]" />
+                </Field>
+                <Field label="Nền splash iOS (màu HEX)"><input value={settings.pwaSplashColor ?? "#FFF6F9"} onChange={(event) => updateSettings({ pwaSplashColor: event.target.value })} className={inputClass} /></Field>
+                <Field label="Ảnh nền splash (URL hoặc tải ảnh)">
+                  <input value={settings.pwaSplashBackgroundUrl ?? ""} onChange={(event) => updateSettings({ pwaSplashBackgroundUrl: event.target.value })} placeholder="https://.../splash.jpg" className={inputClass} />
+                  <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => handleDataImage(event, "pwaSplashBackgroundUrl")} className="mt-2 block w-full text-[10px]" />
+                </Field>
               </section>
               <section className="space-y-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700">
                 <div className="flex items-center justify-between gap-2"><h3 className="text-sm font-extrabold">Nhân viên & tài khoản nhận tip</h3><button type="button" onClick={addStaffMember} className="kawaii-button-secondary px-3 py-2 text-[10px]"><Plus className="mr-1 inline h-3 w-3" />Thêm nhân viên</button></div>
