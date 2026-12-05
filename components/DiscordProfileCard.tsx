@@ -17,9 +17,11 @@ const THEME_PRESETS = [
 
 function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect" | "other" = "other") {
   let u = String(rawUrl || "").trim();
-  if (!u) return "";
+  if (!u || u.includes("{it.asset}")) return "";
   if (kind === "nameplate" || kind === "frame" || kind === "effect") {
-    u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
+    u = u
+      .replace(new RegExp("/static(\\?.*)?$", "i"), "/animated")
+      .replace(/static\.png(\?.*)?$/i, "asset.webm");
   } else if (u.includes("cdn.discordapp.com/avatar-decoration-presets/") && !u.includes("?")) {
     u = u + "?size=240&passthrough=true";
   }
@@ -256,9 +258,14 @@ export function DiscordProfileCard(props: any) {
       onError: (e: any) => {
         const el = e?.currentTarget;
         if (!el) return;
-        if (el.src.endsWith("/animated") && !el.dataset.triedStatic) {
-          el.dataset.triedStatic = "1";
-          el.src = el.src.replace(/\/animated$/, "/static?passthrough=true");
+        if (el.src.endsWith("/animated") && !el.dataset.triedRawStatic) {
+          el.dataset.triedRawStatic = "1";
+          el.src = el.src.replace(/\/animated$/, "/static");
+          return;
+        }
+        if (el.src.endsWith("/static") && !el.dataset.triedPassStatic) {
+          el.dataset.triedPassStatic = "1";
+          el.src = el.src + "?passthrough=true";
           return;
         }
         if (fallback && el.src !== fallback && !el.dataset.triedFb) {
