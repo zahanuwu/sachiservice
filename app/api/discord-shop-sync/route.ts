@@ -362,15 +362,162 @@ warning: null,
 console.warn("Discord catalog source failed:", source.url, error instanceof Error ? error.message : error);
 }
 }
-return Response.json(
-{
-items: [],
-count: 0,
-source: "unavailable",
-error: "Nguồn Discord Shop hiện không phản hồi; vui lòng thử lại sau.",
-},
-{ status: 503, headers: { "Cache-Control": "no-store" } }
-);
+  try {
+    const [avRes, efRes, npRes] = await Promise.all([
+      fetch("https://jsdelivr.net", { cache: "no-store" }),
+      fetch("https://jsdelivr.net", { cache: "no-store" }),
+      fetch("https://jsdelivr.net", { cache: "no-store" }),
+    ]);
+
+    const fallbackItems: CatalogProduct[] = [];
+
+    if (avRes.ok) {
+      const avData = await avRes.json();
+      const cats = Array.isArray(avData) ? avData : [];
+      for (const cat of cats) {
+        if (!isRecord(cat) || !Array.isArray(cat.items)) continue;
+        const catName = getText(cat, ["name", "title"]) || "Avatar Decorations";
+        for (const it of cat.items) {
+          if (!isRecord(it)) continue;
+          const sku = getText(it, ["id", "sku_id"]).replace(/\D/g, "");
+          const name = getText(it, ["name", "title"]);
+          const asset = getText(it, ["asset", "src"]);
+          if (!sku || !name || !asset) continue;
+          const animUrl = asset.startsWith("http")
+            ? asset
+            : "https://discordapp.com" + asset.replace(/^\/+/, "") + ".png?size=320&passthrough=true";
+          const opts = getPriceOptions(7.99);
+          fallbackItems.push({
+            id: "discord-shop-" + sku,
+            name,
+            category: "discord",
+            tag: "Avatar Frame · " + catName,
+            emoji: "🎀",
+            price: opts[0].price,
+            originalPrice: opts[2].price,
+            stock: 99,
+            warranty: "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
+            description: catName + " · Avatar Frame · hiệu ứng động chuẩn Discord.",
+            imageUrl: animUrl,
+            animationUrl: animUrl,
+            effectLayers: [],
+            sku,
+            decorType: "avatar-frame",
+            collectionCategory: catName,
+            discordShopUrl: "https://discord.com" + encodeURIComponent(sku),
+            decorOptions: opts,
+            syncSource: "discord-shop",
+          });
+        }
+      }
+    }
+
+    if (efRes.ok) {
+      const efData = await efRes.json();
+      const list = Array.isArray(efData) ? efData : (efData?.profile_effect_configs || []);
+      for (const it of list) {
+        if (!isRecord(it)) continue;
+        const sku = getText(it, ["id", "sku_id"]).replace(/\D/g, "");
+        const name = getText(it, ["title", "name"]);
+        if (!sku || !name) continue;
+        const layers: string[] = [];
+        if (Array.isArray(it.effects)) {
+          for (const ef of it.effects) {
+            if (isRecord(ef)) {
+              const src = getText(ef, ["src", "url"]);
+              if (src) layers.push(src);
+            }
+          }
+        }
+        const cover = getText(it, ["thumbnailPreviewSrc", "static_url"]) || layers[0] || "";
+        const animUrl = layers[layers.length - 1] || cover;
+        if (!cover && !animUrl) continue;
+        const opts = getPriceOptions(8.99);
+        fallbackItems.push({
+          id: "discord-shop-" + sku,
+          name,
+          category: "discord",
+          tag: "Profile Effect · Discord Collectibles",
+          emoji: "✨",
+          price: opts[0].price,
+          originalPrice: opts[2].price,
+          stock: 99,
+          warranty: "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
+          description: "Profile Effect · hiệu ứng hồ sơ động chuẩn Discord.",
+          imageUrl: cover || animUrl,
+          animationUrl: animUrl,
+          effectLayers: layers,
+          sku,
+          decorType: "profile-effect",
+          collectionCategory: "Profile Effects",
+          discordShopUrl: "https://discord.com" + encodeURIComponent(sku),
+          decorOptions: opts,
+          syncSource: "discord-shop",
+        });
+      }
+    }
+
+    if (npRes.ok) {
+      const npData = await npRes.json();
+      const list = Array.isArray(npData) ? npData : [];
+      for (const it of list) {
+        if (!isRecord(it)) continue;
+        const sku = getText(it, ["id", "sku_id"]).replace(/\D/g, "");
+        const name = getText(it, ["title", "name"]);
+        const asset = getText(it, ["asset", "src", "url"]);
+        if (!sku || !name || !asset) continue;
+        const animUrl = asset.startsWith("http")
+          ? asset
+          : "https://discordapp.com" + asset.replace(/^\/+/, "") + "asset.webm";
+        const staticUrl = animUrl.replace(/asset\.webm$/i, "static.png");
+        const opts = getPriceOptions(6.99);
+        fallbackItems.push({
+          id: "discord-shop-" + sku,
+          name,
+          category: "discord",
+          tag: "Nameplate · Discord Collectibles",
+          emoji: "🌸",
+          price: opts[0].price,
+          originalPrice: opts[2].price,
+          stock: 99,
+          warranty: "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
+          description: "Nameplate · bảng tên động chuẩn Discord.",
+          imageUrl: staticUrl,
+          animationUrl: animUrl,
+          effectLayers: [],
+          sku,
+          decorType: "nameplate",
+          collectionCategory: "Nameplates",
+          discordShopUrl: "https://discord.com" + encodeURIComponent(sku),
+          decorOptions: opts,
+          syncSource: "discord-shop",
+        });
+      }
+    }
+
+    const deduped = [...new Map(fallbackItems.map((x) => [x.sku, x])).values()];
+    if (deduped.length > 0) {
+      return Response.json(
+        {
+          items: deduped,
+          count: deduped.length,
+          source: "discord-cdn",
+          warning: null,
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+  } catch (e) {
+    console.warn("CDN fallback failed:", e);
+  }
+
+  return Response.json(
+    {
+      items: [],
+      count: 0,
+      source: "unavailable",
+      error: "Không thể kết nối tới bất kỳ nguồn Discord Shop nào lúc này.",
+    },
+    { status: 503, headers: { "Cache-Control": "no-store" } }
+  );
 }
-
-
