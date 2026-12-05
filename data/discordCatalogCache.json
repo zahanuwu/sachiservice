@@ -10,8 +10,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "12 Days of Discord · Avatar Frame · giá tham khảo quy đổi từ $5.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ea9ca1dc8bb069ccea6e62cb7970ec91.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ea9ca1dc8bb069ccea6e62cb7970ec91.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_ea9ca1dc8bb069ccea6e62cb7970ec91.png?size=320&passthrough=true"
     ],
@@ -55,8 +55,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "12 Days of Discord · Nameplate · giá tham khảo quy đổi từ $5.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1574557184585629726/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1574557184585629726/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1574557184585629726/static"
     ],
@@ -2086,8 +2086,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Zenless Zone Zero · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ae0a2382687f86a8a6367033c5f67bb2.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ae0a2382687f86a8a6367033c5f67bb2.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_ae0a2382687f86a8a6367033c5f67bb2.png?size=320&passthrough=true"
     ],
@@ -2131,8 +2131,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Zenless Zone Zero · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_12f29d895aaa3c570f342d481ebc86cf.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_12f29d895aaa3c570f342d481ebc86cf.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_12f29d895aaa3c570f342d481ebc86cf.png?size=320&passthrough=true"
     ],
@@ -2315,8 +2315,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Zenless Zone Zero · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_12f29d895aaa3c570f342d481ebc86cf.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_12f29d895aaa3c570f342d481ebc86cf.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1476287889938714644/static"
     ],
@@ -2361,8 +2361,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Zenless Zone Zero · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1476287390107832320/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1476287390107832320/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1476287390107832320/static"
     ],
@@ -2407,8 +2407,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Zenless Zone Zero · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1476287649194180758/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1476287649194180758/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1476287649194180758/static"
     ],
@@ -2453,8 +2453,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Zenless Zone Zero · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1476288117223850160/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1476288117223850160/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1476288117223850160/static"
     ],
@@ -2971,8 +2971,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Deadpool/Wolverine · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1564419285638582383/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1564419285638582383/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1564419285638582383/static"
     ],
@@ -3441,8 +3441,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Dead by Daylight · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_2a8858b084e3ad989b46472107427d97.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_2a8858b084e3ad989b46472107427d97.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_2a8858b084e3ad989b46472107427d97.png?size=320&passthrough=true"
     ],
@@ -4122,8 +4122,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Dead by Daylight · Profile Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_2a8858b084e3ad989b46472107427d97.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_2a8858b084e3ad989b46472107427d97.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1556803891289526392/1556804055202795591/static"
     ],
@@ -4258,8 +4258,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Día de Muertos · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_3026bd6951300ce1a4962c18efabd967.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_3026bd6951300ce1a4962c18efabd967.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_3026bd6951300ce1a4962c18efabd967.png?size=320&passthrough=true"
     ],
@@ -4728,8 +4728,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "The Nightmare Before Christmas · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_94ca6f57c538c0e8c76b415a69cb79f4.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_94ca6f57c538c0e8c76b415a69cb79f4.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_94ca6f57c538c0e8c76b415a69cb79f4.png?size=320&passthrough=true"
     ],
@@ -4773,8 +4773,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "The Nightmare Before Christmas · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bd4f2ec24aef14f147779f1490340ffc.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bd4f2ec24aef14f147779f1490340ffc.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_bd4f2ec24aef14f147779f1490340ffc.png?size=320&passthrough=true"
     ],
@@ -4818,8 +4818,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "The Nightmare Before Christmas · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_7e81fa0417592ce61ca12ec98d085da4.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_7e81fa0417592ce61ca12ec98d085da4.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_7e81fa0417592ce61ca12ec98d085da4.png?size=320&passthrough=true"
     ],
@@ -4863,8 +4863,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "The Nightmare Before Christmas · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_7a21b35a01e3474c922f4055d8a32727.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_7a21b35a01e3474c922f4055d8a32727.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_7a21b35a01e3474c922f4055d8a32727.png?size=320&passthrough=true"
     ],
@@ -4998,8 +4998,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "The Nightmare Before Christmas · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1559632434109091910/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1559632434109091910/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1559632434109091910/static"
     ],
@@ -5044,8 +5044,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "The Nightmare Before Christmas · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1559632988885618788/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1559632988885618788/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1559632988885618788/static"
     ],
@@ -5090,8 +5090,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "The Nightmare Before Christmas · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1559633219555557497/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1559633219555557497/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1559633219555557497/static"
     ],
@@ -13814,8 +13814,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Palworld · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_48b8411feb1e80a69048fc65b3275b75.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_48b8411feb1e80a69048fc65b3275b75.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_48b8411feb1e80a69048fc65b3275b75.png?size=320&passthrough=true"
     ],
@@ -13859,8 +13859,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Palworld · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_b7e2813fb97fe05b0f9f29a1bb7fde41.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_b7e2813fb97fe05b0f9f29a1bb7fde41.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_b7e2813fb97fe05b0f9f29a1bb7fde41.png?size=320&passthrough=true"
     ],
@@ -13904,8 +13904,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Palworld · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_949a575b693c81ced8f56a7579d0969f.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_949a575b693c81ced8f56a7579d0969f.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_949a575b693c81ced8f56a7579d0969f.png?size=320&passthrough=true"
     ],
@@ -13949,8 +13949,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Palworld · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_d260c70fa8f38c499fa452c3cbdc5a0c.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_d260c70fa8f38c499fa452c3cbdc5a0c.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_d260c70fa8f38c499fa452c3cbdc5a0c.png?size=320&passthrough=true"
     ],
@@ -14039,8 +14039,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Palworld · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_0830085f29712a6f3a23a123302050b4.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_0830085f29712a6f3a23a123302050b4.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_0830085f29712a6f3a23a123302050b4.png?size=320&passthrough=true"
     ],
@@ -14410,8 +14410,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Night Terrors · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bec26d0726a0f2eb7491a7cd40ac9c73.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bec26d0726a0f2eb7491a7cd40ac9c73.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_bec26d0726a0f2eb7491a7cd40ac9c73.png?size=320&passthrough=true"
     ],
@@ -14773,8 +14773,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Night Terrors · Profile Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bec26d0726a0f2eb7491a7cd40ac9c73.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bec26d0726a0f2eb7491a7cd40ac9c73.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1551750127218073670/1555251344544374844/static"
     ],
@@ -16110,8 +16110,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Toy Story · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e54f6d80d1df914c0fe3f9a51d91631e.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e54f6d80d1df914c0fe3f9a51d91631e.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_e54f6d80d1df914c0fe3f9a51d91631e.png?size=320&passthrough=true"
     ],
@@ -16155,8 +16155,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Toy Story · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_9897ce5d2c3ea3a556497146ddbb29de.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_9897ce5d2c3ea3a556497146ddbb29de.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_9897ce5d2c3ea3a556497146ddbb29de.png?size=320&passthrough=true"
     ],
@@ -16200,8 +16200,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Toy Story · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_9bc062879215d7e4e152a87f93c39634.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_9bc062879215d7e4e152a87f93c39634.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_9bc062879215d7e4e152a87f93c39634.png?size=320&passthrough=true"
     ],
@@ -16246,8 +16246,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Toy Story · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_77be01e933f2592c117683f32589f253.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_77be01e933f2592c117683f32589f253.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_77be01e933f2592c117683f32589f253.png?size=320&passthrough=true"
     ],
@@ -16337,8 +16337,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Toy Story · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e41629f941e4934965f1182e3de80704.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e41629f941e4934965f1182e3de80704.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_e41629f941e4934965f1182e3de80704.png?size=320&passthrough=true"
     ],
@@ -16382,8 +16382,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Toy Story · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_4999addbe13c79d9f8b55f0e9e7327e5.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_4999addbe13c79d9f8b55f0e9e7327e5.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_4999addbe13c79d9f8b55f0e9e7327e5.png?size=320&passthrough=true"
     ],
@@ -16427,8 +16427,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Toy Story · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_a75fce1d7ba62f0237a1b7c72c42f341.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_a75fce1d7ba62f0237a1b7c72c42f341.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_a75fce1d7ba62f0237a1b7c72c42f341.png?size=320&passthrough=true"
     ],
@@ -16518,8 +16518,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Toy Story · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_9bc062879215d7e4e152a87f93c39634.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_9bc062879215d7e4e152a87f93c39634.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1513664911819931859/static"
     ],
@@ -16564,8 +16564,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Toy Story · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_77be01e933f2592c117683f32589f253.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_77be01e933f2592c117683f32589f253.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1513665092548563095/static"
     ],
@@ -16926,8 +16926,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049012068122634/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049012068122634/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049012068122634/static"
     ],
@@ -16972,8 +16972,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511103829410840677/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511103829410840677/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511103829410840677/static"
     ],
@@ -17156,8 +17156,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511105999786737704/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511105999786737704/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511105999786737704/static"
     ],
@@ -17202,8 +17202,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511104038140121219/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511104038140121219/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511104038140121219/static"
     ],
@@ -17248,8 +17248,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049837851349143/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049837851349143/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049837851349143/static"
     ],
@@ -17294,8 +17294,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511102212888334587/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511102212888334587/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511102212888334587/static"
     ],
@@ -17340,8 +17340,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511104438629040238/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511104438629040238/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511104438629040238/static"
     ],
@@ -17432,8 +17432,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511106112345084075/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511106112345084075/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511106112345084075/static"
     ],
@@ -17478,8 +17478,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511102910937956545/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511102910937956545/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511102910937956545/static"
     ],
@@ -17616,8 +17616,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511104859305148517/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511104859305148517/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511104859305148517/static"
     ],
@@ -17846,8 +17846,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1510051062466478221/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1510051062466478221/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1510051062466478221/static"
     ],
@@ -17892,8 +17892,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511103041712034093/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511103041712034093/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511103041712034093/static"
     ],
@@ -17938,8 +17938,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511111194394628196/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511111194394628196/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511111194394628196/static"
     ],
@@ -17984,8 +17984,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511111889554243736/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511111889554243736/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511111889554243736/static"
     ],
@@ -18076,8 +18076,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511114745862819850/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511114745862819850/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511114745862819850/static"
     ],
@@ -18122,8 +18122,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511102617143607467/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511102617143607467/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511102617143607467/static"
     ],
@@ -18168,8 +18168,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049352746274966/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049352746274966/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049352746274966/static"
     ],
@@ -18260,8 +18260,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511111041520504832/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511111041520504832/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511111041520504832/static"
     ],
@@ -18352,8 +18352,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511103317466546186/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511103317466546186/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511103317466546186/static"
     ],
@@ -18398,8 +18398,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511105439645827132/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511105439645827132/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511105439645827132/static"
     ],
@@ -18490,8 +18490,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511115982754676798/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511115982754676798/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511115982754676798/static"
     ],
@@ -18582,8 +18582,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511110083675688960/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511110083675688960/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511110083675688960/static"
     ],
@@ -18628,8 +18628,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511101778093936660/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511101778093936660/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511101778093936660/static"
     ],
@@ -18904,8 +18904,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049538755399832/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049538755399832/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1510049538755399832/static"
     ],
@@ -19042,8 +19042,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511105682449891551/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511105682449891551/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511105682449891551/static"
     ],
@@ -19088,8 +19088,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Gooooal! · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511116141207224533/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511116141207224533/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1511116141207224533/static"
     ],
@@ -20523,8 +20523,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "The Mandalorian and Grogu · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1503449694154784788/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1503449694154784788/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1503449694154784788/static"
     ],
@@ -20569,8 +20569,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "The Mandalorian and Grogu · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1503449959297585233/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1503449959297585233/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1503449959297585233/static"
     ],
@@ -21865,8 +21865,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Fruitables · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_fc10280d008d9749f3e5048af8d0f54f.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_fc10280d008d9749f3e5048af8d0f54f.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_fc10280d008d9749f3e5048af8d0f54f.png?size=320&passthrough=true"
     ],
@@ -22226,8 +22226,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Fruitables · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_fc10280d008d9749f3e5048af8d0f54f.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_fc10280d008d9749f3e5048af8d0f54f.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1498447721600909352/static"
     ],
@@ -24520,8 +24520,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Hello Kitty and Friends · Avatar Frame · giá tham khảo quy đổi từ $10.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_d6b900c052726061be62b8ff4278d135.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_d6b900c052726061be62b8ff4278d135.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_d6b900c052726061be62b8ff4278d135.png?size=320&passthrough=true"
     ],
@@ -24565,8 +24565,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Hello Kitty and Friends · Avatar Frame · giá tham khảo quy đổi từ $10.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_35784f5c1ae9662eecddba177c0a21a3.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_35784f5c1ae9662eecddba177c0a21a3.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_35784f5c1ae9662eecddba177c0a21a3.png?size=320&passthrough=true"
     ],
@@ -24610,8 +24610,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Hello Kitty and Friends · Avatar Frame · giá tham khảo quy đổi từ $10.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_8dfc22a5f29064737dd2628b153da17a.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_8dfc22a5f29064737dd2628b153da17a.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_8dfc22a5f29064737dd2628b153da17a.png?size=320&passthrough=true"
     ],
@@ -24702,8 +24702,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Hello Kitty and Friends · Avatar Frame · giá tham khảo quy đổi từ $10.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ba85f37e87d48950a6cc7135c6302afb.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ba85f37e87d48950a6cc7135c6302afb.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_ba85f37e87d48950a6cc7135c6302afb.png?size=320&passthrough=true"
     ],
@@ -24748,8 +24748,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Hello Kitty and Friends · Avatar Frame · giá tham khảo quy đổi từ $10.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_451ba8354eb5749a606c8a3a89970064.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_451ba8354eb5749a606c8a3a89970064.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_451ba8354eb5749a606c8a3a89970064.png?size=320&passthrough=true"
     ],
@@ -24793,8 +24793,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Hello Kitty and Friends · Avatar Frame · giá tham khảo quy đổi từ $10.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ee77df4c2dc6f8aa9dc11aacc1effcd8.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ee77df4c2dc6f8aa9dc11aacc1effcd8.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_ee77df4c2dc6f8aa9dc11aacc1effcd8.png?size=320&passthrough=true"
     ],
@@ -25022,8 +25022,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Hello Kitty and Friends · Nameplate · giá tham khảo quy đổi từ $10.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_8dfc22a5f29064737dd2628b153da17a.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_8dfc22a5f29064737dd2628b153da17a.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1488245662947475506/static"
     ],
@@ -25068,8 +25068,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Hello Kitty and Friends · Nameplate · giá tham khảo quy đổi từ $10.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1488246136585060452/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1488246136585060452/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1488246136585060452/static"
     ],
@@ -25114,8 +25114,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Hello Kitty and Friends · Nameplate · giá tham khảo quy đổi từ $10.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ba85f37e87d48950a6cc7135c6302afb.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ba85f37e87d48950a6cc7135c6302afb.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1488245996054904983/static"
     ],
@@ -25160,8 +25160,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Hello Kitty and Friends · Nameplate · giá tham khảo quy đổi từ $10.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1488246309197713542/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1488246309197713542/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1488246309197713542/static"
     ],
@@ -26300,8 +26300,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Mood · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_853f18504364be844e95b4ad85e2a0f6.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_853f18504364be844e95b4ad85e2a0f6.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_853f18504364be844e95b4ad85e2a0f6.png?size=320&passthrough=true"
     ],
@@ -26345,8 +26345,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Mood · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_cd841a9416a997069770395212f17b93.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_cd841a9416a997069770395212f17b93.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_cd841a9416a997069770395212f17b93.png?size=320&passthrough=true"
     ],
@@ -26390,8 +26390,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Mood · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_15a7d3608d2d16dda96118d314c1f107.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_15a7d3608d2d16dda96118d314c1f107.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_15a7d3608d2d16dda96118d314c1f107.png?size=320&passthrough=true"
     ],
@@ -26435,8 +26435,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Mood · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_660864ff7dd56109fbbae3d607f664ae.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_660864ff7dd56109fbbae3d607f664ae.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_660864ff7dd56109fbbae3d607f664ae.png?size=320&passthrough=true"
     ],
@@ -26840,8 +26840,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Mood · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_d3f20f04744b398451686b5229505fea.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_d3f20f04744b398451686b5229505fea.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_d3f20f04744b398451686b5229505fea.png?size=320&passthrough=true"
     ],
@@ -27770,8 +27770,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Spider-Man vs. Venom · Avatar Frame · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_537adf38d27721432f062cc9d913e2af.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_537adf38d27721432f062cc9d913e2af.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_537adf38d27721432f062cc9d913e2af.png?size=320&passthrough=true"
     ],
@@ -28000,8 +28000,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Spider-Man vs. Venom · Nameplate · giá tham khảo quy đổi từ $8.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_537adf38d27721432f062cc9d913e2af.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_537adf38d27721432f062cc9d913e2af.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1481389947515830282/static"
     ],
@@ -32947,8 +32947,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "It's Gametime · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_a85473ceccd23284bcb832b3eacb59a1.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_a85473ceccd23284bcb832b3eacb59a1.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_a85473ceccd23284bcb832b3eacb59a1.png?size=320&passthrough=true"
     ],
@@ -32993,8 +32993,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "It's Gametime · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1469126030559023146/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1469126030559023146/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1469126030559023146/static"
     ],
@@ -33039,8 +33039,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "It's Gametime · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_a85473ceccd23284bcb832b3eacb59a1.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_a85473ceccd23284bcb832b3eacb59a1.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1469125797351657657/static"
     ],
@@ -34647,8 +34647,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Tarot · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_aa54739e05fcfa78e9f2649e6bbffa38.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_aa54739e05fcfa78e9f2649e6bbffa38.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_aa54739e05fcfa78e9f2649e6bbffa38.png?size=320&passthrough=true"
     ],
@@ -34692,8 +34692,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Tarot · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_b537dd607dcd467f778f3ab352e26856.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_b537dd607dcd467f778f3ab352e26856.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_b537dd607dcd467f778f3ab352e26856.png?size=320&passthrough=true"
     ],
@@ -34737,8 +34737,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Tarot · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_201b4c787a40613499928f068f0917f6.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_201b4c787a40613499928f068f0917f6.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_201b4c787a40613499928f068f0917f6.png?size=320&passthrough=true"
     ],
@@ -34782,8 +34782,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Tarot · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ac34c6cf7a245568910302e34eec7fe2.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ac34c6cf7a245568910302e34eec7fe2.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_ac34c6cf7a245568910302e34eec7fe2.png?size=320&passthrough=true"
     ],
@@ -34827,8 +34827,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Tarot · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_c1fba076919b76b5170df846d285117d.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_c1fba076919b76b5170df846d285117d.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_c1fba076919b76b5170df846d285117d.png?size=320&passthrough=true"
     ],
@@ -44651,8 +44651,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Borderlands 4 · Avatar Frame · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_92f3a8065b43ecef6122b77ee11b5f68.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_92f3a8065b43ecef6122b77ee11b5f68.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_92f3a8065b43ecef6122b77ee11b5f68.png?size=320&passthrough=true"
     ],
@@ -44741,8 +44741,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Borderlands 4 · Nameplate · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1412514944766967908/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1412514944766967908/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1412514944766967908/static"
     ],
@@ -46884,8 +46884,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Rawr xD · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_b9f89cd88eabf437777bf35f55e6126f.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_b9f89cd88eabf437777bf35f55e6126f.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_b9f89cd88eabf437777bf35f55e6126f.png?size=320&passthrough=true"
     ],
@@ -47624,8 +47624,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Fantastic 4 · Avatar Frame · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_5854d3e3520f7a06376010d1bfbd3db1.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_5854d3e3520f7a06376010d1bfbd3db1.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_5854d3e3520f7a06376010d1bfbd3db1.png?size=320&passthrough=true"
     ],
@@ -47669,8 +47669,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Fantastic 4 · Avatar Frame · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e22f8023a51155d8d47012797f20d98c.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e22f8023a51155d8d47012797f20d98c.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_e22f8023a51155d8d47012797f20d98c.png?size=320&passthrough=true"
     ],
@@ -47714,8 +47714,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Fantastic 4 · Avatar Frame · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_6042e1dae9c22c3b4e9780c7784f6272.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_6042e1dae9c22c3b4e9780c7784f6272.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_6042e1dae9c22c3b4e9780c7784f6272.png?size=320&passthrough=true"
     ],
@@ -47759,8 +47759,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Fantastic 4 · Avatar Frame · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_090de51bd780437b83ea95af64e3a20d.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_090de51bd780437b83ea95af64e3a20d.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_090de51bd780437b83ea95af64e3a20d.png?size=320&passthrough=true"
     ],
@@ -48449,8 +48449,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Spirit Blossom Beyond · Avatar Frame · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_6f59e75226ea65207068cf672c35b023.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_6f59e75226ea65207068cf672c35b023.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_6f59e75226ea65207068cf672c35b023.png?size=320&passthrough=true"
     ],
@@ -48863,8 +48863,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Skibidi Toilet · Avatar Frame · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_94a16134be03f8e69fe139bac04ba87f.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_94a16134be03f8e69fe139bac04ba87f.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_94a16134be03f8e69fe139bac04ba87f.png?size=320&passthrough=true"
     ],
@@ -48908,8 +48908,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Skibidi Toilet · Avatar Frame · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ce06c8fa2e922e198c0d5af1d26f84b3.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ce06c8fa2e922e198c0d5af1d26f84b3.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_ce06c8fa2e922e198c0d5af1d26f84b3.png?size=320&passthrough=true"
     ],
@@ -48953,8 +48953,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Skibidi Toilet · Avatar Frame · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bc5fab227faa8e924ec12934e1c3dd2a.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bc5fab227faa8e924ec12934e1c3dd2a.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_bc5fab227faa8e924ec12934e1c3dd2a.png?size=320&passthrough=true"
     ],
@@ -48999,8 +48999,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Skibidi Toilet · Avatar Frame · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_0c5ed199312f3fe12f1ca2eba2ec9356.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_0c5ed199312f3fe12f1ca2eba2ec9356.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_0c5ed199312f3fe12f1ca2eba2ec9356.png?size=320&passthrough=true"
     ],
@@ -49044,8 +49044,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Skibidi Toilet · Avatar Frame · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_f0f1b123ede61c1ea4a3329af6eedaef.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_f0f1b123ede61c1ea4a3329af6eedaef.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_f0f1b123ede61c1ea4a3329af6eedaef.png?size=320&passthrough=true"
     ],
@@ -49181,8 +49181,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Skibidi Toilet · Nameplate · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bc5fab227faa8e924ec12934e1c3dd2a.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bc5fab227faa8e924ec12934e1c3dd2a.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1387888352711278602/static"
     ],
@@ -49227,8 +49227,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Skibidi Toilet · Nameplate · giá tham khảo quy đổi từ $7.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1387888352736313414/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1387888352736313414/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1387888352736313414/static"
     ],
@@ -50825,8 +50825,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Nameplates Vol. 3 · Nameplate · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1382845914225442886/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1382845914225442886/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1382845914225442886/static"
     ],
@@ -51199,8 +51199,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Zen Protocol · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1382845914225442886/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1382845914225442886/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_3513b3b45624e47a4855f6951eea484d.png?size=320&passthrough=true"
     ],
@@ -51379,8 +51379,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Zen Protocol · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e88c3924d8b9b2ba0dac900a39838a32.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e88c3924d8b9b2ba0dac900a39838a32.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_e88c3924d8b9b2ba0dac900a39838a32.png?size=320&passthrough=true"
     ],
@@ -51424,8 +51424,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Zen Protocol · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_70fddceac8bedb9bb317d6891e5521cd.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_70fddceac8bedb9bb317d6891e5521cd.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_70fddceac8bedb9bb317d6891e5521cd.png?size=320&passthrough=true"
     ],
@@ -54858,8 +54858,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Star Wars™ · Nameplate · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1498418988202328084/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1498418988202328084/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1498418988202328084/static"
     ],
@@ -54950,8 +54950,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Star Wars™ · Nameplate · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1498425140101386351/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1498425140101386351/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1498425140101386351/static"
     ],
@@ -54996,8 +54996,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Star Wars™ · Nameplate · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}static.png",
-    "animationUrl": "https://discordapp.com{it.asset}asset.webm",
+    "imageUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1498425791443374080/static?passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1498425791443374080/animated",
     "effectLayers": [
       "https://cdn.discordapp.com/media/v1/collectibles-shop/1498425791443374080/static"
     ],
@@ -55735,8 +55735,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "GGEZ · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_17208e22d55ca02e33df1f0f500407f5.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_17208e22d55ca02e33df1f0f500407f5.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_17208e22d55ca02e33df1f0f500407f5.png?size=320&passthrough=true"
     ],
@@ -56005,8 +56005,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "GGEZ · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_74b6491cb73d2be5c1f20374ccb399a8.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_74b6491cb73d2be5c1f20374ccb399a8.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_74b6491cb73d2be5c1f20374ccb399a8.png?size=320&passthrough=true"
     ],
@@ -69223,8 +69223,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Lofi Girl · Avatar Frame · giá tham khảo quy đổi từ $9.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e671277ab6d18c0de00871347eed94a7.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e671277ab6d18c0de00871347eed94a7.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_e671277ab6d18c0de00871347eed94a7.png?size=320&passthrough=true"
     ],
@@ -69859,8 +69859,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Kawaii Mode · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e257ca83b5b164968fd036f69dbb2ad9.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e257ca83b5b164968fd036f69dbb2ad9.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_e257ca83b5b164968fd036f69dbb2ad9.png?size=320&passthrough=true"
     ],
@@ -72449,8 +72449,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Street Fighter 6 · Avatar Frame · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_68cb6c21d6222cd9285c08068f39873d.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_68cb6c21d6222cd9285c08068f39873d.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_68cb6c21d6222cd9285c08068f39873d.png?size=320&passthrough=true"
     ],
@@ -72494,8 +72494,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Street Fighter 6 · Avatar Frame · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bba133b88b21e1b4a36637335536c3a8.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_bba133b88b21e1b4a36637335536c3a8.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_bba133b88b21e1b4a36637335536c3a8.png?size=320&passthrough=true"
     ],
@@ -72539,8 +72539,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Street Fighter 6 · Avatar Frame · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_f524554b7f42a214d15c226c344a5357.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_f524554b7f42a214d15c226c344a5357.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_f524554b7f42a214d15c226c344a5357.png?size=320&passthrough=true"
     ],
@@ -72584,8 +72584,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Street Fighter 6 · Avatar Frame · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_1e8cb6070b13f775a41384c84c5a53e1.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_1e8cb6070b13f775a41384c84c5a53e1.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_1e8cb6070b13f775a41384c84c5a53e1.png?size=320&passthrough=true"
     ],
@@ -72629,8 +72629,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Street Fighter 6 · Avatar Frame · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_c899a523b33e54210c0d5577a35907b4.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_c899a523b33e54210c0d5577a35907b4.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_c899a523b33e54210c0d5577a35907b4.png?size=320&passthrough=true"
     ],
@@ -72674,8 +72674,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Street Fighter 6 · Avatar Frame · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_993ac691660d3d67b500d995e121b220.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_993ac691660d3d67b500d995e121b220.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_993ac691660d3d67b500d995e121b220.png?size=320&passthrough=true"
     ],
@@ -72719,8 +72719,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Street Fighter 6 · Avatar Frame · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_dcfe10bac4a782ffb5eefef7a8003115.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_dcfe10bac4a782ffb5eefef7a8003115.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_dcfe10bac4a782ffb5eefef7a8003115.png?size=320&passthrough=true"
     ],
@@ -72764,8 +72764,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Street Fighter 6 · Avatar Frame · giá tham khảo quy đổi từ $12.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_66f69effef43b4f7c4f5d0739079a947.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_66f69effef43b4f7c4f5d0739079a947.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_66f69effef43b4f7c4f5d0739079a947.png?size=320&passthrough=true"
     ],
@@ -76261,8 +76261,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Galaxy · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_6fdbddb6229453eac3bbb212edf5cd1c.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_6fdbddb6229453eac3bbb212edf5cd1c.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_6fdbddb6229453eac3bbb212edf5cd1c.png?size=320&passthrough=true"
     ],
@@ -76983,8 +76983,8 @@
     "stock": 99,
     "warranty": "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     "description": "Cyberpunk · Avatar Frame · giá tham khảo quy đổi từ $6.99.",
-    "imageUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=false",
-    "animationUrl": "https://discordapp.com{it.asset}.png?size=240&passthrough=true",
+    "imageUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_c6b3bc1dc49e5b284dca0b6437831004.png?size=320&passthrough=true",
+    "animationUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_c6b3bc1dc49e5b284dca0b6437831004.png?size=320&passthrough=true",
     "effectLayers": [
       "https://cdn.discordapp.com/avatar-decoration-presets/a_c6b3bc1dc49e5b284dca0b6437831004.png?size=320&passthrough=true"
     ],
