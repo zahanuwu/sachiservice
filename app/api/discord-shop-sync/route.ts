@@ -1,7 +1,5 @@
 ﻿import { NextResponse } from "next/server";
 
-export const dynamic = "force-dynamic";
-
 interface SyncedDecorItem {
   sku: string;
   name: string;
