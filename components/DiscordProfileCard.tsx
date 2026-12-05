@@ -135,8 +135,9 @@ export function DiscordProfileCard(props: any) {
       const overlap = bw.filter((w) => cw.includes(w)).length;
       if (bw.length > 0 && cw.length > 0 && overlap >= 1 && (overlap >= Math.min(2, bw.length) || bw.length === 1 || overlap / bw.length >= 0.5)) {
         const u = c.animationUrl || c.videoUrl || c.imageUrl || "";
+        if (!u || u.includes("bundle-fg") || u.includes("bundle-bg")) continue;
         if ((ct === "avatar-frame" || ct === "avatar-decoration") && !bp.avatarFrameUrl) bp.avatarFrameUrl = u;
-        if ((ct === "profile-frame" || ct === "banner" || String(c.name || "").toLowerCase().includes("pr5") || String(c.name || "").toLowerCase().includes("vòm")) && !bp.profileFrameUrl) bp.profileFrameUrl = u;
+        if (ct === "profile-frame" && !bp.profileFrameUrl) bp.profileFrameUrl = u;
         if (ct === "profile-effect" && !bp.effectUrl) bp.effectUrl = u;
         if (ct === "nameplate" && !bp.nameplateUrl) bp.nameplateUrl = u;
       }
@@ -309,11 +310,11 @@ linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 tex
 h(
 "div",
 { className: "relative mt-2" },
-activeProfileFrame &&
+activeProfileFrame && !activeProfileFrame.includes("bundle-fg") &&
 renderAnimatedImage(
 activeProfileFrame,
 staticImg,
-"pointer-events-none absolute -top-7 -inset-x-3 z-30 h-[calc(100%+36px)] w-[calc(100%+24px)] object-fill drop-shadow-xl",
+"pointer-events-none absolute -top-6 -left-[10px] z-30 w-[calc(100%+20px)] max-w-none h-auto object-contain drop-shadow-xl",
 "pf",
 ),
 h(
@@ -326,7 +327,7 @@ activeEffect &&
 renderAnimatedImage(
 activeEffect,
 staticImg,
-"pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
+"pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top animate-[pulse_3.2s_ease-in-out_infinite]",
 "ef",
 ),
 h(
