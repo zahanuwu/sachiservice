@@ -639,7 +639,7 @@ export function DiscordDecorShop({
       )}
       {comparisonOpen && <CatalogGuide category="discord" />}
       <div className="grid gap-3 rounded-2xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725] md:grid-cols-3">
-        <select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value as typeof typeFilter)} className={inputClass}><option value="all">Tất cả loại</option><option value="avatar-frame">Avatar Frame</option><option value="profile-effect">Profile Effect</option><option value="nameplate">Nameplate</option><option value="bundle">Bundle</option><option value="profile-frame">Profile Frame</option><option value="bundle-combo">Bundle Combo</option><option value="limited">Limited</option></select>
+        <select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value as typeof typeFilter)} className={inputClass}><option value="all">Tất cả loại</option><option value="avatar-frame">Avatar Frame</option><option value="profile-effect">Profile Effect</option><option value="nameplate">Nameplate</option><option value="bundle">Bundle</option><option value="profile-frame">Profile Frame</option><option value="limited">Limited</option></select>
         <select value={modeFilter} onChange={(event) => setModeFilter(event.target.value as typeof modeFilter)} className={inputClass}><option value="all">Tất cả chế độ giá</option><option value="no-nitro">Không Nitro</option><option value="with-nitro">Có Nitro</option><option value="gift">Gift</option></select>
         <input value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder="Tìm tên, SKU ID hoặc link Discord Shop" className={inputClass} />
         <div className="flex flex-wrap gap-2 md:col-span-3">

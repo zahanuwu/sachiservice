@@ -53,7 +53,7 @@ function parseLiveItems(raw: unknown): CatalogProduct[] {
 
       let decorType: NonNullable<CatalogProduct["decorType"]> = "avatar-frame";
       if (combined.includes("limited") || combined.includes("exclusive") || combined.includes("drop")) decorType = "limited";
-      else if (combined.includes("bundle combo") || combined.includes("mega bundle") || combined.includes("duo bundle")) decorType = "bundle-combo";
+      else if (combined.includes("bundle combo") || combined.includes("mega bundle") || combined.includes("duo bundle")) decorType = "bundle";
       else if (combined.includes("bundle")) decorType = "bundle";
       else if (combined.includes("profile frame")) decorType = "profile-frame";
       else if (combined.includes("nameplate")) decorType = "nameplate";
@@ -61,7 +61,7 @@ function parseLiveItems(raw: unknown): CatalogProduct[] {
 
       const labels = {
         "avatar-frame": "Avatar Frame", "profile-effect": "Profile Effect", "nameplate": "Nameplate",
-        "bundle": "Bundle", "profile-frame": "Profile Frame", "bundle-combo": "Bundle Combo", "limited": "Limited"
+        "bundle": "Bundle", "profile-frame": "Profile Frame", "limited": "Limited"
       };
       const emojis = {
         "avatar-frame": "🎀", "profile-effect": "✨", "nameplate": "🌸",
