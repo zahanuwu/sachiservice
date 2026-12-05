@@ -260,10 +260,11 @@ h(
 "div",
 { className: "mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-black/35 px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm" },
 h("span", { className: "h-2 w-2 shrink-0 rounded-full bg-[#23a55a]" }),
-h("span", { className: "truncate" }, Đang xem: ${product.name}),
+h("span", { className: "truncate" }, "Đang xem: " + product.name),
 ),
 ),
 ),
 );
 }
+
 
