@@ -327,7 +327,7 @@ activeEffect &&
 renderAnimatedImage(
 activeEffect,
 staticImg,
-"pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top animate-[pulse_3.2s_ease-in-out_infinite]",
+"pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
 "ef",
 ),
 h(
