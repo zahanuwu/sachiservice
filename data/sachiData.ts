@@ -234,56 +234,7 @@ export const GAME_CARD_BRANDS = [
   { id: "vinaphone", name: "Vinaphone", emoji: "📱", category: "phone", discountPercent: 5 },
 ] as const;
 
-export const DISCORD_PRODUCTS: DecorProduct[] = [
-  {
-    id: "dieu-van-buom",
-    name: "Lunar Butterfly · Avatar Frame",
-    tag: "Avatar Frame",
-    emoji: "🦋",
-    price: 66000,
-    originalPrice: 92000,
-    sku: "DF-1001",
-    decorType: "avatar-frame",
-    discordShopUrl: "https://discord.com/shop",
-    decorOptions: [
-      { id: "no-nitro", label: "Không Nitro", price: 66000, originalPrice: 79000, originalUsd: 2.99 },
-      { id: "with-nitro", label: "Có Nitro", price: 66000, originalPrice: 79000, originalUsd: 2.99 },
-      { id: "gift", label: "Gift (Link tặng)", price: 79000, originalPrice: 92000, originalUsd: 3.49 },
-    ],
-  },
-  {
-    id: "tho-con-gam",
-    name: "Cinnamoroll Cloud · Profile Effect",
-    tag: "Profile Effect",
-    emoji: "🐰",
-    price: 79000,
-    originalPrice: 105000,
-    sku: "DE-2042",
-    decorType: "profile-effect",
-    discordShopUrl: "https://discord.com/shop",
-    decorOptions: [
-      { id: "no-nitro", label: "Không Nitro", price: 79000, originalPrice: 105000, originalUsd: 3.99 },
-      { id: "with-nitro", label: "Có Nitro", price: 66000, originalPrice: 92000, originalUsd: 3.49 },
-      { id: "gift", label: "Gift (Link tặng)", price: 92000, originalPrice: 118000, originalUsd: 4.49 },
-    ],
-  },
-  {
-    id: "om-toi-di",
-    name: "Ribbon Dream · Nameplate",
-    tag: "Nameplate",
-    emoji: "🎀",
-    price: 79000,
-    originalPrice: 105000,
-    sku: "DN-3088",
-    decorType: "nameplate",
-    discordShopUrl: "https://discord.com/shop",
-    decorOptions: [
-      { id: "no-nitro", label: "Không Nitro", price: 79000, originalPrice: 105000, originalUsd: 3.99 },
-      { id: "with-nitro", label: "Có Nitro", price: 66000, originalPrice: 92000, originalUsd: 3.49 },
-      { id: "gift", label: "Gift (Link tặng)", price: 92000, originalPrice: 118000, originalUsd: 4.49 },
-    ],
-  },
-];
+export const DISCORD_PRODUCTS: DecorProduct[] = [];
 
 export const NITRO_PRODUCTS: CatalogProduct[] = [
   {

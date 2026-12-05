@@ -483,14 +483,30 @@ export function DiscordDecorShop({
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
   });
-  const safeProducts = products ?? [];
+  const safeProducts = (products ?? []).filter((p) => {
+    const sku = String(p.sku ?? "").toUpperCase();
+    return !sku.startsWith("DF-") && !sku.startsWith("DISCORD-REAL") && p.id !== "dieu-van-buom" && p.id !== "tho-con-gam";
+  });
   const pricePresets = [
     { key: "79000-66000", label: "79.000đ / 66.000đ", original: 79000, price: 66000 },
     { key: "92000-79000", label: "92.000đ / 79.000đ", original: 92000, price: 79000 },
     { key: "105000-79000", label: "105.000đ / 79.000đ", original: 105000, price: 79000 },
     { key: "118000-92000", label: "118.000đ / 92.000đ", original: 118000, price: 92000 },
     { key: "131000-105000", label: "131.000đ / 105.000đ", original: 131000, price: 105000 },
-    { key: "146000-118000", label: "146.000đ / 118.000đ", original: 146000, price: 118000 },
+    { key: "136000-118000", label: "136.000đ / 118.000đ", original: 136000, price: 118000 },
+    { key: "146000-131000", label: "146.000đ / 131.000đ", original: 146000, price: 131000 },
+    { key: "170000-136000", label: "170.000đ / 136.000đ", original: 170000, price: 136000 },
+    { key: "189000-146000", label: "189.000đ / 146.000đ", original: 189000, price: 146000 },
+    { key: "205000-146000", label: "205.000đ / 146.000đ", original: 205000, price: 146000 },
+    { key: "220000-155000", label: "220.000đ / 155.000đ", original: 220000, price: 155000 },
+    { key: "250000-189000", label: "250.000đ / 189.000đ", original: 250000, price: 189000 },
+    { key: "269000-205000", label: "269.000đ / 205.000đ", original: 269000, price: 205000 },
+    { key: "319000-220000", label: "319.000đ / 220.000đ", original: 319000, price: 220000 },
+    { key: "365000-285000", label: "365.000đ / 285.000đ", original: 365000, price: 285000 },
+    { key: "399000-300000", label: "399.000đ / 300.000đ", original: 399000, price: 300000 },
+    { key: "430000-300000", label: "430.000đ / 300.000đ", original: 430000, price: 300000 },
+    { key: "495000-349000", label: "495.000đ / 349.000đ", original: 495000, price: 349000 },
+    { key: "560000-415000", label: "560.000đ / 415.000đ", original: 560000, price: 415000 },
   ];
   const normalizedQuery = query.trim().toLocaleLowerCase("vi");
   const filtered = safeProducts.filter((product) => {

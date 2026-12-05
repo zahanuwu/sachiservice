@@ -1,0 +1,58 @@
+﻿
+  data\sachiData.ts:235:] as const;
+  data\sachiData.ts:236:
+  data\sachiData.ts:237:export const DISCORD_PRODUCTS: DecorProduct[] = [
+  data\sachiData.ts:238:  {
+  data\sachiData.ts:239:    id: "dieu-van-buom",
+> data\sachiData.ts:240:    name: "Lunar Butterfly · Avatar Frame",
+  data\sachiData.ts:241:    tag: "Avatar Frame",
+  data\sachiData.ts:242:    emoji: "🦋",
+  data\sachiData.ts:243:    price: 66000,
+  data\sachiData.ts:244:    originalPrice: 92000,
+> data\sachiData.ts:245:    sku: "DF-1001",
+  data\sachiData.ts:246:    decorType: "avatar-frame",
+  data\sachiData.ts:247:    discordShopUrl: "https://discord.com/shop",
+  data\sachiData.ts:248:    decorOptions: [
+  data\sachiData.ts:249:      { id: "no-nitro", label: "Không Nitro", price: 66000, originalPrice: 79000, originalUsd: 
+2.99 },
+  data\sachiData.ts:250:      { id: "with-nitro", label: "Có Nitro", price: 66000, originalPrice: 79000, originalUsd: 2.99 
+},
+  data\sachiData.ts:251:      { id: "gift", label: "Gift (Link tặng)", price: 79000, originalPrice: 92000, originalUsd: 
+3.49 },
+  data\sachiData.ts:252:    ],
+  data\sachiData.ts:253:  },
+  data\sachiData.ts:254:  {
+  data\sachiData.ts:255:    id: "tho-con-gam",
+  data\sachiData.ts:256:    name: "Cinnamoroll Cloud · Profile Effect",
+  data\sachiData.ts:257:    tag: "Profile Effect",
+  data\sachiData.ts:258:    emoji: "🐰",
+  data\sachiData.ts:259:    price: 79000,
+  data\sachiData.ts:260:    originalPrice: 105000,
+  components\StoreSections.tsx:483:    window.addEventListener("paste", onPaste);
+  components\StoreSections.tsx:484:    return () => window.removeEventListener("paste", onPaste);
+  components\StoreSections.tsx:485:  });
+  components\StoreSections.tsx:486:  const safeProducts = products ?? [];
+  components\StoreSections.tsx:487:  const pricePresets = [
+> components\StoreSections.tsx:488:    { key: "79000-66000", label: "79.000đ / 66.000đ", original: 79000, price: 66000 },
+  components\StoreSections.tsx:489:    { key: "92000-79000", label: "92.000đ / 79.000đ", original: 92000, price: 79000 },
+  components\StoreSections.tsx:490:    { key: "105000-79000", label: "105.000đ / 79.000đ", original: 105000, price: 79000 
+},
+  components\StoreSections.tsx:491:    { key: "118000-92000", label: "118.000đ / 92.000đ", original: 118000, price: 92000 
+},
+  components\StoreSections.tsx:492:    { key: "131000-105000", label: "131.000đ / 105.000đ", original: 131000, price: 
+105000 },
+  components\StoreSections.tsx:493:    { key: "146000-118000", label: "146.000đ / 118.000đ", original: 146000, price: 
+118000 },
+  components\StoreSections.tsx:494:  ];
+  components\StoreSections.tsx:495:  const normalizedQuery = query.trim().toLocaleLowerCase("vi");
+  components\StoreSections.tsx:496:  const filtered = safeProducts.filter((product) => {
+  components\StoreSections.tsx:497:    const matchesText = !normalizedQuery || [
+  components\StoreSections.tsx:498:      product.name,
+  components\StoreSections.tsx:499:      product.sku ?? "",
+  components\StoreSections.tsx:500:      product.discordShopUrl ?? "",
+  components\StoreSections.tsx:501:    ].some((value) => value.toLocaleLowerCase("vi").includes(normalizedQuery));
+  components\StoreSections.tsx:502:    const options = product.decorOptions ?? [];
+  components\StoreSections.tsx:503:    const matchesType = typeFilter === "all" || product.decorType === typeFilter;
+
+
+
