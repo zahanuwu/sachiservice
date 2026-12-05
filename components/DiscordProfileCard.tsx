@@ -16,19 +16,12 @@ const THEME_PRESETS = [
 ];
 
 function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "other" = "other") {
-  if (!rawUrl) return "";
-  let u = rawUrl.trim();
-  if (u.startsWith("/")) u = DISCORD_CDN + u;
-    u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
+  let u = String(rawUrl || "").trim();
+  if (!u) return "";
   if (kind === "nameplate") {
-    u = u.replace(//static(?.*)?$/i, "/animated");
-  } else {
-    u.includes("/collectibles-shop/") &&
-    !u.includes("passthrough=") &&
-    !u.endsWith("/animated") &&
-    !u.endsWith("/video")
-  ) {
-    u += (u.includes("?") ? "&" : "?") + "passthrough=true";
+    u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
+  } else if (u.includes("https://discordapp.com") && !u.includes("?")) {
+    u = u + "?size=240&passthrough=true";
   }
   return u;
 }
