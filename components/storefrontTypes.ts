@@ -161,6 +161,7 @@ export interface ShopSettings {
   rankOwnerNote?: string;
   rankSocialPosts?: ShopSocialPost[];
   rankFeedback?: CustomerFeedback[];
+  rewardUnlockSpend?: number;
 }
 
 export interface AmbientSticker {
@@ -238,4 +239,14 @@ export interface StoreOrder {
     twoFactorKey?: string;
     activationKey?: string;
   };
+}
+
+export interface RewardVoucher {
+  id: string;
+  code: string;
+  title: string;
+  discountPercent?: number;
+  discountFlat?: number;
+  used: boolean;
+  createdAt: string;
 }

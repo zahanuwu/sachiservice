@@ -707,7 +707,7 @@ export default function AdminStudio({
     setFeedbackService("");
     setFeedbackQuote("");
     setFeedbackImage("");
-    notify("Đã thêm Feedback mẫu vào trang.");
+    notify("Đã thêm Feedback do Admin đăng vào trang.");
   };
 
   const handleProductImage = (
@@ -1019,6 +1019,7 @@ export default function AdminStudio({
                   <input value={settings.rankOwnerNote ?? ""} onChange={(event) => updateSettings({ rankOwnerNote: event.target.value })} placeholder="Note trạng thái Cày thuê" className={`${inputClass} mt-2`} />
                   <select value={settings.rankOwnerPresenceStatus ?? "online"} onChange={(event) => updateSettings({ rankOwnerPresenceStatus: event.target.value as ShopSettings["rankOwnerPresenceStatus"] })} className={`${inputClass} mt-2`}><option value="online">🟢 Trực tuyến</option><option value="busy">🌙 Vắng mặt</option><option value="offline">⚪ Ngoại tuyến</option></select>
                 </div>
+                <Field label="Mốc mở Quay may mắn / Hộp mù (đã chi)"><input type="number" min="0" value={settings.rewardUnlockSpend ?? 500000} onChange={(event) => updateSettings({ rewardUnlockSpend: Math.max(0, Number(event.target.value)) })} className={inputClass} /></Field>
                 <Field label="Ảnh nền từ URL">
                   <input value={settings.backgroundImageUrl} onChange={(event) => updateImageUrl("backgroundImageUrl", event.target.value)} placeholder="https://..." className={inputClass} />
                 </Field>

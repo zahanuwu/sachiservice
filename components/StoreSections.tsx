@@ -3,6 +3,7 @@ import React from "react";
 import { createPortal } from "react-dom";
 import { DiscordProfileCard } from "./DiscordProfileCard";
 import ImageCropper from "./ImageCropper";
+import { linkDiscordAccount } from "@/lib/discord/link";
 
 import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import {
@@ -642,7 +643,7 @@ export function DiscordDecorShop({
         <div className="fixed inset-0 z-[210] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
           <section role="dialog" aria-modal="true" className="stream-panel w-full max-w-md space-y-3 rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
             <h2 className="font-black">Hồ sơ của tôi · bản xem trước</h2>
-            {linkedDiscord ? <DiscordProfileCard profileName={linkedDiscord.globalName} profileBadge="Đã liên kết Discord" avatarUrl={linkedDiscord.avatarUrl} bannerUrl={linkedDiscord.bannerUrl} /> : <div className="rounded-2xl bg-pink-50 p-3 text-xs text-pink-800 dark:bg-violet-950/20 dark:text-violet-200"><p>Chưa liên kết Discord.</p><a href="/account" className="mt-2 inline-flex rounded-xl bg-[#5865F2] px-3 py-2 font-bold text-white">Liên kết Discord</a></div>}
+            {linkedDiscord ? <DiscordProfileCard profileName={linkedDiscord.globalName} profileBadge="Đã liên kết Discord" avatarUrl={linkedDiscord.avatarUrl} bannerUrl={linkedDiscord.bannerUrl} /> : <div className="rounded-2xl bg-pink-50 p-3 text-xs text-pink-800 dark:bg-violet-950/20 dark:text-violet-200"><p>Chưa liên kết Discord.</p><button type="button" onClick={() => void linkDiscordAccount()} className="mt-2 inline-flex rounded-xl bg-[#5865F2] px-3 py-2 font-bold text-white">Liên kết Discord</button></div>}
             {!linkedDiscord && <><input value={profileName} onChange={(event) => setProfileName(event.target.value)} placeholder="Tên hiển thị" className={inputClass} /><input value={avatarUrl} onChange={(event) => setAvatarUrl(event.target.value)} placeholder="URL Avatar (tuỳ chọn)" className={inputClass} /><textarea value={profileBio} onChange={(event) => setProfileBio(event.target.value)} rows={2} placeholder="Bio" className={inputClass} /><input value={profileBadge} onChange={(event) => setProfileBadge(event.target.value)} placeholder="Huy hiệu" className={inputClass} />{profileCard(null)}</>}
             <button onClick={() => setProfileOpen(false)} className="w-full rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Lưu xem trước</button>
           </section>
@@ -759,11 +760,11 @@ export function OverviewView({
         <SectionHeading
           eyebrow="KIND WORDS"
           title="Góc lời thương 5 sao"
-          description="Mẫu feedback minh họa — quản trị viên có thể thay bằng đánh giá đã được khách đồng ý công khai."
+          description="Đánh giá chỉ hiển thị sau khi khách hoàn thành đơn và Admin duyệt công khai."
           icon={<Heart className="h-5 w-5" />}
         />
         <div className="grid gap-3 md:grid-cols-3">
-          {reviews.map((review, index) => (
+          {reviews.length === 0 ? <EmptyState message="Chưa có đánh giá thật được Admin duyệt." /> : reviews.map((review, index) => (
             <article key={`${review.name}-${index}`} data-stream-label="HAPPY NOTES" className="stream-widget rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725]">
               <div className="flex items-center gap-1 text-amber-400" aria-label="5 trên 5 sao">
                 {Array.from({ length: 5 }, (_, star) => <Star key={star} className="h-3.5 w-3.5 fill-current" />)}
@@ -1381,18 +1382,30 @@ export function RewardsView({
   memberName,
   onMemberNameChange,
   totalSpend,
+  unlockSpend,
   points,
   reward,
   onSpin,
   onBlindBox,
+  gachaClaimed,
+  vouchers,
+  usedVouchers,
+  onUseVoucher,
+  onCopyVoucher,
 }: {
   memberName: string;
   onMemberNameChange: (value: string) => void;
   totalSpend: number;
+  unlockSpend: number;
   points: number;
   reward: string;
   onSpin: () => void;
   onBlindBox: () => void;
+  gachaClaimed: boolean;
+  vouchers: { id: string; code: string; title: string; discountPercent?: number; discountFlat?: number; used: boolean }[];
+  usedVouchers: { id: string; code: string; title: string; discountPercent?: number; discountFlat?: number; used: boolean }[];
+  onUseVoucher: (voucher: { code: string; discountPercent?: number; discountFlat?: number }) => void;
+  onCopyVoucher: (code: string) => void;
 }) {
   const ranks = [
     { name: "Tân binh", target: 0 },
@@ -1421,11 +1434,17 @@ export function RewardsView({
 
         <section data-stream-label="LUCKY DROP" className="stream-panel rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725] sm:p-7">
           <div className="flex items-start justify-between"><div><p className="text-[10px] font-black tracking-[0.18em] text-pink-600 dark:text-violet-300">GACHA · BLIND BOX</p><h2 className="mt-2 text-xl font-black">Một món quà bất ngờ?</h2></div><span className="text-4xl">🎁</span></div>
-          <p className="mt-3 text-xs leading-5 text-zinc-500">Vòng quay và hộp mù là tính năng minh họa; phần thưởng demo không có giá trị quy đổi.</p>
-          <div className="mt-5 grid grid-cols-2 gap-3"><button onClick={onSpin} className="rounded-2xl bg-pink-600 px-3 py-3 text-xs font-bold text-white hover:bg-pink-700 dark:bg-violet-600">🎡 Quay may mắn</button><button onClick={onBlindBox} className="rounded-2xl border border-pink-200 px-3 py-3 text-xs font-bold text-pink-700 hover:bg-pink-50 dark:border-violet-800 dark:text-violet-200">🎁 Mở hộp mù</button></div>
+          <p className="mt-3 text-xs leading-5 text-zinc-500">Mốc Khoai tây mở từ {unlockSpend.toLocaleString("vi-VN")}đ đã chi. Bạn chỉ được nhận một phần quà duy nhất ở mốc này.</p>
+          <div className="mt-5 grid grid-cols-2 gap-3"><button disabled={gachaClaimed || totalSpend < unlockSpend} onClick={onSpin} className="rounded-2xl bg-pink-600 px-3 py-3 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-45 dark:bg-violet-600">🎡 Quay may mắn</button><button disabled={gachaClaimed || totalSpend < unlockSpend} onClick={onBlindBox} className="rounded-2xl border border-pink-200 px-3 py-3 text-xs font-bold text-pink-700 disabled:cursor-not-allowed disabled:opacity-45 hover:bg-pink-50 dark:border-violet-800 dark:text-violet-200">🎁 Mở hộp mù</button></div>
+          {!gachaClaimed && totalSpend < unlockSpend && <p className="mt-3 text-xs font-bold text-amber-700 dark:text-amber-300">Còn thiếu {(unlockSpend - totalSpend).toLocaleString("vi-VN")}đ để mở khóa.</p>}
+          {gachaClaimed && <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-xs font-bold text-emerald-700 dark:bg-emerald-950/20 dark:text-emerald-300">Đã nhận quà của mốc này.</p>}
           {reward && <div role="status" className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs font-bold text-amber-900 dark:border-amber-800 dark:bg-amber-950/20 dark:text-amber-200">✨ Bạn nhận được: {reward}</div>}
           <div className="mt-5 flex flex-wrap gap-2 text-[9px] font-semibold text-zinc-500"><span className="rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-white/5">Voucher 10k–50k</span><span className="rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-white/5">Lượt Tarot demo</span><span className="rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-white/5">Quà ngẫu nhiên</span></div>
         </section>
+      </div>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className="stream-panel rounded-3xl bg-white p-5 dark:bg-[#1a1725]"><h2 className="text-sm font-black">Voucher & Quà của bạn</h2>{vouchers.length === 0 ? <p className="mt-3 text-xs text-zinc-500">Chưa có voucher hoặc quà còn hiệu lực.</p> : <div className="mt-3 space-y-2">{vouchers.map((item) => <article key={item.id} className="rounded-2xl border border-pink-100 bg-pink-50 p-3 dark:border-violet-900 dark:bg-violet-950/20"><p className="text-xs font-black">{item.title}</p><p className="mt-1 text-[10px] text-zinc-500">Mã: <strong>{item.code}</strong> · {item.discountPercent ? `Giảm ${item.discountPercent}%` : `Giảm ${(item.discountFlat ?? 0).toLocaleString("vi-VN")}đ`}</p><div className="mt-2 flex gap-2"><button onClick={() => onCopyVoucher(item.code)} className="rounded-lg border border-pink-200 px-2 py-1 text-[10px] font-bold">Sao chép mã</button><button onClick={() => onUseVoucher(item)} className="rounded-lg bg-pink-600 px-2 py-1 text-[10px] font-bold text-white">Dùng ngay</button></div></article>)}</div>}</section>
+        <section className="stream-panel rounded-3xl bg-white p-5 dark:bg-[#1a1725]"><h2 className="text-sm font-black">Voucher & Quà đã dùng</h2>{usedVouchers.length === 0 ? <p className="mt-3 text-xs text-zinc-500">Chưa có voucher đã sử dụng.</p> : <div className="mt-3 space-y-2">{usedVouchers.map((item) => <div key={item.id} className="rounded-2xl bg-zinc-50 p-3 dark:bg-white/5"><p className="text-xs font-bold">{item.title}</p><p className="mt-1 text-[10px] text-zinc-500">{item.code} · <span className="font-bold text-zinc-600">Đã sử dụng</span></p></div>)}</div>}</section>
       </div>
     </div>
   );

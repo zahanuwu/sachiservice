@@ -1,5 +1,6 @@
 ﻿"use client";
 import { useEffect, useState } from "react";
+import { linkDiscordAccount } from "@/lib/discord/link";
 
 export function DiscordProfileCard(props: any) {
   const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
@@ -7,6 +8,7 @@ export function DiscordProfileCard(props: any) {
   const [idInput, setIdInput] = useState("");
   const [openLink, setOpenLink] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [linkError, setLinkError] = useState("");
   useEffect(() => {
     try {
       const saved = localStorage.getItem("sachi_linked_discord_v1");
@@ -48,8 +50,9 @@ export function DiscordProfileCard(props: any) {
     <div className="mx-auto w-full max-w-[345px] text-left text-zinc-900 dark:text-white">
       <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-pink-300 bg-pink-100 px-3 py-1.5 text-[11px] text-pink-950 dark:border-pink-500/25 dark:bg-[#241d2b] dark:text-pink-100">
         <span className="truncate">{linked ? ("✓ " + linked.name) : "Chưa liên kết Discord"}</span>
-        <button type="button" onClick={() => setOpenLink(!openLink)} className="shrink-0 rounded-lg bg-[#5865F2] px-2.5 py-1 text-[10px] font-bold text-white">{linked ? "Đổi ID" : "Liên kết Discord"}</button>
+        <button type="button" onClick={async () => { try { const result = await linkDiscordAccount(); if (result.error) setLinkError(result.error.message); } catch (error) { setLinkError(error instanceof Error ? error.message : "Không thể liên kết Discord."); } setOpenLink(!openLink); }} className="shrink-0 rounded-lg bg-[#5865F2] px-2.5 py-1 text-[10px] font-bold text-white">{linked ? "Đổi ID" : "Liên kết Discord"}</button>
       </div>
+      {linkError && <p className="mb-2 rounded-lg bg-rose-50 px-2 py-1 text-[10px] text-rose-700">{linkError}</p>}
       {!linked && <div className="mb-2 flex gap-1.5 rounded-xl border border-pink-200 bg-pink-50 p-2 dark:border-violet-800 dark:bg-[#241d2b]"><input value={idInput} onChange={(e) => setIdInput(e.target.value)} inputMode="numeric" placeholder="Nhập Discord UID (18 số)" className="min-w-0 flex-1 rounded-lg border border-pink-200 bg-white px-2.5 py-1 text-xs text-zinc-900 dark:border-violet-800 dark:bg-[#141019] dark:text-white" /><button type="button" onClick={fetchDiscord} className="rounded-lg bg-[#5865F2] px-3 py-1 text-[11px] font-bold text-white">{loading ? "..." : "Lấy ID"}</button></div>}
       <button type="button" onClick={fetchDiscord} className="hidden" />
       {openLink && (

@@ -442,64 +442,11 @@ export const ACCOUNT_PRODUCTS: CatalogProduct[] = [
   },
 ];
 
-export const CUSTOMER_FEEDBACK: CustomerFeedback[] = [
-  {
-    name: "NaNa",
-    rank: "Khoai tây",
-    service: "Gói Discord Decor",
-    category: "digital",
-    productId: "tho-con-gam",
-    stars: 5,
-    id: "feedback-001",
-    approvalStatus: "approved",
-    quote: "Shop rep nhanh, gói decor nhận đủ và hướng dẫn cài rất dễ hiểu. Mình gửi bill là được hỗ trợ từng bước.",
-  },
-  {
-    name: "Mochi",
-    rank: "Cơm trắng",
-    service: "Duo Liên Quân",
-    category: "rank",
-    staffId: "be-mochi-game",
-    stars: 5,
-    id: "feedback-002",
-    approvalStatus: "approved",
-    quote: "Đặt lịch chơi game vui, bạn đồng hành đúng mô tả và cực kỳ nhiệt tình. Đơn SSM cũng được cập nhật tiến độ rõ ràng.",
-  },
-  {
-    name: "Khách ẩn danh",
-    rank: "Khách thân quen",
-    service: "Tarot & Bài Tây",
-    category: "tarot",
-    staffId: "miu-bai-tay",
-    stars: 5,
-    id: "feedback-003",
-    approvalStatus: "approved",
-    quote: "Buổi trải bài nhẹ nhàng, giải thích có tâm và không phán xét. Mình thấy bình tĩnh hơn sau khi trò chuyện.",
-  },
-  {
-    name: "Lime",
-    rank: "Tân binh",
-    service: "Des Banner/Card",
-    category: "design",
-    staffId: "linh-design",
-    stars: 5,
-    id: "feedback-004",
-    approvalStatus: "approved",
-    quote: "Banner lên màu đúng brief, nhận file đúng hẹn. Bạn designer còn gửi thêm bản crop để dùng làm avatar.",
-  },
-  {
-    name: "Mây Nhỏ",
-    rank: "Khoai tây",
-    service: "Clone & Gmail",
-    category: "digital",
-    productId: "gmail-fullmail",
-    stars: 5,
-    id: "feedback-005",
-    approvalStatus: "approved",
-    quote: "Mô tả bảo hành rõ ràng, shop hướng dẫn nhận hàng và lưu ý đổi thông tin bảo mật sau khi giao.",
-  },
-];
-
+export const CUSTOMER_FEEDBACK: CustomerFeedback[] = [];
+/*
+  Feedback is intentionally not seeded with demo testimonials. Real feedback
+  is created from completed orders and only becomes public after Admin approval.
+*/
 export const STORE_FAQ: StoreFaq[] = [
   {
     question: "Sau khi thanh toán, mình nhận hàng ở đâu?",

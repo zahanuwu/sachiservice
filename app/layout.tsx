@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     title: "Sachi Service",
   },
   icons: { apple: "/api/pwa-icon?v=latest", icon: "/api/pwa-icon?v=latest" },
+  other: { "apple-touch-startup-image": "/api/pwa-icon?v=latest" },
 };
 
 export const viewport: Viewport = {

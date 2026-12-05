@@ -91,6 +91,7 @@ import type {
   WithdrawalRequest,
   ShopSettings,
   StoreOrder,
+  RewardVoucher,
 } from "@/components/storefrontTypes";
 import {
   isAuthenticatedUser,
@@ -224,6 +225,7 @@ const INITIAL_SETTINGS: ShopSettings = {
   rankOwnerNote: "Đang online · Sẵn sàng tư vấn gói rank của bạn",
   rankSocialPosts: [],
   rankFeedback: [],
+  rewardUnlockSpend: 500000,
   socialPosts: [],
   mascotEnabled: true,
   mascotImageUrl: "",
@@ -242,6 +244,8 @@ interface PersistedDemo {
   customerDiscordId?: string;
   cardTransactions: CardTopupTransaction[];
   withdrawalRequests?: WithdrawalRequest[];
+  rewardVouchers?: RewardVoucher[];
+  gachaClaimed?: boolean;
 }
 
 interface CheckoutUser {
@@ -291,6 +295,10 @@ type DiscordWebhookPayload =
   | { type: "test-points"; discordId: string };
 
 const currency = (amount: number) => `${amount.toLocaleString("vi-VN")}đ`;
+
+function removeSeedFeedback(feedback: CustomerFeedback[] | undefined) {
+  return (feedback ?? []).filter((item) => !["feedback-001", "feedback-002", "feedback-003", "feedback-004", "feedback-005"].includes(item.id ?? ""));
+}
 
 function isSyncedDiscordProduct(value: unknown): value is CatalogProduct {
   if (typeof value !== "object" || value === null) return false;
@@ -383,6 +391,8 @@ export default function SachiServiceApp() {
   >("this-month");
   const [rewardMessage, setRewardMessage] = useState("");
   const [myRewards, setMyRewards] = useState<string[]>([]);
+  const [rewardVouchers, setRewardVouchers] = useState<RewardVoucher[]>([]);
+  const [gachaClaimed, setGachaClaimed] = useState(false);
   const [saleRemaining, setSaleRemaining] = useState(0);
   const [topupReference, setTopupReference] = useState("NAP-SACHI-DEMO");
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -459,7 +469,8 @@ export default function SachiServiceApp() {
         if (!response.ok) return;
         const payload: unknown = await response.json();
         if (!disposed && typeof payload === "object" && payload !== null && "settings" in payload && typeof payload.settings === "object" && payload.settings !== null) {
-          setSettings((current) => ({ ...current, ...(payload.settings as Partial<ShopSettings>) }));
+          const incoming = payload.settings as Partial<ShopSettings>;
+          setSettings((current) => ({ ...current, ...incoming, feedback: removeSeedFeedback(incoming.feedback ?? current.feedback) }));
         }
       } catch (error) { console.warn("Không tải được cấu hình dùng chung:", error); }
     };
@@ -680,6 +691,7 @@ export default function SachiServiceApp() {
           setSettings({
             ...INITIAL_SETTINGS,
             ...parsed.settings,
+            feedback: removeSeedFeedback(parsed.settings.feedback),
             talents: parsed.settings.talents ?? [...BOOKING_TALENTS],
             cardTopupDiscounts: {
               ...DEFAULT_CARD_TOPUP_DISCOUNTS,
@@ -706,6 +718,8 @@ export default function SachiServiceApp() {
           setCustomerDiscordId(parsed.customerDiscordId ?? "");
           setCardTransactions(parsed.cardTransactions ?? []);
           setWithdrawalRequests(parsed.withdrawalRequests ?? []);
+          setRewardVouchers(parsed.rewardVouchers ?? []);
+          setGachaClaimed(parsed.gachaClaimed ?? false);
         }
       } catch (error) {
         console.error("Không thể tải dữ liệu Sachi demo:", error);
@@ -730,6 +744,8 @@ export default function SachiServiceApp() {
       customerDiscordId,
       cardTransactions,
       withdrawalRequests,
+      rewardVouchers,
+      gachaClaimed,
     };
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
@@ -741,7 +757,7 @@ export default function SachiServiceApp() {
         storageWarningShown.current = true;
       }
     }
-  }, [isReady, settings, cart, balance, orders, points, totalSpend, memberName, customerDiscordId, cardTransactions, withdrawalRequests, showToast]);
+  }, [isReady, settings, cart, balance, orders, points, totalSpend, memberName, customerDiscordId, cardTransactions, withdrawalRequests, rewardVouchers, gachaClaimed, showToast]);
 
   useEffect(
     () => () => {
@@ -758,19 +774,6 @@ export default function SachiServiceApp() {
     return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    const demoNames = ["NaNa", "Mochi", "Bắp Rang", "Luna"];
-    const demoProducts = settings.products.slice(0, 6);
-    if (demoProducts.length === 0) return;
-    let index = 0;
-    const timer = setInterval(() => {
-      const product = demoProducts[index % demoProducts.length];
-      const name = demoNames[index % demoNames.length];
-      setLiveNotice(`${name} vừa quan tâm ${product.name} · hoạt động minh họa`);
-      index += 1;
-    }, 32000);
-    return () => clearInterval(timer);
-  }, [settings.products]);
 
   const cartSubtotal = cart.reduce(
     (sum, line) => sum + line.product.price * line.quantity,
@@ -999,6 +1002,9 @@ export default function SachiServiceApp() {
             : "Đơn demo đã ghi nhận. Chưa kết nối hệ thống giao hàng thật.",
       },
     );
+    if (appliedVoucher) {
+      setRewardVouchers((current) => current.map((item) => item.code === appliedVoucher.code ? { ...item, used: true } : item));
+    }
     void notifyDiscordWebhook({
       type: "bank-log",
       txType: "VIETQR_CONFIRM",
@@ -1019,7 +1025,11 @@ export default function SachiServiceApp() {
 
   const handleVoucher = () => {
     const code = voucherText.trim().toUpperCase();
-    if (code === "SACHI10") {
+    const owned = rewardVouchers.find((item) => item.code === code && !item.used);
+    if (owned) {
+      setAppliedVoucher({ code, percent: (owned.discountPercent ?? 0) / 100, flat: owned.discountFlat ?? 0 });
+      showToast(`Đã áp dụng voucher ${code}.`);
+    } else if (code === "SACHI10") {
       setAppliedVoucher({ code, percent: 0.1, flat: 0 });
       showToast("Áp dụng voucher SACHI10 · giảm 10% demo.");
     } else if (code === "NEWBIE") {
@@ -1104,13 +1114,21 @@ export default function SachiServiceApp() {
   };
 
   const handleSpin = (blindBox = false) => {
-    const prizes = blindBox
-      ? ["Voucher 10.000đ demo", "Voucher 20.000đ demo", "1 lượt Tarot demo", "Hộp quà chưa mở"]
-      : ["Voucher 10.000đ demo", "Voucher 30.000đ demo", "1 lượt Tarot demo", "Mã giảm giá 50.000đ demo"];
+    const unlockSpend = settings.rewardUnlockSpend ?? 500000;
+    if (totalSpend < unlockSpend || gachaClaimed) {
+      showToast(gachaClaimed ? "Bạn đã nhận quà của mốc này." : `Còn thiếu ${(unlockSpend - totalSpend).toLocaleString("vi-VN")}đ để mở khóa.`);
+      return;
+    }
+    const prizes: { title: string; discountPercent?: number; discountFlat?: number }[] = blindBox
+      ? [{ title: "Voucher 20.000đ", discountFlat: 20000 }]
+      : [{ title: "Voucher 10%", discountPercent: 10 }];
     const prize = prizes[Math.floor(Math.random() * prizes.length)];
-    setRewardMessage(prize);
-    setMyRewards((current) => [prize, ...current].slice(0, 5));
-    showToast(`Bạn nhận được: ${prize}`);
+    const reward: RewardVoucher = { id: `reward-${Date.now().toString(36)}`, code: `SACHI-${Math.random().toString(36).slice(2, 6).toUpperCase()}`, title: prize.title, discountPercent: prize.discountPercent, discountFlat: prize.discountFlat, used: false, createdAt: new Date().toISOString() };
+    setRewardMessage(`${reward.title} · ${reward.code}`);
+    setRewardVouchers((current) => [reward, ...current]);
+    setMyRewards((current) => [reward.title, ...current].slice(0, 5));
+    setGachaClaimed(true);
+    showToast(`Bạn nhận được: ${reward.title}`);
   };
 
   const handleHiring = (role: string, contact: string, message: string) => {
@@ -1623,7 +1641,7 @@ export default function SachiServiceApp() {
         )}
         {activeTab === "rewards" && (
           <div className="space-y-4">
-            <RewardsView memberName={memberName} onMemberNameChange={setMemberName} totalSpend={totalSpend} points={points} reward={rewardMessage} onSpin={() => handleSpin()} onBlindBox={() => handleSpin(true)} />
+            <RewardsView memberName={memberName} onMemberNameChange={setMemberName} totalSpend={totalSpend} unlockSpend={settings.rewardUnlockSpend ?? 500000} points={points} reward={rewardMessage} onSpin={() => handleSpin()} onBlindBox={() => handleSpin(true)} gachaClaimed={gachaClaimed} vouchers={rewardVouchers.filter((item) => !item.used)} usedVouchers={rewardVouchers.filter((item) => item.used)} onUseVoucher={(item) => { setVoucherText(item.code); setAppliedVoucher({ code: item.code, percent: (item.discountPercent ?? 0) / 100, flat: item.discountFlat ?? 0 }); showToast(`Đã áp dụng ${item.code} vào giỏ hàng.`); }} onCopyVoucher={(code) => void copyText(code, "mã voucher")} />
             <CommunityPerks onCopy={(value, label) => void copyText(value, label)} onAddPoints={(earned) => setPoints((current) => current + earned)} onSevenDay={() => handleSpin(true)} />
             {myRewards.length > 0 && <div className="stream-panel rounded-2xl bg-white p-4 dark:bg-[#1a1725]"><p className="text-xs font-extrabold">Phần thưởng demo gần đây</p><div className="mt-2 flex flex-wrap gap-2">{myRewards.map((reward, index) => <span key={`${reward}-${index}`} className="rounded-full bg-amber-50 px-3 py-1.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/20 dark:text-amber-200">{reward}</span>)}</div></div>}
           </div>
