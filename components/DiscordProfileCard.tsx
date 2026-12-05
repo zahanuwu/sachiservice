@@ -184,7 +184,7 @@ export function DiscordProfileCard(props: any) {
     : isAvatarFrame
       ? (animImg || staticImg)
       : "";
-  const skuVideo = (it: any) => it?.videoUrl || (it?.sku && /^\d{15,22}$/.test(String(it.sku)) ? `${DISCORD_CDN}/media/v1/collectibles-shop/${it.sku}/video` : "");
+  const skuVideo = (it: any) => it?.videoUrl || (it?.sku && /^\d{15,22}$/.test(String(it.sku)) ? `$https://discordapp.comcollectibles-shop/${it.sku}/video` : "");
   const activeProfileFrame = isBundle
     ? normalizeAssetUrl(bp.profileFrameUrl || "", "frame")
     : isProfileFrame
