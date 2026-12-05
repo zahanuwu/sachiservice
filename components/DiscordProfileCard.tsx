@@ -19,7 +19,7 @@ function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "other" = "other"
   if (!rawUrl) return "";
   let u = rawUrl.trim();
   if (u.startsWith("/")) u = DISCORD_CDN + u;
-  u = u.replace(/passthrough=false/gi, "passthrough=true");
+  u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
   if (kind === "nameplate") {
     u = u.replace(//static(?.*)?$/i, "/animated");
   } else if (
@@ -171,7 +171,7 @@ export function DiscordProfileCard(props: any) {
       ? animImg
       : "";
   const videoImg = activeNameplate && activeNameplate.endsWith("/animated")
-    ? activeNameplate.replace(//animated$/i, "/video")
+    ? activeNameplate.replace(new RegExp("/animated$", "i"), "/video")
     : (product?.videoUrl || "");
 
   const fetchDiscord = async () => {
