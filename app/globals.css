@@ -39,6 +39,22 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+main { scroll-margin-top: 5rem; }
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  main { padding-bottom: max(7rem, calc(7rem + env(safe-area-inset-bottom))); }
+}
+
+#decor-preview-box > div {
+  background: #fff;
+  color: #18181b;
+}
+
+.dark #decor-preview-box > div {
+  background: #18191c;
+  color: #fff;
+}
+
 button,
 a,
 input {

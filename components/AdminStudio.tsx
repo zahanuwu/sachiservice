@@ -184,6 +184,7 @@ export default function AdminStudio({
   const [newProductName, setNewProductName] = useState("");
   const [newProductPrice, setNewProductPrice] = useState(25000);
   const [newProductCategory, setNewProductCategory] = useState<CatalogCategory>("discord");
+  const [newProductImage, setNewProductImage] = useState("");
   const [blacklistDraft, setBlacklistDraft] = useState("");
   const [feedbackName, setFeedbackName] = useState("");
   const [feedbackService, setFeedbackService] = useState("");
@@ -656,9 +657,11 @@ export default function AdminStudio({
       stock: 10,
       warranty: "Hỗ trợ theo đơn",
       description: "Sản phẩm mới · cập nhật mô tả trong Admin Studio.",
+      ...(newProductImage ? { imageUrl: newProductImage } : {}),
     };
     updateSettings({ products: [...(settings.products ?? []), product] });
     setNewProductName("");
+    setNewProductImage("");
     notify("Đã thêm sản phẩm vào danh mục đã chọn.");
   };
 
@@ -1117,6 +1120,7 @@ export default function AdminStudio({
                 <select aria-label="Danh mục sản phẩm mới" value={newProductCategory} onChange={(event) => setNewProductCategory(event.target.value as CatalogCategory)} className={inputClass}>
                   <option value="discord">Discord Decor</option><option value="nitro">Discord Nitro</option><option value="premium">Tài khoản Premium</option><option value="accounts">Clone & Gmail</option><option value="buff">Buff MXH</option><option value="events">Cày SSM & Sự kiện</option><option value="booking">Dịch vụ đặt lịch</option>
                 </select>
+                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-pink-200 px-3 py-2 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200"><ImagePlus className="h-4 w-4" /> Ảnh<input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) { const reader = new FileReader(); reader.onload = () => { if (typeof reader.result === "string") setProductCrop({ source: reader.result, id: "__new__" }); }; reader.readAsDataURL(file); } event.target.value = ""; }} /></label>
                 <button onClick={addProduct} className="kawaii-button-primary inline-flex items-center justify-center gap-2 px-4 py-2 text-xs"><Plus className="h-4 w-4" /> Thêm</button>
               </div>
               <div className="space-y-3">
@@ -1484,7 +1488,7 @@ export default function AdminStudio({
           </button>
         </footer>
       </section>
-    </div>{productCrop && <ImageCropper source={productCrop.source} kind="product" onClose={() => setProductCrop(null)} onSave={(value) => { updateProduct(productCrop.id, { imageUrl: value }); setProductCrop(null); notify("Đã cắt và cập nhật ảnh sản phẩm."); }} />}</>
+    </div>{productCrop && <ImageCropper source={productCrop.source} kind="product" onClose={() => setProductCrop(null)} onSave={(value) => { if (productCrop.id === "__new__") setNewProductImage(value); else updateProduct(productCrop.id, { imageUrl: value }); setProductCrop(null); notify("Đã cắt và cập nhật ảnh sản phẩm."); }} />}</>
   );
 }
 
