@@ -42,6 +42,8 @@ function connectionIcon(type: string) {
 }
 
 export function DiscordProfileCard(props: any) {
+const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
+
 
   const resolvedProduct = (() => {
     if (!product) return null;
@@ -63,7 +65,7 @@ export function DiscordProfileCard(props: any) {
     };
   })();
 
-  const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
+  
   const [linked, setLinked] = useState<any>(null);
   const [idInput, setIdInput] = useState("");
   const [loading, setLoading] = useState(false);
