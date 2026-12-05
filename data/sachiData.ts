@@ -6,6 +6,8 @@ export interface DecorProduct {
   price: number;
   originalPrice: number;
   imageUrl?: string;
+  animationUrl?: string;
+  effectLayers?: string[];
   sku?: string;
   decorType?: "avatar-frame" | "profile-effect" | "nameplate";
   collectionCategory?: string;
@@ -34,6 +36,8 @@ export interface CatalogProduct {
   warranty: string;
   description: string;
   imageUrl?: string;
+  animationUrl?: string;
+  effectLayers?: string[];
   autoDeliveryData?: string[];
   sku?: string;
   decorType?: "avatar-frame" | "profile-effect" | "nameplate";

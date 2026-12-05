@@ -196,6 +196,8 @@ export default function AdminStudio({
   const [testDiscordId, setTestDiscordId] = useState("");
   const [webhookTest, setWebhookTest] = useState<"order" | "points" | "bank" | null>(null);
   const [productCrop, setProductCrop] = useState<{ source: string; id: string } | null>(null);
+  const [pwaCrop, setPwaCrop] = useState<{ source: string; field: "pwaIconUrl" | "pwaSplashBackgroundUrl" } | null>(null);
+  const [talentCrop, setTalentCrop] = useState<{ source: string; talentId: string; field: "avatarUrl" | "bannerUrl" } | null>(null);
 
   const productCount = (settings.products ?? []).length;
   const tabs: { id: StudioTab; label: string }[] = [
@@ -264,8 +266,18 @@ export default function AdminStudio({
     if (!file || !file.type.startsWith("image/")) return;
     if (file.size > 2 * 1024 * 1024) { notify("Ảnh tối đa 2 MB để Safari/PWA tải ổn định."); return; }
     const reader = new FileReader();
-    reader.onload = () => updateSettings({ [field]: typeof reader.result === "string" ? reader.result : "" });
+    reader.onload = () => { if (typeof reader.result === "string") setPwaCrop({ source: reader.result, field }); };
     reader.readAsDataURL(file);
+  };
+
+  const savePwaImage = async (value: string, field: "pwaIconUrl" | "pwaSplashBackgroundUrl") => {
+    let next = value;
+    try {
+      const response = await fetch("/api/site-assets", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dataUrl: value, name: field }) });
+      const payload = await response.json() as { url?: string; error?: string };
+      if (response.ok && payload.url) next = payload.url;
+    } catch { /* local data URL remains a safe offline fallback */ }
+    updateSettings({ [field]: next });
   };
 
   const addSticker = (rawUrl: string, id: string) => {
@@ -519,7 +531,7 @@ export default function AdminStudio({
         setError("Không đọc được ảnh hồ sơ.");
         return;
       }
-      updateTalent(talentId, { [field]: reader.result });
+      setTalentCrop({ source: reader.result, talentId, field });
     };
     reader.onerror = () => setError("Không thể đọc ảnh hồ sơ.");
     reader.readAsDataURL(file);
@@ -1223,8 +1235,8 @@ export default function AdminStudio({
                       </div>
                       <p className="mt-2 text-[9px] text-zinc-500">Không cấp quyền chỉnh sửa các khu vực sản phẩm, bài đăng hoặc cài đặt shop.</p>
                     </fieldset>
-                    <Field label="Ảnh đại diện URL"><input value={talent.avatarUrl ?? ""} onChange={(event) => updateTalent(talent.id, { avatarUrl: event.target.value })} placeholder="https://..." className={inputClass} /><input type="file" accept="image/*" onChange={(event) => updateTalentImage(event, talent.id, "avatarUrl")} className="mt-2 block w-full text-[10px]" /></Field>
-                    <Field label="Banner URL"><input value={talent.bannerUrl ?? ""} onChange={(event) => updateTalent(talent.id, { bannerUrl: event.target.value })} placeholder="https://..." className={inputClass} /><input type="file" accept="image/*" onChange={(event) => updateTalentImage(event, talent.id, "bannerUrl")} className="mt-2 block w-full text-[10px]" /></Field>
+                    <Field label="Avatar hồ sơ"><label className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">📤 Tải ảnh từ thiết bị<input type="file" accept="image/*" className="sr-only" onChange={(event) => updateTalentImage(event, talent.id, "avatarUrl")} /></label>{talent.avatarUrl && <img src={talent.avatarUrl} alt="Xem trước Avatar" className="mt-2 h-14 w-14 rounded-full object-cover" />}</Field>
+                    <Field label="Banner hồ sơ"><label className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">📤 Tải ảnh từ thiết bị<input type="file" accept="image/*" className="sr-only" onChange={(event) => updateTalentImage(event, talent.id, "bannerUrl")} /></label>{talent.bannerUrl && <img src={talent.bannerUrl} alt="Xem trước Banner" className="mt-2 h-14 w-full rounded-xl object-cover" />}</Field>
                     <Field label="About me"><textarea rows={4} value={talent.about ?? talent.bio} onChange={(event) => updateTalent(talent.id, { about: event.target.value, bio: event.target.value })} className={inputClass} /></Field>
                     <Field label="Mô tả ngắn"><textarea rows={4} value={talent.bio} onChange={(event) => updateTalent(talent.id, { bio: event.target.value })} className={inputClass} /></Field>
                     <Field label="Huy hiệu chuyên môn · mỗi dòng một mục"><textarea rows={3} value={(talent.badges ?? []).join("\n")} onChange={(event) => updateTalent(talent.id, { badges: event.target.value.split(/\r?\n/).map((value) => value.trim()).filter(Boolean) })} className={inputClass} /></Field>
@@ -1347,14 +1359,14 @@ export default function AdminStudio({
               </section>
               <section className="space-y-3 rounded-2xl border border-pink-200 bg-pink-50/50 p-4 dark:border-violet-900/60 dark:bg-violet-950/10">
                 <div><h3 className="text-sm font-extrabold">PWA · Icon & nền khởi động</h3><p className="mt-1 text-[10px] text-zinc-500">Lưu trên máy chủ để manifest và Home Screen dùng cùng cấu hình mới nhất.</p></div>
-                <Field label="URL icon (PNG/JPG/WebP) hoặc tải ảnh">
-                  <input value={settings.pwaIconUrl ?? ""} onChange={(event) => updateSettings({ pwaIconUrl: event.target.value })} placeholder="https://.../icon.png" className={inputClass} />
-                  <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => handleDataImage(event, "pwaIconUrl")} className="mt-2 block w-full text-[10px]" />
+                <Field label="Icon App · tải ảnh và cắt 1:1">
+                  <label className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">📤 Tải ảnh từ thiết bị<input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(event) => handleDataImage(event, "pwaIconUrl")} /></label>
+                  {settings.pwaIconUrl && <img src={settings.pwaIconUrl} alt="Xem trước Icon App" className="mt-2 h-16 w-16 rounded-2xl object-cover" />}
                 </Field>
                 <Field label="Nền splash iOS (màu HEX)"><input value={settings.pwaSplashColor ?? "#FFF6F9"} onChange={(event) => updateSettings({ pwaSplashColor: event.target.value })} className={inputClass} /></Field>
-                <Field label="Ảnh nền splash (URL hoặc tải ảnh)">
-                  <input value={settings.pwaSplashBackgroundUrl ?? ""} onChange={(event) => updateSettings({ pwaSplashBackgroundUrl: event.target.value })} placeholder="https://.../splash.jpg" className={inputClass} />
-                  <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => handleDataImage(event, "pwaSplashBackgroundUrl")} className="mt-2 block w-full text-[10px]" />
+                <Field label="Ảnh nền Splash iPhone · cắt dọc 9:16">
+                  <label className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">📤 Tải ảnh từ thiết bị<input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(event) => handleDataImage(event, "pwaSplashBackgroundUrl")} /></label>
+                  {settings.pwaSplashBackgroundUrl && <img src={settings.pwaSplashBackgroundUrl} alt="Xem trước Splash" className="mt-2 h-28 w-16 rounded-xl object-cover" />}
                 </Field>
               </section>
               <section className="space-y-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700">
@@ -1490,7 +1502,7 @@ export default function AdminStudio({
           </button>
         </footer>
       </section>
-    </div>, document.body)}{productCrop && <ImageCropper source={productCrop.source} kind="product" onClose={() => setProductCrop(null)} onSave={(value) => { if (productCrop.id === "__new__") setNewProductImage(value); else updateProduct(productCrop.id, { imageUrl: value }); setProductCrop(null); notify("Đã cắt và cập nhật ảnh sản phẩm."); }} />}</>
+    </div>, document.body)}{productCrop && <ImageCropper source={productCrop.source} kind="product" onClose={() => setProductCrop(null)} onSave={(value) => { if (productCrop.id === "__new__") setNewProductImage(value); else updateProduct(productCrop.id, { imageUrl: value }); setProductCrop(null); notify("Đã cắt và cập nhật ảnh sản phẩm."); }} />}{pwaCrop && <ImageCropper source={pwaCrop.source} kind={pwaCrop.field === "pwaIconUrl" ? "avatar" : "splash"} onClose={() => setPwaCrop(null)} onSave={(value) => { void savePwaImage(value, pwaCrop.field); setPwaCrop(null); notify("Đã cắt và tải ảnh PWA lên."); }} />}{talentCrop && <ImageCropper source={talentCrop.source} kind={talentCrop.field === "avatarUrl" ? "avatar" : "banner"} onClose={() => setTalentCrop(null)} onSave={(value) => { updateTalent(talentCrop.talentId, { [talentCrop.field]: value }); setTalentCrop(null); notify("Đã cắt và cập nhật ảnh hồ sơ."); }} />}</>
   );
 }
 

@@ -28,6 +28,35 @@ const fallbackItems: JsonRecord[] = [
   { sku_id: "1370000000000000018", name: "Golden Wishes · Nameplate", category: "Cloud Garden", type: "NAMEPLATE", asset: "sachi-golden-wishes", price_usd: 9.99 },
 ];
 
+function normalizeItemshopPayload(payload: unknown): JsonRecord[] {
+  if (!isRecord(payload)) return [];
+  const data = isRecord(payload.data) ? payload.data : payload;
+  const sections = Array.isArray(data.sections) ? data.sections : [];
+  const items: JsonRecord[] = [];
+  for (const section of sections) {
+    if (!isRecord(section) || !Array.isArray(section.items)) continue;
+    for (const raw of section.items) {
+      if (!isRecord(raw)) continue;
+      const price = isRecord(raw.price) ? raw.price : {};
+      const images = isRecord(raw.images) ? raw.images : {};
+      const card = getText(images, ["card", "render"]);
+      items.push({
+        ...raw,
+        sku_id: getText(raw, ["id", "itemKey"]),
+        category_name: getText(section, ["title", "category"]) || "Discord Collectibles",
+        type: getText(raw, ["type"]),
+        price_usd: price.amount,
+        preview_url: card,
+        image_url: card,
+        animation_url: getText(images, ["render"]),
+        effectLayers: Array.isArray(raw.effects) ? raw.effects : [],
+        asset: card,
+      });
+    }
+  }
+  return items;
+}
+
 const isRecord = (value: unknown): value is JsonRecord =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
@@ -162,6 +191,8 @@ function getAsset(item: JsonRecord) {
 function getPreviewUrl(item: JsonRecord, type: NonNullable<CatalogProduct["decorType"]>, sku: string) {
   const direct = getText(item, [
     "thumbnailPreviewSrc",
+    "animation_url",
+    "render_url",
     "preview_url",
     "previewUrl",
     "image_url",
@@ -197,9 +228,10 @@ function getPreviewUrl(item: JsonRecord, type: NonNullable<CatalogProduct["decor
   }
 
   const safeAsset = asset.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
-  const filename = /\.(?:png|jpe?g|gif|webp|avif)$/i.test(safeAsset) ? safeAsset : `${safeAsset}.png`;
-  const path = type === "avatar-frame" ? "avatar-decoration-presets" : type === "profile-effect" ? "profile-effects" : "collectibles";
-  return `https://cdn.discordapp.com/${path}/${filename}?size=240&passthrough=true`;
+  if (type === "avatar-frame") return `https://cdn.discordapp.com/avatar-decoration-presets/${safeAsset}.png?size=240&passthrough=true`;
+  if (type === "nameplate") return `https://cdn.discordapp.com/collectibles/${safeAsset}`;
+  const filename = /\.(?:png|jpe?g|gif|webp|avif|webm)$/i.test(safeAsset) ? safeAsset : `${safeAsset}.png`;
+  return `https://cdn.discordapp.com/profile-effects/${filename}?size=240&passthrough=true`;
 }
 
 function getFallbackImageUrl(sku: string) {
@@ -208,23 +240,13 @@ function getFallbackImageUrl(sku: string) {
 }
 
 function getPriceOptions(priceUsd: number): DecorPriceOption[] {
-  const tier = priceUsd <= 4.99
-    ? [79000, 66000]
-    : priceUsd <= 5.99
-      ? [92000, 79000]
-      : priceUsd <= 6.99
-        ? [105000, 79000]
-        : priceUsd <= 7.99
-          ? [118000, 92000]
-          : priceUsd <= 8.99
-            ? [131000, 105000]
-            : [146000, 118000];
-  const [giftPrice, keepAccountPrice] = tier;
+  const tier = priceUsd <= 4.99 ? [79000, 66000] : priceUsd <= 5.99 ? [92000, 79000] : priceUsd <= 6.99 ? [105000, 79000] : priceUsd <= 7.99 ? [118000, 92000] : priceUsd <= 8.99 ? [136000, 118000] : priceUsd <= 9.99 ? [146000, 131000] : priceUsd <= 12.99 ? [189000, 146000] : priceUsd <= 17.99 ? [269000, 205000] : [319000, 220000];
+  const [noNitroPrice, withNitroPrice] = tier;
 
   return [
-    { id: "no-nitro", label: "Giữ acc · Không Nitro", price: keepAccountPrice, originalPrice: giftPrice, originalUsd: priceUsd },
-    { id: "with-nitro", label: "Giữ acc · Có Nitro", price: keepAccountPrice, originalPrice: giftPrice, originalUsd: priceUsd },
-    { id: "gift", label: "Gift", price: giftPrice, originalPrice: giftPrice, originalUsd: priceUsd },
+    { id: "no-nitro", label: "Không Nitro", price: noNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
+    { id: "with-nitro", label: "Có Nitro", price: withNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
+    { id: "gift", label: "Gift", price: noNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
   ];
 }
 
@@ -257,6 +279,8 @@ function toCatalogProduct({ item, category }: CategorizedItem): CatalogProduct |
     warranty: "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
     description: `${categoryName} · ${typeLabel} · giá tham khảo quy đổi từ $${priceUsd.toFixed(2)}.`,
     imageUrl: getPreviewUrl(item, decorType, sku),
+    animationUrl: getText(item, ["animation_url", "render_url"]),
+    effectLayers: Array.isArray(item.effectLayers) ? item.effectLayers.filter((value): value is string => typeof value === "string") : [],
     sku,
     decorType,
     collectionCategory: categoryName,
@@ -288,47 +312,29 @@ function addSkuId(products: CatalogProduct[]) {
 }
 
 export async function GET() {
-  try {
+  const sources = [
+    { url: "https://itemshop.gg/api/v1/shop/discord", headers: { Accept: "application/json", "User-Agent": "SachiService-CollectiblesCatalog/2.0" } },
+    { url: "https://discord.com/api/v9/collectibles-categories?country_code=US", headers: { Accept: "application/json", "User-Agent": "SachiService-CollectiblesCatalog/2.0" } },
+  ];
+  for (const source of sources) try {
     const response = await fetch(
-      "https://discord.com/api/v9/collectibles-categories?country_code=US",
+      source.url,
       {
-        headers: {
-          Accept: "application/json",
-          "User-Agent": "SachiService-CollectiblesCatalog/1.0",
-        },
-        signal: AbortSignal.timeout(7000),
+        headers: source.headers,
+        signal: AbortSignal.timeout(12000),
         next: { revalidate: 300 },
       },
     );
-
-    if (!response.ok) {
-      throw new Error(`Discord Collectibles API trả về HTTP ${response.status}.`);
-    }
-
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload: unknown = await response.json();
-    const items = normalizeCatalog(payload);
-    if (items.length === 0) {
-      throw new Error("Discord Collectibles API không trả về sản phẩm có đủ thông tin.");
-    }
-
-    return Response.json(
-      { items: addSkuId(items), count: items.length, source: "discord", warning: null },
-      { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=600" } },
-    );
+    const sourcePayload = source.url.includes("itemshop.gg") ? normalizeItemshopPayload(payload) : payload;
+    const items = normalizeCatalog(sourcePayload);
+    if (items.length === 0) throw new Error("Không có sản phẩm hợp lệ");
+    return Response.json({ items: addSkuId(items), count: items.length, source: source.url.includes("itemshop.gg") ? "itemshop.gg" : "discord", warning: null, attribution: "https://itemshop.gg/discord" }, { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=600" } });
   } catch (error) {
-    console.warn(
-      "Discord catalog sync đang dùng bộ dữ liệu dự phòng:",
-      error instanceof Error ? error.message : "Lỗi không xác định.",
-    );
-    const items = getFallbackCatalog();
-    return Response.json(
-      {
-        items: addSkuId(items),
-        count: items.length,
-        source: "fallback",
-        warning: "Discord API không sẵn sàng; đây là dữ liệu mẫu, SKU/link có thể không còn tồn tại.",
-      },
-      { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=600" } },
-    );
+    console.warn("Discord catalog source failed:", source.url, error instanceof Error ? error.message : error);
   }
+
+  /* Do not silently replace a real catalog with the old 18-item demo list. */
+  return Response.json({ items: [], count: 0, source: "unavailable", warning: "Nguồn Discord Shop hiện không phản hồi; vui lòng thử lại sau." }, { status: 503, headers: { "Cache-Control": "no-store" } });
 }

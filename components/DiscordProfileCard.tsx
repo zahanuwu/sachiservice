@@ -61,6 +61,7 @@ export function DiscordProfileCard(props: any) {
   const ava = linked?.avatar || avatarUrl || "";
   const ban = linked?.banner || bannerUrl || "";
   const img = product?.imageUrl || "";
+  const animation = product?.animationUrl || "";
 
   return (
     <div className="mx-auto w-full max-w-[345px] text-left text-zinc-900 dark:text-white">
@@ -71,7 +72,7 @@ export function DiscordProfileCard(props: any) {
       {linkError && <p className="mb-2 rounded-lg bg-rose-50 px-2 py-1 text-[10px] text-rose-700">{linkError}</p>}
       <div className="mb-2 flex gap-1.5 rounded-xl border border-pink-200 bg-pink-50 p-2 dark:border-violet-800 dark:bg-[#241d2b]"><input value={idInput} onChange={(e) => setIdInput(e.target.value.replace(/\D/g, "").slice(0, 20))} inputMode="numeric" placeholder="Nhập Discord UID (17–20 số)" className="min-w-0 flex-1 rounded-lg border border-pink-200 bg-white px-2.5 py-1 text-xs text-zinc-900 dark:border-violet-800 dark:bg-[#141019] dark:text-white" /><button type="button" disabled={loading} onClick={fetchDiscord} className="rounded-lg bg-[#5865F2] px-3 py-1 text-[11px] font-bold text-white disabled:opacity-50">{loading ? "..." : "Lấy ID"}</button></div>
       <div className={isBanner ? "relative overflow-hidden rounded-2xl border-4 border-pink-200 bg-white shadow-lg dark:border-sky-200 dark:bg-[#1e1f22]" : "relative overflow-hidden rounded-2xl border border-pink-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-[#1e1f22]"}>
-        {isEffect && img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50" />}
+        {isEffect && (animation || img) && (animation.endsWith(".webm") ? <video src={animation} autoPlay loop muted playsInline className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60" /> : <img src={animation || img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50" />)}
         <div className="relative h-20 w-full bg-pink-200 dark:bg-pink-300">
           {ban && <img src={ban} alt="" className="h-full w-full object-cover" />}
           {isBanner && img && <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80" />}

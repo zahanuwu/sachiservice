@@ -31,7 +31,6 @@ export async function writeSharedSettings(value: Partial<ShopSettings>) {
   if (!supabase) throw new Error("Chưa cấu hình Supabase cho dữ liệu dùng chung.");
   const payload = JSON.stringify(value);
   const storageResult = await supabase.storage.from(SETTINGS_BUCKET).upload(SETTINGS_OBJECT, new Blob([payload], { type: "application/json" }), { upsert: true, contentType: "application/json" });
-  const { error } = await supabase.from("site_settings").upsert({ key: SITE_SETTINGS_KEY, value, updated_at: new Date().toISOString() });
-  if (storageResult.error) throw new Error(storageResult.error.message);
-  if (error) throw error;
+  const tableResult = await supabase.from("site_settings").upsert({ key: SITE_SETTINGS_KEY, value, updated_at: new Date().toISOString() });
+  if (storageResult.error && tableResult.error) throw new Error(`${storageResult.error.message}; ${tableResult.error.message}`);
 }
