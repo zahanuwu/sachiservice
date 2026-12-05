@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 type DiscordBadge = { id: string; description: string; iconUrl: string };
 type DiscordConnection = { type: string; name: string; verified: boolean };
@@ -133,7 +133,7 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const id = (searchParams.get("id") || "").trim();
   if (!/^\d{17,20}$/.test(id)) {
-    return NextResponse.json({ error: "Discord UID cần 17–20 chữ số." }, { status: 400 });
+    return NextResponse.json({ error: "Discord UID c?n 17�20 ch? s?." }, { status: 400 });
   }
   const sources: Array<() => Promise<unknown | null>> = [];
   if (process.env.DISCORD_BOT_TOKEN) {
@@ -144,7 +144,7 @@ export async function GET(req: Request) {
     () => fetchProfile(`https://japi.rest{encodeURIComponent(id)}`),
     () => fetchProfile(`https://lanyard.rest{encodeURIComponent(id)}`),
   );
-  let best: DiscordProfile | null = null;
+  let best: any = null;
   for (const source of sources) {
     try {
       const payload = await source();
@@ -169,5 +169,5 @@ export async function GET(req: Request) {
     } catch {}
   }
   if (best) return NextResponse.json(best, { headers: { "Cache-Control": "no-store" } });
-  return NextResponse.json({ error: "Không tìm thấy hồ sơ Discord." }, { status: 404 });
+  return NextResponse.json({ error: "Kh�ng t�m th?y h? so Discord." }, { status: 404 });
 }
