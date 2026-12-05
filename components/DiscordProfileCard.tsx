@@ -378,7 +378,7 @@ activeEffect && !activeEffect.includes("bundle-fg") &&
           renderAnimatedImage(
             activeEffect,
             "",
-            "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
+            "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top sachi-fx-pulse",
             "ef",
           ),
 h(
