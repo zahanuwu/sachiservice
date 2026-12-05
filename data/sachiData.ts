@@ -1,4 +1,4 @@
-export interface DecorProduct {
+﻿export interface DecorProduct {
   id: string;
   name: string;
   tag: string;
@@ -9,7 +9,7 @@ export interface DecorProduct {
   animationUrl?: string;
   effectLayers?: string[];
   sku?: string;
-  decorType?: "avatar-frame" | "profile-effect" | "nameplate";
+  decorType?: "avatar-frame" | "profile-effect" | "nameplate" | "bundle" | "profile-frame" | "bundle-combo" | "limited";
   collectionCategory?: string;
   discordShopUrl?: string;
   decorOptions?: DecorPriceOption[];
@@ -40,7 +40,7 @@ export interface CatalogProduct {
   effectLayers?: string[];
   autoDeliveryData?: string[];
   sku?: string;
-  decorType?: "avatar-frame" | "profile-effect" | "nameplate";
+  decorType?: "avatar-frame" | "profile-effect" | "nameplate" | "bundle" | "profile-frame" | "bundle-combo" | "limited";
   collectionCategory?: string;
   discordShopUrl?: string;
   decorOptions?: DecorPriceOption[];
@@ -666,4 +666,5 @@ export const BOOKING_TALENTS: BookingTalent[] = [
     ],
   },
 ];
+
 
