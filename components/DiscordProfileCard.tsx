@@ -96,10 +96,10 @@ export function DiscordProfileCard(props: any) {
   const normW = (s: string) =>
     s
       .toLowerCase()
-      .replace(/(bundle|pack|set|combo|avatar|decoration|frame|profile|effect|nameplate)/gi, " ")
+      .replace(/\b(bundle|pack|set|combo|avatar|decoration|frame|profile|effect|nameplate|discord|nitro)\b/gi, " ")
       .replace(/[^a-z0-9]+/g, " ")
       .trim()
-      .split(/s+/)
+      .split(/\s+/)
       .filter((w) => w.length >= 2);
 
   const matchedCatalogItem = product
@@ -110,19 +110,32 @@ export function DiscordProfileCard(props: any) {
   if (
     product &&
     (decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle")) &&
-    !bp.avatarFrameUrl &&
-    !bp.profileFrameUrl &&
-    !bp.effectUrl &&
-    !bp.nameplateUrl
+    (!bp.avatarFrameUrl || !bp.profileFrameUrl || !bp.effectUrl || !bp.nameplateUrl)
   ) {
+    const rawItems: any[] = Array.isArray((product as any).items)
+      ? (product as any).items
+      : Array.isArray(matchedCatalogItem?.items)
+        ? matchedCatalogItem.items
+        : [];
+    for (const sub of rawItems) {
+      const st = String(sub.decorType || sub.type || "").toLowerCase();
+      const su = sub.animationUrl || sub.videoUrl || sub.imageUrl || "";
+      if (!su) continue;
+      if ((st.includes("avatar") || st === "frame") && !bp.avatarFrameUrl) bp.avatarFrameUrl = su;
+      if (st.includes("profile-frame") && !bp.profileFrameUrl) bp.profileFrameUrl = su;
+      if (st.includes("effect") && !bp.effectUrl) bp.effectUrl = su;
+      if (st.includes("nameplate") && !bp.nameplateUrl) bp.nameplateUrl = su;
+    }
+
     const bw = normW(String(product.name || ""));
     for (const c of catalogItems) {
       const ct = String(c.decorType || "").toLowerCase();
       if (!ct || ct.includes("bundle")) continue;
       const cw = normW(String(c.name || ""));
-      if (bw.length > 0 && cw.length > 0 && bw.filter((w) => cw.includes(w)).length >= Math.min(2, bw.length)) {
-        const u = c.animationUrl || c.imageUrl || "";
-        if (ct === "avatar-frame" && !bp.avatarFrameUrl) bp.avatarFrameUrl = u;
+      const overlap = bw.filter((w) => cw.includes(w)).length;
+      if (bw.length > 0 && cw.length > 0 && overlap >= 1 && (overlap >= Math.min(2, bw.length) || bw.length === 1 || overlap / bw.length >= 0.5)) {
+        const u = c.animationUrl || c.videoUrl || c.imageUrl || "";
+        if ((ct === "avatar-frame" || ct === "avatar-decoration") && !bp.avatarFrameUrl) bp.avatarFrameUrl = u;
         if (ct === "profile-frame" && !bp.profileFrameUrl) bp.profileFrameUrl = u;
         if (ct === "profile-effect" && !bp.effectUrl) bp.effectUrl = u;
         if (ct === "nameplate" && !bp.nameplateUrl) bp.nameplateUrl = u;
@@ -305,7 +318,7 @@ activeEffect &&
 renderAnimatedImage(
 activeEffect,
 staticImg,
-"pointer-events-none absolute inset-0 z-20 h-full w-full object-cover",
+"pointer-events-none absolute inset-0 z-20 h-full w-full object-fill",
 "ef",
 ),
 h(
@@ -342,7 +355,7 @@ h(
 "div",
 { className: "relative mt-2.5 flex h-11 items-center gap-2.5 overflow-hidden rounded-xl border border-white/25 bg-black/50 px-3 shadow-md" },
 renderAnimatedImage(
-activeNameplate || videoImg,
+            videoImg || activeNameplate,
 staticImg,
 "pointer-events-none absolute inset-0 h-full w-full object-cover",
 "np",
