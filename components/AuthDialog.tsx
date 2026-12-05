@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState, type FormEvent , useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Crown, LogOut, Moon, Sun, UserRound, Wrench, X } from "lucide-react";
 import OrderTrackingCard from "@/components/OrderTrackingCard";
 import type { StoreOrder } from "@/components/storefrontTypes";
@@ -83,6 +84,17 @@ export default function AuthDialog({
           }
         }
       } catch {}
+      if (open && supabaseConfigured) {
+        void createClient().auth.getUserIdentities().then(({ data }) => {
+          const identity = data?.identities?.find((item) => item.provider === "discord");
+          const raw = identity?.identity_data as Record<string, unknown> | undefined;
+          if (!raw) return;
+          const profile = { id: String(raw.provider_id ?? raw.sub ?? ""), username: String(raw.user_name ?? raw.username ?? ""), globalName: String(raw.full_name ?? raw.name ?? raw.user_name ?? "Discord"), avatarUrl: typeof raw.avatar_url === "string" ? raw.avatar_url : "", bannerUrl: "" };
+          localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(profile));
+          setLinkedDiscord(profile);
+          setSavedDiscordProfile({ globalName: profile.globalName, username: profile.username, avatarUrl: profile.avatarUrl });
+        }).catch(() => undefined);
+      }
     }
   }, [open]);
 
@@ -196,7 +208,7 @@ export default function AuthDialog({
       : []
     : ownOrders;
 
-    return (
+    return typeof document !== "undefined" ? createPortal((
     <div onClick={onClose} className="fixed inset-0 z-[220] flex items-end justify-center bg-black/55 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
       <section onClick={(e) => e.stopPropagation()} className="relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-white px-5 pb-7 pt-[max(0.75rem,env(safe-area-inset-top))] shadow-2xl dark:bg-zinc-950 sm:h-auto sm:max-h-[90vh] sm:rounded-3xl sm:border sm:border-pink-200/80 sm:p-6 sm:dark:border-zinc-800"><div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-zinc-200 dark:bg-zinc-800 sm:hidden" />
         <div className="mb-4 flex items-center justify-between gap-2">
@@ -217,7 +229,7 @@ export default function AuthDialog({
                   <p className="text-xs font-extrabold text-indigo-900 dark:text-indigo-200">Liên kết hồ sơ Discord</p>
                   <p className="text-[11px] text-zinc-500">{linkedDiscord ? `Đã liên kết: ${linkedDiscord.globalName}` : "Liên kết để tự động xem thử Decor"}</p>
                 </div>
-                <button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2F"; }} className="shrink-0 rounded-xl bg-[#5865F2] px-3.5 py-2 text-xs font-extrabold text-white shadow">{linkedDiscord ? "Đổi acc" : "Liên kết 1 chạm"}</button>
+                <button type="button" onClick={async () => { if (!supabaseConfigured) { setError("Chưa cấu hình Supabase"); return; } setError(""); const result = await createClient().auth.linkIdentity({ provider: "discord", options: { redirectTo: window.location.origin } }); if (result.error) setError(result.error.message); }} className="shrink-0 rounded-xl bg-[#5865F2] px-3.5 py-2 text-xs font-extrabold text-white shadow">{linkedDiscord ? "Đổi acc" : "Liên kết 1 chạm"}</button>
               </div>
               <div className="mt-3 flex gap-2">
                 <input value={discordId} onChange={(e) => onDiscordIdChange(e.target.value)} placeholder="Hoặc nhập Discord ID (18 số)" className="min-w-0 flex-1 rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs dark:border-zinc-700 dark:bg-zinc-900" />
@@ -318,8 +330,7 @@ export default function AuthDialog({
           </>
         )}
       </section>
-    </div>
-  );
+    </div>), document.body) : null;
 }
 
 

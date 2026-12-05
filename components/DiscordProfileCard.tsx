@@ -1,5 +1,5 @@
 ﻿"use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function DiscordProfileCard(props: any) {
   const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
@@ -7,6 +7,15 @@ export function DiscordProfileCard(props: any) {
   const [idInput, setIdInput] = useState("");
   const [openLink, setOpenLink] = useState(false);
   const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("sachi_linked_discord_v1");
+      if (saved) {
+        const profile = JSON.parse(saved);
+        setLinked({ id: profile.id, name: profile.globalName, username: profile.username, avatar: profile.avatarUrl, banner: profile.bannerUrl });
+      }
+    } catch { /* ignore invalid local profile */ }
+  }, []);
 
   const fetchDiscord = async () => {
     const clean = idInput.trim();
@@ -41,6 +50,7 @@ export function DiscordProfileCard(props: any) {
         <span className="truncate">{linked ? ("✓ " + linked.name) : "Chưa liên kết Discord"}</span>
         <button type="button" onClick={() => setOpenLink(!openLink)} className="shrink-0 rounded-lg bg-[#5865F2] px-2.5 py-1 text-[10px] font-bold text-white">{linked ? "Đổi ID" : "Liên kết Discord"}</button>
       </div>
+      {!linked && <div className="mb-2 flex gap-1.5 rounded-xl border border-pink-200 bg-pink-50 p-2 dark:border-violet-800 dark:bg-[#241d2b]"><input value={idInput} onChange={(e) => setIdInput(e.target.value)} inputMode="numeric" placeholder="Nhập Discord UID (18 số)" className="min-w-0 flex-1 rounded-lg border border-pink-200 bg-white px-2.5 py-1 text-xs text-zinc-900 dark:border-violet-800 dark:bg-[#141019] dark:text-white" /><button type="button" onClick={fetchDiscord} className="rounded-lg bg-[#5865F2] px-3 py-1 text-[11px] font-bold text-white">{loading ? "..." : "Lấy ID"}</button></div>}
       <button type="button" onClick={fetchDiscord} className="hidden" />
       {openLink && (
         <div className="mb-2 flex gap-1.5 rounded-xl bg-[#2b2d31] p-2">
@@ -50,7 +60,7 @@ export function DiscordProfileCard(props: any) {
       )}
       <div className={isBanner ? "relative overflow-hidden rounded-2xl border-4 border-pink-200 bg-white shadow-lg dark:border-sky-200 dark:bg-[#1e1f22]" : "relative overflow-hidden rounded-2xl border border-pink-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-[#1e1f22]"}>
         {isEffect && img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50" />}
-        <div className="relative h-20 w-full bg-pink-300">
+        <div className="relative h-20 w-full bg-pink-200 dark:bg-pink-300">
           {ban && <img src={ban} alt="" className="h-full w-full object-cover" />}
           {isBanner && img && <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
         </div>
@@ -71,7 +81,7 @@ export function DiscordProfileCard(props: any) {
             </div>
           )}
           {product && (
-            <div className="mt-2 flex items-center gap-2 rounded-xl bg-[#111214] px-3 py-1.5 text-[11px]">
+            <div className="mt-2 flex items-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-3 py-1.5 text-[11px] text-pink-950 dark:border-zinc-800 dark:bg-[#111214] dark:text-white">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               <span>Đang xem: {product.name}</span>
             </div>

@@ -5,7 +5,7 @@ import { readSharedSettings } from "@/lib/site-settings";
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   await connection();
   const settings = await readSharedSettings<{ pwaIconUrl?: string; pwaSplashColor?: string }>();
-  const icon = settings?.pwaIconUrl?.trim() ? "/api/pwa/icon?v=latest" : "/icon";
+  const icon = "/api/pwa-icon?v=latest";
   return {
     name: "Sachi Service",
     short_name: "Sachi",

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
     title: "Sachi Service",
   },
-  icons: { apple: "/api/pwa/icon?v=latest", icon: "/api/pwa/icon?v=latest" },
+  icons: { apple: "/api/pwa-icon?v=latest", icon: "/api/pwa-icon?v=latest" },
 };
 
 export const viewport: Viewport = {
@@ -31,6 +31,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

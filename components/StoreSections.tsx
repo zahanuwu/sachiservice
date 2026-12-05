@@ -136,7 +136,7 @@ export function AdminSachiCard({
         <div className="min-w-[12rem] flex-1 pb-1"><h2 className="text-2xl font-black">{title}</h2><p className="mt-1 text-[10px] font-bold text-pink-600 dark:text-violet-300">Sachi Service · Chủ Shop Social Feed</p></div>
         {isAdmin && <select aria-label="Trạng thái Page Admin Sachi" value={status} onChange={(event) => onChange?.({ status: event.target.value as PresenceStatus })} className="rounded-xl border border-pink-200 bg-white px-2 py-2 text-[10px] font-bold dark:border-violet-800 dark:bg-[#211b38]"><option value="online">🟢 Trực tuyến</option><option value="busy">🌙 Vắng mặt</option><option value="offline">⚪ Ngoại tuyến</option></select>}
       </div>
-      <div className="mt-3 flex items-start gap-2"><span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-pink-300" /><div className="relative whitespace-normal break-words rounded-2xl border border-pink-100 bg-pink-50 px-3 py-2 text-[10px] font-semibold text-pink-900 dark:border-violet-800/60 dark:bg-violet-950/30 dark:text-violet-100"><span className="absolute -left-2 top-2 h-2 w-2 rounded-full bg-pink-200" />{isAdmin ? <input value={note} onChange={(event) => onChange?.({ note: event.target.value })} maxLength={120} className="w-full min-w-[12rem] bg-transparent outline-none" aria-label="Note Page Admin Sachi" /> : note}</div></div>
+      <div className="absolute left-28 top-12 z-10 flex items-start gap-0"><span className="mt-5 h-2 w-2 shrink-0 rounded-full bg-pink-300" /><div className="relative whitespace-normal break-words rounded-2xl border border-pink-100 bg-pink-50 px-3 py-2 text-[10px] font-semibold text-pink-900 shadow-sm dark:border-violet-800/60 dark:bg-violet-950/30 dark:text-violet-100"><span className="absolute -left-1.5 top-3 h-2 w-2 rounded-full bg-pink-200" />{isAdmin ? <input value={note} onChange={(event) => onChange?.({ note: event.target.value })} maxLength={120} className="w-full min-w-[12rem] bg-transparent outline-none" aria-label="Note Page Admin Sachi" /> : note}</div></div>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">{bio || "Cộng đồng dịch vụ số, gaming và những góc nhỏ thật dễ thương."}</p>
     </div>
   </section>{crop && <ImageCropper source={crop.source} kind={crop.target === "avatarUrl" ? "avatar" : "banner"} onClose={() => setCrop(null)} onSave={(value) => { onChange?.({ [crop.target]: value }); setCrop(null); }} />}</>;
@@ -638,7 +638,7 @@ export function DiscordDecorShop({
       {previewProduct && (
             typeof document !== "undefined" ? createPortal(React.createElement("div", { id: "decor-preview-box", className: "fixed inset-0 z-[120] flex items-center justify-center bg-zinc-950/55 p-3 backdrop-blur-sm" }, React.createElement("div", { className: "w-full max-w-[360px] rounded-3xl border border-pink-300/60 bg-[#18191c] p-3.5 shadow-2xl" }, React.createElement("div", { className: "mb-2 flex justify-end" }, React.createElement("button", { type: "button", onClick: () => setPreviewProduct(null), className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white" }, "✕")), React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }), React.createElement("div", { className: "mt-2.5 grid grid-cols-3 gap-1.5" }, (previewProduct.decorOptions ?? []).map((opt) => React.createElement("button", { key: opt.id, type: "button", onClick: () => { onAdd(optionProduct(previewProduct, opt), 1); setPreviewProduct(null); }, className: "rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white" }, React.createElement("p", { className: "truncate text-[10px] font-bold" }, opt.label), React.createElement("p", { className: "text-[11px] font-black" }, (opt.price.toLocaleString("vi-VN") + "đ"))))), React.createElement("p", { className: "mt-2 text-center text-[11px] text-white/85" }, "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."))), document.body) : null
       )}
-      {profileOpen && (
+      {profileOpen && typeof document !== "undefined" && createPortal((
         <div className="fixed inset-0 z-[210] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
           <section role="dialog" aria-modal="true" className="stream-panel w-full max-w-md space-y-3 rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
             <h2 className="font-black">Hồ sơ của tôi · bản xem trước</h2>
@@ -647,7 +647,7 @@ export function DiscordDecorShop({
             <button onClick={() => setProfileOpen(false)} className="w-full rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Lưu xem trước</button>
           </section>
         </div>
-      )}
+      ), document.body)}
     </div>
   );
 }
@@ -886,9 +886,9 @@ export function BookingView({
         {filtered.map((talent) => (
           <article key={talent.id} data-stream-label={talent.type.toUpperCase()} className="stream-widget flex flex-col rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725]">
             <div className="flex items-start gap-3">
-              <button type="button" onClick={() => onBook(talent)} aria-label={`Mở hồ sơ ${talent.name}`} className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-pink-200 bg-pink-50 text-3xl dark:border-violet-800 dark:bg-violet-950/40">
-                {talent.avatarUrl ? <img src={talent.avatarUrl} alt={`Ảnh đại diện ${talent.name}`} className="h-full w-full object-cover" /> : talent.avatarEmoji}
-                <PresenceIndicator status={getPresenceStatus(talent)} className="absolute -bottom-1 -right-1 h-5 w-5 border-2 border-white dark:border-[#1a1725]" />
+              <button type="button" onClick={() => onBook(talent)} aria-label={`Mở hồ sơ ${talent.name}`} className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-visible rounded-full border-2 border-pink-200 bg-pink-50 text-3xl dark:border-violet-800 dark:bg-violet-950/40">
+                <span className="h-full w-full overflow-hidden rounded-full">{talent.avatarUrl ? <img src={talent.avatarUrl} alt={`Ảnh đại diện ${talent.name}`} className="h-full w-full object-cover" /> : talent.avatarEmoji}</span>
+                <PresenceIndicator status={getPresenceStatus(talent)} className="absolute -bottom-0.5 -right-0.5 z-20 h-5 w-5 border-2 border-white ring-[3px] ring-white dark:border-[#1a1725] dark:ring-[#1a1725]" />
               </button>
               <div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold"><button type="button" onClick={() => onBook(talent)} className="text-left hover:text-pink-600 dark:hover:text-violet-300">{talent.name}</button></h3><div className="mt-1 flex items-center gap-1 text-xs"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /><strong>{talent.rating.toFixed(1)}</strong><span className="text-zinc-500">({talent.reviewsCount} đánh giá)</span></div><span className="mt-1 inline-flex rounded-full bg-zinc-100 px-2 py-1 text-[9px] font-bold text-zinc-700 dark:bg-white/5 dark:text-zinc-200">{getPresenceLabel(getPresenceStatus(talent))}</span>{talent.customStatus?.trim() && <p className="mt-1 text-[9px] font-semibold text-pink-700 dark:text-violet-200">{talent.customStatus}</p>}</div>
             </div>
