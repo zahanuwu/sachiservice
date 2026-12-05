@@ -640,28 +640,117 @@ export function DiscordDecorShop({
           {pricePresets.map((preset) => <button key={preset.key} onClick={() => setPriceFilter(priceFilter === preset.key ? "" : preset.key)} className={`rounded-full px-3 py-1.5 text-[9px] font-bold ${priceFilter === preset.key ? "bg-pink-600 text-white" : "bg-pink-50 text-pink-800 dark:bg-white/5 dark:text-violet-200"}`}>{preset.label}</button>)}
         </div>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((product) => (
-          <article key={product.id} className="stream-widget rounded-3xl border border-pink-100 bg-white p-4 dark:border-violet-900/50 dark:bg-[#1a1725]">
-            <div className="flex items-start gap-3"><button type="button" onClick={onDetail ? () => onDetail(product) : undefined} aria-label={`Mở chi tiết ${product.name}`} className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 text-3xl dark:from-pink-950/30 dark:to-violet-950/40">{product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : product.emoji}</button><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold">{onDetail ? <button onClick={() => onDetail(product)} className="text-left">{product.name}</button> : product.name}</h3><p className="mt-1 text-[9px] text-zinc-500">SKU {product.sku ?? product.id} · {typeNames[product.decorType ?? "avatar-frame"]}</p><p className="mt-1 line-clamp-1 text-[8px] text-zinc-400">{product.tag.split(" · ").slice(1).join(" · ")}</p></div></div>
-            {onDetail && <button onClick={() => onDetail(product)} className="mt-2 w-full rounded-lg border border-pink-200 px-3 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Trang chi tiết</button>}
-            <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => setPreviewProduct(product)} className="rounded-lg border border-violet-200 px-3 py-2 text-[9px] font-bold text-violet-700 dark:border-violet-800 dark:text-violet-200">Xem thử hồ sơ</button><a href="#copy" onClick={(e) => { e.preventDefault(); e.stopPropagation(); const u = product.discordShopUrl ?? "https://discord.com"; if (navigator.clipboard) navigator.clipboard.writeText(u); alert("Đã copy link: " + u); }}  className="rounded-lg border border-zinc-200 px-3 py-2 text-[9px] font-bold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">📋 Copy link Discord</a></div>
-            <div className="mt-3 space-y-2">
-              {(product.decorOptions ?? []).map((option) => {
-                const saving = Math.max(0, Math.round((1 - option.price / option.originalPrice) * 100));
-                const adjustedProduct = optionProduct(product, option);
-                return (
-                  <div key={option.id} className="rounded-2xl border border-pink-100 p-3 dark:border-violet-900/50">
-                    <div className="flex items-center justify-between gap-2"><p className="text-[10px] font-extrabold">{option.label}</p><span className="rounded-full bg-emerald-50 px-2 py-1 text-[8px] font-bold text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300">Tiết kiệm {saving}%</span></div>
-                    <div className="mt-1 flex flex-wrap items-baseline gap-2"><strong>{onDetail ? <button type="button" onClick={() => onDetail(product)} className="text-sm text-pink-600 dark:text-violet-300">{option.price.toLocaleString("vi-VN")}đ</button> : <span className="text-sm text-pink-600 dark:text-violet-300">{option.price.toLocaleString("vi-VN")}đ</span>}</strong><span className="text-[9px] text-zinc-400 line-through">{option.originalPrice.toLocaleString("vi-VN")}đ</span><span className="text-[9px] text-zinc-500">Gốc ${option.originalUsd.toFixed(2)} (~{option.originalPrice.toLocaleString("vi-VN")}đ)</span></div>
-                    <div className="mt-2 flex gap-2"><button onClick={() => onAdd(adjustedProduct, 1)} className="kawaii-button-primary flex-1 px-2 py-2 text-[9px]">Mua ngay</button>{option.id === "gift" && <button onClick={() => onGift(adjustedProduct)} className="rounded-lg border border-pink-200 px-2 py-2 text-[9px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Tặng bạn</button>}</div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {filtered.slice(0, visibleCount).map((product) => {
+          const opts = product.decorOptions ?? [];
+          const activeMode = selectedModes[product.id] ?? (modeFilter !== "all" ? modeFilter : (opts[0]?.id ?? "no-nitro"));
+          const currentOpt = opts.find((o) => o.id === activeMode) ?? opts[0];
+          const adjustedProduct = currentOpt ? optionProduct(product, currentOpt) : product;
+          const previewVisual = product.animationUrl || product.imageUrl || "";
+          return (
+            <article
+              key={product.id}
+              style={{ contentVisibility: "auto", containIntrinsicSize: "0 245px" }}
+              className="stream-widget flex flex-col justify-between rounded-3xl border border-pink-100 bg-white p-3.5 shadow-sm dark:border-violet-900/50 dark:bg-[#1a1725]"
+            >
+              <div>
+                <div className="flex items-center gap-3">
+                  <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 text-2xl dark:from-pink-950/30 dark:to-violet-950/40">
+                    {previewVisual ? (
+                      previewVisual.endsWith(".webm") ? (
+                        <video src={previewVisual} poster={product.imageUrl} autoPlay loop muted playsInline className="h-full w-full object-cover" />
+                      ) : (
+                        <img src={previewVisual} alt="" className="h-full w-full object-contain p-1" loading="lazy" decoding="async" />
+                      )
+                    ) : (
+                      product.emoji
+                    )}
                   </div>
-                );
-              })}
-            </div>
-          </article>
-        ))}
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate text-[13px] font-extrabold text-zinc-900 dark:text-white">{product.name}</h3>
+                    <p className="mt-0.5 truncate text-[10px] text-zinc-500">SKU {product.sku ?? product.id} · {typeNames[product.decorType ?? "avatar-frame"]}</p>
+                  </div>
+                </div>
+                <div className="mt-2 flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewProduct(product)}
+                    className="flex-1 rounded-xl border border-violet-200 bg-violet-50/70 px-2.5 py-1.5 text-[10px] font-bold text-violet-700 transition hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/30 dark:text-violet-200"
+                  >
+                    👁️ Xem thử hồ sơ
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const u = product.discordShopUrl ?? "https://discord.com";
+                      if (navigator.clipboard) navigator.clipboard.writeText(u);
+                      alert("Đã copy link: " + u);
+                    }}
+                    className="rounded-xl border border-zinc-200 px-2.5 py-1.5 text-[10px] font-bold text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300"
+                  >
+                    📋 Copy link
+                  </button>
+                </div>
+              </div>
+              {opts.length > 0 && currentOpt && (
+                <div className="mt-2.5 border-t border-pink-100/80 pt-2.5 dark:border-violet-900/40">
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {opts.map((opt) => {
+                      const isSelected = opt.id === currentOpt.id;
+                      const hasDiscount = opt.originalPrice > opt.price;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setSelectedModes((prev) => ({ ...prev, [product.id]: opt.id }))}
+                          className={`rounded-xl border px-1.5 py-1.5 text-center transition ${isSelected ? "border-pink-500 bg-pink-50 shadow-xs dark:border-violet-500 dark:bg-violet-950/50" : "border-zinc-200/80 bg-zinc-50/50 opacity-85 hover:opacity-100 dark:border-zinc-800 dark:bg-white/[0.02]"}`}
+                        >
+                          <p className="truncate text-[9px] font-bold text-zinc-600 dark:text-zinc-300">{opt.label}</p>
+                          <p className="mt-0.5 text-[11px] font-black text-pink-600 dark:text-violet-300">{opt.price.toLocaleString("vi-VN")}đ</p>
+                          {hasDiscount ? (
+                            <p className="text-[8px] text-zinc-400 line-through">{opt.originalPrice.toLocaleString("vi-VN")}đ</p>
+                          ) : (
+                            <p className="text-[8px] text-zinc-400">Gốc $${opt.originalUsd.toFixed(2)}</p>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-2 flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => onAdd(adjustedProduct, 1)}
+                      className="kawaii-button-primary flex-1 py-2 text-[10px] font-black tracking-wide"
+                    >
+                      MUA NGAY · {currentOpt.price.toLocaleString("vi-VN")}đ
+                    </button>
+                    {currentOpt.id === "gift" && (
+                      <button
+                        type="button"
+                        onClick={() => onGift(adjustedProduct)}
+                        className="rounded-xl border border-pink-200 px-2.5 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200"
+                      >
+                        🎁 Tặng
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
+      {visibleCount < filtered.length && (
+        <div ref={loadMoreRef} className="py-3 text-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + 24)}
+            className="rounded-full border border-pink-200 bg-white px-4 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:bg-[#1a1725] dark:text-violet-200"
+          >
+            Đang hiện {Math.min(visibleCount, filtered.length)} / {filtered.length} món · Tải thêm
+          </button>
+        </div>
+      )}
       {filtered.length === 0 && <EmptyState message="Không tìm thấy gói Decor phù hợp." />}
       {previewProduct && (
             typeof document !== "undefined" ? createPortal(React.createElement("div", { id: "decor-preview-box", className: "fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md" }, React.createElement("div", { className: "w-full max-w-[360px] rounded-3xl border border-pink-300/60 bg-[#18191c] p-3.5 shadow-2xl" }, React.createElement("div", { className: "mb-2 flex justify-end" }, React.createElement("button", { type: "button", onClick: () => setPreviewProduct(null), className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white" }, "✕")), React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }), React.createElement("div", { className: "mt-2.5 grid grid-cols-3 gap-1.5" }, (previewProduct.decorOptions ?? []).map((opt) => React.createElement("button", { key: opt.id, type: "button", onClick: () => { onAdd(optionProduct(previewProduct, opt), 1); setPreviewProduct(null); }, className: "rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white" }, React.createElement("p", { className: "truncate text-[10px] font-bold" }, opt.label), React.createElement("p", { className: "text-[11px] font-black" }, (opt.price.toLocaleString("vi-VN") + "đ"))))), React.createElement("p", { className: "mt-2 text-center text-[11px] text-white/85" }, "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."))), document.body) : null
