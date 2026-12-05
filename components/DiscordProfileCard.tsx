@@ -328,12 +328,12 @@ h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentC
 linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
 h(
 "div",
-{ className: "relative mt-14 overflow-visible" },
+{ className: "relative mt-20 overflow-visible" },
 activeProfileFrame && !activeProfileFrame.includes("bundle-fg") &&
         renderAnimatedImage(
           activeProfileFrame,
           "",
-          "pointer-events-none absolute -top-14 -inset-x-3 z-30 w-[calc(100%+24px)] max-w-none h-auto object-contain drop-shadow-xl",
+          "pointer-events-none absolute -top-24 -inset-x-3 z-30 h-[calc(100%+104px)] w-[calc(100%+24px)] max-w-none object-fill drop-shadow-xl",
           "pf",
         ),
 h(
