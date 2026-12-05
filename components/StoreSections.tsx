@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { DiscordProfileCard } from "./DiscordProfileCard";
 import ImageCropper from "./ImageCropper";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode , useRef } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -483,6 +483,9 @@ export function DiscordDecorShop({
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
   });
+  const [visibleCount, setVisibleCount] = useState(24);
+  const [selectedModes, setSelectedModes] = useState<Record<string, DecorPriceOption["id"]>>({});
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const safeProducts = (products ?? []).filter((p) => {
     const sku = String(p.sku ?? "").toUpperCase();
     return !sku.startsWith("DF-") && !sku.startsWith("DISCORD-REAL") && p.id !== "dieu-van-buom" && p.id !== "tho-con-gam";
