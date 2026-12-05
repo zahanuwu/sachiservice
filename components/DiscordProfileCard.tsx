@@ -335,9 +335,8 @@ h(
 activeProfileFrame &&
         h(
           "div",
-          { className: "pointer-events-none absolute -inset-x-3 z-30", style: { top: "-82px" } },
+          { className: "pointer-events-none absolute -inset-x-3 z-30", style: { top: "-96px" } },
           renderAnimatedImage(activeProfileFrame, "", "h-auto w-full max-w-none object-contain drop-shadow-xl", "pf"),
-        ),
         ),
 h(
 "div",
