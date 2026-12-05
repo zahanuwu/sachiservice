@@ -258,9 +258,9 @@ export function DiscordProfileCard(props: any) {
       onError: (e: any) => {
         const el = e?.currentTarget;
         if (!el) return;
-        if (el.src.endsWith("/animated") && !el.dataset.triedRawStatic) {
-          el.dataset.triedRawStatic = "1";
-          el.src = el.src.replace(/\/animated$/, "/static");
+        if (el.src.endsWith("/animated") && !el.dataset.triedPassStatic) {
+          el.dataset.triedPassStatic = "1";
+          el.src = el.src.replace(/\/animated$/, "/static?passthrough=true");
           return;
         }
         if (el.src.endsWith("/static") && !el.dataset.triedPassStatic) {
