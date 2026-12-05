@@ -145,8 +145,8 @@ export function DiscordProfileCard(props: any) {
   }
 
   const isBundle = decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle");
-  const isProfileFrame = !isBundle && (decorType === "profile-frame" || raw.includes("profile-frame") || raw.includes("profile frame"));
-  const isBanner = !isBundle && (decorType === "banner" || raw.includes("pr5") || raw.includes("banner") || raw.includes("đầu profile"));
+  const isProfileFrame = !isBundle && (decorType === "profile-frame" || raw.includes("profile-frame") || raw.includes("profile frame") || raw.includes("pr5") || raw.includes("vòm") || raw.includes("khung hồ sơ"));
+  const isBanner = !isBundle && !isProfileFrame && (decorType === "banner" || raw.includes("banner"));
   const isNameplate = !isBundle && (decorType === "nameplate" || raw.includes("nameplate") || raw.includes("cảng tên"));
   const isEffect = !isBundle && (decorType === "profile-effect" || raw.includes("profile-effect") || raw.includes("profile effect"));
   const isAvatarFrame = Boolean(product) && !isBundle && !isProfileFrame && !isBanner && !isNameplate && !isEffect;
@@ -164,14 +164,14 @@ export function DiscordProfileCard(props: any) {
       ? (animImg || staticImg)
       : "";
   const activeProfileFrame = isBundle
-    ? normalizeAssetUrl(bp.profileFrameUrl || "", "frame")
+    ? normalizeAssetUrl(bp.profileFrameUrl || "", "nameplate")
     : isProfileFrame
-      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "frame")
+      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "nameplate")
       : "";
   const activeEffect = isBundle
-    ? normalizeAssetUrl(bp.effectUrl || "", "effect")
+    ? normalizeAssetUrl(bp.effectUrl || "", "nameplate")
     : isEffect
-      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "effect")
+      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "nameplate")
       : "";
   const activeNameplate = isBundle
     ? normalizeAssetUrl(bp.nameplateUrl || "", "nameplate")
