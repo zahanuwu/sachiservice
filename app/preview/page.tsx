@@ -64,7 +64,7 @@ function PreviewInner() {
           <button type="button" onClick={() => { if (window.history.length > 1) window.history.back(); else window.location.href = "/#discord-decor"; }} className="rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-xs font-bold text-pink-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-pink-200">← Quay lại</button>
           <div className="flex items-center gap-2"><span className="text-xs font-bold text-pink-600 dark:text-pink-300">Xem thử Hồ sơ Discord</span><button type="button" onClick={() => { const d = document.documentElement.classList.toggle("dark"); try { localStorage.setItem("theme", d ? "dark" : "light"); } catch {} }} className="rounded-xl border border-pink-200 bg-white px-2.5 py-1 text-xs font-bold text-pink-700 shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-amber-300">🌙 / ☀️</button></div>
         </div>
-        <div className="mb-3 space-y-2 rounded-2xl border border-indigo-500/30 bg-[c1e1f22] p-3">
+        <div className="mb-3 space-y-2 rounded-2xl border border-indigo-500/30 bg-white/95 p-3 shadow-sm dark:bg-[#1e1f22]">
           <div className="flex items-center justify-between gap-2">
             <span className="truncate text-xs font-bold text-emerald-300">{linked ? `✓ Đã lin chỉn: ${linked.globalName}`: "Liên kết Nick Discord"}</span>
             {linked ? (
@@ -111,6 +111,7 @@ function PreviewInner() {
   );
 }
 export default function PreviewPage() { return <Suspense fallback={<div className="p-6 text-white">Đang tải...</div>}><PreviewInner /></Suspense>; }
+
 
 
 
