@@ -230,8 +230,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1572013769112948846/animated",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1526697977513509007/1526698280728133723/static?passthrough=true"
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1572013769112948846/animated"
     }
   },
   {
@@ -375,7 +374,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1572016604626292977/1572705220730036404/static?passthrough=true"
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1572016604626292977/1572705220730036404/animated"
     }
   },
   {
@@ -2665,7 +2664,7 @@
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_902e7a3cb3bf4575007f5f2bf428ab50.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1564418612779946105/animated",
       "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/3cb1a113675ef687485e8b96f427c0fdf9bb5f7b6727601429b7a08cc79b4bb6?passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1564421748202410054/1567643983323340861/static?passthrough=true"
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1564421748202410054/1567643983323340861/animated"
     }
   },
   {
@@ -2716,7 +2715,7 @@
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_4d4cb68adc84f00a5520268fc9dc6b9c.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1564419092574765086/animated",
       "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/0b6ecc92fcd612b9d6a82f633e8aab4107f81b1f450c2df3f1e2cdecc2b5d0a6?passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1564422284972654632/1564422391415836784/static?passthrough=true"
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1564422284972654632/1564422391415836784/animated"
     }
   },
   {
@@ -3311,7 +3310,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_2a8858b084e3ad989b46472107427d97.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1556803891289526392/1556804055202795591/static?passthrough=true"
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1556803891289526392/1556804055202795591/animated"
     }
   },
   {
@@ -3359,10 +3358,10 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1556809649808736266/1556809808865136710/static?passthrough=true",
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_ad38a7dd006e5700ba9595e5e463a2a9.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1556808246776434708/animated",
-      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/e2d44b2af33aa880400d78215773e80c6965da0abb2a17099d75c2b12e212e57?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/e2d44b2af33aa880400d78215773e80c6965da0abb2a17099d75c2b12e212e57?passthrough=true",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1556809649808736266/1556809808865136710/animated"
     }
   },
   {
@@ -4550,8 +4549,8 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1559632434109091910/animated",
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_94ca6f57c538c0e8c76b415a69cb79f4.png?size=320&passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_94ca6f57c538c0e8c76b415a69cb79f4.png?size=320&passthrough=true",
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1559632434109091910/animated"
     }
   },
   {
@@ -5244,8 +5243,8 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_628b1b338d3216a2a971083b2b2efffc.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545193867710562406/1545565659092623491/static?passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545193669932482620/animated"
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545193669932482620/animated",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545193867710562406/1545565659092623491/animated"
     }
   },
   {
@@ -5293,8 +5292,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_48ea85305bdf65404273af1efa467dc3.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545193750261923880/1545193824370954351/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_48ea85305bdf65404273af1efa467dc3.png?size=320&passthrough=true"
     }
   },
   {
@@ -5393,7 +5391,7 @@
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_f1c2e3a6005a8bfc3bec150569f7baca.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545193363958005790/animated",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1484726324592640058/1514422015787012136/static?passthrough=true"
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1484726324592640058/1514422015787012136/animated"
     }
   },
   {
@@ -6394,7 +6392,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/665d257e9ff3475f7d5ca301191bfc7d95180dd1c119293fbc9fb0303abd0a98?passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545538988813844600/1549900243699503185/static?passthrough=true"
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545538988813844600/1549900243699503185/animated"
     }
   },
   {
@@ -7683,8 +7681,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1541454356434395136/animated",
-      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/c630a6338341e384a575da9bf2571237ae6b7317f8e77d47216d28b25a58270b?passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1541462746032381982/1541463498339516477/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/c630a6338341e384a575da9bf2571237ae6b7317f8e77d47216d28b25a58270b?passthrough=true"
     }
   },
   {
@@ -8551,7 +8548,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_d943453ba3b3f0286c0a76a3b0b0f896.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1538992680552636548/1538992839197720769/static?passthrough=true"
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1538992680552636548/1538992839197720769/animated"
     }
   },
   {
@@ -8647,8 +8644,8 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_92af94f6167b9d12f8f72e6e306a5b80.png?size=320&passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1538991887497695252/animated"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_d9dd0620eec037ad07b605deaa1a4c80.png?size=320&passthrough=true",
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1572014352939094118/animated"
     }
   },
   {
@@ -20807,7 +20804,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1493974583311859733/1511864765062975640/static?passthrough=true",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1493974583311859733/1511864765062975640/animated",
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_07a06a98a40f22c7f717fbb063eec0e3.png?size=320&passthrough=true",
       "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/b891d1ef7d14aa41fa84878a2b3c55f7cf35156b4737c3954278af3410217d44?passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1417311919555215471/animated"
@@ -20860,8 +20857,7 @@
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_a2163cdb93b395b783a09d1458e28298.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1500910067719999579/animated",
-      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/8cd9850d53282f56e048ff74571e4b59bb323ecbf304c2ece25e8ea9d52adc9a?passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1484726324592640058/1514422015787012136/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/8cd9850d53282f56e048ff74571e4b59bb323ecbf304c2ece25e8ea9d52adc9a?passthrough=true"
     }
   },
   {
@@ -21829,8 +21825,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_7a37ce9e5674681cb80476e6772f78ff.png?size=320&passthrough=true",
-      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/c53da7ec89f5038c8ebcef60642af6c05a655cf18bc1117bf0ec57214e853474?passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1526697977513509007/1526698280728133723/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/c53da7ec89f5038c8ebcef60642af6c05a655cf18bc1117bf0ec57214e853474?passthrough=true"
     }
   },
   {
@@ -22561,10 +22556,9 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1572014460439236760/animated",
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_8cda4fb38c18ce7a3ccc513030148e24.png?size=320&passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1495806574269038713/animated",
-      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/4492dd173c1627436bfc766b624b4aad3e07bccf23e1eb044a1114d4214f7d78?passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1572017076632293396/1577060641741602949/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/4492dd173c1627436bfc766b624b4aad3e07bccf23e1eb044a1114d4214f7d78?passthrough=true"
     }
   },
   {
@@ -27255,9 +27249,9 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1536492428268281996/1536492935170760895/static?passthrough=true",
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_024b0379f56da1e61a0480bf7e1080ca.png?size=320&passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1481388758455550114/animated",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1536491679949922304/1536492376778870896/animated",
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_c287105aca00995ef6fb3eeb4187af5e.png?size=320&passthrough=true",
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1481390594810183700/animated",
       "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/ba0e0454f6c23edf081067357f72a1cf3629e4d59ffe14e1f33de40b96371d49?passthrough=true"
     }
   },
@@ -27306,7 +27300,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1536493354450288680/1536493443591708682/static?passthrough=true"
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1536493354450288680/1536493443591708682/animated"
     }
   },
   {
@@ -27534,7 +27528,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1536492991093678183/1536493305460686919/static?passthrough=true",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1536492991093678183/1536493305460686919/animated",
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_a7e2ab61c12d84c8b538573f28d58ae0.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1481390594810183700/animated",
       "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/d9edd2f8ed759e348497d49c5210fd7286ad2a58687b921bb0db68bbaf3b8ea8?passthrough=true"
@@ -27585,10 +27579,10 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1536491679949922304/1536492376778870896/static?passthrough=true",
-      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/ba0e0454f6c23edf081067357f72a1cf3629e4d59ffe14e1f33de40b96371d49?passthrough=true",
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_024b0379f56da1e61a0480bf7e1080ca.png?size=320&passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1481388758455550114/animated"
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1536491679949922304/1536492376778870896/animated",
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_c287105aca00995ef6fb3eeb4187af5e.png?size=320&passthrough=true",
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1481390594810183700/animated",
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/ba0e0454f6c23edf081067357f72a1cf3629e4d59ffe14e1f33de40b96371d49?passthrough=true"
     }
   },
   {
@@ -28779,8 +28773,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1478148370827710649/animated",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1526697977513509007/1526698280728133723/static?passthrough=true"
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1478148370827710649/animated"
     }
   },
   {
@@ -29888,8 +29881,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_19b258f0d1bf320f024aa7f52d45d294.png?size=320&passthrough=true",
-      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/ff3611f297eccfc64a0dfd237e5735a8f934902f394b3102f46ec7898baf14a1?passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1491910929141727413/1514424115258200205/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/ff3611f297eccfc64a0dfd237e5735a8f934902f394b3102f46ec7898baf14a1?passthrough=true"
     }
   },
   {
@@ -32397,7 +32389,12 @@
       }
     ],
     "syncSource": "discord-shop",
-    "bundleParts": {}
+    "bundleParts": {
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_de276ee9b42ceb13184943645c5f9ca9.png?size=320&passthrough=true",
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/e7562ee6fb03ff895b536cec342f6dc9d0ca3ff7aa5bd0a289963d8f697d746f?passthrough=true",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1533925498961264871/1533925847021518939/animated",
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1519009618574053668/animated"
+    }
   },
   {
     "id": "discord-shop-1465522871521513557",
@@ -33080,10 +33077,10 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511834130294247555/1515086606665646213/static?passthrough=true",
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_c7d0b92c2c06bbb3fed297b34a51d5e5.png?size=320&passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1526654942931320952/animated",
-      "effectUrl": "https://cdn.discordapp.com/assets/content/4d71e444e4288fa4d727b209622455074596560add27586e8cd3bdc292902fad"
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1491910305603911881/1515086535480049714/animated",
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_f997880d666be69b7782bb377617b4fd.png?size=320&passthrough=true",
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1462116614077022469/animated",
+      "effectUrl": "https://cdn.discordapp.com/assets/content/14233991c960bc01e7008af735841d2733370316616c669f7a210c5f22f19eec"
     }
   },
   {
@@ -33131,7 +33128,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1491910305603911881/1515086535480049714/static?passthrough=true",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1491910305603911881/1515086535480049714/animated",
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_f997880d666be69b7782bb377617b4fd.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1462116614077022469/animated",
       "effectUrl": "https://cdn.discordapp.com/assets/content/14233991c960bc01e7008af735841d2733370316616c669f7a210c5f22f19eec"
@@ -35231,8 +35228,8 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1458483484598337682/animated",
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_384d358573198a103bf13df2b7ed24c6.png?size=320&passthrough=true",
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1458483484598337682/animated",
       "effectUrl": "https://cdn.discordapp.com/assets/content/dd89235f1ba34252d93b0941718d07563254f6787838283caec4b4da3fe69cc1"
     }
   },
@@ -35331,8 +35328,7 @@
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_3eb367009b1ef2b2c698b41ec2a54ebd.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1458472704557584465/animated",
-      "effectUrl": "https://cdn.discordapp.com/assets/content/7755b50bdea77fce14001c20753d4a7d3b505a1ee308ebd6d5a0449f30a09e97",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1572017076632293396/1577060641741602949/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/7755b50bdea77fce14001c20753d4a7d3b505a1ee308ebd6d5a0449f30a09e97"
     }
   },
   {
@@ -39202,9 +39198,8 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_17e170cd07a325877152cc0ae31c3219.png?size=320&passthrough=true",
-      "effectUrl": "https://cdn.discordapp.com/assets/content/69d8367e0ef0a754222b360d0cd6e145aa70ec93e31651804762a8608bb5f641",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1432550258357043320/animated",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1484726324580061191/1514422966870347837/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/69d8367e0ef0a754222b360d0cd6e145aa70ec93e31651804762a8608bb5f641"
     }
   },
   {
@@ -40931,8 +40926,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_546e82386035d3f85adb61006f84bfb9.png?size=320&passthrough=true",
-      "effectUrl": "https://cdn.discordapp.com/assets/content/01fdf5adad3d7aa4a39c879abcb22c7a3581418da2cbcda430e1c99bfa86cacc",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1493974583311859733/1511864765062975640/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/01fdf5adad3d7aa4a39c879abcb22c7a3581418da2cbcda430e1c99bfa86cacc"
     }
   },
   {
@@ -40980,9 +40974,8 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_619709245f183104d9a4021a9b923146.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1437881614180028526/animated",
-      "effectUrl": "https://cdn.discordapp.com/assets/content/1bed48f4d898978d0d327ef621edee95d52be84d4a9ad89de53799b8cc5feb2e"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/0921e7b893dcac31a42e864ecd4eea7dca5b0943029f3a94c659b1901b6e9969"
     }
   },
   {
@@ -42628,8 +42621,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_22db6b911f5ad54f3939d665fe2a88cc.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545538988813844600/1549900243699503185/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_22db6b911f5ad54f3939d665fe2a88cc.png?size=320&passthrough=true"
     }
   },
   {
@@ -42677,8 +42669,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_fc02e20ceb188461d1944825d2b3bfb3.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545538988813844600/1549900243699503185/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_fc02e20ceb188461d1944825d2b3bfb3.png?size=320&passthrough=true"
     }
   },
   {
@@ -43315,7 +43306,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1527085511544410274/1527085678985220128/static?passthrough=true",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1527085511544410274/1527085678985220128/animated",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1420225379284553810/animated"
     }
   },
@@ -48122,8 +48113,8 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_6357695ea5c6a07227ec4ac36477f36c.png?size=320&passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1394404301396377710/animated",
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_04816020a1fcdcecb301fe7c29956a32.png?size=320&passthrough=true",
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1394404301295714355/animated",
       "effectUrl": "https://cdn.discordapp.com/assets/content/302a67fdcaf12a8da37ff9e183425b13023047dbfa6fd880ffd4cf8645674a0a"
     }
   },
@@ -49489,7 +49480,6 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1417311919454425269/animated",
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_1ffd338bf104b616ea5774244e46dbf6.png?size=320&passthrough=true",
       "effectUrl": "https://cdn.discordapp.com/assets/content/87930b2da2df71f298a85e098cc92b9f1a96dd6fb4ed301f09873ce64cd73988"
     }
   },
@@ -51095,8 +51085,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "effectUrl": "https://cdn.discordapp.com/assets/content/3204f9fa562193ca25d4075bbe4041546b96e94b056b8f8967ef65c478da4898",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545538988813844600/1549900243699503185/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/3204f9fa562193ca25d4075bbe4041546b96e94b056b8f8967ef65c478da4898"
     }
   },
   {
@@ -51596,8 +51585,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_3bc2102f59a5b25882200da18b4e7b12.png?size=320&passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1379220459203072050/animated",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1524193380492509345/1526660354694844456/static?passthrough=true"
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1379220459203072050/animated"
     }
   },
   {
@@ -51646,8 +51634,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_e7809827e164edde3406af9b9067138d.png?size=320&passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1379220459224043560/animated",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1533925498961264871/1533925847021518939/static?passthrough=true"
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1379220459224043560/animated"
     }
   },
   {
@@ -51696,8 +51683,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_8464c412fa5d11184e90540413d5752b.png?size=320&passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1379220459245015123/animated",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1522378878083924051/1524824357199675523/static?passthrough=true"
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1379220459245015123/animated"
     }
   },
   {
@@ -51795,8 +51781,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_fcb35ee1a73fd3ce46d2cff993afb48e.png?size=320&passthrough=true",
-      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1379220459286958180/animated",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1491910929141727413/1514424115258200205/static?passthrough=true"
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1379220459286958180/animated"
     }
   },
   {
@@ -54393,8 +54378,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "effectUrl": "https://cdn.discordapp.com/assets/content/e0bbd18e9d11a54f278a3b7696041fd0a4a59be6e49f8e42fbb29b22d7372b24",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1533925498961264871/1533925847021518939/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/e0bbd18e9d11a54f278a3b7696041fd0a4a59be6e49f8e42fbb29b22d7372b24"
     }
   },
   {
@@ -54442,8 +54426,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "effectUrl": "https://cdn.discordapp.com/assets/content/e2f596bf6bb3cea7231f5457e2710fde375089a16d62ab0553c5998c6819123a",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1491910929141727413/1514424115258200205/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/e2f596bf6bb3cea7231f5457e2710fde375089a16d62ab0553c5998c6819123a"
     }
   },
   {
@@ -55636,8 +55619,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "effectUrl": "https://cdn.discordapp.com/assets/content/c568aeb702839b1c5ffef38edacb2ea4b39c318b568d6fd3d82b7ad037a16c5e",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1522378878083924051/1524824357199675523/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/c568aeb702839b1c5ffef38edacb2ea4b39c318b568d6fd3d82b7ad037a16c5e"
     }
   },
   {
@@ -55685,8 +55667,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "effectUrl": "https://cdn.discordapp.com/assets/content/986e088b42f27123bfaab9eb6c45e68bf80f0e9badeb45cee68d31b8e005a2d1",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1524193380492509345/1526660354694844456/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/c568aeb702839b1c5ffef38edacb2ea4b39c318b568d6fd3d82b7ad037a16c5e"
     }
   },
   {
@@ -56274,8 +56255,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "effectUrl": "https://cdn.discordapp.com/assets/content/595f684bb1da08e167303212453fe12d93a4c54b7aca02e4f039a3f0774ddf38",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545538607811534988/1549900374805184522/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/595f684bb1da08e167303212453fe12d93a4c54b7aca02e4f039a3f0774ddf38"
     }
   },
   {
@@ -57506,8 +57486,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1417311919555215471/animated",
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_fb1fab5c0a30f0a89a7cd5fad873c6f0.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1493974583311859733/1511864765062975640/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_fb1fab5c0a30f0a89a7cd5fad873c6f0.png?size=320&passthrough=true"
     }
   },
   {
@@ -62927,8 +62906,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_7fecc9d20cbbf54644c9a532f7db4664.png?size=320&passthrough=true",
-      "effectUrl": "https://cdn.discordapp.com/assets/content/615abe96ac34ab485deace5256961dccd55489c40586ec3960c3ea23e0e0d76b",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1491910305603911881/1515086535480049714/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/615abe96ac34ab485deace5256961dccd55489c40586ec3960c3ea23e0e0d76b"
     }
   },
   {
@@ -62976,7 +62954,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1515124557290410204/1515124885113012234/static?passthrough=true",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1515124557290410204/1515124885113012234/animated",
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_4bf82d1ef9225b7f032d286494b17a63.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1526656194121568256/animated",
       "effectUrl": "https://cdn.discordapp.com/assets/content/1a8751641333ed453df8335f68a6a8f51f08840a487ad56fd1c80e0ffd37b265"
@@ -63075,8 +63053,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_42cc3fe7133523096466102e7a222003.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1533925498961264871/1533925847021518939/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_42cc3fe7133523096466102e7a222003.png?size=320&passthrough=true"
     }
   },
   {
@@ -64341,7 +64318,12 @@
       }
     ],
     "syncSource": "discord-shop",
-    "bundleParts": {}
+    "bundleParts": {
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_de276ee9b42ceb13184943645c5f9ca9.png?size=320&passthrough=true",
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/e7562ee6fb03ff895b536cec342f6dc9d0ca3ff7aa5bd0a289963d8f697d746f?passthrough=true",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1533925498961264871/1533925847021518939/animated",
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1519009618574053668/animated"
+    }
   },
   {
     "id": "discord-shop-1329609528471195659",
@@ -65655,8 +65637,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_f438bb9b2f25ac55058fc169ecc8096e.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1524192423260061706/1526660205738328175/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_f438bb9b2f25ac55058fc169ecc8096e.png?size=320&passthrough=true"
     }
   },
   {
@@ -65704,8 +65685,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_57587eee08d2709588773fb20401fe5f.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1533925498961264871/1533925847021518939/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_f438bb9b2f25ac55058fc169ecc8096e.png?size=320&passthrough=true"
     }
   },
   {
@@ -65754,8 +65734,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_72d1fd7c47cc7a98c8f64d175773344b.png?size=320&passthrough=true",
-      "effectUrl": "https://cdn.discordapp.com/assets/content/f6537486dce13d79bd4d50cfbf81fea22285744c3f61ec6de6a9ae617992897a",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1511869969921609874/1514424195486842940/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/f6537486dce13d79bd4d50cfbf81fea22285744c3f61ec6de6a9ae617992897a"
     }
   },
   {
@@ -65803,10 +65782,9 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_98cf94e029ac79c5b377413d1a2bd82f.png?size=320&passthrough=true",
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1417311919412347021/animated",
       "effectUrl": "https://cdn.discordapp.com/assets/content/27015246e95db948f2ad860c10bacdd5aecaa7fd67b554ddfad937ddb5d161b2",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1533925498961264871/1533925847021518939/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_72d1fd7c47cc7a98c8f64d175773344b.png?size=320&passthrough=true"
     }
   },
   {
@@ -65854,8 +65832,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_b13180be7866281f6fa588a49dd7feb0.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1524192423260061706/1526660205738328175/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_b13180be7866281f6fa588a49dd7feb0.png?size=320&passthrough=true"
     }
   },
   {
@@ -65903,8 +65880,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_25f7407a6a0c5de43736a1f24c3b7979.png?size=320&passthrough=true",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1533925498961264871/1533925847021518939/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_25f7407a6a0c5de43736a1f24c3b7979.png?size=320&passthrough=true"
     }
   },
   {
@@ -67448,7 +67424,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_47136c333dc989a0f0f9852e878d3844.png?size=320&passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_88f42fb7360d8224a670a50c3496f315.png?size=320&passthrough=true"
     }
   },
   {
@@ -67496,7 +67472,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_63d17f42ee46a843d99a58655910bc6a.png?size=320&passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_88f42fb7360d8224a670a50c3496f315.png?size=320&passthrough=true"
     }
   },
   {
@@ -67544,7 +67520,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_28e531da18a80b8287837332154c5f58.png?size=320&passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_88f42fb7360d8224a670a50c3496f315.png?size=320&passthrough=true"
     }
   },
   {
@@ -67592,7 +67568,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_dff769a0f922bb56ab0d4ba2bcbacfae.png?size=320&passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_88f42fb7360d8224a670a50c3496f315.png?size=320&passthrough=true"
     }
   },
   {
@@ -68856,8 +68832,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_60cb281fac6d8f558efaf6dd9fe4dbe4.png?size=320&passthrough=true",
-      "effectUrl": "https://cdn.discordapp.com/assets/content/0d4ce3148f7f80dc8741e24cac2c60af586157f943322f99f882e49f3a812a5e",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1524193825130811604/1524193966818459790/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/0d4ce3148f7f80dc8741e24cac2c60af586157f943322f99f882e49f3a812a5e"
     }
   },
   {
@@ -68906,8 +68881,7 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_96f65d0aacc4a94b50ef7fb656d5826d.png?size=320&passthrough=true",
-      "effectUrl": "https://cdn.discordapp.com/assets/content/fd109dd2253306142f280a07f694aa228ecbf701e40c1c057f70f1de3d075e66",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1524193825130811604/1524193966818459790/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/fd109dd2253306142f280a07f694aa228ecbf701e40c1c057f70f1de3d075e66"
     }
   },
   {
@@ -73041,8 +73015,7 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "effectUrl": "https://cdn.discordapp.com/assets/content/590c1c60d97562f83b8cd440091c47e568d79484f0cfdbf24bdfa3b83ef99126",
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1545538988813844600/1549900243699503185/static?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/assets/content/590c1c60d97562f83b8cd440091c47e568d79484f0cfdbf24bdfa3b83ef99126"
     }
   },
   {
@@ -74404,7 +74377,9 @@
       }
     ],
     "syncSource": "discord-shop",
-    "bundleParts": {}
+    "bundleParts": {
+      "effectUrl": "https://cdn.discordapp.com/assets/content/2d3046033200f823557e43e2740ea3c47598c76c53781b46c0e102801c4547e1"
+    }
   },
   {
     "id": "discord-shop-1271174154514595891",
@@ -78567,7 +78542,10 @@
     ],
     "syncSource": "discord-shop",
     "bundleParts": {
-      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1491908830844424302/1511895595718148197/static?passthrough=true"
+      "avatarFrameUrl": "https://cdn.discordapp.com/avatar-decoration-presets/a_de276ee9b42ceb13184943645c5f9ca9.png?size=320&passthrough=true",
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/e7562ee6fb03ff895b536cec342f6dc9d0ca3ff7aa5bd0a289963d8f697d746f?passthrough=true",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1533925498961264871/1533925847021518939/animated",
+      "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1519009618574053668/animated"
     }
   },
   {
