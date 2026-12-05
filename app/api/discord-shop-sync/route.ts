@@ -21,7 +21,7 @@ function getPriceOptions(priceUsd: number): DecorPriceOption[] {
     priceUsd <= 6.99 ? [105000, 79000] :
     priceUsd <= 7.99 ? [118000, 92000] :
     priceUsd <= 8.99 ? [136000, 118000] :
-    priceUsd <= 9.99 ? [146000, 131000] :;
+    priceUsd <= 9.99 ? [146000, 131000] : [189000, 146000];
   const [noNitroPrice, withNitroPrice] = tier;
   return [
     { id: "no-nitro", label: "Không Nitro", price: noNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
@@ -273,3 +273,4 @@ return Response.json(
 );
 }
 }
+
