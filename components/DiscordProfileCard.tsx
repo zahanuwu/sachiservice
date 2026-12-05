@@ -72,6 +72,7 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
   const [loading, setLoading] = useState(false);
   const [linkError, setLinkError] = useState("");
   const [bioExpanded, setBioExpanded] = useState(false);
+  const [replayTick, setReplayTick] = useState(0);
   const [primaryColor, setPrimaryColor] = useState("#5b79c6");
   const [accentColor, setAccentColor] = useState("#161b2e");
 
@@ -244,7 +245,7 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
     if (!src) return null;
     if (src.endsWith(".webm") || src.endsWith("/video")) {
       return h("video", {
-        key: keyPrefix + "-" + src,
+        key: keyPrefix + "-" + replayTick + "-" + src,
         src,
         poster: fallback,
         autoPlay: true,
@@ -256,7 +257,7 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
     }
     return h("img", {
       key: keyPrefix + "-" + src,
-      src,
+      src: replayTick > 0 ? src + (src.includes("?") ? "&" : "?") + "_r=" + replayTick : src,
       alt: "",
       onError: (e: any) => {
         const el = e?.currentTarget;
@@ -333,12 +334,12 @@ h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentC
 linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
 h(
 "div",
-{ className: "relative mt-12 overflow-visible" },
+{ className: "relative mt-16 overflow-visible" },
 activeProfileFrame &&
         renderAnimatedImage(
           activeProfileFrame,
           "",
-          "pointer-events-none absolute -top-12 -inset-x-2.5 z-30 h-[calc(100%+52px)] w-[calc(100%+20px)] max-w-none object-fill drop-shadow-xl",
+          "pointer-events-none absolute -top-24 -inset-x-3 z-30 h-[calc(100%+104px)] w-[calc(100%+24px)] max-w-none object-fill drop-shadow-xl",
           "pf",
         ),
 h(
@@ -440,7 +441,7 @@ bio.length > 90 &&
 h(
 "button",
 { type: "button", onClick: () => setBioExpanded((v) => !v), className: "mt-1 text-[11px] font-bold text-white/90 hover:underline" },
-bioExpanded ? "Thu gá»n" : "Xem thêm",
+bioExpanded ? "Thu gọn" : "Xem thêm",
 ),
 ),
 connections.length > 0 &&
@@ -471,7 +472,7 @@ h(
 "div",
 { className: "mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-black/35 px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm" },
 h("span", { className: "h-2 w-2 shrink-0 rounded-full bg-[#23a55a]" }),
-h("span", { className: "truncate" }, "Äang xem: " + resolvedProduct.name),
+h("span", { className: "truncate" }, "Đang xem: " + resolvedProduct.name),
 ),
 ),
 ),
