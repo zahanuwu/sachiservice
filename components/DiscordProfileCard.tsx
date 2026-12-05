@@ -15,13 +15,14 @@ const THEME_PRESETS = [
   { name: "Tá»‘i Chuáº©n", c1: "#2b2d31", c2: "#111214" },
 ];
 
-function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect" | "other" = "other") {
-  let u = String(rawUrl || "").trim();
+function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect" | "other"): string {
+  const u = String(rawUrl || "").trim();
   if (!u) return "";
-  if (kind === "nameplate" || kind === "frame" || kind === "effect") {
-    u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
-  } else if (u.includes("cdn.discordapp.com/avatar-decoration-presets/") && !u.includes("?")) {
-    u = u + "?size=240&passthrough=true";
+  if (u.includes("bundle-fg") || u.includes("bundle-bg") || u.includes("1572013")) return "";
+  if (kind === "nameplate" || kind === "frame") {
+    if (/\/static(\?.*)?$/i.test(u)) {
+      return u.replace(/\/static(\?.*)?$/i, "/animated");
+    }
   }
   return u;
 }
@@ -333,11 +334,11 @@ linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 tex
 h(
 "div",
 { className: "relative mt-14 overflow-visible" },
-activeProfileFrame && !activeProfileFrame.includes("bundle-fg") && !activeProfileFrame.includes("1572013") &&
+activeProfileFrame &&
         renderAnimatedImage(
           activeProfileFrame,
           "",
-          "pointer-events-none absolute -top-14 -inset-x-3 z-30 w-[calc(100%+24px)] max-w-none h-auto object-contain drop-shadow-xl",
+          "pointer-events-none absolute -top-9 -inset-x-2.5 z-30 h-[calc(100%+42px)] w-[calc(100%+20px)] max-w-none object-fill drop-shadow-xl",
           "pf",
         ),
 h(
@@ -346,7 +347,7 @@ h(
 className: "relative overflow-hidden rounded-[24px] border border-white/20 shadow-2xl transition-all duration-300",
 style: { background: "linear-gradient(180deg, " + primaryColor + " 0%, " + accentColor + " 58%, #0f1014 100%)" },
 },
-activeEffect && !activeEffect.includes("bundle-fg") && !activeEffect.includes("1572013") &&
+activeEffect &&
           renderAnimatedImage(
             activeEffect,
             "",
