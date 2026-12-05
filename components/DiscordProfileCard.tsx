@@ -102,7 +102,27 @@ export function DiscordProfileCard(props: any) {
   const matchedCatalogItem = product
     ? catalogItems.find((c: any) => (product.id && c.id === product.id) || (product.name && c.name === product.name))
     : null;
-  const bp = product?.bundleParts || matchedCatalogItem?.bundleParts || {};
+  const catalogItems: any[] = Array.isArray(catalogData) ? catalogData : ((catalogData as any)?.items || []);
+  const normW = (s: string) => s.toLowerCase().replace(/\b(bundle|pack|set|combo|avatar|decoration|frame|profile|effect|nameplate)\b/gi, " ").replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter((w) => w.length >= 2);
+  const matchedCatalogItem = product
+    ? catalogItems.find((c: any) => (product.id && c.id === product.id) || (product.name && c.name === product.name))
+    : null;
+  const bp: any = { ...(matchedCatalogItem?.bundleParts || {}), ...(product?.bundleParts || {}) };
+  if (product && String(product.decorType || product.name || "").toLowerCase().includes("bundle") && !bp.avatarFrameUrl && !bp.profileFrameUrl && !bp.effectUrl && !bp.nameplateUrl) {
+    const bw = normW(String(product.name || ""));
+    for (const c of catalogItems) {
+      const ct = String(c.decorType || "").toLowerCase();
+      if (!ct || ct.includes("bundle")) continue;
+      const cw = normW(String(c.name || ""));
+      if (bw.length > 0 && cw.length > 0 && bw.filter((w) => cw.includes(w)).length >= Math.min(2, bw.length)) {
+        const u = c.animationUrl || c.imageUrl || "";
+        if (ct === "avatar-frame" && !bp.avatarFrameUrl) bp.avatarFrameUrl = u;
+        if (ct === "profile-frame" && !bp.profileFrameUrl) bp.profileFrameUrl = u;
+        if (ct === "profile-effect" && !bp.effectUrl) bp.effectUrl = u;
+        if (ct === "nameplate" && !bp.nameplateUrl) bp.nameplateUrl = u;
+      }
+    }
+  }
 
   const isBundle = decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle");
   const isProfileFrame = !isBundle && (decorType === "profile-frame" || raw.includes("profile-frame") || raw.includes("profile frame"));
