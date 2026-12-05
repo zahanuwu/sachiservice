@@ -1,9 +1,9 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const id = (searchParams.get("id") || "").trim();
   if (!/^\d{17,20}$/.test(id)) {
-    return NextResponse.json({ error: "Discord ID cần 17-20 chữ số" }, { status: 400 });
+    return NextResponse.json({ error: "Discord ID cần 17-20 chữ số!" }, { status: 400 });
   }
   try {
     const r = await fetch(`https://japi.rest{id}`, { cache: "no-store" });
