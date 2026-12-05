@@ -42,6 +42,27 @@ function connectionIcon(type: string) {
 }
 
 export function DiscordProfileCard(props: any) {
+
+  const resolvedProduct = (() => {
+    if (!product) return null;
+    const list = Array.isArray(liveCatalogData) ? liveCatalogData : ((liveCatalogData as any)?.items || []);
+    const normName = (s: string) => String(s || "").toLowerCase().replace(/\b(bundle|pack|set|combo|pr5|avatar|decoration|frame|profile|effect|nameplate|discord|nitro)\b/gi, " ").replace(/[^a-z0-9]+/g, " ").trim();
+    const target = normName(product.name || "");
+    if (!target) return product;
+    const hit = list.find((it: any) => {
+      const k = normName(it?.name || "");
+      return k === target || (k.length >= 4 && target.length >= 4 && (k.includes(target) || target.includes(k)));
+    });
+    if (!hit) return product;
+    return {
+      ...product,
+      imageUrl: hit.imageUrl && !String(hit.imageUrl).includes("1572013") ? hit.imageUrl : product.imageUrl,
+      animationUrl: hit.animationUrl || product.animationUrl,
+      videoUrl: hit.videoUrl || (product as any).videoUrl,
+      bundleParts: hit.bundleParts || (product as any).bundleParts,
+    };
+  })();
+
   const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
   const [linked, setLinked] = useState<any>(null);
   const [idInput, setIdInput] = useState("");
