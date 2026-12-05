@@ -19,7 +19,7 @@ function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "other" = "other"
   if (!rawUrl) return "";
   let u = rawUrl.trim();
   if (u.startsWith("/")) u = DISCORD_CDN + u;
-  u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
+    u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
   if (kind === "nameplate") {
     u = u.replace(//static(?.*)?$/i, "/animated");
   } else if (
