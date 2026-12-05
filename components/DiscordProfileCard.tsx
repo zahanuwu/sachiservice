@@ -122,7 +122,7 @@ export function DiscordProfileCard(props: any) {
       const su = sub.animationUrl || sub.videoUrl || sub.imageUrl || "";
       if (!su) continue;
       if ((st.includes("avatar") || st === "frame") && !bp.avatarFrameUrl) bp.avatarFrameUrl = su;
-      if (st.includes("profile-frame") && !bp.profileFrameUrl) bp.profileFrameUrl = su;
+      if ((st.includes("profile-frame") || st.includes("profile frame") || st.includes("banner") || st.includes("pr5")) && !bp.profileFrameUrl) bp.profileFrameUrl = su;
       if (st.includes("effect") && !bp.effectUrl) bp.effectUrl = su;
       if (st.includes("nameplate") && !bp.nameplateUrl) bp.nameplateUrl = su;
     }
@@ -136,7 +136,7 @@ export function DiscordProfileCard(props: any) {
       if (bw.length > 0 && cw.length > 0 && overlap >= 1 && (overlap >= Math.min(2, bw.length) || bw.length === 1 || overlap / bw.length >= 0.5)) {
         const u = c.animationUrl || c.videoUrl || c.imageUrl || "";
         if ((ct === "avatar-frame" || ct === "avatar-decoration") && !bp.avatarFrameUrl) bp.avatarFrameUrl = u;
-        if (ct === "profile-frame" && !bp.profileFrameUrl) bp.profileFrameUrl = u;
+        if ((ct === "profile-frame" || ct === "banner" || String(c.name || "").toLowerCase().includes("pr5") || String(c.name || "").toLowerCase().includes("vòm")) && !bp.profileFrameUrl) bp.profileFrameUrl = u;
         if (ct === "profile-effect" && !bp.effectUrl) bp.effectUrl = u;
         if (ct === "nameplate" && !bp.nameplateUrl) bp.nameplateUrl = u;
       }
@@ -150,7 +150,8 @@ export function DiscordProfileCard(props: any) {
   const isEffect = !isBundle && (decorType === "profile-effect" || raw.includes("profile-effect") || raw.includes("profile effect"));
   const isAvatarFrame = Boolean(product) && !isBundle && !isProfileFrame && !isBanner && !isNameplate && !isEffect;
 
-  const staticImg = normalizeAssetUrl(product?.imageUrl || "", "other");
+  const rawStaticImg = normalizeAssetUrl(product?.imageUrl || "", "other");
+  const staticImg = (decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle")) ? "" : rawStaticImg;
   const animImg = normalizeAssetUrl(
     product?.animationUrl || product?.imageUrl || "",
     isNameplate ? "nameplate" : "other",
@@ -318,7 +319,7 @@ activeEffect &&
 renderAnimatedImage(
 activeEffect,
 staticImg,
-"pointer-events-none absolute inset-0 z-20 h-full w-full object-fill",
+"pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
 "ef",
 ),
 h(
