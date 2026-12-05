@@ -13,6 +13,51 @@ const THEME_PRESETS = [
   { name: "Tối Chuẩn", c1: "#2b2d31", c2: "#111214" },
 ];
 
+let cachedEffectRegistry: Map<string, string[]> | null = null;
+
+function normKey(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+async function loadDiscordEffectsRegistry(): Promise<Map<string, string[]>> {
+  if (cachedEffectRegistry && cachedEffectRegistry.size > 0) return cachedEffectRegistry;
+  const map = new Map<string, string[]>();
+  const mirrors = [
+    "https://githubusercontent.com",
+    "https://pages.dev",
+    "https://jsdelivr.net",
+  ];
+  for (const url of mirrors) {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) continue;
+      const text = await r.text();
+      if (url.endsWith(".json")) {
+        const data = JSON.parse(text);
+        const list = Array.isArray(data) ? data : (data.profile_effect_configs || data.effects || []);
+        for (const item of list) {
+          const title = item.title || item.name || "";
+          const id = String(item.id || item.sku_id || "");
+          const layers: string[] = [];
+          if (Array.isArray(item.effects)) {
+            for (const ef of item.effects) {
+              if (ef && typeof ef.src === "string") layers.push(ef.src);
+            }
+          }
+          if (layers.length === 0 && typeof item.src === "string") layers.push(item.src);
+          if (layers.length > 0) {
+            if (id) map.set("id:" + id, layers);
+            if (title) map.set("name:" + normKey(title), layers);
+          }
+        }
+      }
+      if (map.size > 0) break;
+    } catch {}
+  }
+  cachedEffectRegistry = map;
+  return map;
+}
+
 function connectionIcon(type: string) {
   const t = type.toLowerCase();
   if (t.includes("facebook")) return "f";
@@ -37,6 +82,7 @@ export function DiscordProfileCard(props: any) {
   const [bioExpanded, setBioExpanded] = useState(false);
   const [primaryColor, setPrimaryColor] = useState("#5b79c6");
   const [accentColor, setAccentColor] = useState("#161b2e");
+  const [resolvedLayers, setResolvedLayers] = useState<string[]>([]);
 
   const enrichById = async (uid: string, baseObj?: any) => {
     if (!/^\d{17,20}$/.test(uid)) return;
@@ -76,6 +122,35 @@ export function DiscordProfileCard(props: any) {
     };
   }, []);
 
+  const raw = [(product?.decorType || ""), (product?.name || ""), (product?.tag || "")].join(" ").toLowerCase();
+  const isBanner = raw.includes("pr5") || raw.includes("banner") || raw.includes("dau profile") || raw.includes("đầu profile");
+  const isNameplate = raw.includes("nameplate") || raw.includes("cảng tên") || raw.includes("yule");
+  const isEffect = raw.includes("profile-effect") || raw.includes("snowed") || raw.includes("hieu ung");
+  const isFrame = Boolean(product) && !isBanner && !isNameplate && !isEffect;
+
+  const staticImg = (product?.imageUrl || "").replace(/passthrough=false/gi, "passthrough=true");
+  const animImg = (product?.animationUrl || staticImg || "").replace(/passthrough=false/gi, "passthrough=true");
+
+  useEffect(() => {
+    let alive = true;
+    const baseLayers: string[] = Array.isArray(product?.effectLayers) && product.effectLayers.length > 0
+      ? product.effectLayers
+      : (animImg || staticImg ? [animImg || staticImg] : []);
+    setResolvedLayers(baseLayers);
+
+    if (isEffect && product) {
+      loadDiscordEffectsRegistry().then((reg) => {
+        if (!alive) return;
+        const sku = String(product.sku || product.sku_id || "").replace("discord-shop-", "");
+        const matched = reg.get("id:" + sku) || reg.get("name:" + normKey(String(product.name || "")));
+        if (matched && matched.length > 0) {
+          setResolvedLayers(matched);
+        }
+      });
+    }
+    return () => { alive = false; };
+  }, [product, isEffect, animImg, staticImg]);
+
   const fetchDiscord = async () => {
     const clean = idInput.trim();
     if (!/^\d{17,20}$/.test(clean)) {
@@ -97,12 +172,6 @@ export function DiscordProfileCard(props: any) {
     }
   };
 
-  const raw = [(product?.decorType || ""), (product?.name || ""), (product?.tag || "")].join(" ").toLowerCase();
-  const isBanner = raw.includes("pr5") || raw.includes("banner") || raw.includes("dau profile") || raw.includes("đầu profile");
-  const isNameplate = raw.includes("nameplate") || raw.includes("cảng tên") || raw.includes("yule");
-  const isEffect = raw.includes("profile-effect") || raw.includes("snowed") || raw.includes("hieu ung");
-  const isFrame = Boolean(product) && !isBanner && !isNameplate && !isEffect;
-
   const name = linked?.globalName || linked?.name || profileName || "Sachi Member";
   const user = linked?.username || "sarangbadaneun";
   const ava = linked?.avatarUrl || linked?.avatar || avatarUrl || "";
@@ -113,11 +182,6 @@ export function DiscordProfileCard(props: any) {
   const badges: Array<{ id: string; description: string; iconUrl: string }> = Array.isArray(linked?.badges) ? linked.badges : [];
   const connections: Array<{ type: string; name: string; verified: boolean }> = Array.isArray(linked?.connections) ? linked.connections : [];
 
-  const staticImg = (product?.imageUrl || "").replace(/passthrough=false/gi, "passthrough=true");
-  const animImg = (product?.animationUrl || staticImg || "").replace(/passthrough=false/gi, "passthrough=true");
-  const effectLayers: string[] = Array.isArray(product?.effectLayers) && product.effectLayers.length > 0
-    ? product.effectLayers
-    : (animImg || staticImg ? [animImg || staticImg] : []);
   const userCurrentDeco = (linked?.avatarDecorationUrl || "").replace(/passthrough=false/gi, "passthrough=true");
   const frameSrc = isFrame ? (animImg || staticImg) : userCurrentDeco;
 
@@ -143,7 +207,17 @@ export function DiscordProfileCard(props: any) {
         className: cls,
       });
     }
-    return h("img", { key: keyPrefix + "-" + src, src, alt: "", className: cls });
+    return h("img", {
+      key: keyPrefix + "-" + src,
+      src,
+      alt: "",
+      onError: (e: any) => {
+        if (poster && e?.currentTarget && e.currentTarget.src !== poster) {
+          e.currentTarget.src = poster;
+        }
+      },
+      className: cls,
+    });
   };
 
   return h(
@@ -159,57 +233,57 @@ export function DiscordProfileCard(props: any) {
         placeholder: linked ? "UID: " + linked.id : "Nhập Discord UID (17–20 số)",
         className: "min-w-0 flex-1 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:border-violet-800 dark:bg-[#141019] dark:text-white",
       }),
-      h("button", { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" }, loading ? "..." : "Lấy ID"),
-      h(
-        "button",
-        {
-          type: "button",
-          onClick: async () => {
-            try {
-              const result = await linkDiscordAccount();
-              if (result.error) setLinkError(result.error.message);
-            } catch (error) {
-              setLinkError(error instanceof Error ? error.message : "Không thể liên kết Discord.");
-            }
-          },
-          className: "shrink-0 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-pink-700 hover:bg-pink-100 dark:border-violet-700 dark:bg-violet-950 dark:text-violet-200",
-        },
-        linked ? "Đổi acc" : "Login",
-      ),
-    ),
-    h(
-      "div",
-      { className: "mb-2 flex items-center justify-between gap-1.5 rounded-2xl border border-pink-200/80 bg-pink-50/70 px-2.5 py-1.5 dark:border-violet-800/60 dark:bg-[#241d2b]/70" },
-      h("span", { className: "text-[10px] font-bold text-pink-800 dark:text-violet-200" }, "2 màu nền:"),
-      h(
-        "div",
-        { className: "flex items-center gap-1" },
-        THEME_PRESETS.map((p, i) =>
-          h("button", {
-            key: i,
-            type: "button",
-            title: p.name,
-            onClick: () => { setPrimaryColor(p.c1); setAccentColor(p.c2); },
-            style: { background: "linear-gradient(135deg, " + p.c1 + " 50%, " + p.c2 + " 50%)" },
-            className: "h-4 w-4 rounded-full border border-white/80 shadow-xs transition hover:scale-110",
-          }),
-        ),
-      ),
-      h(
-        "div",
-        { className: "flex items-center gap-1" },
-        h("input", { type: "color", value: primaryColor, onChange: (e: any) => setPrimaryColor(e.target.value), title: "Màu trên", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
-        h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentColor(e.target.value), title: "Màu dưới", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
-      ),
-    ),
-    linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
-    h(
-      "div",
-      {
-        className: "relative overflow-hidden rounded-[24px] border border-white/20 shadow-2xl transition-all duration-300",
+h("button", { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" }, loading ? "..." : "Lấy ID"),
+h(
+"button",
+{
+type: "button",
+onClick: async () => {
+try {
+const result = await linkDiscordAccount();
+if (result.error) setLinkError(result.error.message);
+} catch (error) {
+setLinkError(error instanceof Error ? error.message : "Không thể liên kết Discord.");
+}
+},
+className: "shrink-0 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-pink-700 hover:bg-pink-100 dark:border-violet-700 dark:bg-violet-950 dark:text-violet-200",
+},
+linked ? "Đổi acc" : "Login",
+),
+),
+h(
+"div",
+{ className: "mb-2 flex items-center justify-between gap-1.5 rounded-2xl border border-pink-200/80 bg-pink-50/70 px-2.5 py-1.5 dark:border-violet-800/60 dark:bg-[#241d2b]/70" },
+h("span", { className: "text-[10px] font-bold text-pink-800 dark:text-violet-200" }, "2 màu nền:"),
+h(
+"div",
+{ className: "flex items-center gap-1" },
+THEME_PRESETS.map((p, i) =>
+h("button", {
+key: i,
+type: "button",
+title: p.name,
+onClick: () => { setPrimaryColor(p.c1); setAccentColor(p.c2); },
+style: { background: "linear-gradient(135deg, " + p.c1 + " 50%, " + p.c2 + " 50%)" },
+className: "h-4 w-4 rounded-full border border-white/80 shadow-xs transition hover:scale-110",
+}),
+),
+),
+h(
+"div",
+{ className: "flex items-center gap-1" },
+h("input", { type: "color", value: primaryColor, onChange: (e: any) => setPrimaryColor(e.target.value), title: "Màu trên", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
+h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentColor(e.target.value), title: "Màu dưới", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
+),
+),
+linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
+h(
+"div",
+{
+className: "relative overflow-hidden rounded-[24px] border border-white/20 shadow-2xl transition-all duration-300",
 style: { background: "linear-gradient(180deg, " + primaryColor + " 0%, " + accentColor + " 58%, #0f1014 100%)" },
 },
-isEffect && effectLayers.map((layerSrc, idx) =>
+isEffect && resolvedLayers.map((layerSrc, idx) =>
 renderMedia(layerSrc, staticImg, "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover", "ef-" + idx),
 ),
 h(
