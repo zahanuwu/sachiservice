@@ -22,7 +22,7 @@ function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "other" = "other"
     u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
   if (kind === "nameplate") {
     u = u.replace(//static(?.*)?$/i, "/animated");
-  } else if (
+  } else {
     u.includes("/collectibles-shop/") &&
     !u.includes("passthrough=") &&
     !u.endsWith("/animated") &&
