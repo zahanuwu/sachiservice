@@ -70,7 +70,7 @@ async function fetchAnimatedRegistry(): Promise<{
             const animUrl = asset.startsWith("http")
               ? asset
               : asset
-                ? `https://discordapp.com{asset.replace(/^\/+/, "")}asset.webm`
+                ? "https://discordapp.com" + asset.replace(/^\/+/, "") + "asset.webm"
                 : "";
             if (animUrl) {
               if (id) nameplates.set("id:" + id, animUrl);
@@ -89,7 +89,7 @@ async function fetchAnimatedRegistry(): Promise<{
               const animUrl = asset.startsWith("http")
                 ? asset
                 : asset
-                  ? `https://discordapp.com{asset.replace(/^\/+/, "")}.png?size=320&passthrough=true`
+                  ? "https://discordapp.com" + asset.replace(/^\/+/, "") + ".png?size=320&passthrough=true"
                   : "";
               if (animUrl) {
                 if (id) avatars.set("id:" + id, animUrl);
@@ -99,7 +99,7 @@ async function fetchAnimatedRegistry(): Promise<{
           }
         }
       } catch {
-        // Bỏ qua nếu 1 nguồn phụ bị chậm
+        // Ignore slow registry
       }
     })
   );
@@ -190,45 +190,48 @@ function collectItems(value: unknown): CategorizedItem[] {
     visited.add(current.value);
 
     const sku = getText(current.value, ["sku_id", "skuId", "sku"]);
-const item = current.parentProduct ? { ...current.parentProduct, ...current.value } : current.value;
-const category = getText(item, ["category_name", "category"]) || current.category;
-if (sku) items.push({ item, category });
-for (const key of childKeys) {
-const child = current.value[key];
-if (!Array.isArray(child) && !isRecord(child)) continue;
-const childCategory = categoryKeys.has(key)
-? getText(current.value, ["name", "title", "category_name"]) || current.category
-: category;
-pending.push({ value: child, category: childCategory, parentProduct: sku ? item : current.parentProduct });
+    const item = current.parentProduct ? { ...current.parentProduct, ...current.value } : current.value;
+    const category = getText(item, ["category_name", "category"]) || current.category;
+    if (sku) items.push({ item, category });
+
+    for (const key of childKeys) {
+      const child = current.value[key];
+      if (!Array.isArray(child) && !isRecord(child)) continue;
+      const childCategory = categoryKeys.has(key)
+        ? getText(current.value, ["name", "title", "category_name"]) || current.category
+        : category;
+      pending.push({ value: child, category: childCategory, parentProduct: sku ? item : current.parentProduct });
+    }
+  }
+  return items;
 }
-}
-return items;
-}
+
 function parseUsdPrice(item: JsonRecord): number {
-const candidates = [item.price_usd, item.original_price_usd, item.base_price, item.price, item.price_tier, item.prices];
-for (const candidate of candidates) {
-const priceRecord = isRecord(candidate) ? candidate : null;
-if (priceRecord) {
-const currency = getText(priceRecord, ["currency", "currency_code"]);
-if (currency && currency.toUpperCase() !== "USD" && currency.toUpperCase() !== "ORBS") continue;
-const nested = priceRecord.amount ?? priceRecord.value ?? priceRecord.unit_amount;
-const parsed = Number(String(nested ?? "").replace(/[$,\s]/g, ""));
-if (Number.isFinite(parsed) && parsed > 0) {
-if (currency.toUpperCase() === "ORBS") return parsed >= 11000 ? 11.99 : 6.99;
-return parsed >= 100 ? parsed / 100 : parsed;
+  const candidates = [item.price_usd, item.original_price_usd, item.base_price, item.price, item.price_tier, item.prices];
+  for (const candidate of candidates) {
+    const priceRecord = isRecord(candidate) ? candidate : null;
+    if (priceRecord) {
+      const currency = getText(priceRecord, ["currency", "currency_code"]);
+      if (currency && currency.toUpperCase() !== "USD" && currency.toUpperCase() !== "ORBS") continue;
+      const nested = priceRecord.amount ?? priceRecord.value ?? priceRecord.unit_amount;
+      const parsed = Number(String(nested ?? "").replace(/[$,\s]/g, ""));
+      if (Number.isFinite(parsed) && parsed > 0) {
+        if (currency.toUpperCase() === "ORBS") return parsed >= 11000 ? 11.99 : 6.99;
+        return parsed >= 100 ? parsed / 100 : parsed;
+      }
+      continue;
+    }
+    const parsed = Number(String(candidate ?? "").replace(/[$,\s]/g, ""));
+    if (Number.isFinite(parsed) && parsed > 0) return parsed >= 100 ? parsed / 100 : parsed;
+  }
+  return 7.99;
 }
-continue;
-}
-const parsed = Number(String(candidate ?? "").replace(/[$,\s]/g, ""));
-if (Number.isFinite(parsed) && parsed > 0) return parsed >= 100 ? parsed / 100 : parsed;
-}
-return 7.99;
-}
+
 function getDecorType(item: JsonRecord, category: string): NonNullable<CatalogProduct["decorType"]> {
-const rawType = getText(item, ["type", "kind", "product_type", "collectible_type", "item_type", "sku_type"]).toLowerCase();
-const title = getText(item, ["name", "title"]).toLowerCase();
-const cat = category.toLowerCase();
-const combined = ${rawType} ${title} ${cat}.replace(/[_-]+/g, " ");
+  const rawType = getText(item, ["type", "kind", "product_type", "collectible_type", "item_type", "sku_type"]).toLowerCase();
+  const title = getText(item, ["name", "title"]).toLowerCase();
+  const cat = category.toLowerCase();
+const combined = (rawType + " " + title + " " + cat).replace(/[_-]+/g, " ");
 if (combined.includes("limited") || combined.includes("exclusive") || combined.includes("drop")) return "limited";
 if (combined.includes("bundle combo") || combined.includes("mega bundle") || combined.includes("duo bundle")) return "bundle-combo";
 if (combined.includes("bundle")) return "bundle";
@@ -241,12 +244,12 @@ function getPreviewUrl(item: JsonRecord, type: string, sku: string) {
 const direct = getText(item, ["image_url", "imageUrl", "preview_url", "previewUrl", "thumbnailPreviewSrc", "thumbnail_url", "thumbnailUrl"]);
 if (direct && /^https:///i.test(direct)) return direct.replace(/passthrough=false/gi, "passthrough=true");
 if (type === "avatar-frame") {
-return https://discordapp.com{sku}.png?size=320&passthrough=true;
+return "discordapp.com" + sku + ".png?size=320&passthrough=true";
 }
 const numericSku = /^\d+$/.test(sku)
 ? BigInt(sku)
 : BigInt(sku.split("").reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0));
-return https://discordapp.com{numericSku % BigInt(6)}.png;
+return "discordapp.com" + (numericSku % BigInt(6)) + ".png";
 }
 function getPriceOptions(priceUsd: number): DecorPriceOption[] {
 const tier: [number, number] =
@@ -263,7 +266,7 @@ priceUsd <= 13.99 ? [220000, 155000] :
 priceUsd <= 15.99 ? [250000, 189000] :
 priceUsd <= 17.99 ? [269000, 205000] :
 priceUsd <= 19.99 ? [319000, 220000] :
-priceUsd <= 24.99 ? [399000, 300000] : [450000, 340000];
+priceUsd <= 24.99 ? [399000, 300000] :;
 const [noNitroPrice, withNitroPrice] = tier;
 return [
 { id: "no-nitro", label: "Không Nitro", price: noNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
@@ -305,23 +308,23 @@ const imageUrl = getPreviewUrl(item, decorType, sku);
 const animRaw = getText(item, ["animation_url", "render_url"]).replace(/passthrough=false/gi, "passthrough=true");
 const animationUrl = animRaw || imageUrl;
 return {
-id: discord-shop-${sku},
+id: "discord-shop-" + sku,
 name,
 category: "discord",
-tag: ${typeLabel} · ${categoryName},
+tag: typeLabel + " · " + categoryName,
 emoji: emojiMap[decorType],
 price: keepOption.price,
 originalPrice: giftOption.price,
 stock: 99,
 warranty: "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
-description: ${categoryName} · ${typeLabel} · giá tham khảo quy đổi từ $${priceUsd.toFixed(2)}.,
+description: categoryName + " · " + typeLabel + " · giá tham khảo quy đổi từ $" + priceUsd.toFixed(2) + ".",
 imageUrl,
 animationUrl,
 effectLayers: Array.isArray(item.effectLayers) ? item.effectLayers.filter((v): v is string => typeof v === "string") : [],
 sku,
 decorType,
 collectionCategory: categoryName,
-discordShopUrl: https://discord.com{encodeURIComponent(sku)},
+discordShopUrl: "discord.com" + encodeURIComponent(sku),
 decorOptions,
 syncSource: "discord-shop",
 };
@@ -344,7 +347,7 @@ headers: source.headers,
 signal: AbortSignal.timeout(12000),
 cache: "no-store",
 });
-if (!response.ok) throw new Error(HTTP ${response.status});
+if (!response.ok) throw new Error("HTTP " + response.status);
 const payload: unknown = await response.json();
 const sourcePayload = source.url.includes("itemshop.gg") ? normalizeItemshopPayload(payload, reg) : payload;
 const items = normalizeCatalog(sourcePayload);
@@ -353,7 +356,7 @@ return Response.json(
 {
 items,
 count: items.length,
-source: source.url.includes("itemshop.gg") ? "discord" : "discord",
+source: "discord",
 warning: null,
 },
 { headers: { "Cache-Control": "no-store" } }
@@ -372,4 +375,3 @@ error: "Nguồn Discord Shop hiện không phản hồi; vui lòng thử lại s
 { status: 503, headers: { "Cache-Control": "no-store" } }
 );
 }
-
