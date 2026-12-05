@@ -232,7 +232,8 @@
     "syncSource": "discord-shop",
     "bundleParts": {
       "nameplateUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1572013769112948846/animated",
-      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1b4a30870e73ee8fbe7a4393c87ed6bd82696787c1004301fee45b48e8c369b6?passthrough=true"
+      "effectUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1b4a30870e73ee8fbe7a4393c87ed6bd82696787c1004301fee45b48e8c369b6?passthrough=true",
+      "profileFrameUrl": "https://cdn.discordapp.com/media/v1/collectibles-shop/1572015833713217556/1572705033324068974/static?passthrough=true"
     }
   },
   {
