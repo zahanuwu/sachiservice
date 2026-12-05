@@ -768,11 +768,4 @@ input:focus-visible {
 .animate-sachi-effect { animation: sachi-effect-float 4s ease-in-out infinite; }
 .animate-sachi-shimmer { animation: sachi-nameplate-shimmer 2.6s ease-in-out infinite; }
 
-@keyframes sachiFxFloat {
-  0%, 100% { transform: scale(1) translateY(0px); filter: drop-shadow(0 0 6px rgba(255,255,255,0.2)); }
-  50% { transform: scale(1.04) translateY(-4px); filter: drop-shadow(0 0 16px rgba(255,255,255,0.55)); }
-}
-.sachi-fx-pulse {
-  animation: sachiFxFloat 2.4s ease-in-out infinite !important;
-  transform-origin: center top;
-}
+
