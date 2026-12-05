@@ -332,11 +332,12 @@ linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 tex
 h(
 "div",
 { className: "relative mt-20 overflow-visible" },
-activeProfileFrame && !activeProfileFrame.includes("bundle-fg") &&
+activeProfileFrame &&
         h(
           "div",
-          { className: "pointer-events-none absolute -inset-x-3 z-30", style: { top: "-76px" } },
+          { className: "pointer-events-none absolute -inset-x-3 z-30", style: { top: "-82px" } },
           renderAnimatedImage(activeProfileFrame, "", "h-auto w-full max-w-none object-contain drop-shadow-xl", "pf"),
+        ),
         ),
 h(
 "div",
