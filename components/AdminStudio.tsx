@@ -41,6 +41,7 @@ import {
   type StoreOrder,
 } from "@/components/storefrontTypes";
 import { isDiscordId } from "@/lib/discord/identity";
+import ImageCropper from "@/components/ImageCropper";
 
 interface AdminStudioProps {
   open: boolean;
@@ -192,6 +193,7 @@ export default function AdminStudio({
   const [newStickerUrl, setNewStickerUrl] = useState("");
   const [testDiscordId, setTestDiscordId] = useState("");
   const [webhookTest, setWebhookTest] = useState<"order" | "points" | "bank" | null>(null);
+  const [productCrop, setProductCrop] = useState<{ source: string; id: string } | null>(null);
 
   const productCount = (settings.products ?? []).length;
   const tabs: { id: StudioTab; label: string }[] = [
@@ -718,8 +720,7 @@ export default function AdminStudio({
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
-        updateProduct(productId, { imageUrl: reader.result });
-        notify("Đã cập nhật ảnh sản phẩm.");
+        setProductCrop({ source: reader.result, id: productId });
       } else {
         setError("Không đọc được ảnh sản phẩm.");
       }
@@ -821,7 +822,7 @@ export default function AdminStudio({
   ) => updateSettings({ [field]: value });
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-end justify-center bg-[#130f20]/60 p-0  sm:items-center sm:p-5">
+    <><div className="fixed inset-0 z-[120] flex items-end justify-center bg-[#130f20]/60 p-0  sm:items-center sm:p-5">
       <section
         role="dialog"
         aria-modal="true"
@@ -1006,6 +1007,15 @@ export default function AdminStudio({
                   <input value={settings.ownerAvatarUrl ?? ""} onChange={(event) => updateSettings({ ownerAvatarUrl: event.target.value })} placeholder="https://..." className={inputClass} />
                 </Field>
                 <ImageUpload label="Tải avatar Profile" onChange={(event) => handleImageFile(event, "ownerAvatarUrl")} />
+                <div className="mt-4 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 dark:border-violet-900/50 dark:bg-violet-950/20">
+                  <p className="text-xs font-black">Hồ sơ riêng · Cày thuê & kéo rank</p>
+                  <input value={settings.rankOwnerTitle ?? "Sachi Rank Support"} onChange={(event) => updateSettings({ rankOwnerTitle: event.target.value })} placeholder="Tên hồ sơ Cày thuê" className={`${inputClass} mt-2`} />
+                  <textarea value={settings.rankOwnerBio ?? ""} onChange={(event) => updateSettings({ rankOwnerBio: event.target.value })} placeholder="Mô tả riêng Cày thuê" rows={2} className={`${inputClass} mt-2`} />
+                  <input value={settings.rankOwnerBannerUrl ?? ""} onChange={(event) => updateSettings({ rankOwnerBannerUrl: event.target.value })} placeholder="URL banner Cày thuê" className={`${inputClass} mt-2`} />
+                  <input value={settings.rankOwnerAvatarUrl ?? ""} onChange={(event) => updateSettings({ rankOwnerAvatarUrl: event.target.value })} placeholder="URL avatar Cày thuê" className={`${inputClass} mt-2`} />
+                  <input value={settings.rankOwnerNote ?? ""} onChange={(event) => updateSettings({ rankOwnerNote: event.target.value })} placeholder="Note trạng thái Cày thuê" className={`${inputClass} mt-2`} />
+                  <select value={settings.rankOwnerPresenceStatus ?? "online"} onChange={(event) => updateSettings({ rankOwnerPresenceStatus: event.target.value as ShopSettings["rankOwnerPresenceStatus"] })} className={`${inputClass} mt-2`}><option value="online">🟢 Trực tuyến</option><option value="busy">🌙 Vắng mặt</option><option value="offline">⚪ Ngoại tuyến</option></select>
+                </div>
                 <Field label="Ảnh nền từ URL">
                   <input value={settings.backgroundImageUrl} onChange={(event) => updateImageUrl("backgroundImageUrl", event.target.value)} placeholder="https://..." className={inputClass} />
                 </Field>
@@ -1474,7 +1484,7 @@ export default function AdminStudio({
           </button>
         </footer>
       </section>
-    </div>
+    </div>{productCrop && <ImageCropper source={productCrop.source} kind="product" onClose={() => setProductCrop(null)} onSave={(value) => { updateProduct(productCrop.id, { imageUrl: value }); setProductCrop(null); notify("Đã cắt và cập nhật ảnh sản phẩm."); }} />}</>
   );
 }
 

@@ -18,6 +18,8 @@ import type {
   MarketplaceListing,
   RankService,
   ChatStaff,
+  CustomerFeedback,
+  ShopSocialPost,
 } from "@/data/sachiData";
 import type { StoreOrder } from "@/components/storefrontTypes";
 import { getOrderStage } from "@/components/OrderTrackingCard";
@@ -41,12 +43,16 @@ export function BoostingView({
   onOfflineNotice,
   onConsult,
   ownerBannerUrl = "",
+  ownerTitle = "Sachi Rank Support",
   ownerAvatarUrl = "",
   ownerBio = "",
   ownerPresenceStatus = "online",
   ownerNote = "Đang online · Sẵn sàng tư vấn gói của bạn",
   onOwnerChange,
   isAdmin = false,
+  rankPosts = [],
+  onRankPostsChange,
+  rankFeedback = [],
 }: {
   services?: RankService[];
   talents?: BookingTalent[];
@@ -56,12 +62,16 @@ export function BoostingView({
   onOfflineNotice?: (talent: BookingTalent) => void;
   onConsult?: (message: string) => void;
   ownerBannerUrl?: string;
+  ownerTitle?: string;
   ownerAvatarUrl?: string;
   ownerBio?: string;
   ownerPresenceStatus?: PresenceStatus;
   ownerNote?: string;
-  onOwnerChange?: (patch: { bannerUrl?: string; avatarUrl?: string; status?: PresenceStatus; note?: string }) => void;
+  onOwnerChange?: (patch: { title?: string; bio?: string; bannerUrl?: string; avatarUrl?: string; status?: PresenceStatus; note?: string }) => void;
   isAdmin?: boolean;
+  rankPosts?: ShopSocialPost[];
+  onRankPostsChange?: (posts: ShopSocialPost[]) => void;
+  rankFeedback?: CustomerFeedback[];
 }) {
   const safeServices = services ?? [];
   const safeOrders = orders ?? [];
@@ -75,6 +85,8 @@ export function BoostingView({
   const [currentRank, setCurrentRank] = useState("Bạc");
   const [targetRank, setTargetRank] = useState("Vàng");
   const [trackingCode, setTrackingCode] = useState("");
+  const [rankPostText, setRankPostText] = useState("");
+  const [rankPostImages, setRankPostImages] = useState<string[]>([]);
   const selected = safeServices.find((service) => service.id === serviceId);
   const rankSteps = ["Đồng", "Bạc", "Vàng", "Bạch Kim", "Kim Cương", "Cao Thủ", "Thách Đấu"];
   const rankDistance = Math.abs(rankSteps.indexOf(targetRank) - rankSteps.indexOf(currentRank));
@@ -107,10 +119,17 @@ export function BoostingView({
       setNotes("");
     }
   };
+  const submitRankPost = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!rankPostText.trim() || !onRankPostsChange) return;
+    onRankPostsChange([{ id: `rank-${Date.now()}`, text: rankPostText.trim(), imageUrls: rankPostImages.slice(0, 5), createdAt: new Date().toISOString(), likes: 0, likedBy: [], comments: [] }, ...(rankPosts ?? [])]);
+    setRankPostText("");
+    setRankPostImages([]);
+  };
   return (
     <div className="space-y-5">
       <SectionHeading eyebrow="RANK-UP SERVICE" title="Cày thuê & kéo rank" description="Chọn gói, gửi thông tin game và tra cứu tiến độ bằng mã đơn." icon={<span>🎮</span>} />
-      <AdminSachiCard bannerUrl={ownerBannerUrl} avatarUrl={ownerAvatarUrl} bio={ownerBio} status={ownerPresenceStatus} note={ownerNote} isAdmin={isAdmin} onChange={onOwnerChange} />
+      <AdminSachiCard title={ownerTitle} bannerUrl={ownerBannerUrl} avatarUrl={ownerAvatarUrl} bio={ownerBio} status={ownerPresenceStatus} note={ownerNote} isAdmin={isAdmin} onChange={onOwnerChange} />
       <section className="overflow-hidden rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-100 via-violet-100 to-sky-100 p-5 dark:border-violet-800 dark:from-violet-950/60 dark:via-indigo-950/50 dark:to-slate-900"><p className="text-[10px] font-black tracking-[0.2em] text-pink-700 dark:text-violet-200">SACHI RANK SUPPORT</p><h3 className="mt-1 text-lg font-black">Chọn bậc rank theo màu · tư vấn riêng</h3><p className="mt-1 max-w-xl text-xs text-zinc-700 dark:text-zinc-300">Chọn game và bậc mục tiêu, Sachi tự ước tính sao + giá rồi mở chat để nhân viên tư vấn trước khi chốt.</p></section>
       <div className="grid gap-5 lg:grid-cols-[1fr_0.85fr]">
         <form onSubmit={submit} className="stream-panel space-y-3 rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725]">
@@ -157,6 +176,16 @@ export function BoostingView({
           ) : <p className="mt-6 text-center text-xs text-zinc-400">{trackingCode ? "Chưa tìm thấy mã đơn này." : "Tiến độ đơn sẽ hiển thị tại đây."}</p>}
         </section>
       </div>
+      <section className="space-y-4">
+        {isAdmin && <form onSubmit={submitRankPost} className="stream-panel space-y-3 rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
+          <h3 className="text-sm font-extrabold">Đăng bài với quyền Admin · Cày thuê</h3>
+          <textarea required value={rankPostText} onChange={(event) => setRankPostText(event.target.value)} rows={3} placeholder="Chia sẻ bảng rank, tiến độ hoặc feedback..." className={fieldClass} />
+          <label className="flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-pink-300 px-3 py-2 text-xs font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">📷 Đính kèm tối đa 5 ảnh<input type="file" accept="image/*" multiple className="sr-only" onChange={(event) => { const files = Array.from(event.target.files ?? []).slice(0, 5); void Promise.all(files.map((file) => new Promise<string>((resolve) => { const reader = new FileReader(); reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : ""); reader.readAsDataURL(file); }))).then((images) => setRankPostImages(images.filter(Boolean))); event.target.value = ""; }} /></label>
+          <button className="w-full rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Đăng bài Cày thuê</button>
+        </form>}
+        {(rankPosts ?? []).map((post) => <article key={post.id} className="stream-panel rounded-3xl bg-white p-5 dark:bg-[#1a1725]"><p className="text-xs leading-5">{post.text}</p>{post.imageUrls.length > 0 && <div className="mt-3 grid grid-cols-2 gap-2">{post.imageUrls.map((url, index) => <img key={`${post.id}-${index}`} src={url} alt="Ảnh bài đăng Cày thuê" className="aspect-[4/3] w-full rounded-xl object-cover" />)}</div>}<p className="mt-3 text-[10px] text-zinc-500">Page Admin Sachi · Cày thuê & kéo rank</p></article>)}
+        <section className="stream-panel rounded-3xl bg-white p-5 dark:bg-[#1a1725]"><h3 className="text-sm font-extrabold">Feedback đánh giá Cày thuê</h3>{(rankFeedback ?? []).length === 0 ? <p className="mt-3 text-xs text-zinc-500">Chưa có feedback riêng cho Cày thuê.</p> : <div className="mt-3 space-y-2">{rankFeedback.map((item, index) => <blockquote key={item.id ?? index} className="rounded-2xl bg-pink-50 p-3 text-xs dark:bg-violet-950/20">“{item.quote}”<span className="mt-1 block text-[10px] text-zinc-500">— {item.name} · {item.service}</span></blockquote>)}</div>}</section>
+      </section>
     </div>
   );
 }

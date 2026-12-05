@@ -1,0 +1,53 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+type CropKind = "avatar" | "banner" | "product";
+
+export default function ImageCropper({
+  source,
+  kind,
+  onSave,
+  onClose,
+}: {
+  source: string;
+  kind: CropKind;
+  onSave: (value: string) => void;
+  onClose: () => void;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [zoom, setZoom] = useState(1);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
+  const ratio = kind === "banner" ? 3 : kind === "product" ? 4 / 3 : 1;
+  const out = kind === "banner" ? { width: 960, height: 320 } : kind === "product" ? { width: 800, height: 600 } : { width: 600, height: 600 };
+
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      const scale = Math.max(out.width / image.width, out.height / image.height) * zoom;
+      context.clearRect(0, 0, out.width, out.height);
+      context.drawImage(image, (out.width - image.width * scale) / 2 + offset.x, (out.height - image.height * scale) / 2 + offset.y, image.width * scale, image.height * scale);
+    };
+    image.src = source;
+  }, [source, zoom, offset.x, offset.y, out.height, out.width]);
+
+  const save = () => {
+    const canvas = canvasRef.current;
+    if (canvas) onSave(canvas.toDataURL("image/jpeg", 0.9));
+  };
+
+  return <div className="fixed inset-0 z-[400] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+    <section role="dialog" aria-modal="true" className="w-full max-w-lg rounded-3xl bg-white p-5 shadow-2xl dark:bg-zinc-950">
+      <div className="flex items-center justify-between"><h2 className="font-black">Cắt ảnh {kind === "avatar" ? "Avatar · 1:1" : kind === "banner" ? "Banner · 3:1" : "Sản phẩm · 4:3"}</h2><button type="button" onClick={onClose} className="rounded-full px-3 py-1 text-xl">×</button></div>
+      <div className="relative mt-4 flex justify-center overflow-hidden rounded-2xl bg-zinc-900 p-3"><canvas ref={canvasRef} width={out.width} height={out.height} onPointerDown={(event) => setDrag({ x: event.clientX - offset.x, y: event.clientY - offset.y })} onPointerMove={(event) => { if (drag) setOffset({ x: event.clientX - drag.x, y: event.clientY - drag.y }); }} onPointerUp={() => setDrag(null)} onPointerCancel={() => setDrag(null)} className={`max-h-[55vh] w-full max-w-full touch-none object-contain ${kind === "avatar" ? "aspect-square" : kind === "product" ? "aspect-[4/3]" : "aspect-[3/1]"}`} />{kind === "avatar" && <span aria-hidden="true" className="pointer-events-none absolute aspect-square w-[70%] rounded-full border-2 border-white/60" />}</div>
+      <label className="mt-4 block text-xs font-bold">Zoom · {Math.round(zoom * 100)}%<input type="range" min="1" max="3" step="0.05" value={zoom} onChange={(event) => setZoom(Number(event.target.value))} className="mt-2 w-full accent-pink-500" /></label>
+      {kind === "avatar" && <p className="mt-2 text-[10px] text-zinc-500">Khung vuông 1:1, đặt mặt vào vòng tròn gợi ý khi căn ảnh.</p>}
+      <div className="mt-4 flex gap-2"><button type="button" onClick={onClose} className="flex-1 rounded-xl border border-zinc-200 py-2.5 text-xs font-bold dark:border-zinc-700">Hủy</button><button type="button" onClick={save} className="flex-1 rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Cắt & Lưu</button></div>
+    </section>
+  </div>;
+}

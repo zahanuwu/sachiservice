@@ -216,6 +216,14 @@ const INITIAL_SETTINGS: ShopSettings = {
   ownerAvatarUrl: "",
   ownerPresenceStatus: "online",
   ownerNote: "Đang online · Sẵn sàng tư vấn gói của bạn",
+  rankOwnerTitle: "Sachi Rank Support",
+  rankOwnerBio: "Tư vấn cày thuê & kéo rank theo lộ trình riêng.",
+  rankOwnerBannerUrl: "",
+  rankOwnerAvatarUrl: "",
+  rankOwnerPresenceStatus: "online",
+  rankOwnerNote: "Đang online · Sẵn sàng tư vấn gói rank của bạn",
+  rankSocialPosts: [],
+  rankFeedback: [],
   socialPosts: [],
   mascotEnabled: true,
   mascotImageUrl: "",
@@ -1598,7 +1606,7 @@ export default function SachiServiceApp() {
           <BuffView services={BUFF_SERVICES} onDetail={openBuffDetail} />
         )}
         {activeTab === "grind" && (
-          <BoostingView services={RANK_SERVICES} talents={settings.talents ?? BOOKING_TALENTS} orders={orders} isAdmin={isAdmin} ownerBannerUrl={settings.ownerBannerUrl} ownerAvatarUrl={settings.ownerAvatarUrl} ownerBio={settings.ownerBio} ownerPresenceStatus={settings.ownerPresenceStatus} ownerNote={settings.ownerNote} onOwnerChange={updateOwnerSettings} onOrder={handleRankOrder} onConsult={(message) => { setPreferredStaffId("support"); setChatOpen(true); window.setTimeout(() => window.dispatchEvent(new CustomEvent("sachi-chat-prefill", { detail: message })), 0); }} onOfflineNotice={() => showToast("Nhân viên sẽ tư vấn trước khi chốt đơn")} />
+          <BoostingView services={RANK_SERVICES} talents={settings.talents ?? BOOKING_TALENTS} orders={orders} isAdmin={isAdmin} ownerTitle={settings.rankOwnerTitle} ownerBannerUrl={settings.rankOwnerBannerUrl} ownerAvatarUrl={settings.rankOwnerAvatarUrl} ownerBio={settings.rankOwnerBio} ownerPresenceStatus={settings.rankOwnerPresenceStatus} ownerNote={settings.rankOwnerNote} rankPosts={settings.rankSocialPosts} onRankPostsChange={(rankSocialPosts) => void saveSettingsShared({ ...settings, rankSocialPosts })} rankFeedback={settings.rankFeedback} onOwnerChange={(patch) => void saveSettingsShared({ ...settings, rankOwnerTitle: patch.title ?? settings.rankOwnerTitle, rankOwnerBio: patch.bio ?? settings.rankOwnerBio, rankOwnerBannerUrl: patch.bannerUrl ?? settings.rankOwnerBannerUrl, rankOwnerAvatarUrl: patch.avatarUrl ?? settings.rankOwnerAvatarUrl, rankOwnerPresenceStatus: patch.status ?? settings.rankOwnerPresenceStatus, rankOwnerNote: patch.note ?? settings.rankOwnerNote })} onOrder={handleRankOrder} onConsult={(message) => { setPreferredStaffId("support"); setChatOpen(true); window.setTimeout(() => window.dispatchEvent(new CustomEvent("sachi-chat-prefill", { detail: message })), 0); }} onOfflineNotice={() => showToast("Nhân viên sẽ tư vấn trước khi chốt đơn")} />
         )}
         {activeTab === "events" && (
           <EventServiceView services={EVENT_SERVICES} onOrder={handleEventOrder} onDetail={openEventDetail} />
@@ -1680,7 +1688,7 @@ export default function SachiServiceApp() {
 
       {cartOpen && (
         <div className="fixed inset-0 z-[80] flex justify-end bg-zinc-950/50 " onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}>
-          <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]" style={{ paddingTop: "max(env(safe-area-inset-top), 44px)" }}>
+            <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]" style={{ paddingTop: "max(env(safe-area-inset-top), 48px)", paddingBottom: "env(safe-area-inset-bottom)" }}>
             <header className="flex shrink-0 items-center justify-between border-b border-zinc-100 px-5 pb-5 pt-3 dark:border-zinc-800">
               <div><h2 id="cart-title" className="font-extrabold">Giỏ hàng</h2><p className="text-xs text-zinc-500">{cartCount} sản phẩm · số dư {currency(balance)}</p></div>
               <button onClick={() => setCartOpen(false)} aria-label="Đóng giỏ hàng" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><X className="h-5 w-5" /></button>

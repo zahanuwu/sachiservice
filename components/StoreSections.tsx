@@ -2,6 +2,7 @@
 import React from "react";
 import { createPortal } from "react-dom";
 import { DiscordProfileCard } from "./DiscordProfileCard";
+import ImageCropper from "./ImageCropper";
 
 import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import {
@@ -92,6 +93,7 @@ export function SectionHeading({
 }
 
 export function AdminSachiCard({
+  title = "Page Admin Sachi",
   bannerUrl = "",
   avatarUrl = "",
   bio = "",
@@ -100,21 +102,23 @@ export function AdminSachiCard({
   isAdmin = false,
   onChange,
 }: {
+  title?: string;
   bannerUrl?: string;
   avatarUrl?: string;
   bio?: string;
   status?: PresenceStatus;
   note?: string;
   isAdmin?: boolean;
-  onChange?: (patch: { bannerUrl?: string; avatarUrl?: string; status?: PresenceStatus; note?: string }) => void;
+  onChange?: (patch: { title?: string; bio?: string; bannerUrl?: string; avatarUrl?: string; status?: PresenceStatus; note?: string }) => void;
 }) {
+  const [crop, setCrop] = useState<{ source: string; target: "bannerUrl" | "avatarUrl" } | null>(null);
   const readImage = (file: File, target: "bannerUrl" | "avatarUrl") => {
     if (!file.type.startsWith("image/")) return;
     const reader = new FileReader();
-    reader.onload = () => onChange?.({ [target]: typeof reader.result === "string" ? reader.result : "" });
+    reader.onload = () => { const source = typeof reader.result === "string" ? reader.result : ""; if (source) setCrop({ source, target }); };
     reader.readAsDataURL(file);
   };
-  return <section className="overflow-hidden rounded-[2rem] border border-pink-200 bg-white shadow-xl dark:border-violet-900/50 dark:bg-[#1a1725]">
+  return <><section className="overflow-hidden rounded-[2rem] border border-pink-200 bg-white shadow-xl dark:border-violet-900/50 dark:bg-[#1a1725]">
     <label className="group relative block h-40 cursor-pointer bg-gradient-to-r from-pink-300 via-violet-300 to-sky-300 sm:h-52">
       {bannerUrl && <img src={bannerUrl} alt="Banner Page Admin Sachi" className="h-full w-full object-cover" />}
       <span className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
@@ -129,13 +133,13 @@ export function AdminSachiCard({
           {isAdmin && <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) readImage(file, "avatarUrl"); event.target.value = ""; }} />}
           <span className="absolute -bottom-1 -right-1 z-10"><PresenceIndicator status={status} className="h-7 w-7 border-4 border-white dark:border-[#1a1725]" /></span>
         </label>
-        <div className="min-w-[12rem] flex-1 pb-1"><h2 className="text-2xl font-black">Page Admin Sachi</h2><p className="mt-1 text-[10px] font-bold text-pink-600 dark:text-violet-300">Sachi Service · Chủ Shop Social Feed</p></div>
+        <div className="min-w-[12rem] flex-1 pb-1"><h2 className="text-2xl font-black">{title}</h2><p className="mt-1 text-[10px] font-bold text-pink-600 dark:text-violet-300">Sachi Service · Chủ Shop Social Feed</p></div>
         {isAdmin && <select aria-label="Trạng thái Page Admin Sachi" value={status} onChange={(event) => onChange?.({ status: event.target.value as PresenceStatus })} className="rounded-xl border border-pink-200 bg-white px-2 py-2 text-[10px] font-bold dark:border-violet-800 dark:bg-[#211b38]"><option value="online">🟢 Trực tuyến</option><option value="busy">🌙 Vắng mặt</option><option value="offline">⚪ Ngoại tuyến</option></select>}
       </div>
       <div className="mt-3 flex items-start gap-2"><span className="mt-3 h-2 w-2 rounded-full bg-pink-300" /><div className="relative rounded-2xl border border-pink-100 bg-pink-50 px-3 py-2 text-[10px] font-semibold text-pink-900 dark:border-violet-800/60 dark:bg-violet-950/30 dark:text-violet-100"><span className="absolute -left-2 top-2 h-2 w-2 rounded-full bg-pink-200" />{isAdmin ? <input value={note} onChange={(event) => onChange?.({ note: event.target.value })} maxLength={120} className="w-full min-w-[12rem] bg-transparent outline-none" aria-label="Note Page Admin Sachi" /> : note}</div></div>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">{bio || "Cộng đồng dịch vụ số, gaming và những góc nhỏ thật dễ thương."}</p>
     </div>
-  </section>;
+  </section>{crop && <ImageCropper source={crop.source} kind={crop.target === "avatarUrl" ? "avatar" : "banner"} onClose={() => setCrop(null)} onSave={(value) => { onChange?.({ [crop.target]: value }); setCrop(null); }} />}</>;
 }
 
 export function ProductCard({
@@ -452,6 +456,13 @@ export function DiscordDecorShop({
   const [profileBadge, setProfileBadge] = useState("Sachi Cloud");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [bannerUrl, setBannerUrl] = useState("");
+  const [linkedDiscord, setLinkedDiscord] = useState<{ globalName?: string; username?: string; avatarUrl?: string; bannerUrl?: string } | null>(null);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("sachi_linked_discord_v1");
+      if (saved) setLinkedDiscord(JSON.parse(saved));
+    } catch { /* ignore malformed local profile */ }
+  }, [profileOpen]);
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {
       const file = Array.from(event.clipboardData?.files ?? []).find((item) => item.type.startsWith("image/"));
@@ -631,11 +642,8 @@ export function DiscordDecorShop({
         <div className="fixed inset-0 z-[210] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
           <section role="dialog" aria-modal="true" className="stream-panel w-full max-w-md space-y-3 rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
             <h2 className="font-black">Hồ sơ của tôi · bản xem trước</h2>
-            <input value={profileName} onChange={(event) => setProfileName(event.target.value)} placeholder="Tên hiển thị" className={inputClass} />
-            <input value={avatarUrl} onChange={(event) => setAvatarUrl(event.target.value)} placeholder="URL Avatar (tuỳ chọn)" className={inputClass} />
-            <textarea value={profileBio} onChange={(event) => setProfileBio(event.target.value)} rows={2} placeholder="Bio" className={inputClass} />
-            <input value={profileBadge} onChange={(event) => setProfileBadge(event.target.value)} placeholder="Huy hiệu" className={inputClass} />
-            {profileCard(null)}
+            {linkedDiscord ? <DiscordProfileCard profileName={linkedDiscord.globalName} profileBadge="Đã liên kết Discord" avatarUrl={linkedDiscord.avatarUrl} bannerUrl={linkedDiscord.bannerUrl} /> : <p className="rounded-2xl bg-pink-50 p-3 text-xs text-pink-800 dark:bg-violet-950/20 dark:text-violet-200">Chưa liên kết Discord. Hãy mở khung Tài khoản để bấm Liên kết Discord.</p>}
+            {!linkedDiscord && <><input value={profileName} onChange={(event) => setProfileName(event.target.value)} placeholder="Tên hiển thị" className={inputClass} /><input value={avatarUrl} onChange={(event) => setAvatarUrl(event.target.value)} placeholder="URL Avatar (tuỳ chọn)" className={inputClass} /><textarea value={profileBio} onChange={(event) => setProfileBio(event.target.value)} rows={2} placeholder="Bio" className={inputClass} /><input value={profileBadge} onChange={(event) => setProfileBadge(event.target.value)} placeholder="Huy hiệu" className={inputClass} />{profileCard(null)}</>}
             <button onClick={() => setProfileOpen(false)} className="w-full rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Lưu xem trước</button>
           </section>
         </div>

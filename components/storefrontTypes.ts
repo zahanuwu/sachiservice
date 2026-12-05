@@ -153,6 +153,14 @@ export interface ShopSettings {
   pwaSplashColor?: string;
   ownerPresenceStatus?: "online" | "busy" | "offline";
   ownerNote?: string;
+  rankOwnerTitle?: string;
+  rankOwnerBio?: string;
+  rankOwnerBannerUrl?: string;
+  rankOwnerAvatarUrl?: string;
+  rankOwnerPresenceStatus?: "online" | "busy" | "offline";
+  rankOwnerNote?: string;
+  rankSocialPosts?: ShopSocialPost[];
+  rankFeedback?: CustomerFeedback[];
 }
 
 export interface AmbientSticker {
