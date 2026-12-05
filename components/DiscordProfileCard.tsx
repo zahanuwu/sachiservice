@@ -4,6 +4,15 @@ import { linkDiscordAccount } from "@/lib/discord/link";
 
 const h = React.createElement;
 
+const THEME_PRESETS = [
+  { name: "Xanh Tím", c1: "#5b79c6", c2: "#161b2e" },
+  { name: "Hồng Mơ", c1: "#d96b9f", c2: "#26162c" },
+  { name: "Tím Đêm", c1: "#7c5dfa", c2: "#171429" },
+  { name: "Xanh Băng", c1: "#4aa3ba", c2: "#12232c" },
+  { name: "Vàng Đào", c1: "#d4845a", c2: "#291a16" },
+  { name: "Tối Chuẩn", c1: "#2b2d31", c2: "#111214" },
+];
+
 function connectionIcon(type: string) {
   const t = type.toLowerCase();
   if (t.includes("facebook")) return "f";
@@ -26,16 +35,20 @@ export function DiscordProfileCard(props: any) {
   const [loading, setLoading] = useState(false);
   const [linkError, setLinkError] = useState("");
   const [bioExpanded, setBioExpanded] = useState(false);
+  const [primaryColor, setPrimaryColor] = useState("#5b79c6");
+  const [accentColor, setAccentColor] = useState("#161b2e");
 
   const enrichById = async (uid: string, baseObj?: any) => {
     if (!/^\d{17,20}$/.test(uid)) return;
     try {
-      const r = await fetch(`/api/discord-profile?id=${encodeURIComponent(uid)}`);
+      const r = await fetch("/api/discord-profile?id=" + encodeURIComponent(uid));
       if (!r.ok) return;
       const d = await r.json();
       const merged = { ...(baseObj || {}), ...d };
       localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(merged));
       setLinked(merged);
+      if (merged.bannerColor) setPrimaryColor(merged.bannerColor);
+      if (merged.accentColor && merged.accentColor !== merged.bannerColor) setAccentColor(merged.accentColor);
     } catch {}
   };
 
@@ -47,6 +60,8 @@ export function DiscordProfileCard(props: any) {
         if (!saved) return;
         const profile = JSON.parse(saved);
         setLinked(profile);
+        if (profile?.bannerColor) setPrimaryColor(profile.bannerColor);
+        if (profile?.accentColor && profile?.accentColor !== profile?.bannerColor) setAccentColor(profile.accentColor);
         if (profile?.id && !profile?.bio && !profile?.badges) {
           enrichById(String(profile.id), profile);
         }
@@ -70,7 +85,7 @@ export function DiscordProfileCard(props: any) {
     setLinkError("");
     setLoading(true);
     try {
-      const r = await fetch(`/api/discord-profile?id=${encodeURIComponent(clean)}`);
+      const r = await fetch("/api/discord-profile?id=" + encodeURIComponent(clean));
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || "Không tìm thấy hồ sơ Discord.");
       localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(d));
@@ -92,7 +107,6 @@ export function DiscordProfileCard(props: any) {
   const user = linked?.username || "sarangbadaneun";
   const ava = linked?.avatarUrl || linked?.avatar || avatarUrl || "";
   const ban = linked?.bannerUrl || linked?.banner || bannerUrl || "";
-  const banColor = linked?.bannerColor || linked?.accentColor || "#5b79c6";
   const bio = linked?.bio || profileBio || "";
   const clanTag = linked?.clanTag || profileBadge || "";
   const clanBadgeUrl = linked?.clanBadgeUrl || "";
@@ -100,16 +114,17 @@ export function DiscordProfileCard(props: any) {
   const connections: Array<{ type: string; name: string; verified: boolean }> = Array.isArray(linked?.connections) ? linked.connections : [];
 
   const staticImg = product?.imageUrl || "";
-  const rawAnim = (product?.animationUrl || staticImg || "").replace(/passthrough=false/gi, "passthrough=true"); const animImg = rawAnim ? (rawAnim + (rawAnim.includes("?") ? "&" : "?") + "play=" + encodeURIComponent(String(product?.id || "1"))) : "";
+  const rawAnim = (product?.animationUrl || staticImg || "").replace(/passthrough=false/gi, "passthrough=true");
+  const animImg = rawAnim ? rawAnim + (rawAnim.includes("?") ? "&" : "?") + "play=" + encodeURIComponent(String(product?.id || "1")) : "";
   const userCurrentDeco = (linked?.avatarDecorationUrl || "").replace(/passthrough=false/gi, "passthrough=true");
   const frameSrc = isFrame ? (animImg || staticImg) : userCurrentDeco;
 
   const renderMedia = (src: string, poster: string, cls: string) => {
     if (!src) return null;
-    if (src.endsWith(".webm")) {
-      return h("video", { src, poster, autoPlay: true, loop: true, muted: true, playsInline: true, className: cls });
+    if (src.includes(".webm")) {
+      return h("video", { key: src, src, poster, autoPlay: true, loop: true, muted: true, playsInline: true, className: cls });
     }
-    return h("img", { src, alt: "", className: cls });
+    return h("img", { key: src, src, alt: "", className: cls });
   };
 
   return h(
@@ -117,22 +132,17 @@ export function DiscordProfileCard(props: any) {
     { className: "mx-auto w-full max-w-[350px] text-left text-white" },
     h(
       "div",
-      { className: "mb-2 flex items-center gap-1.5 rounded-2xl border border-pink-200 bg-pink-50/90 p-1.5 dark:border-violet-800/70 dark:bg-[#241d2b]/90" },
+      { className: "mb-1.5 flex items-center gap-1.5 rounded-2xl border border-pink-200 bg-pink-50/90 p-1.5 dark:border-violet-800/70 dark:bg-[#241d2b]/90" },
       h("input", {
         value: idInput,
         onChange: (e: any) => setIdInput(e.target.value.replace(/\D/g, "").slice(0, 20)),
         inputMode: "numeric",
-        placeholder: linked ? `UID: ${linked.id} (Nhập ID khác)` : "Nhập Discord UID (17–20 số)",
+        placeholder: linked ? "UID: " + linked.id : "Nhập Discord UID (17–20 số)",
         className: "min-w-0 flex-1 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:border-violet-800 dark:bg-[#141019] dark:text-white",
       }),
       h(
         "button",
-        {
-          type: "button",
-          disabled: loading,
-          onClick: fetchDiscord,
-          className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50",
-        },
+        { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" },
         loading ? "..." : "Lấy ID",
       ),
       h(
@@ -152,66 +162,90 @@ export function DiscordProfileCard(props: any) {
         linked ? "Đổi acc" : "Login",
       ),
     ),
+    h(
+      "div",
+      { className: "mb-2 flex items-center justify-between gap-1.5 rounded-2xl border border-pink-200/80 bg-pink-50/70 px-2.5 py-1.5 dark:border-violet-800/60 dark:bg-[#241d2b]/70" },
+      h("span", { className: "text-[10px] font-bold text-pink-800 dark:text-violet-200" }, "2 màu nền:"),
+      h(
+        "div",
+        { className: "flex items-center gap-1" },
+        THEME_PRESETS.map((p, i) =>
+          h("button", {
+            key: i,
+            type: "button",
+            title: p.name,
+            onClick: () => { setPrimaryColor(p.c1); setAccentColor(p.c2); },
+            style: { background: "linear-gradient(135deg, " + p.c1 + " 50%, " + p.c2 + " 50%)" },
+            className: "h-4 w-4 rounded-full border border-white/80 shadow-xs transition hover:scale-110",
+          }),
+        ),
+      ),
+      h(
+        "div",
+        { className: "flex items-center gap-1" },
+        h("input", { type: "color", value: primaryColor, onChange: (e: any) => setPrimaryColor(e.target.value), title: "Màu trên", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
+        h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentColor(e.target.value), title: "Màu dưới", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
+      ),
+    ),
     linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
     h(
       "div",
       {
-        className: "relative overflow-hidden rounded-[24px] border border-white/15 shadow-2xl",
-        style: { background: `linear-gradient(180deg, ${banColor} 0%, #1c243b 42%, #111214 100%)` },
+        className: "relative overflow-hidden rounded-[24px] border border-white/20 shadow-2xl transition-all duration-300",
+        style: { background: "linear-gradient(180deg, " + primaryColor + " 0%, " + accentColor + " 58%, #0f1014 100%)" },
       },
-      isEffect && renderMedia(animImg || staticImg, staticImg, "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover opacity-95"),
+      isEffect && renderMedia(animImg || staticImg, staticImg, "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover opacity-95 animate-sachi-effect"),
       h(
         "div",
         { className: "relative h-28 w-full overflow-hidden" },
-        ban ? h("img", { src: ban, alt: "", className: "h-full w-full object-cover" }) : h("div", { className: "h-full w-full", style: { backgroundColor: banColor } }),
-        isBanner && renderMedia(animImg || staticImg, staticImg, "absolute inset-0 h-full w-full object-cover"),
-        h("div", { className: "pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/35 to-transparent" }),
-      ),
-      h(
-        "div",
-        { className: "relative z-10 px-4 pb-4" },
-        h(
-          "div",
-          { className: "-mt-11 relative flex h-20 w-20 items-center justify-center" },
-          h(
-            "div",
-            { className: "flex h-[74px] w-[74px] items-center justify-center overflow-hidden rounded-full border-[4px] border-[#181b28] bg-[#2b2d31] shadow-lg" },
-            ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "🐰"),
-          ),
-          frameSrc && renderMedia(frameSrc, staticImg, "pointer-events-none absolute inset-0 z-30 h-full w-full scale-[1.2] object-contain"),
-          h("span", { className: "absolute bottom-0.5 right-0.5 z-30 h-4 w-4 rounded-full border-[3px] border-[#181b28] bg-[#23a55a]" }),
-        ),
-        isNameplate &&
-          h(
-            "div",
-            { className: "relative mt-2.5 flex items-center gap-2 overflow-hidden rounded-xl border border-white/20 bg-black/40 px-3 py-2 backdrop-blur-sm" },
-            renderMedia(animImg || staticImg, staticImg, "pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"),
-            h("span", { className: "relative z-10 text-xs font-extrabold text-white drop-shadow" }, name),
-          ),
-        h(
-          "div",
-          { className: "mt-2.5" },
-          h("h3", { className: "text-[19px] font-black leading-tight tracking-tight text-white" }, name),
-          h(
-            "div",
-            { className: "mt-1 flex flex-wrap items-center gap-1.5 text-xs text-white/85" },
-            h("span", null, user),
-            clanTag &&
-              h(
-                "span",
-                { className: "inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white" },
-                clanBadgeUrl ? h("img", { src: clanBadgeUrl, alt: "", className: "h-3.5 w-3.5 object-contain" }) : h("span", null, "🤍"),
-                h("span", null, clanTag),
-              ),
-          ),
-        ),
-        badges.length > 0 &&
-          h(
-            "div",
-{ className: "mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-black/25 px-2.5 py-1.5 backdrop-blur-sm" },
-badges.map((b) =>
-h("img", { key: b.id, src: b.iconUrl, alt: b.description, title: b.description, className: "h-5 w-5 object-contain" }),
+        ban ? h("img", { src: ban, alt: "", className: "h-full w-full object-cover" }) : h("div", { className: "h-full w-full", style: { backgroundColor: primaryColor } }),
+isBanner && renderMedia(animImg || staticImg, staticImg, "absolute inset-0 h-full w-full object-cover animate-sachi-effect"),
+h("div", { className: "pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/35 to-transparent" }),
 ),
+h(
+"div",
+{ className: "relative z-10 px-4 pb-4" },
+h(
+"div",
+{ className: "-mt-11 relative flex h-20 w-20 items-center justify-center" },
+h(
+"div",
+{ className: "flex h-[74px] w-[74px] items-center justify-center overflow-hidden rounded-full border-[4px] border-[#181b28] bg-[#2b2d31] shadow-lg" },
+ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "🐰"),
+),
+frameSrc && renderMedia(frameSrc, staticImg, "pointer-events-none absolute inset-0 z-30 h-full w-full scale-[1.2] object-contain"),
+h("span", { className: "absolute bottom-0.5 right-0.5 z-30 h-4 w-4 rounded-full border-[3px] border-[#181b28] bg-[#23a55a]" }),
+),
+isNameplate &&
+h(
+"div",
+{ className: "relative mt-2.5 flex items-center gap-2 overflow-hidden rounded-xl border border-white/25 bg-black/40 px-3 py-2 backdrop-blur-sm" },
+renderMedia(animImg || staticImg, staticImg, "pointer-events-none absolute inset-0 h-full w-full object-cover opacity-90 animate-sachi-effect"),
+h("div", { className: "pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sachi-shimmer" }),
+h("span", { className: "relative z-10 text-xs font-extrabold text-white drop-shadow" }, name),
+),
+h(
+"div",
+{ className: "mt-2.5" },
+h("h3", { className: "text-[19px] font-black leading-tight tracking-tight text-white" }, name),
+h(
+"div",
+{ className: "mt-1 flex flex-wrap items-center gap-1.5 text-xs text-white/85" },
+h("span", null, user),
+clanTag &&
+h(
+"span",
+{ className: "inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white" },
+clanBadgeUrl ? h("img", { src: clanBadgeUrl, alt: "", className: "h-3.5 w-3.5 object-contain" }) : h("span", null, "🤍"),
+h("span", null, clanTag),
+),
+),
+),
+badges.length > 0 &&
+h(
+"div",
+{ className: "mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-black/25 px-2.5 py-1.5 backdrop-blur-sm" },
+badges.map((b) => h("img", { key: b.id, src: b.iconUrl, alt: b.description, title: b.description, className: "h-5 w-5 object-contain" })),
 ),
 bio &&
 h(
@@ -221,11 +255,7 @@ h("p", { className: bioExpanded ? "whitespace-pre-line" : "line-clamp-3 whitespa
 bio.length > 90 &&
 h(
 "button",
-{
-type: "button",
-onClick: () => setBioExpanded((v) => !v),
-className: "mt-1 text-[11px] font-bold text-white/90 hover:underline",
-},
+{ type: "button", onClick: () => setBioExpanded((v) => !v), className: "mt-1 text-[11px] font-bold text-white/90 hover:underline" },
 bioExpanded ? "Thu gọn" : "Xem thêm",
 ),
 ),
@@ -240,10 +270,7 @@ h(
 connections.slice(0, 4).map((c, idx) =>
 h(
 "div",
-{
-key: idx,
-className: "flex items-center justify-between gap-1.5 rounded-xl border border-white/15 bg-black/25 px-2.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm",
-},
+{ key: idx, className: "flex items-center justify-between gap-1.5 rounded-xl border border-white/15 bg-black/25 px-2.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm" },
 h(
 "div",
 { className: "flex min-w-0 items-center gap-1.5" },
@@ -266,5 +293,3 @@ h("span", { className: "truncate" }, "Đang xem: " + product.name),
 ),
 );
 }
-
-

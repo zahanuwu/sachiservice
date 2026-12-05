@@ -757,3 +757,13 @@ input:focus-visible {
 
 
 
+@keyframes sachi-effect-float {
+  0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); filter: brightness(1) saturate(1.08); }
+  50% { transform: scale(1.08) translate3d(0, -4px, 0); filter: brightness(1.18) saturate(1.28); }
+}
+@keyframes sachi-nameplate-shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+.animate-sachi-effect { animation: sachi-effect-float 4s ease-in-out infinite; }
+.animate-sachi-shimmer { animation: sachi-nameplate-shimmer 2.6s ease-in-out infinite; }
