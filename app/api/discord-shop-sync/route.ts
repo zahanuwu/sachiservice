@@ -263,7 +263,7 @@ priceUsd <= 13.99 ? [220000, 155000] :
 priceUsd <= 15.99 ? [250000, 189000] :
 priceUsd <= 17.99 ? [269000, 205000] :
 priceUsd <= 19.99 ? [319000, 220000] :
-priceUsd <= 24.99 ? [399000, 300000] :;
+priceUsd <= 24.99 ? [399000, 300000] : [450000, 340000];
 const [noNitroPrice, withNitroPrice] = tier;
 return [
 { id: "no-nitro", label: "Không Nitro", price: noNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
@@ -372,3 +372,4 @@ error: "Nguồn Discord Shop hiện không phản hồi; vui lòng thử lại s
 { status: 503, headers: { "Cache-Control": "no-store" } }
 );
 }
+
