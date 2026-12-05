@@ -155,7 +155,7 @@ export default function AccountPage() {
                 <div>
                   <p className="text-xs font-extrabold text-indigo-900 dark:text-indigo-200">Liên kết hồ sơ Discord</p>
                   <p className="text-[11px] text-zinc-500">
-                    {linkedDiscord ? `✓ Đã liên kết: ${linkedDiscord.globalName}` : "Liên kết để tự động ướm thử Decor"}
+                    {linkedDiscord ? `✓ Đã liên kết: ${linkedDiscord.globalName}` : "Liên kết để tự động xem thử Decor"}
                   </p>
                 </div>
                 <a

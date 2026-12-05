@@ -30,11 +30,11 @@ export function PresenceIndicator({
       role="img"
       aria-label={label}
       title={label}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-white dark:bg-[#1a1725] ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border-2 border-white bg-white shadow-sm dark:border-[#1a1725] dark:bg-[#1a1725] ${className}`}
     >
-      {status === "online" && <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />}
-      {status === "busy" && <Moon className="h-3.5 w-3.5 fill-amber-300 text-amber-500" />}
-      {status === "offline" && <span className="h-2.5 w-2.5 rounded-full border-2 border-zinc-400 bg-transparent" />}
+      {status === "online" && <span className="h-2.5 w-2.5 rounded-full bg-[#23a55a]" />}
+      {status === "busy" && <Moon className="h-3.5 w-3.5 fill-[#f0b232] text-[#f0b232]" />}
+      {status === "offline" && <span className="h-2.5 w-2.5 rounded-full border-2 border-[#80848e] bg-transparent" />}
     </span>
   );
 }

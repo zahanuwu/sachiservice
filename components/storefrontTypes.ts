@@ -151,6 +151,8 @@ export interface ShopSettings {
   pwaIconUrl?: string;
   pwaSplashBackgroundUrl?: string;
   pwaSplashColor?: string;
+  ownerPresenceStatus?: "online" | "busy" | "offline";
+  ownerNote?: string;
 }
 
 export interface AmbientSticker {

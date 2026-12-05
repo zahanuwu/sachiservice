@@ -26,7 +26,8 @@ import {
   getPresenceStatus,
   PresenceIndicator,
 } from "@/components/PresenceStatus";
-import { EmptyState, SectionHeading } from "@/components/StoreSections";
+import { AdminSachiCard, EmptyState, SectionHeading } from "@/components/StoreSections";
+import type { PresenceStatus } from "@/components/PresenceStatus";
 
 const fieldClass =
   "w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-xs outline-none focus:border-pink-400 dark:border-zinc-700 dark:bg-[#12101c] dark:focus:border-violet-500";
@@ -39,6 +40,13 @@ export function BoostingView({
   onOpenProfile,
   onOfflineNotice,
   onConsult,
+  ownerBannerUrl = "",
+  ownerAvatarUrl = "",
+  ownerBio = "",
+  ownerPresenceStatus = "online",
+  ownerNote = "Đang online · Sẵn sàng tư vấn gói của bạn",
+  onOwnerChange,
+  isAdmin = false,
 }: {
   services?: RankService[];
   talents?: BookingTalent[];
@@ -47,6 +55,13 @@ export function BoostingView({
   onOpenProfile?: (talentId: string) => void;
   onOfflineNotice?: (talent: BookingTalent) => void;
   onConsult?: (message: string) => void;
+  ownerBannerUrl?: string;
+  ownerAvatarUrl?: string;
+  ownerBio?: string;
+  ownerPresenceStatus?: PresenceStatus;
+  ownerNote?: string;
+  onOwnerChange?: (patch: { bannerUrl?: string; avatarUrl?: string; status?: PresenceStatus; note?: string }) => void;
+  isAdmin?: boolean;
 }) {
   const safeServices = services ?? [];
   const safeOrders = orders ?? [];
@@ -95,6 +110,7 @@ export function BoostingView({
   return (
     <div className="space-y-5">
       <SectionHeading eyebrow="RANK-UP SERVICE" title="Cày thuê & kéo rank" description="Chọn gói, gửi thông tin game và tra cứu tiến độ bằng mã đơn." icon={<span>🎮</span>} />
+      <AdminSachiCard bannerUrl={ownerBannerUrl} avatarUrl={ownerAvatarUrl} bio={ownerBio} status={ownerPresenceStatus} note={ownerNote} isAdmin={isAdmin} onChange={onOwnerChange} />
       <section className="overflow-hidden rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-100 via-violet-100 to-sky-100 p-5 dark:border-violet-800 dark:from-violet-950/60 dark:via-indigo-950/50 dark:to-slate-900"><p className="text-[10px] font-black tracking-[0.2em] text-pink-700 dark:text-violet-200">SACHI RANK SUPPORT</p><h3 className="mt-1 text-lg font-black">Chọn bậc rank theo màu · tư vấn riêng</h3><p className="mt-1 max-w-xl text-xs text-zinc-700 dark:text-zinc-300">Chọn game và bậc mục tiêu, Sachi tự ước tính sao + giá rồi mở chat để nhân viên tư vấn trước khi chốt.</p></section>
       <div className="grid gap-5 lg:grid-cols-[1fr_0.85fr]">
         <form onSubmit={submit} className="stream-panel space-y-3 rounded-3xl border border-pink-100 bg-white p-5 dark:border-violet-900/50 dark:bg-[#1a1725]">

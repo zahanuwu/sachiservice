@@ -3,7 +3,7 @@ import React from "react";
 import { createPortal } from "react-dom";
 import { DiscordProfileCard } from "./DiscordProfileCard";
 
-import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -43,6 +43,7 @@ import {
   getPresenceLabel,
   getPresenceStatus,
   PresenceIndicator,
+  type PresenceStatus,
 } from "@/components/PresenceStatus";
 import type {
   CardTelco,
@@ -88,6 +89,53 @@ export function SectionHeading({
       {action}
     </div>
   );
+}
+
+export function AdminSachiCard({
+  bannerUrl = "",
+  avatarUrl = "",
+  bio = "",
+  status = "online",
+  note = "Đang online · Sẵn sàng tư vấn gói của bạn",
+  isAdmin = false,
+  onChange,
+}: {
+  bannerUrl?: string;
+  avatarUrl?: string;
+  bio?: string;
+  status?: PresenceStatus;
+  note?: string;
+  isAdmin?: boolean;
+  onChange?: (patch: { bannerUrl?: string; avatarUrl?: string; status?: PresenceStatus; note?: string }) => void;
+}) {
+  const readImage = (file: File, target: "bannerUrl" | "avatarUrl") => {
+    if (!file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => onChange?.({ [target]: typeof reader.result === "string" ? reader.result : "" });
+    reader.readAsDataURL(file);
+  };
+  return <section className="overflow-hidden rounded-[2rem] border border-pink-200 bg-white shadow-xl dark:border-violet-900/50 dark:bg-[#1a1725]">
+    <label className="group relative block h-40 cursor-pointer bg-gradient-to-r from-pink-300 via-violet-300 to-sky-300 sm:h-52">
+      {bannerUrl && <img src={bannerUrl} alt="Banner Page Admin Sachi" className="h-full w-full object-cover" />}
+      <span className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
+      {isAdmin && <span className="absolute right-4 top-4 rounded-full bg-black/45 px-3 py-2 text-[10px] font-bold text-white opacity-0 transition group-hover:opacity-100">📷 Đổi banner</span>}
+      {isAdmin && <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) readImage(file, "bannerUrl"); event.target.value = ""; }} />}
+    </label>
+    <div className="relative px-5 pb-5 sm:px-7">
+      <div className="-mt-12 flex flex-wrap items-end gap-4">
+        <label className="group relative flex h-24 w-24 cursor-pointer items-center justify-center rounded-full border-4 border-white bg-pink-100 text-4xl shadow-lg dark:border-[#1a1725]">
+          <span className="h-full w-full overflow-hidden rounded-full">{avatarUrl ? <img src={avatarUrl} alt="Avatar Page Admin Sachi" className="h-full w-full object-cover" /> : "🐰"}</span>
+          {isAdmin && <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/45 text-sm opacity-0 transition group-hover:opacity-100">📷</span>}
+          {isAdmin && <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) readImage(file, "avatarUrl"); event.target.value = ""; }} />}
+          <span className="absolute -bottom-1 -right-1 z-10"><PresenceIndicator status={status} className="h-7 w-7 border-4 border-white dark:border-[#1a1725]" /></span>
+        </label>
+        <div className="min-w-[12rem] flex-1 pb-1"><h2 className="text-2xl font-black">Page Admin Sachi</h2><p className="mt-1 text-[10px] font-bold text-pink-600 dark:text-violet-300">Sachi Service · Chủ Shop Social Feed</p></div>
+        {isAdmin && <select aria-label="Trạng thái Page Admin Sachi" value={status} onChange={(event) => onChange?.({ status: event.target.value as PresenceStatus })} className="rounded-xl border border-pink-200 bg-white px-2 py-2 text-[10px] font-bold dark:border-violet-800 dark:bg-[#211b38]"><option value="online">🟢 Trực tuyến</option><option value="busy">🌙 Vắng mặt</option><option value="offline">⚪ Ngoại tuyến</option></select>}
+      </div>
+      <div className="mt-3 flex items-start gap-2"><span className="mt-3 h-2 w-2 rounded-full bg-pink-300" /><div className="relative rounded-2xl border border-pink-100 bg-pink-50 px-3 py-2 text-[10px] font-semibold text-pink-900 dark:border-violet-800/60 dark:bg-violet-950/30 dark:text-violet-100"><span className="absolute -left-2 top-2 h-2 w-2 rounded-full bg-pink-200" />{isAdmin ? <input value={note} onChange={(event) => onChange?.({ note: event.target.value })} maxLength={120} className="w-full min-w-[12rem] bg-transparent outline-none" aria-label="Note Page Admin Sachi" /> : note}</div></div>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">{bio || "Cộng đồng dịch vụ số, gaming và những góc nhỏ thật dễ thương."}</p>
+    </div>
+  </section>;
 }
 
 export function ProductCard({
@@ -395,6 +443,7 @@ export function DiscordDecorShop({
   const [profileOpen, setProfileOpen] = useState(false);
   const [quickOrderOpen, setQuickOrderOpen] = useState(false);
   const [quickOrderLink, setQuickOrderLink] = useState("");
+  const [quickOrderImage, setQuickOrderImage] = useState("");
   const [quickOrderOption, setQuickOrderOption] = useState<DecorPriceOption["id"]>("no-nitro");
   const [quickOrderError, setQuickOrderError] = useState("");
   const [quickOrderPending, setQuickOrderPending] = useState(false);
@@ -403,6 +452,14 @@ export function DiscordDecorShop({
   const [profileBadge, setProfileBadge] = useState("Sachi Cloud");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [bannerUrl, setBannerUrl] = useState("");
+  useEffect(() => {
+    const onPaste = (event: ClipboardEvent) => {
+      const file = Array.from(event.clipboardData?.files ?? []).find((item) => item.type.startsWith("image/"));
+      if (file) { event.preventDefault(); readQuickOrderImage(file); }
+    };
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
+  });
   const safeProducts = products ?? [];
   const pricePresets = [
     { key: "79000-66000", label: "79.000đ / 66.000đ", original: 79000, price: 66000 },
@@ -440,37 +497,30 @@ export function DiscordDecorShop({
     tag: `${typeNames[product.decorType ?? "avatar-frame"]} · ${option.label}`,
   });
   const matchedQuickOrderProduct = findCatalogProductBySku(products, getDiscordSku(quickOrderLink));
+  const suggestedQuickOrderProducts = quickOrderImage ? safeProducts.filter((product) => product.category === "discord").slice(0, 3) : [];
+  const readQuickOrderImage = (file: File) => {
+    if (!file.type.startsWith("image/")) return;
+    if (file.size > 4_000_000) { setQuickOrderError("Ảnh tối đa 4 MB để Safari iPhone xử lý mượt."); return; }
+    const reader = new FileReader();
+    reader.onload = () => { setQuickOrderImage(typeof reader.result === "string" ? reader.result : ""); setQuickOrderError(""); };
+    reader.readAsDataURL(file);
+  };
   const submitQuickOrder = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setQuickOrderError("");
     setQuickOrderPending(true);
 
     try {
-      const sku = getDiscordSku(quickOrderLink);
-      if (!sku) {
-        throw new Error("Hãy dán link Discord Shop có chứa itemSkuId hợp lệ.");
-      }
-
-      let product = findCatalogProductBySku(products, sku);
-      if (!product) {
-        const response = await fetch("/api/discord-shop-sync", { cache: "no-store" });
-        const payload: unknown = await response.json();
-        if (!response.ok) {
-          throw new Error("Không thể tải danh mục Discord Shop. Vui lòng thử lại sau.");
-        }
-        product = getCatalogProducts(payload).find((item) => item.sku === sku);
-      }
-      if (!product) {
-        throw new Error("Không tìm thấy SKU trong danh mục hiện có. Hãy kiểm tra link hoặc thử lại sau.");
-      }
+      const product = suggestedQuickOrderProducts[0];
+      if (!product || !quickOrderImage) throw new Error("Hãy tải ảnh chụp món Discord Decor trước.");
 
       const option = (product.decorOptions ?? []).find((item) => item.id === quickOrderOption);
       if (!option) {
         throw new Error("Sản phẩm chưa có mức giá phù hợp để đặt nhanh.");
       }
 
-      onAdd(optionProduct(product, option), 1);
-      setQuickOrderLink("");
+      onAdd({ ...optionProduct(product, option), imageUrl: quickOrderImage }, 1);
+      setQuickOrderImage("");
     } catch (error) {
       setQuickOrderError(error instanceof Error ? error.message : "Không thể đặt sản phẩm từ link này.");
     } finally {
@@ -501,28 +551,17 @@ export function DiscordDecorShop({
         title="Discord Decor"
         description="Avatar Frame, Profile Effect và Nameplate với các lựa chọn điều kiện mua. Giá và liên kết shop bên dưới là dữ liệu tham khảo."
         icon={<Sparkles className="h-5 w-5" />}
-        action={<div className="flex flex-wrap gap-2"><button onClick={() => setQuickOrderOpen((value) => !value)} className="rounded-xl bg-pink-600 px-3 py-2 text-[10px] font-bold text-white dark:bg-violet-600">⚡ Đặt nhanh bằng Link Discord Shop</button><button onClick={() => setProfileOpen(true)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold dark:border-violet-800">Hồ sơ của tôi</button><button onClick={() => setComparisonOpen((value) => !value)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Phân biệt gói & Cách nhận</button></div>}
+        action={<div className="flex flex-wrap gap-2"><button onClick={() => setQuickOrderOpen((value) => !value)} className="rounded-xl bg-pink-600 px-3 py-2 text-[10px] font-bold text-white dark:bg-violet-600">🖼️ Đặt nhanh bằng Ảnh chụp</button><button onClick={() => setProfileOpen(true)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold dark:border-violet-800">Hồ sơ của tôi</button><button onClick={() => setComparisonOpen((value) => !value)} className="rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">Phân biệt gói & Cách nhận</button></div>}
       />
       {quickOrderOpen && (
         <form onSubmit={submitQuickOrder} className="grid gap-3 rounded-2xl border border-pink-200 bg-pink-50/70 p-4 dark:border-violet-900/50 dark:bg-violet-950/20 md:grid-cols-[1fr_auto_auto] md:items-end">
           <label className="text-[10px] font-bold">
             Ảnh chụp món Discord Decor
-            <input
-              required
-              type="text"
-              value={quickOrderLink}
-              onChange={(event) => {
-                setQuickOrderLink(event.target.value);
-                setQuickOrderError("");
-              }}
-              placeholder="Dán SKU/link trong ảnh nếu có (tuỳ chọn)"
-              className={`${inputClass} mt-1`}
-            />
-            {matchedQuickOrderProduct && (
-              <span className="mt-1 block font-normal text-zinc-500">
-                {matchedQuickOrderProduct.name} · {matchedQuickOrderProduct.tag}
-              </span>
-            )}
+            <label className="mt-1 flex min-h-28 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-pink-300 bg-white/70 text-center text-[10px] font-bold text-pink-700 dark:border-violet-700 dark:bg-black/10 dark:text-violet-200">
+              {quickOrderImage ? <img src={quickOrderImage} alt="Ảnh món đã chọn" className="h-28 w-full object-contain" /> : "Chọn ảnh hoặc dán ảnh từ Clipboard"}
+              <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) readQuickOrderImage(file); event.target.value = ""; }} />
+            </label>
+            {suggestedQuickOrderProducts.length > 0 && <span className="mt-1 block font-normal text-zinc-500">Đã tìm thấy {suggestedQuickOrderProducts.length} gợi ý gần nhất trong danh mục.</span>}
           </label>
           <label className="text-[10px] font-bold">
             Hình thức & giá
@@ -531,7 +570,7 @@ export function DiscordDecorShop({
               onChange={(event) => setQuickOrderOption(event.target.value as DecorPriceOption["id"])}
               className={`${inputClass} mt-1 min-w-48`}
             >
-              {(matchedQuickOrderProduct?.decorOptions ?? [
+              {(suggestedQuickOrderProducts[0]?.decorOptions ?? [
                 { id: "no-nitro", label: "Giữ acc · Không Nitro", price: 0 },
                 { id: "with-nitro", label: "Giữ acc · Có Nitro", price: 0 },
                 { id: "gift", label: "Gift", price: 0 },
@@ -586,7 +625,7 @@ export function DiscordDecorShop({
       </div>
       {filtered.length === 0 && <EmptyState message="Không tìm thấy gói Decor phù hợp." />}
       {previewProduct && (
-            typeof document !== "undefined" ? createPortal(React.createElement("div", { id: "decor-preview-box", className: "my-4 mx-auto w-full max-w-[360px] rounded-3xl border border-pink-300/60 bg-[#18191c] p-3.5 shadow-2xl" }, React.createElement("div", { className: "mb-2 flex w-full max-w-[345px] justify-end" }, React.createElement("button", { type: "button", onClick: () => setPreviewProduct(null), className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white" }, "✕")), React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }), React.createElement("div", { className: "mt-2.5 grid w-full max-w-[345px] grid-cols-3 gap-1.5" }, (previewProduct.decorOptions ?? []).map((opt) => React.createElement("button", { key: opt.id, type: "button", onClick: () => { onAdd(optionProduct(previewProduct, opt), 1); setPreviewProduct(null); }, className: "rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white" }, React.createElement("p", { className: "truncate text-[10px] font-bold" }, opt.label), React.createElement("p", { className: "text-[11px] font-black" }, (opt.price.toLocaleString("vi-VN") + "đ"))))), React.createElement("p", { className: "mt-2 text-center text-[11px] text-white/85" }, "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy.")), document.body) : null
+            typeof document !== "undefined" ? createPortal(React.createElement("div", { id: "decor-preview-box", className: "fixed inset-0 z-[120] flex items-center justify-center bg-zinc-950/55 p-3 backdrop-blur-sm" }, React.createElement("div", { className: "w-full max-w-[360px] rounded-3xl border border-pink-300/60 bg-[#18191c] p-3.5 shadow-2xl" }, React.createElement("div", { className: "mb-2 flex justify-end" }, React.createElement("button", { type: "button", onClick: () => setPreviewProduct(null), className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white" }, "✕")), React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }), React.createElement("div", { className: "mt-2.5 grid grid-cols-3 gap-1.5" }, (previewProduct.decorOptions ?? []).map((opt) => React.createElement("button", { key: opt.id, type: "button", onClick: () => { onAdd(optionProduct(previewProduct, opt), 1); setPreviewProduct(null); }, className: "rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white" }, React.createElement("p", { className: "truncate text-[10px] font-bold" }, opt.label), React.createElement("p", { className: "text-[11px] font-black" }, (opt.price.toLocaleString("vi-VN") + "đ"))))), React.createElement("p", { className: "mt-2 text-center text-[11px] text-white/85" }, "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."))), document.body) : null
       )}
       {profileOpen && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-3" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
@@ -1091,10 +1130,13 @@ export function ShopProfileFeed({
   ownerBio = "",
   ownerBannerUrl = "",
   ownerAvatarUrl = "",
+  ownerPresenceStatus = "online",
+  ownerNote = "Đang online · Sẵn sàng tư vấn gói của bạn",
   posts = [],
   isAdmin = false,
   onPostsChange,
   onSubmit,
+  onOwnerChange,
 }: {
   feedback?: CustomerFeedback[];
   orders?: StoreOrder[];
@@ -1104,10 +1146,13 @@ export function ShopProfileFeed({
   ownerBio?: string;
   ownerBannerUrl?: string;
   ownerAvatarUrl?: string;
+  ownerPresenceStatus?: PresenceStatus;
+  ownerNote?: string;
   posts?: ShopSocialPost[];
   isAdmin?: boolean;
   onPostsChange: (posts: ShopSocialPost[]) => void;
   onSubmit: (entry: Omit<CustomerFeedback, "id" | "approvalStatus"> & { orderId: string }) => void;
+  onOwnerChange?: (patch: { bannerUrl?: string; avatarUrl?: string; status?: PresenceStatus; note?: string }) => void;
 }) {
   const [filter, setFilter] = useState<"all" | FeedbackGroup>("all");
   const [orderId, setOrderId] = useState("");
@@ -1266,23 +1311,7 @@ export function ShopProfileFeed({
 
   return (
     <div className="space-y-6">
-      <section className="stream-panel overflow-hidden rounded-[2rem] border border-pink-200 bg-white shadow-xl dark:border-violet-900/50 dark:bg-[#1a1725]">
-        <div className="relative h-40 bg-gradient-to-r from-pink-300 via-violet-300 to-sky-300 sm:h-56">
-          {ownerBannerUrl && <img src={ownerBannerUrl} alt="Ảnh bìa Sachi Service" className="h-full w-full object-cover" />}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-          <button onClick={() => setNotificationsOpen((open) => !open)} className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/30 px-3 py-2 text-xs font-bold text-white backdrop-blur" aria-label="Thông báo bài viết mới">
-            <span aria-hidden="true">🔔</span>{latestPosts.length > 0 && <span>{latestPosts.length}</span>}
-          </button>
-          {notificationsOpen && <div className="absolute right-4 top-14 z-10 max-w-xs rounded-xl bg-white p-3 text-xs text-zinc-800 shadow-xl dark:bg-[#1a1725] dark:text-white"><strong>Bài viết mới</strong>{latestPosts.length ? latestPosts.slice(0, 3).map((post) => <p key={post.id} className="mt-2 line-clamp-2 text-[10px]">{post.text || "Sachi vừa đăng ảnh mới"}</p>) : <p className="mt-2 text-[10px]">Chưa có bài mới trong 7 ngày.</p>}</div>}
-        </div>
-        <div className="relative px-5 pb-5 sm:px-7">
-          <div className="-mt-12 flex flex-wrap items-end gap-4">
-            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-pink-100 text-4xl shadow-lg dark:border-[#1a1725]">{ownerAvatarUrl ? <img src={ownerAvatarUrl} alt="Avatar Sachi Service" className="h-full w-full object-cover" /> : "🐰"}</div>
-            <div className="flex-1 pb-1"><h1 className="text-2xl font-black">Page Admin Sachi</h1><p className="mt-1 text-[10px] font-bold text-pink-600 dark:text-violet-300">Sachi Service · Chủ Shop Social Feed</p></div>
-          </div>
-          <p className="mt-4 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">{ownerBio || "Cộng đồng dịch vụ số, gaming và những góc nhỏ thật dễ thương."}</p>
-        </div>
-      </section>
+      <AdminSachiCard bannerUrl={ownerBannerUrl} avatarUrl={ownerAvatarUrl} bio={ownerBio} status={ownerPresenceStatus} note={ownerNote} isAdmin={isAdmin} onChange={onOwnerChange} />
 
       <section className="space-y-4">
         <SectionHeading eyebrow="SACHI SOCIAL" title="Bảng tin Chủ Shop" description="Thông báo mới, ưu đãi và cập nhật từ Sachi Service." icon={<MessageCircle className="h-5 w-5" />} />
