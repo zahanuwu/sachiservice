@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React, { useEffect, useState } from "react";
 import { linkDiscordAccount } from "@/lib/discord/link";
 import catalogData from "@/data/discordCatalogCache.json";
@@ -7,12 +7,12 @@ const h = React.createElement;
 const DISCORD_CDN = "https://" + "cdn" + ".discordapp" + ".com";
 
 const THEME_PRESETS = [
-  { name: "Xanh Tím", c1: "#5b79c6", c2: "#161b2e" },
-  { name: "Hồng Mơ", c1: "#d96b9f", c2: "#26162c" },
-  { name: "Tím Đêm", c1: "#7c5dfa", c2: "#171429" },
-  { name: "Xanh Băng", c1: "#4aa3ba", c2: "#12232c" },
-  { name: "Vàng Đào", c1: "#d4845a", c2: "#291a16" },
-  { name: "Tối Chuẩn", c1: "#2b2d31", c2: "#111214" },
+  { name: "Xanh TÃ­m", c1: "#5b79c6", c2: "#161b2e" },
+  { name: "Há»“ng MÆ¡", c1: "#d96b9f", c2: "#26162c" },
+  { name: "TÃ­m ÄÃªm", c1: "#7c5dfa", c2: "#171429" },
+  { name: "Xanh BÄƒng", c1: "#4aa3ba", c2: "#12232c" },
+  { name: "VÃ ng ÄÃ o", c1: "#d4845a", c2: "#291a16" },
+  { name: "Tá»‘i Chuáº©n", c1: "#2b2d31", c2: "#111214" },
 ];
 
 function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect" | "other" = "other") {
@@ -29,16 +29,16 @@ function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect
 function connectionIcon(type: string) {
   const t = type.toLowerCase();
   if (t.includes("facebook")) return "f";
-  if (t.includes("instagram")) return "📷";
-  if (t.includes("tiktok")) return "♪";
-  if (t.includes("youtube")) return "▶";
-  if (t.includes("twitch")) return "◈";
-  if (t.includes("spotify")) return "🎧";
-  if (t.includes("steam")) return "🎮";
-  if (t.includes("github")) return "🐙";
-  if (t.includes("twitter") || t === "x") return "𝕏";
-  if (t.includes("riot") || t.includes("league") || t.includes("valorant")) return "⚔️";
-  return "🌐";
+  if (t.includes("instagram")) return "ðŸ“·";
+  if (t.includes("tiktok")) return "â™ª";
+  if (t.includes("youtube")) return "â–¶";
+  if (t.includes("twitch")) return "â—ˆ";
+  if (t.includes("spotify")) return "ðŸŽ§";
+  if (t.includes("steam")) return "ðŸŽ®";
+  if (t.includes("github")) return "ðŸ™";
+  if (t.includes("twitter") || t === "x") return "ð•";
+  if (t.includes("riot") || t.includes("league") || t.includes("valorant")) return "âš”ï¸";
+  return "ðŸŒ";
 }
 
 export function DiscordProfileCard(props: any) {
@@ -47,7 +47,7 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
 
   const resolvedProduct = (() => {
     if (!product) return null;
-    const list = Array.isArray(liveCatalogData) ? liveCatalogData : ((liveCatalogData as any)?.items || []);
+    const list = Array.isArray(catalogData) ? catalogData : ((catalogData as any)?.items || []);
     const normName = (s: string) => String(s || "").toLowerCase().replace(/\b(bundle|pack|set|combo|pr5|avatar|decoration|frame|profile|effect|nameplate|discord|nitro)\b/gi, " ").replace(/[^a-z0-9]+/g, " ").trim();
     const target = normName(product.name || "");
     if (!target) return product;
@@ -168,9 +168,9 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
   }
 
   const isBundle = decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle");
-  const isProfileFrame = !isBundle && (decorType === "profile-frame" || raw.includes("profile-frame") || raw.includes("profile frame") || raw.includes("pr5") || raw.includes("vòm") || raw.includes("khung hồ sơ"));
+  const isProfileFrame = !isBundle && (decorType === "profile-frame" || raw.includes("profile-frame") || raw.includes("profile frame") || raw.includes("pr5") || raw.includes("vÃ²m") || raw.includes("khung há»“ sÆ¡"));
   const isBanner = !isBundle && !isProfileFrame && (decorType === "banner" || raw.includes("banner"));
-  const isNameplate = !isBundle && (decorType === "nameplate" || raw.includes("nameplate") || raw.includes("cảng tên"));
+  const isNameplate = !isBundle && (decorType === "nameplate" || raw.includes("nameplate") || raw.includes("cáº£ng tÃªn"));
   const isEffect = !isBundle && (decorType === "profile-effect" || raw.includes("profile-effect") || raw.includes("profile effect"));
   const isAvatarFrame = Boolean(resolvedProduct) && !isBundle && !isProfileFrame && !isBanner && !isNameplate && !isEffect;
 
@@ -208,7 +208,7 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
   const fetchDiscord = async () => {
     const clean = idInput.trim();
     if (!/^d{17,20}$/.test(clean)) {
-      setLinkError("Nhập Discord UID gồm 17–20 chữ số.");
+      setLinkError("Nháº­p Discord UID gá»“m 17â€“20 chá»¯ sá»‘.");
       return;
     }
     setLinkError("");
@@ -216,11 +216,11 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
     try {
       const r = await fetch("/api/discord-profile?id=" + encodeURIComponent(clean));
       const d = await r.json();
-      if (!r.ok) throw new Error(d.error || "Không tìm thấy hồ sơ Discord.");
+      if (!r.ok) throw new Error(d.error || "KhÃ´ng tÃ¬m tháº¥y há»“ sÆ¡ Discord.");
       localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(d));
       window.dispatchEvent(new CustomEvent("sachi-discord-linked", { detail: d }));
     } catch (error) {
-      setLinkError(error instanceof Error ? error.message : "Không thể tra cứu Discord UID.");
+      setLinkError(error instanceof Error ? error.message : "KhÃ´ng thá»ƒ tra cá»©u Discord UID.");
     } finally {
       setLoading(false);
     }
@@ -283,10 +283,10 @@ h("input", {
 value: idInput,
 onChange: (e: any) => setIdInput(e.target.value.replace(/D/g, "").slice(0, 20)),
 inputMode: "numeric",
-placeholder: linked ? "UID: " + linked.id : "Nhập Discord UID (17–20 số)",
+placeholder: linked ? "UID: " + linked.id : "Nháº­p Discord UID (17â€“20 sá»‘)",
 className: "min-w-0 flex-1 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:border-violet-800 dark:bg-[#141019] dark:text-white",
 }),
-h("button", { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" }, loading ? "..." : "Lấy ID"),
+h("button", { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" }, loading ? "..." : "Láº¥y ID"),
 h(
 "button",
 {
@@ -296,18 +296,18 @@ try {
 const result = await linkDiscordAccount();
 if (result.error) setLinkError(result.error.message);
 } catch (error) {
-setLinkError(error instanceof Error ? error.message : "Không thể liên kết Discord.");
+setLinkError(error instanceof Error ? error.message : "KhÃ´ng thá»ƒ liÃªn káº¿t Discord.");
 }
 },
 className: "shrink-0 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-pink-700 hover:bg-pink-100 dark:border-violet-700 dark:bg-violet-950 dark:text-violet-200",
 },
-linked ? "Đổi acc" : "Login",
+linked ? "Äá»•i acc" : "Login",
 ),
 ),
 h(
 "div",
 { className: "mb-2 flex items-center justify-between gap-1.5 rounded-2xl border border-pink-200/80 bg-pink-50/70 px-2.5 py-1.5 dark:border-violet-800/60 dark:bg-[#241d2b]/70" },
-h("span", { className: "text-[10px] font-bold text-pink-800 dark:text-violet-200" }, "2 màu nền:"),
+h("span", { className: "text-[10px] font-bold text-pink-800 dark:text-violet-200" }, "2 mÃ u ná»n:"),
 h(
 "div",
 { className: "flex items-center gap-1" },
@@ -325,8 +325,8 @@ className: "h-4 w-4 rounded-full border border-white/80 shadow-xs transition hov
 h(
 "div",
 { className: "flex items-center gap-1" },
-h("input", { type: "color", value: primaryColor, onChange: (e: any) => setPrimaryColor(e.target.value), title: "Màu trên", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
-h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentColor(e.target.value), title: "Màu dưới", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
+h("input", { type: "color", value: primaryColor, onChange: (e: any) => setPrimaryColor(e.target.value), title: "MÃ u trÃªn", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
+h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentColor(e.target.value), title: "MÃ u dÆ°á»›i", className: "h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" }),
 ),
 ),
 linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
@@ -371,7 +371,7 @@ h(
 h(
 "div",
 { className: "flex h-[74px] w-[74px] items-center justify-center overflow-hidden rounded-full border-[4px] border-[#181b28] bg-[#2b2d31] shadow-lg" },
-ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "🐰"),
+ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "ðŸ°"),
 ),
 frameSrc &&
 renderAnimatedImage(
@@ -396,7 +396,7 @@ h("div", { className: "pointer-events-none absolute inset-0 bg-gradient-to-r fro
 h(
 "div",
 { className: "relative z-10 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/40 bg-[#2b2d31]" },
-ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-xs" }, "🐰"),
+ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-xs" }, "ðŸ°"),
 ),
 h("span", { className: "relative z-10 truncate text-xs font-extrabold text-white drop-shadow" }, name),
 ),
@@ -412,7 +412,7 @@ clanTag &&
 h(
 "span",
 { className: "inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white" },
-clanBadgeUrl ? h("img", { src: clanBadgeUrl, alt: "", className: "h-3.5 w-3.5 object-contain" }) : h("span", null, "🤍"),
+clanBadgeUrl ? h("img", { src: clanBadgeUrl, alt: "", className: "h-3.5 w-3.5 object-contain" }) : h("span", null, "ðŸ¤"),
 h("span", null, clanTag),
 ),
 ),
@@ -432,14 +432,14 @@ bio.length > 90 &&
 h(
 "button",
 { type: "button", onClick: () => setBioExpanded((v) => !v), className: "mt-1 text-[11px] font-bold text-white/90 hover:underline" },
-bioExpanded ? "Thu gọn" : "Xem thêm",
+bioExpanded ? "Thu gá»n" : "Xem thÃªm",
 ),
 ),
 connections.length > 0 &&
 h(
 "div",
 { className: "mt-3" },
-h("p", { className: "mb-1.5 text-[11px] font-bold text-white/80" }, "Liên kết"),
+h("p", { className: "mb-1.5 text-[11px] font-bold text-white/80" }, "LiÃªn káº¿t"),
 h(
 "div",
 { className: "grid grid-cols-2 gap-1.5" },
@@ -453,7 +453,7 @@ h(
 h("span", { className: "flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white/15 text-[10px]" }, connectionIcon(c.type)),
 h("span", { className: "truncate" }, c.name),
 ),
-c.verified && h("span", { className: "shrink-0 text-[10px] text-emerald-300" }, "✓"),
+c.verified && h("span", { className: "shrink-0 text-[10px] text-emerald-300" }, "âœ“"),
 ),
 ),
 ),
@@ -463,7 +463,7 @@ h(
 "div",
 { className: "mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-black/35 px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm" },
 h("span", { className: "h-2 w-2 shrink-0 rounded-full bg-[#23a55a]" }),
-h("span", { className: "truncate" }, "Đang xem: " + resolvedProduct.name),
+h("span", { className: "truncate" }, "Äang xem: " + resolvedProduct.name),
 ),
 ),
 ),
