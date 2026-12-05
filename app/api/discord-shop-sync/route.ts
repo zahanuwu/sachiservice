@@ -14,52 +14,71 @@ function getText(record: JsonRecord, keys: string[]) {
   return "";
 }
 
-function normalizeNameKey(name: string) {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+function normKey(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-async function fetchDiscordProfileEffectMap(): Promise<Map<string, string[]>> {
-  const map = new Map<string, string[]>();
-  const endpoints = [
-    "https://discord.com",
-    "https://discord.com",
+async function fetchAnimatedRegistry(): Promise<{ effects: Map<string, string[]>; nameplates: Map<string, string> }> {
+  const effects = new Map<string, string[]>();
+  const nameplates = new Map<string, string>();
+  const urls = [
+    "https://jsdelivr.net",
+    "https://jsdelivr.net",
+    "https://githubusercontent.com",
   ];
-  for (const url of endpoints) {
-    try {
-      const res = await fetch(url, {
-        headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" },
-        signal: AbortSignal.timeout(7000),
-        next: { revalidate: 3600 },
-      });
-      if (!res.ok) continue;
-      const json: unknown = await res.json();
-      const configs = isRecord(json) && Array.isArray(json.profile_effect_configs) ? json.profile_effect_configs : [];
-      for (const cfg of configs) {
-        if (!isRecord(cfg)) continue;
-        const id = getText(cfg, ["id", "sku_id"]);
-        const title = getText(cfg, ["title", "name"]);
-        const effects = Array.isArray(cfg.effects) ? cfg.effects : [];
-        const layers: string[] = [];
-        for (const ef of effects) {
-          if (isRecord(ef)) {
-            const src = getText(ef, ["src", "url"]);
-            if (src && /^https:\/\//i.test(src)) layers.push(src);
+  await Promise.all(
+    urls.map(async (url) => {
+      try {
+        const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate: 3600 } });
+        if (!res.ok) return;
+        const text = await res.text();
+        if (url.endsWith("profile-effects.json")) {
+          const data = JSON.parse(text);
+          const list = Array.isArray(data) ? data : (data.profile_effect_configs || []);
+          for (const item of list) {
+            if (!isRecord(item)) continue;
+            const id = getText(item, ["id", "sku_id"]);
+            const title = getText(item, ["title", "name"]);
+            const layers: string[] = [];
+            if (Array.isArray(item.effects)) {
+              for (const ef of item.effects) {
+                if (isRecord(ef)) {
+                  const src = getText(ef, ["src", "url"]);
+                  if (src) layers.push(src);
+                }
+              }
+            }
+            if (layers.length > 0) {
+              if (id) effects.set("id:" + id, layers);
+              if (title) effects.set("name:" + normKey(title), layers);
+            }
+          }
+        } else if (url.endsWith("nameplates.json")) {
+          const data = JSON.parse(text);
+          const list = Array.isArray(data) ? data : [];
+          for (const item of list) {
+            if (!isRecord(item)) continue;
+            const id = getText(item, ["id", "sku_id"]);
+            const title = getText(item, ["title", "name"]);
+            const asset = getText(item, ["asset", "src", "url"]);
+            const animUrl = asset.startsWith("http")
+              ? asset
+              : asset
+                ? "https://discordapp.com" + asset.replace(/^\/+/, "") + "asset.webm"
+                : "";
+            if (animUrl) {
+              if (id) nameplates.set("id:" + id, animUrl);
+              if (title) nameplates.set("name:" + normKey(title), animUrl);
+            }
           }
         }
-        const reduced = getText(cfg, ["reducedMotionSrc", "thumbnailPreviewSrc"]);
-        if (layers.length === 0 && reduced && /^https:\/\//i.test(reduced)) layers.push(reduced);
-        if (layers.length > 0) {
-          if (id) map.set("id:" + id, layers);
-          if (title) map.set("name:" + normalizeNameKey(title), layers);
-        }
-      }
-      if (map.size > 0) break;
-    } catch {}
-  }
-  return map;
+      } catch {}
+    })
+  );
+  return { effects, nameplates };
 }
 
-function normalizeItemshopPayload(payload: unknown, effectMap: Map<string, string[]>): JsonRecord[] {
+function normalizeItemshopPayload(payload: unknown, reg: { effects: Map<string, string[]>; nameplates: Map<string, string> }): JsonRecord[] {
   if (!isRecord(payload)) return [];
   const data = isRecord(payload.data) ? payload.data : payload;
   const sections = Array.isArray(data.sections) ? data.sections : [];
@@ -80,14 +99,20 @@ function normalizeItemshopPayload(payload: unknown, effectMap: Map<string, strin
       if (card.includes("avatar-decoration-presets")) {
         card = card.replace(/passthrough=false/gi, "passthrough=true");
         anim = card;
-      } else if (rawType.includes("nameplate") && /^\d+$/.test(sku)) {
-        anim = "https://discordapp.com" + sku + "/animated";
+      } else if (rawType.includes("nameplate")) {
+        const matchedNp = reg.nameplates.get("id:" + sku) || reg.nameplates.get("name:" + normKey(name));
+        anim = matchedNp || ("https://discordapp.com" + sku + "/animated");
       } else if (rawType.includes("profile effect")) {
-        const matched = effectMap.get("id:" + sku) || effectMap.get("name:" + normalizeNameKey(name)) || [];
-        if (matched.length > 0) {
-          effectLayers = matched;
-          anim = matched[matched.length - 1];
+        const matchedEf = reg.effects.get("id:" + sku) || reg.effects.get("name:" + normKey(name)) || [];
+        if (matchedEf.length > 0) {
+          effectLayers = matchedEf;
+          anim = matchedEf[matchedEf.length - 1];
+        } else if (card) {
+          effectLayers = [card];
+          anim = card;
         }
+      } else if (rawType.includes("bundle") || rawType.includes("profile frame")) {
+        anim = card;
       }
 
       items.push({
@@ -145,10 +170,13 @@ function parseUsdPrice(item: JsonRecord): number | null {
     const priceRecord = isRecord(candidate) ? candidate : null;
     if (priceRecord) {
       const currency = getText(priceRecord, ["currency", "currency_code"]);
-      if (currency && currency.toUpperCase() !== "USD") continue;
+      if (currency && currency.toUpperCase() !== "USD" && currency.toUpperCase() !== "ORBS") continue;
       const nested = priceRecord.amount ?? priceRecord.value ?? priceRecord.unit_amount;
       const parsed = Number(String(nested ?? "").replace(/[$,\s]/g, ""));
-      if (Number.isFinite(parsed) && parsed > 0) return parsed >= 100 ? parsed / 100 : parsed;
+      if (Number.isFinite(parsed) && parsed > 0) {
+        if (currency.toUpperCase() === "ORBS") return parsed >= 11000 ? 11.99 : 6.99;
+        return parsed >= 100 ? parsed / 100 : parsed;
+      }
       continue;
     }
     const parsed = Number(String(candidate ?? "").replace(/[$,\s]/g, ""));
@@ -160,47 +188,36 @@ function parseUsdPrice(item: JsonRecord): number | null {
 function getDecorType(item: JsonRecord, category: string): NonNullable<CatalogProduct["decorType"]> | null {
   const value = [getText(item, ["type", "kind", "product_type", "collectible_type", "item_type", "sku_type"]), getText(item, ["name", "title"]), category]
     .join(" ").toLowerCase().replace(/[_-]+/g, " ");
+  if (value.includes("bundle")) return "bundle" as any;
+  if (value.includes("profile frame")) return "profile-frame" as any;
   if (value.includes("nameplate")) return "nameplate";
   if (value.includes("profile effect") || value.includes("effect")) return "profile-effect";
   if (value.includes("avatar decoration") || value.includes("avatar frame")) return "avatar-frame";
   return null;
 }
 
-function getAsset(item: JsonRecord) {
-  const value = item.asset ?? item.asset_hash ?? item.asset_id ?? item.preview_asset ?? item.avatar_decoration_asset ?? item.profile_effect_asset ?? item.nameplate_asset ?? item.image_asset;
-  if (typeof value === "string") return value.trim();
-  if (isRecord(value)) return getText(value, ["url", "src", "asset", "hash", "id"]);
-  return "";
-}
-
 function getFallbackImageUrl(sku: string) {
   const numericSku = /^\d+$/.test(sku) ? BigInt(sku) : BigInt(sku.split("").reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0));
-  return "https://cdn.discordapp.com/embed/avatars/" + (numericSku % BigInt(6)) + ".png";
+  return "https://discordapp.com" + (numericSku % BigInt(6)) + ".png";
 }
 
-function getPreviewUrl(item: JsonRecord, type: NonNullable<CatalogProduct["decorType"]>, sku: string) {
+function getPreviewUrl(item: JsonRecord, type: string, sku: string) {
   const direct = getText(item, ["image_url", "imageUrl", "preview_url", "previewUrl", "thumbnailPreviewSrc", "thumbnail_url", "thumbnailUrl"]);
   if (direct && /^https:\/\//i.test(direct)) return direct.replace(/passthrough=false/gi, "passthrough=true");
-  const asset = getAsset(item);
-  if (!asset) return getFallbackImageUrl(sku);
-  if (/^https:\/\//i.test(asset)) return asset.replace(/passthrough=false/gi, "passthrough=true");
-  const safeAsset = asset.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
-  if (type === "avatar-frame") return "https://cdn.discordapp.com/avatar-decoration-presets/" + safeAsset + ".png?size=320&passthrough=true";
+  if (type === "avatar-frame") return "https://discordapp.com" + sku + ".png?size=320&passthrough=true";
   if (type === "nameplate") return "https://discordapp.com" + sku + "/static";
-  const filename = /\.(?:png|jpe?g|gif|webp|avif|webm)/i.test(safeAsset) ? safeAsset : safeAsset + ".png";
-  return "https://cdn.discordapp.com/profile-effects/" + filename;
+  return getFallbackImageUrl(sku);
 }
 
 function getPriceOptions(priceUsd: number): DecorPriceOption[] {
-  const tier = priceUsd <= 4.99 ? [79000, 66000] : priceUsd <= 5.99 ? [92000, 79000] : priceUsd <= 6.99 ? [105000, 79000] : priceUsd <= 7.99 ? [118000, 92000] : priceUsd <= 8.99 ? [136000, 118000] : priceUsd <= 9.99 ? [146000, 131000] : priceUsd <= 12.99 ? [189000, 146000] : priceUsd <= 17.99 ? [269000, 205000] : [319000, 220000];
-  const [noNitroPrice, withNitroPrice] = tier;
-  return [
-    { id: "no-nitro", label: "Không Nitro", price: noNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
-    { id: "with-nitro", label: "Có Nitro", price: withNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
-    { id: "gift", label: "Gift", price: noNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
-  ];
+const tier = priceUsd <= 4.99 ? [79000, 66000] : priceUsd <= 5.99 ? [92000, 79000] : priceUsd <= 6.99 ? [105000, 79000] : priceUsd <= 7.99 ? [118000, 92000] : priceUsd <= 8.99 ? [136000, 118000] : priceUsd <= 9.99 ? [146000, 131000] : priceUsd <= 12.99 ? [189000, 146000] : priceUsd <= 17.99 ? [269000, 205000] :;
+const [noNitroPrice, withNitroPrice] = tier;
+return [
+{ id: "no-nitro", label: "Không Nitro", price: noNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
+{ id: "with-nitro", label: "Có Nitro", price: withNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
+{ id: "gift", label: "Gift", price: noNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
+];
 }
-
 function toCatalogProduct({ item, category }: CategorizedItem): CatalogProduct | null {
 const sku = getText(item, ["sku_id", "skuId", "sku"]);
 const name = getText(item, ["name", "title", "label"]);
@@ -211,19 +228,20 @@ if (!decorType) return null;
 const decorOptions = getPriceOptions(priceUsd);
 const [keepOption, , giftOption] = decorOptions;
 const categoryName = category || "Discord Collectibles";
-const typeLabel = decorType === "avatar-frame" ? "Avatar Frame" : decorType === "profile-effect" ? "Profile Effect" : "Nameplate";
+const dt = String(decorType);
+const typeLabel = dt === "bundle" ? "Bundle" : dt === "profile-frame" ? "Profile Frame" : dt === "avatar-frame" ? "Avatar Frame" : dt === "profile-effect" ? "Profile Effect" : "Nameplate";
 return {
 id: "discord-shop-" + sku,
 name,
 category: "discord",
 tag: typeLabel + " · " + categoryName,
-emoji: decorType === "avatar-frame" ? "🎀" : decorType === "profile-effect" ? "✨" : "🌸",
+emoji: dt === "bundle" ? "🎁" : dt === "avatar-frame" ? "🎀" : dt === "profile-effect" ? "✨" : "🌸",
 price: keepOption.price,
 originalPrice: giftOption.price,
 stock: 99,
 warranty: "Hỗ trợ nhận Discord Collectible theo mô tả đơn hàng.",
 description: categoryName + " · " + typeLabel + " · giá tham khảo quy đổi từ $" + priceUsd.toFixed(2) + ".",
-imageUrl: getPreviewUrl(item, decorType, sku),
+imageUrl: getPreviewUrl(item, dt, sku),
 animationUrl: getText(item, ["animation_url", "render_url"]).replace(/passthrough=false/gi, "passthrough=true"),
 effectLayers: Array.isArray(item.effectLayers) ? item.effectLayers.filter((v): v is string => typeof v === "string") : [],
 sku,
@@ -240,25 +258,24 @@ const products = categorized.map(toCatalogProduct).filter((p): p is CatalogProdu
 return [...new Map(products.map((p) => [p.sku, p])).values()];
 }
 export async function GET() {
-const effectMap = await fetchDiscordProfileEffectMap();
+const reg = await fetchAnimatedRegistry();
 const sources = [
-{ url: "https://itemshop.gg/api/v1/shop/discord", headers: { Accept: "application/json", "User-Agent": "SachiService-CollectiblesCatalog/2.0" } },
-{ url: "https://discord.com/api/v9/collectibles-categories?country_code=US", headers: { Accept: "application/json", "User-Agent": "SachiService-CollectiblesCatalog/2.0" } },
+{ url: "itemshop.gg", headers: { Accept: "application/json", "User-Agent": "SachiService-CollectiblesCatalog/2.0" } },
+{ url: "discord.com", headers: { Accept: "application/json", "User-Agent": "SachiService-CollectiblesCatalog/2.0" } },
 ];
 for (const source of sources) {
 try {
 const response = await fetch(source.url, { headers: source.headers, signal: AbortSignal.timeout(12000), next: { revalidate: 300 } });
 if (!response.ok) throw new Error("HTTP " + response.status);
 const payload: unknown = await response.json();
-const sourcePayload = source.url.includes("itemshop.gg") ? normalizeItemshopPayload(payload, effectMap) : payload;
+const sourcePayload = source.url.includes("itemshop.gg") ? normalizeItemshopPayload(payload, reg) : payload;
 const items = normalizeCatalog(sourcePayload);
 if (items.length === 0) throw new Error("Không có sản phẩm hợp lệ");
 const withSkuId = items.map((p) => ({ ...p, sku_id: p.sku }));
-return Response.json({ items: withSkuId, count: withSkuId.length, source: source.url.includes("itemshop.gg") ? "itemshop.gg" : "discord", warning: null, attribution: "https://itemshop.gg/discord" }, { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=600" } });
+return Response.json({ items: withSkuId, count: withSkuId.length, source: source.url.includes("itemshop.gg") ? "itemshop.gg" : "discord", warning: null, attribution: "itemshop.gg" }, { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=600" } });
 } catch (error) {
 console.warn("Discord catalog source failed:", source.url, error instanceof Error ? error.message : error);
 }
 }
 return Response.json({ items: [], count: 0, source: "unavailable", warning: "Nguồn Discord Shop hiện không phản hồi; vui lòng thử lại sau." }, { status: 503, headers: { "Cache-Control": "no-store" } });
 }
-
