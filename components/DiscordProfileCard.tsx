@@ -188,12 +188,12 @@ export function DiscordProfileCard(props: any) {
   const activeProfileFrame = isBundle
     ? normalizeAssetUrl(bp.profileFrameUrl || "", "frame")
     : isProfileFrame
-      ? normalizeAssetUrl(skuVideo(product) || skuVideo(matchedCatalogItem) || product?.animationUrl || product?.imageUrl || "", "frame")
+      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "frame")
       : "";
   const activeEffect = isBundle
     ? normalizeAssetUrl(bp.effectUrl || "", "effect")
     : isEffect
-      ? normalizeAssetUrl(skuVideo(product) || skuVideo(matchedCatalogItem) || product?.animationUrl || product?.imageUrl || "", "effect")
+      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "effect")
       : "";
   const activeNameplate = isBundle
     ? normalizeAssetUrl(bp.nameplateUrl || "", "nameplate")
