@@ -488,7 +488,7 @@ export function DiscordDecorShop({
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const safeProducts = (products ?? []).filter((p) => {
     const sku = String(p.sku ?? "").toUpperCase();
-    return !sku.startsWith("DF-") && !sku.startsWith("DISCORD-REAL") && p.id !== "dieu-van-buom" && p.id !== "tho-con-gam";
+    return /^\d{15,22}$/.test(sku);
   });
   const pricePresets = [
     { key: "79000-66000", label: "79.000đ / 66.000đ", original: 79000, price: 66000 },
@@ -653,7 +653,7 @@ export function DiscordDecorShop({
           return (
             <article
               key={product.id}
-              style={{ contentVisibility: "auto", containIntrinsicSize: "0 245px" }}
+              style={{ contentVisibility: "auto", containIntrinsicSize: "0 230px" }}
               className="stream-widget flex flex-col justify-between rounded-3xl border border-pink-100 bg-white p-3.5 shadow-sm dark:border-violet-900/50 dark:bg-[#1a1725]"
             >
               <div>
@@ -671,9 +671,13 @@ export function DiscordDecorShop({
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate text-[13px] font-extrabold text-zinc-900 dark:text-white">{product.name}</h3>
-                    <p className="mt-0.5 truncate text-[10px] text-zinc-500">SKU {product.sku ?? product.id} · {typeNames[product.decorType ?? "avatar-frame"]}</p>
+                    <p className="mt-0.5 truncate text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
+                      {typeNames[product.decorType ?? "avatar-frame"]}
+                      {opts[0] ? ` · Giá gốc: ${opts[0].originalPrice.toLocaleString("vi-VN")}đ ($${opts[0].originalUsd.toFixed(2)})` : ""}
+                    </p>
                   </div>
                 </div>
+
                 <div className="mt-2 flex gap-1.5">
                   <button
                     type="button"
@@ -695,31 +699,35 @@ export function DiscordDecorShop({
                   </button>
                 </div>
               </div>
+
               {opts.length > 0 && currentOpt && (
                 <div className="mt-2.5 border-t border-pink-100/80 pt-2.5 dark:border-violet-900/40">
                   <div className="grid grid-cols-3 gap-1.5">
                     {opts.map((opt) => {
                       const isSelected = opt.id === currentOpt.id;
-                      const hasDiscount = opt.originalPrice > opt.price;
                       return (
                         <button
                           key={opt.id}
                           type="button"
                           onClick={() => setSelectedModes((prev) => ({ ...prev, [product.id]: opt.id }))}
-                          className={`rounded-xl border px-1.5 py-1.5 text-center transition ${isSelected ? "border-pink-500 bg-pink-50 shadow-xs dark:border-violet-500 dark:bg-violet-950/50" : "border-zinc-200/80 bg-zinc-50/50 opacity-85 hover:opacity-100 dark:border-zinc-800 dark:bg-white/[0.02]"}`}
+                          className={`rounded-xl border px-1.5 py-2 text-center transition ${isSelected ? "border-pink-500 bg-pink-50 shadow-xs dark:border-violet-500 dark:bg-violet-950/50" : "border-zinc-200/80 bg-zinc-50/50 opacity-85 hover:opacity-100 dark:border-zinc-800 dark:bg-white/[0.02]"}`}
                         >
                           <p className="truncate text-[9px] font-bold text-zinc-600 dark:text-zinc-300">{opt.label}</p>
                           <p className="mt-0.5 text-[11px] font-black text-pink-600 dark:text-violet-300">{opt.price.toLocaleString("vi-VN")}đ</p>
-                          {hasDiscount ? (
-                            <p className="text-[8px] text-zinc-400 line-through">{opt.originalPrice.toLocaleString("vi-VN")}đ</p>
-                          ) : (
-                            <p className="text-[8px] text-zinc-400">Gốc $${opt.originalUsd.toFixed(2)}</p>
-                          )}
                         </button>
                       );
                     })}
                   </div>
+
                   <div className="mt-2 flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => onAdd(adjustedProduct, 1)}
+                      className="rounded-xl border border-pink-300 bg-pink-50/80 px-2.5 py-2 text-[10px] font-extrabold text-pink-700 transition hover:bg-pink-100 dark:border-violet-700 dark:bg-violet-950/40 dark:text-violet-200"
+                      title="Thêm vào giỏ hàng"
+                    >
+                      🛒 Thêm giỏ
+                    </button>
                     <button
                       type="button"
                       onClick={() => onAdd(adjustedProduct, 1)}
