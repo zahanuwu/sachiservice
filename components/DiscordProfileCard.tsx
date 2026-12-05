@@ -100,7 +100,7 @@ export function DiscordProfileCard(props: any) {
   const connections: Array<{ type: string; name: string; verified: boolean }> = Array.isArray(linked?.connections) ? linked.connections : [];
 
   const staticImg = product?.imageUrl || "";
-  const animImg = (product?.animationUrl || staticImg || "").replace(/passthrough=false/gi, "passthrough=true");
+  const rawAnim = (product?.animationUrl || staticImg || "").replace(/passthrough=false/gi, "passthrough=true"); const animImg = rawAnim ? (rawAnim + (rawAnim.includes("?") ? "&" : "?") + "play=" + encodeURIComponent(String(product?.id || "1"))) : "";
   const userCurrentDeco = (linked?.avatarDecorationUrl || "").replace(/passthrough=false/gi, "passthrough=true");
   const frameSrc = isFrame ? (animImg || staticImg) : userCurrentDeco;
 
@@ -117,13 +117,13 @@ export function DiscordProfileCard(props: any) {
     { className: "mx-auto w-full max-w-[350px] text-left text-white" },
     h(
       "div",
-      { className: "mb-2 flex items-center gap-1.5 rounded-2xl border border-white/10 bg-[#1e1f22]/90 p-1.5 backdrop-blur-md" },
+      { className: "mb-2 flex items-center gap-1.5 rounded-2xl border border-pink-200 bg-pink-50/90 p-1.5 dark:border-violet-800/70 dark:bg-[#241d2b]/90" },
       h("input", {
         value: idInput,
         onChange: (e: any) => setIdInput(e.target.value.replace(/\D/g, "").slice(0, 20)),
         inputMode: "numeric",
         placeholder: linked ? `UID: ${linked.id} (Nhập ID khác)` : "Nhập Discord UID (17–20 số)",
-        className: "min-w-0 flex-1 rounded-xl bg-[#111214] px-2.5 py-1.5 text-[11px] text-white placeholder:text-zinc-400 focus:outline-none",
+        className: "min-w-0 flex-1 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:border-violet-800 dark:bg-[#141019] dark:text-white",
       }),
       h(
         "button",
@@ -147,7 +147,7 @@ export function DiscordProfileCard(props: any) {
               setLinkError(error instanceof Error ? error.message : "Không thể liên kết Discord.");
             }
           },
-          className: "shrink-0 rounded-xl bg-white/10 px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-white/20",
+          className: "shrink-0 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-pink-700 hover:bg-pink-100 dark:border-violet-700 dark:bg-violet-950 dark:text-violet-200",
         },
         linked ? "Đổi acc" : "Login",
       ),

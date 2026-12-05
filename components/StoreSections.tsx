@@ -763,8 +763,49 @@ export function DiscordDecorShop({
         </div>
       )}
       {filtered.length === 0 && <EmptyState message="Không tìm thấy gói Decor phù hợp." />}
-      {previewProduct && (
-            typeof document !== "undefined" ? createPortal(React.createElement("div", { id: "decor-preview-box", className: "fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md" }, React.createElement("div", { className: "w-full max-w-[360px] rounded-3xl border border-pink-300/60 bg-[#18191c] p-3.5 shadow-2xl" }, React.createElement("div", { className: "mb-2 flex justify-end" }, React.createElement("button", { type: "button", onClick: () => setPreviewProduct(null), className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white" }, "✕")), React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }), React.createElement("div", { className: "mt-2.5 grid grid-cols-3 gap-1.5" }, (previewProduct.decorOptions ?? []).map((opt) => React.createElement("button", { key: opt.id, type: "button", onClick: () => { onAdd(optionProduct(previewProduct, opt), 1); setPreviewProduct(null); }, className: "rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white" }, React.createElement("p", { className: "truncate text-[10px] font-bold" }, opt.label), React.createElement("p", { className: "text-[11px] font-black" }, (opt.price.toLocaleString("vi-VN") + "đ"))))), React.createElement("p", { className: "mt-2 text-center text-[11px] text-white/85" }, "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."))), document.body) : null
+      {previewProduct && typeof document !== "undefined" && createPortal(
+        React.createElement(
+          "div",
+          {
+            id: "decor-preview-box",
+            className: "fixed inset-0 z-[300] flex items-center justify-center bg-black/65 p-3 backdrop-blur-md",
+            onMouseDown: (e) => { if (e.target === e.currentTarget) setPreviewProduct(null); },
+          },
+          React.createElement(
+            "div",
+            {
+              className: "w-full max-w-[368px] rounded-[28px] border border-pink-200 bg-white/95 p-3.5 shadow-2xl dark:border-violet-800/70 dark:bg-[#1a1725]/95",
+            },
+            React.createElement(
+              "div",
+              { className: "mb-2 flex items-center justify-between px-1" },
+              React.createElement("span", { className: "text-[11px] font-extrabold text-pink-700 dark:text-violet-200" }, "Xem thử trên hồ sơ Discord"),
+              React.createElement(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => setPreviewProduct(null),
+                  className: "flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 text-xs font-bold text-pink-700 hover:bg-pink-200 dark:bg-violet-950 dark:text-violet-200",
+                },
+                "✕"
+              )
+            ),
+            React.createElement(DiscordProfileCard, {
+              product: previewProduct,
+              profileName: linkedDiscord?.globalName ?? profileName,
+              profileBio,
+              profileBadge,
+              avatarUrl: linkedDiscord?.avatarUrl ?? avatarUrl,
+              bannerUrl: linkedDiscord?.bannerUrl ?? bannerUrl,
+            }),
+            React.createElement(
+              "p",
+              { className: "mt-2.5 text-center text-[11px] font-medium text-zinc-600 dark:text-zinc-300" },
+              "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."
+            )
+          )
+        ),
+        document.body
       )}
       {profileOpen && typeof document !== "undefined" && createPortal((
         <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
