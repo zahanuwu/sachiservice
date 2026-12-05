@@ -209,7 +209,7 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
   const fetchDiscord = async () => {
     const clean = idInput.trim();
     if (!/^d{17,20}$/.test(clean)) {
-      setLinkError("Nháº­p Discord UID gá»“m 17â€“20 chá»¯ sá»‘.");
+      setLinkError("Nhập Discord UID gồm 17–20 chữ số.");
       return;
     }
     setLinkError("");
@@ -217,11 +217,11 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
     try {
       const r = await fetch("/api/discord-profile?id=" + encodeURIComponent(clean));
       const d = await r.json();
-      if (!r.ok) throw new Error(d.error || "KhÃ´ng tÃ¬m tháº¥y há»“ sÆ¡ Discord.");
+      if (!r.ok) throw new Error(d.error || "Không tìm thấy hồ sơ Discord.");
       localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(d));
       window.dispatchEvent(new CustomEvent("sachi-discord-linked", { detail: d }));
     } catch (error) {
-      setLinkError(error instanceof Error ? error.message : "KhÃ´ng thá»ƒ tra cá»©u Discord UID.");
+      setLinkError(error instanceof Error ? error.message : "Không thể tra cứu Discord UID.");
     } finally {
       setLoading(false);
     }
@@ -284,10 +284,10 @@ h("input", {
 value: idInput,
 onChange: (e: any) => setIdInput(e.target.value.replace(/D/g, "").slice(0, 20)),
 inputMode: "numeric",
-placeholder: linked ? "UID: " + linked.id : "Nháº­p Discord UID (17â€“20 sá»‘)",
+placeholder: linked ? "UID: " + linked.id : "Nhập Discord UID (17–20 số)",
 className: "min-w-0 flex-1 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:border-violet-800 dark:bg-[#141019] dark:text-white",
 }),
-h("button", { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" }, loading ? "..." : "Láº¥y ID"),
+h("button", { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" }, loading ? "..." : "Lấy ID"),
 h(
 "button",
 {
@@ -297,7 +297,7 @@ try {
 const result = await linkDiscordAccount();
 if (result.error) setLinkError(result.error.message);
 } catch (error) {
-setLinkError(error instanceof Error ? error.message : "KhÃ´ng thá»ƒ liÃªn káº¿t Discord.");
+setLinkError(error instanceof Error ? error.message : "Không thể liên kết Discord.");
 }
 },
 className: "shrink-0 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-pink-700 hover:bg-pink-100 dark:border-violet-700 dark:bg-violet-950 dark:text-violet-200",
@@ -333,12 +333,12 @@ h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentC
 linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
 h(
 "div",
-{ className: "relative mt-14 overflow-visible" },
+{ className: "relative mt-12 overflow-visible" },
 activeProfileFrame &&
         renderAnimatedImage(
           activeProfileFrame,
           "",
-          "pointer-events-none absolute -top-9 -inset-x-2.5 z-30 h-[calc(100%+42px)] w-[calc(100%+20px)] max-w-none object-fill drop-shadow-xl",
+          "pointer-events-none absolute -top-12 -inset-x-2.5 z-30 h-[calc(100%+52px)] w-[calc(100%+20px)] max-w-none object-fill drop-shadow-xl",
           "pf",
         ),
 h(
@@ -352,7 +352,14 @@ activeEffect &&
             activeEffect,
             "",
             "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
-            "ef",
+            "ef-loop",
+          ),
+        isEffect && videoImg && videoImg !== activeEffect &&
+          renderAnimatedImage(
+            videoImg,
+            "",
+            "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
+            "ef-intro",
           ),
 h(
 "div",
@@ -433,14 +440,14 @@ bio.length > 90 &&
 h(
 "button",
 { type: "button", onClick: () => setBioExpanded((v) => !v), className: "mt-1 text-[11px] font-bold text-white/90 hover:underline" },
-bioExpanded ? "Thu gá»n" : "Xem thÃªm",
+bioExpanded ? "Thu gá»n" : "Xem thêm",
 ),
 ),
 connections.length > 0 &&
 h(
 "div",
 { className: "mt-3" },
-h("p", { className: "mb-1.5 text-[11px] font-bold text-white/80" }, "LiÃªn káº¿t"),
+h("p", { className: "mb-1.5 text-[11px] font-bold text-white/80" }, "Liên kết"),
 h(
 "div",
 { className: "grid grid-cols-2 gap-1.5" },
