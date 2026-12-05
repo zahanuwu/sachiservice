@@ -197,8 +197,8 @@ export default function AuthDialog({
     : ownOrders;
 
     return (
-    <div onClick={onClose} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
-      <section onClick={(e) => e.stopPropagation()} className="relative max-h-[76dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-white px-5 pt-3 pb-7 shadow-2xl dark:bg-zinc-950 sm:h-auto sm:max-h-[90vh] sm:rounded-3xl sm:border sm:border-pink-200/80 sm:p-6 sm:dark:border-zinc-800"><div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-zinc-200 dark:bg-zinc-800 sm:hidden" />
+    <div onClick={onClose} className="fixed inset-0 z-[220] flex items-end justify-center bg-black/55 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+      <section onClick={(e) => e.stopPropagation()} className="relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-white px-5 pb-7 pt-[max(0.75rem,env(safe-area-inset-top))] shadow-2xl dark:bg-zinc-950 sm:h-auto sm:max-h-[90vh] sm:rounded-3xl sm:border sm:border-pink-200/80 sm:p-6 sm:dark:border-zinc-800"><div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-zinc-200 dark:bg-zinc-800 sm:hidden" />
         <div className="mb-4 flex items-center justify-between gap-2">
           <p className="text-[10px] font-extrabold tracking-widest text-pink-500">SACHI SERVICE ACCOUNT</p>
           <button type="button" onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-base font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">×</button>
@@ -215,13 +215,13 @@ export default function AuthDialog({
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-xs font-extrabold text-indigo-900 dark:text-indigo-200">Liên kết hồ sơ Discord</p>
-                  <p className="text-[11px] text-zinc-500">{linkedDiscord ? `Đã lien kết: ${linkedDiscord.globalName}` : "Lien kết để tự dũtng tớm thử Decor"}</p>
+                  <p className="text-[11px] text-zinc-500">{linkedDiscord ? `Đã liên kết: ${linkedDiscord.globalName}` : "Liên kết để tự động xem thử Decor"}</p>
                 </div>
-                <button type="button" onClick={async () => { if (!supabaseConfigured) { setError("Chưa cấu hình Supabase"); return; } const supabase = createClient(); await supabase.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: window.location.origin } }); }} className="shrink-0 rounded-xl bg-[#5865F2] px-3.5 py-2 text-xs font-extrabold text-white shadow">{linkedDiscord ? "Đổi acc" : "Liên kết 1 cam"}</button>
+                <button type="button" onClick={() => { window.location.href = "/api/auth/discord/login?returnTo=%2F"; }} className="shrink-0 rounded-xl bg-[#5865F2] px-3.5 py-2 text-xs font-extrabold text-white shadow">{linkedDiscord ? "Đổi acc" : "Liên kết 1 chạm"}</button>
               </div>
               <div className="mt-3 flex gap-2">
                 <input value={discordId} onChange={(e) => onDiscordIdChange(e.target.value)} placeholder="Hoặc nhập Discord ID (18 số)" className="min-w-0 flex-1 rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs dark:border-zinc-700 dark:bg-zinc-900" />
-                <button type="button" onClick={async () => { if (!discordId.trim()) return; try { const r = await fetch(`/api/discord-profile?id=${encodeURIComponent(discordId.trim())}`); const d = await r.json(); if (r.ok) { localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(d)); setLinkedDiscord(d); setNotice("Đã lien kết Discord thành công!"); } else setError(d.error || "ID không hợp lệ"); } catch { setError("Lỗi kết nối"); } }} className="rounded-xl bg-zinc-900 px-3.5 py-2 text-xs font-extrabold text-white dark:bg-white dark:text-zinc-900">Lưu ID</button>
+                <button type="button" onClick={async () => { if (!discordId.trim()) return; try { const r = await fetch(`/api/discord-profile?id=${encodeURIComponent(discordId.trim())}`); const d = await r.json(); if (r.ok) { localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(d)); setLinkedDiscord(d); setNotice("Đã liên kết Discord thành công!"); } else setError(d.error || "ID không hợp lệ"); } catch { setError("Lỗi kết nối"); } }} className="rounded-xl bg-zinc-900 px-3.5 py-2 text-xs font-extrabold text-white dark:bg-white dark:text-zinc-900">Lưu ID</button>
               </div>
             </div>
 

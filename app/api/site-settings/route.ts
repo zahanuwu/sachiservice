@@ -9,7 +9,7 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
-  if (!supabaseConfigured || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!supabaseConfigured || !(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)) {
     return NextResponse.json({ error: "Máy chủ chưa cấu hình quyền lưu cấu hình dùng chung." }, { status: 503 });
   }
   try {

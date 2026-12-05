@@ -528,7 +528,7 @@ export function DiscordDecorShop({
     }
   };
   const profileCard = (product: CatalogProduct | null) => (
-    <div className="relative overflow-hidden rounded-3xl border border-[#3b3d43] bg-[#313338] p-5 text-left text-white shadow-2xl">
+    <div className="relative overflow-hidden rounded-3xl border border-pink-200 bg-white p-5 text-left text-zinc-900 shadow-2xl dark:border-[#3b3d43] dark:bg-[#313338] dark:text-white">
       {product?.decorType === "profile-effect" && <div className="absolute inset-0 bg-gradient-to-br from-pink-400/30 via-violet-400/25 to-sky-300/20" />}
       <div className="relative z-10 flex items-start gap-4">
         <div className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-[5px] ${product?.decorType === "avatar-frame" ? "border-pink-300 shadow-[0_0_18px_rgba(244,114,182,.8)]" : "border-[#45474f]"}`}>
@@ -536,8 +536,8 @@ export function DiscordDecorShop({
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-black">{profileName || "Sachi Member"}</h3>
-          <p className="mt-1 text-[10px] text-zinc-300">{profileBadge}</p>
-          <p className="mt-2 text-xs text-zinc-200">{profileBio || "No bio yet"}</p>
+          <p className="mt-1 text-[10px] text-pink-600 dark:text-zinc-300">{profileBadge}</p>
+          <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-200">{profileBio || "No bio yet"}</p>
         </div>
       </div>
       {product?.decorType === "nameplate" && <div className="relative z-10 mt-4 rounded-lg bg-gradient-to-r from-pink-300 to-violet-300 px-3 py-2 text-center text-xs font-black text-[#292531]">{product.name}</div>}
@@ -628,7 +628,7 @@ export function DiscordDecorShop({
             typeof document !== "undefined" ? createPortal(React.createElement("div", { id: "decor-preview-box", className: "fixed inset-0 z-[120] flex items-center justify-center bg-zinc-950/55 p-3 backdrop-blur-sm" }, React.createElement("div", { className: "w-full max-w-[360px] rounded-3xl border border-pink-300/60 bg-[#18191c] p-3.5 shadow-2xl" }, React.createElement("div", { className: "mb-2 flex justify-end" }, React.createElement("button", { type: "button", onClick: () => setPreviewProduct(null), className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1f22] text-xs font-bold text-white" }, "✕")), React.createElement(DiscordProfileCard, { product: previewProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl }), React.createElement("div", { className: "mt-2.5 grid grid-cols-3 gap-1.5" }, (previewProduct.decorOptions ?? []).map((opt) => React.createElement("button", { key: opt.id, type: "button", onClick: () => { onAdd(optionProduct(previewProduct, opt), 1); setPreviewProduct(null); }, className: "rounded-xl bg-pink-600 px-2 py-1.5 text-center text-white" }, React.createElement("p", { className: "truncate text-[10px] font-bold" }, opt.label), React.createElement("p", { className: "text-[11px] font-black" }, (opt.price.toLocaleString("vi-VN") + "đ"))))), React.createElement("p", { className: "mt-2 text-center text-[11px] text-white/85" }, "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."))), document.body) : null
       )}
       {profileOpen && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-3" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
+        <div className="fixed inset-0 z-[210] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
           <section role="dialog" aria-modal="true" className="stream-panel w-full max-w-md space-y-3 rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
             <h2 className="font-black">Hồ sơ của tôi · bản xem trước</h2>
             <input value={profileName} onChange={(event) => setProfileName(event.target.value)} placeholder="Tên hiển thị" className={inputClass} />

@@ -36,7 +36,7 @@ export function DiscordProfileCard(props: any) {
   const img = product?.imageUrl || "";
 
   return (
-    <div className="mx-auto w-full max-w-[345px] text-left text-white">
+    <div className="mx-auto w-full max-w-[345px] text-left text-zinc-900 dark:text-white">
       <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-pink-300 bg-pink-100 px-3 py-1.5 text-[11px] text-pink-950 dark:border-pink-500/25 dark:bg-[#241d2b] dark:text-pink-100">
         <span className="truncate">{linked ? ("✓ " + linked.name) : "Chưa liên kết Discord"}</span>
         <button type="button" onClick={() => setOpenLink(!openLink)} className="shrink-0 rounded-lg bg-[#5865F2] px-2.5 py-1 text-[10px] font-bold text-white">{linked ? "Đổi ID" : "Liên kết Discord"}</button>
@@ -48,7 +48,7 @@ export function DiscordProfileCard(props: any) {
           <button type="button" onClick={fetchDiscord} className="rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 px-3 py-1 text-[11px] font-bold text-white">{loading ? "..." : "Lấy PR5"}</button>
         </div>
       )}
-      <div className={isBanner ? "relative overflow-hidden rounded-2xl bg-[#1e1f22] shadow-lg border-4 border-sky-200" : "relative overflow-hidden rounded-2xl bg-[#1e1f22] shadow-lg border border-zinc-800"}>
+      <div className={isBanner ? "relative overflow-hidden rounded-2xl border-4 border-pink-200 bg-white shadow-lg dark:border-sky-200 dark:bg-[#1e1f22]" : "relative overflow-hidden rounded-2xl border border-pink-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-[#1e1f22]"}>
         {isEffect && img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50" />}
         <div className="relative h-20 w-full bg-pink-300">
           {ban && <img src={ban} alt="" className="h-full w-full object-cover" />}
@@ -57,13 +57,13 @@ export function DiscordProfileCard(props: any) {
         <div className="relative z-10 px-4 pb-4">
           <div className="-mt-9 relative flex h-16 w-16 items-center justify-center">
             {isFrame && img && <img src={img} alt="" className="pointer-events-none absolute -inset-1.5 z-20 h-[76px] w-[76px] object-contain" />}
-            <div className="h-16 w-16 overflow-hidden rounded-full border-4 border-[#1e1f22] bg-[#2b2d31] flex items-center justify-center">
+            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-pink-50 dark:border-[#1e1f22] dark:bg-[#2b2d31]">
               {ava ? <img src={ava} alt="" className="h-full w-full object-cover" /> : <span className="text-2xl">🐰</span>}
             </div>
           </div>
           <h3 className="mt-2 text-base font-black">{name}</h3>
-          <p className="text-xs text-zinc-400">{user} • {profileBadge || "ss"}</p>
-          <p className="mt-2 line-clamp-2 text-xs text-zinc-300">{profileBio || "Ghé Sachi để tìm món decor xinh & dịch vụ số 24/7."}</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">@{user} • {profileBadge || "ss"}</p>
+          <p className="mt-2 line-clamp-2 text-xs text-zinc-600 dark:text-zinc-300">{profileBio || "Ghé Sachi để tìm món decor xinh & dịch vụ số 24/7."}</p>
           {isNameplate && (
             <div className="relative mt-2.5 flex items-center gap-2 overflow-hidden rounded-xl border border-pink-400/40 bg-[#2c1e2e] px-2.5 py-1.5">
               {img && <img src={img} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50" />}

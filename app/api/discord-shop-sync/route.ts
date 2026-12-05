@@ -113,6 +113,12 @@ function getAsset(item: JsonRecord) {
 }
 
 function getPreviewUrl(item: JsonRecord, type: NonNullable<CatalogProduct["decorType"]>) {
+  const direct = getText(item, ["thumbnailPreviewSrc", "reducedMotionSrc", "preview_url", "image_url"]);
+  if (direct && /^https:\/\//i.test(direct)) return direct;
+  if (type === "profile-effect" && Array.isArray(item.effects)) {
+    const effectUrl = item.effects.find((entry) => typeof entry === "string" && /^https:\/\//i.test(entry));
+    if (typeof effectUrl === "string") return effectUrl;
+  }
   const asset = getAsset(item);
   if (!asset) return undefined;
   if (/^https:\/\//i.test(asset)) {
@@ -125,11 +131,7 @@ function getPreviewUrl(item: JsonRecord, type: NonNullable<CatalogProduct["decor
   }
 
   const safeAsset = asset.split("/").map(encodeURIComponent).join("/");
-  const path = type === "avatar-frame"
-    ? "avatar-decoration-presets"
-    : type === "profile-effect"
-      ? "profile-effects"
-      : "nameplates";
+  const path = type === "avatar-frame" ? "avatar-decoration-presets" : type === "profile-effect" ? "profile-effects" : "collectibles";
   return `https://cdn.discordapp.com/${path}/${safeAsset}.png?size=240&passthrough=true`;
 }
 

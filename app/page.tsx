@@ -1439,7 +1439,7 @@ export default function SachiServiceApp() {
 
   if (isReady && settings.maintenanceMode && !isAdmin) {
     return (
-      <div className="stream-world flex min-h-screen items-center justify-center px-4 py-10 text-zinc-900 dark:text-zinc-100">
+      <div className="fixed inset-0 z-[9999] flex min-h-[100dvh] items-center justify-center overflow-y-auto bg-[#fff5fa] px-4 py-10 text-zinc-900 dark:bg-[#131126] dark:text-zinc-100">
         <section className="stream-panel w-full max-w-xl rounded-[2rem] border border-pink-200 bg-white/90 p-7 text-center shadow-xl dark:border-violet-900/60 dark:bg-[#1a1725]/95 sm:p-10">
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-pink-50 text-4xl dark:bg-violet-950/40">🛠️</div>
           <p className="mt-5 text-[10px] font-black tracking-[0.24em] text-pink-600 dark:text-violet-300">SACHI SERVICE · BẢO TRÌ</p>
@@ -1681,7 +1681,7 @@ export default function SachiServiceApp() {
       {cartOpen && (
         <div className="fixed inset-0 z-[80] flex justify-end bg-zinc-950/50 " onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}>
           <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]" style={{ paddingTop: "max(env(safe-area-inset-top), 44px)" }}>
-            <header className="flex items-center justify-between border-b border-zinc-100 px-5 py-5 dark:border-zinc-800">
+            <header className="flex shrink-0 items-center justify-between border-b border-zinc-100 px-5 pb-5 pt-3 dark:border-zinc-800">
               <div><h2 id="cart-title" className="font-extrabold">Giỏ hàng</h2><p className="text-xs text-zinc-500">{cartCount} sản phẩm · số dư {currency(balance)}</p></div>
               <button onClick={() => setCartOpen(false)} aria-label="Đóng giỏ hàng" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><X className="h-5 w-5" /></button>
             </header>
