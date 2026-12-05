@@ -20,9 +20,9 @@ export default function ImageCropper({
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
-  const ratio = kind === "banner" ? 3 : kind === "product" ? 4 / 3 : kind === "splash" ? 9 / 16 : 1;
-  const out = kind === "banner" ? { width: 960, height: 320 } : kind === "product" ? { width: 800, height: 600 } : kind === "splash" ? { width: 540, height: 960 } : { width: 600, height: 600 };
-  const frameClass = kind === "avatar" ? "h-[min(340px,calc(100vw-2rem))] w-[min(340px,calc(100vw-2rem))]" : kind === "product" ? "aspect-[4/3] w-[min(100%,453px)]" : kind === "splash" ? "h-[340px] w-[191px]" : "aspect-[3/1] w-full";
+  const ratio = kind === "banner" ? 3 : kind === "product" ? 4 / 3 : kind === "splash" ? 9 / 19.5 : 1;
+  const out = kind === "banner" ? { width: 960, height: 320 } : kind === "product" ? { width: 800, height: 600 } : kind === "splash" ? { width: 540, height: 1170 } : { width: 600, height: 600 };
+  const frameClass = kind === "avatar" ? "h-[min(340px,calc(100vw-2rem))] w-[min(340px,calc(100vw-2rem))]" : kind === "product" ? "aspect-[4/3] w-[min(100%,453px)]" : kind === "splash" ? "h-[340px] w-[157px]" : "aspect-[3/1] w-full";
 
   useEffect(() => {
     const image = new Image();

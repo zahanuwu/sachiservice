@@ -273,7 +273,7 @@ export default function AdminStudio({
   const savePwaImage = async (value: string, field: "pwaIconUrl" | "pwaSplashBackgroundUrl") => {
     let next = value;
     try {
-      const response = await fetch("/api/site-assets", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dataUrl: value, name: field }) });
+      const response = await fetch("/api/upload", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dataUrl: value, name: field }) });
       const payload = await response.json() as { url?: string; error?: string };
       if (response.ok && payload.url) next = payload.url;
     } catch { /* local data URL remains a safe offline fallback */ }
@@ -1360,12 +1360,12 @@ export default function AdminStudio({
               <section className="space-y-3 rounded-2xl border border-pink-200 bg-pink-50/50 p-4 dark:border-violet-900/60 dark:bg-violet-950/10">
                 <div><h3 className="text-sm font-extrabold">PWA · Icon & nền khởi động</h3><p className="mt-1 text-[10px] text-zinc-500">Lưu trên máy chủ để manifest và Home Screen dùng cùng cấu hình mới nhất.</p></div>
                 <Field label="Icon App · tải ảnh và cắt 1:1">
-                  <label className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">📤 Tải ảnh từ thiết bị<input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(event) => handleDataImage(event, "pwaIconUrl")} /></label>
+                  <label className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-pink-600 px-3 py-2 text-[10px] font-bold text-white shadow-sm dark:bg-violet-600">📤 Tải ảnh từ thiết bị<input type="file" accept="image/*" className="hidden" onChange={(event) => handleDataImage(event, "pwaIconUrl")} /></label>
                   {settings.pwaIconUrl && <img src={settings.pwaIconUrl} alt="Xem trước Icon App" className="mt-2 h-16 w-16 rounded-2xl object-cover" />}
                 </Field>
                 <Field label="Nền splash iOS (màu HEX)"><input value={settings.pwaSplashColor ?? "#FFF6F9"} onChange={(event) => updateSettings({ pwaSplashColor: event.target.value })} className={inputClass} /></Field>
                 <Field label="Ảnh nền Splash iPhone · cắt dọc 9:16">
-                  <label className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-pink-200 px-3 py-2 text-[10px] font-bold text-pink-700 dark:border-violet-800 dark:text-violet-200">📤 Tải ảnh từ thiết bị<input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(event) => handleDataImage(event, "pwaSplashBackgroundUrl")} /></label>
+                  <label className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-pink-600 px-3 py-2 text-[10px] font-bold text-white shadow-sm dark:bg-violet-600">📤 Tải ảnh từ thiết bị<input type="file" accept="image/*" className="hidden" onChange={(event) => handleDataImage(event, "pwaSplashBackgroundUrl")} /></label>
                   {settings.pwaSplashBackgroundUrl && <img src={settings.pwaSplashBackgroundUrl} alt="Xem trước Splash" className="mt-2 h-28 w-16 rounded-xl object-cover" />}
                 </Field>
               </section>
@@ -1496,7 +1496,6 @@ export default function AdminStudio({
         </div>
 
         <footer className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-pink-100 pt-4 dark:border-violet-900/50">
-          <p className="text-[10px] text-zinc-500">Ảnh upload được lưu cục bộ · dùng URL/ảnh tối ưu để tránh đầy bộ nhớ.</p>
           <button onClick={() => notify("Đã lưu bản xem trước vào localStorage của trình duyệt.")} className="kawaii-button-primary inline-flex items-center gap-2 px-4 py-2.5 text-xs">
             <Save className="h-4 w-4" /> Lưu thay đổi
           </button>
