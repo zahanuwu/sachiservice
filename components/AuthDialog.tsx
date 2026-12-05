@@ -241,7 +241,7 @@ export default function AuthDialog({
 
         {user ? (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-pink-200 bg-pink-50/60 p.4 text-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="rounded-2xl border border-pink-200/80 bg-pink-50/70 px-4 py-3.5 text-sm dark:border-zinc-800 dark:bg-zinc-900">
               <p className="font-black text-base text-zinc-900 dark:text-white">{user.displayName || user.email}</p>
               <p className="text-xs text-zinc-500">{user.email}</p>
             </div>

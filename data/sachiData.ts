@@ -151,7 +151,7 @@ export interface BookingTalent {
   unit: string;
   bio: string;
   decks?: string[];
-  sampleReview: string;
+  sampleReview?: string;
   packages?: ServicePackage[];
   portfolio?: string[];
   portfolioImages?: string[];

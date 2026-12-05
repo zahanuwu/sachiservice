@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useMemo, useState, type ChangeEvent } from "react";
+import { createPortal } from "react-dom";
 import {
   FileImage,
   FileJson,
@@ -825,12 +826,12 @@ export default function AdminStudio({
   ) => updateSettings({ [field]: value });
 
   return (
-    <><div className="fixed inset-0 z-[120] flex items-end justify-center bg-[#130f20]/60 p-0  sm:items-center sm:p-5">
+    <>{typeof document !== "undefined" && createPortal(<div className="fixed inset-0 z-[120] flex items-end justify-center bg-[#130f20]/60 p-0 backdrop-blur-md sm:items-center sm:p-5" style={{ paddingTop: "max(calc(env(safe-area-inset-top, 0px) + 20px), 64px)" }}>
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="admin-studio-title"
-        className="stream-panel flex max-h-[96vh] w-full max-w-5xl flex-col overflow-y-auto rounded-t-[2rem] bg-white p-4 shadow-2xl dark:bg-[#1b1730] sm:rounded-[2rem] sm:p-6"
+        className="stream-panel flex max-h-[calc(100dvh-64px)] w-full max-w-5xl flex-col overflow-y-auto rounded-t-[2rem] bg-white p-4 shadow-2xl dark:bg-[#1b1730] sm:max-h-[96vh] sm:rounded-[2rem] sm:p-6"
       >
         <header className="flex items-center justify-between gap-3 border-b border-pink-100 pb-4 dark:border-violet-900/50">
           <div className="flex items-center gap-3">
@@ -1489,7 +1490,7 @@ export default function AdminStudio({
           </button>
         </footer>
       </section>
-    </div>{productCrop && <ImageCropper source={productCrop.source} kind="product" onClose={() => setProductCrop(null)} onSave={(value) => { if (productCrop.id === "__new__") setNewProductImage(value); else updateProduct(productCrop.id, { imageUrl: value }); setProductCrop(null); notify("Đã cắt và cập nhật ảnh sản phẩm."); }} />}</>
+    </div>, document.body)}{productCrop && <ImageCropper source={productCrop.source} kind="product" onClose={() => setProductCrop(null)} onSave={(value) => { if (productCrop.id === "__new__") setNewProductImage(value); else updateProduct(productCrop.id, { imageUrl: value }); setProductCrop(null); notify("Đã cắt và cập nhật ảnh sản phẩm."); }} />}</>
   );
 }
 

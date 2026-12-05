@@ -1733,8 +1733,8 @@ export default function SachiServiceApp() {
 
       {cartOpen && (
         <div className="fixed inset-0 z-[80] flex justify-end bg-zinc-950/50 " onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}>
-            <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]" style={{ paddingTop: "max(calc(env(safe-area-inset-top, 0px) + 24px), 72px)", paddingBottom: "env(safe-area-inset-bottom)" }}>
-            <header className="flex shrink-0 items-center justify-between border-b border-zinc-100 px-5 pb-5 pt-3 dark:border-zinc-800">
+            <aside role="dialog" aria-modal="true" aria-labelledby="cart-title" data-stream-label="YOUR CART" className="stream-panel flex h-full w-full max-w-md flex-col border-l border-white/10 bg-white shadow-2xl dark:bg-[#171420]" style={{ paddingTop: "max(calc(env(safe-area-inset-top, 0px) + 20px), 64px)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+            <header className="flex shrink-0 items-center justify-between border-b border-zinc-100 px-5 pb-5 pt-0 dark:border-zinc-800">
               <div><h2 id="cart-title" className="font-extrabold">Giỏ hàng</h2><p className="text-xs text-zinc-500">{cartCount} sản phẩm · số dư {currency(balance)}</p></div>
               <button onClick={() => setCartOpen(false)} aria-label="Đóng giỏ hàng" className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10"><X className="h-5 w-5" /></button>
             </header>
