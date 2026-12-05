@@ -193,7 +193,7 @@ export function DiscordProfileCard(props: any) {
 {user}
 {clanTag && (
 
-{clanBadgeUrl ? : 🤍}
+
 {clanTag}
 
 )}
