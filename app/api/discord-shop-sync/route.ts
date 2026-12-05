@@ -241,16 +241,13 @@ if (combined.includes("profile effect") || combined.includes("effect")) return "
 return "avatar-frame";
 }
 function getPreviewUrl(item: JsonRecord, type: string, sku: string) {
-const direct = getText(item, ["image_url", "imageUrl", "preview_url", "previewUrl", "thumbnailPreviewSrc", "thumbnail_url", "thumbnailUrl"]);
-if (direct && /^https:///i.test(direct)) return direct.replace(/passthrough=false/gi, "passthrough=true");
-if (type === "avatar-frame") {
-return "discordapp.com" + sku + ".png?size=320&passthrough=true";
+  const direct = getText(item, ["image_url", "imageUrl", "preview_url", "previewUrl", "thumbnailPreviewSrc", "thumbnail_url", "thumbnailUrl"]);
+  if (direct && /^https:\/\//i.test(direct)) return direct.replace(/passthrough=false/gi, "passthrough=true");
+  if (type === "avatar-frame") return "https://discordapp.com" + sku + ".png?size=320&passthrough=true";
+  const numericSku = /^\d+$/.test(sku) ? BigInt(sku) : BigInt(sku.split("").reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0));
+  return "https://discordapp.com" + (numericSku % BigInt(6)) + ".png";
 }
-const numericSku = /^\d+$/.test(sku)
-? BigInt(sku)
-: BigInt(sku.split("").reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0));
-return "discordapp.com" + (numericSku % BigInt(6)) + ".png";
-}
+
 function getPriceOptions(priceUsd: number): DecorPriceOption[] {
 const tier: [number, number] =
 priceUsd <= 4.99 ? [79000, 66000] :
@@ -266,7 +263,7 @@ priceUsd <= 13.99 ? [220000, 155000] :
 priceUsd <= 15.99 ? [250000, 189000] :
 priceUsd <= 17.99 ? [269000, 205000] :
 priceUsd <= 19.99 ? [319000, 220000] :
-priceUsd <= 24.99 ? [399000, 300000] :;
+priceUsd <= 24.99 ? [399000, 300000] : [450000, 340000];
 const [noNitroPrice, withNitroPrice] = tier;
 return [
 { id: "no-nitro", label: "Không Nitro", price: noNitroPrice, originalPrice: noNitroPrice, originalUsd: priceUsd },
@@ -375,3 +372,4 @@ error: "Nguồn Discord Shop hiện không phản hồi; vui lòng thử lại s
 { status: 503, headers: { "Cache-Control": "no-store" } }
 );
 }
+
