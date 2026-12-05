@@ -33,16 +33,16 @@ function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect
 function connectionIcon(type: string) {
   const t = type.toLowerCase();
   if (t.includes("facebook")) return "f";
-  if (t.includes("instagram")) return "ðŸ“·";
+  if (t.includes("instagram")) return "🌸";
   if (t.includes("tiktok")) return "â™ª";
   if (t.includes("youtube")) return "â–¶";
   if (t.includes("twitch")) return "â—ˆ";
-  if (t.includes("spotify")) return "ðŸŽ§";
-  if (t.includes("steam")) return "ðŸŽ®";
-  if (t.includes("github")) return "ðŸ™";
+  if (t.includes("spotify")) return "🌸";
+  if (t.includes("steam")) return "🌸";
+  if (t.includes("github")) return "🌸";
   if (t.includes("twitter") || t === "x") return "ð•";
   if (t.includes("riot") || t.includes("league") || t.includes("valorant")) return "âš”ï¸";
-  return "ðŸŒ";
+  return "🌸";
 }
 
 export function DiscordProfileCard(props: any) {
@@ -263,16 +263,18 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
       src: replayTick > 0 ? src + (src.includes("?") ? "&" : "?") + "_r=" + replayTick : src,
       alt: "",
       onError: (e: any) => {
-        const el = e?.currentTarget;
-        if (!el) return;
-        if (el.src.endsWith("/animated") && !el.dataset.triedStatic) {
+        const el = e.currentTarget as HTMLImageElement;
+        if (el.src.includes("/animated") && !el.dataset.triedStatic) {
           el.dataset.triedStatic = "1";
-          el.src = el.src.replace(/\/animated$/, "/static?passthrough=true");
+          el.src = el.src.replace(/\/animated(\?.*)?$/, "/static?passthrough=true");
           return;
         }
-        if (fallback && el.src !== fallback) {
+        if (fallback && el.src !== fallback && !el.dataset.triedFallback) {
+          el.dataset.triedFallback = "1";
           el.src = fallback;
+          return;
         }
+        el.style.display = "none";
       },
       className: cls,
     });
@@ -337,7 +339,7 @@ h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentC
 linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
 h(
 "div",
-{ className: "relative mt-16 overflow-visible" },
+{ className: "relative mt-20 overflow-visible" },
 activeProfileFrame &&
         renderAnimatedImage(
           activeProfileFrame,
@@ -383,7 +385,7 @@ h(
 h(
 "div",
 { className: "flex h-[74px] w-[74px] items-center justify-center overflow-hidden rounded-full border-[4px] border-[#181b28] bg-[#2b2d31] shadow-lg" },
-ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "ðŸ°"),
+ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "🌸"),
 ),
 frameSrc &&
 renderAnimatedImage(
@@ -408,7 +410,7 @@ h("div", { className: "pointer-events-none absolute inset-0 bg-gradient-to-r fro
 h(
 "div",
 { className: "relative z-10 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/40 bg-[#2b2d31]" },
-ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-xs" }, "ðŸ°"),
+ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-xs" }, "🌸"),
 ),
 h("span", { className: "relative z-10 truncate text-xs font-extrabold text-white drop-shadow" }, name),
 ),
@@ -424,7 +426,7 @@ clanTag &&
 h(
 "span",
 { className: "inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white" },
-clanBadgeUrl ? h("img", { src: clanBadgeUrl, alt: "", className: "h-3.5 w-3.5 object-contain" }) : h("span", null, "ðŸ¤"),
+clanBadgeUrl ? h("img", { src: clanBadgeUrl, alt: "", className: "h-3.5 w-3.5 object-contain" }) : h("span", null, "🌸"),
 h("span", null, clanTag),
 ),
 ),
