@@ -333,11 +333,10 @@ h(
 "div",
 { className: "relative mt-20 overflow-visible" },
 activeProfileFrame && !activeProfileFrame.includes("bundle-fg") &&
-        renderAnimatedImage(
-          activeProfileFrame,
-          "",
-          "pointer-events-none absolute -top-[76px] -inset-x-3 z-30 h-auto w-[calc(100%+24px)] max-w-none object-contain drop-shadow-xl",
-          "pf",
+        h(
+          "div",
+          { className: "pointer-events-none absolute -inset-x-3 z-30", style: { top: "-76px" } },
+          renderAnimatedImage(activeProfileFrame, "", "h-auto w-full max-w-none object-contain drop-shadow-xl", "pf"),
         ),
 h(
 "div",
