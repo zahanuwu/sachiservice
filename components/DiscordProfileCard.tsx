@@ -19,12 +19,12 @@ function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect
   const u = String(rawUrl || "").trim();
   if (!u) return "";
   if (u.includes("bundle-fg") || u.includes("bundle-bg") || u.includes("1572013")) return "";
-  if (u.includes("/media/v1/collectibles-shop/") && !u.includes("/static") && !u.includes("/animated")) {
-    return u.split("?")[0];
-  }
-  if (kind === "nameplate" || kind === "frame") {
+  if (u.includes("/media/v1/collectibles-shop/")) {
     if (/\/static(\?.*)?$/i.test(u)) {
       return u.replace(/\/static(\?.*)?$/i, "/animated");
+    }
+    if (!u.includes("/animated") && !u.includes("/video")) {
+      return u.split("?")[0];
     }
   }
   return u;
@@ -204,11 +204,12 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
   const activeNameplate = isBundle
     ? normalizeAssetUrl(bp.nameplateUrl || "", "nameplate")
     : isNameplate
-      ? animImg
+      ? normalizeAssetUrl(resolvedProduct?.animationUrl || resolvedProduct?.videoUrl || resolvedProduct?.imageUrl || "", "nameplate")
       : "";
-  const videoImg = activeNameplate && activeNameplate.endsWith("/animated")
-    ? activeNameplate.replace(new RegExp("/animated$", "i"), "/video")
-    : (resolvedProduct?.videoUrl || "");
+  const rawVideoUrl = String(resolvedProduct?.videoUrl || "");
+  const videoImg = isNameplate
+    ? (rawVideoUrl || (activeNameplate.includes("/animated") ? activeNameplate.replace(/\/animated(\?.*)?$/, "/video") : ""))
+    : rawVideoUrl;
 
   const fetchDiscord = async () => {
     const clean = idInput.trim();
