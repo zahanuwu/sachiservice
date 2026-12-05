@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import React, { useEffect, useState } from "react";
 import { linkDiscordAccount } from "@/lib/discord/link";
 import catalogData from "@/data/discordCatalogCache.json";
@@ -7,25 +7,21 @@ const h = React.createElement;
 const DISCORD_CDN = "https://" + "cdn" + ".discordapp" + ".com";
 
 const THEME_PRESETS = [
-  { name: "Xanh TÃ­m", c1: "#5b79c6", c2: "#161b2e" },
-  { name: "Há»“ng MÆ¡", c1: "#d96b9f", c2: "#26162c" },
-  { name: "TÃ­m ÄÃªm", c1: "#7c5dfa", c2: "#171429" },
-  { name: "Xanh BÄƒng", c1: "#4aa3ba", c2: "#12232c" },
-  { name: "VÃ ng ÄÃ o", c1: "#d4845a", c2: "#291a16" },
-  { name: "Tá»‘i Chuáº©n", c1: "#2b2d31", c2: "#111214" },
+  { name: "Xanh Tím", c1: "#5b79c6", c2: "#161b2e" },
+  { name: "Hồng Mơ", c1: "#d96b9f", c2: "#26162c" },
+  { name: "Tím Đêm", c1: "#7c5dfa", c2: "#171429" },
+  { name: "Xanh Băng", c1: "#4aa3ba", c2: "#12232c" },
+  { name: "Vàng Đào", c1: "#d4845a", c2: "#291a16" },
+  { name: "Tối Chuẩn", c1: "#2b2d31", c2: "#111214" },
 ];
 
-function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect" | "other"): string {
-  const u = String(rawUrl || "").trim();
+function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect" | "other" = "other") {
+  let u = String(rawUrl || "").trim();
   if (!u) return "";
-  if (u.includes("bundle-fg") || u.includes("bundle-bg") || u.includes("1572013")) return "";
-  if (u.includes("/media/v1/collectibles-shop/")) {
-    if (/\/static(\?.*)?$/i.test(u)) {
-      return u.replace(/\/static(\?.*)?$/i, "/animated");
-    }
-    if (!u.includes("/animated") && !u.includes("/video")) {
-      return u.split("?")[0];
-    }
+  if (kind === "nameplate" || kind === "frame" || kind === "effect") {
+    u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
+  } else if (u.includes("cdn.discordapp.com/avatar-decoration-presets/") && !u.includes("?")) {
+    u = u + "?size=240&passthrough=true";
   }
   return u;
 }
@@ -33,49 +29,44 @@ function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect
 function connectionIcon(type: string) {
   const t = type.toLowerCase();
   if (t.includes("facebook")) return "f";
-  if (t.includes("instagram")) return "🌸";
-  if (t.includes("tiktok")) return "â™ª";
-  if (t.includes("youtube")) return "â–¶";
-  if (t.includes("twitch")) return "â—ˆ";
-  if (t.includes("spotify")) return "🌸";
-  if (t.includes("steam")) return "🌸";
-  if (t.includes("github")) return "🌸";
-  if (t.includes("twitter") || t === "x") return "ð•";
-  if (t.includes("riot") || t.includes("league") || t.includes("valorant")) return "âš”ï¸";
-  return "🌸";
+  if (t.includes("instagram")) return "📷";
+  if (t.includes("tiktok")) return "♪";
+  if (t.includes("youtube")) return "▶";
+  if (t.includes("twitch")) return "◈";
+  if (t.includes("spotify")) return "🎧";
+  if (t.includes("steam")) return "🎮";
+  if (t.includes("github")) return "🐙";
+  if (t.includes("twitter") || t === "x") return "𝕏";
+  if (t.includes("riot") || t.includes("league") || t.includes("valorant")) return "⚔️";
+  return "🌐";
 }
 
 export function DiscordProfileCard(props: any) {
-const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
+  const { product: rawProduct, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } = props;
 
-
-  const resolvedProduct = (() => {
-    if (!product) return null;
+  const liveMatch = (() => {
+    if (!rawProduct?.name) return null;
     const list = Array.isArray(catalogData) ? catalogData : ((catalogData as any)?.items || []);
-    const normName = (s: string) => String(s || "").toLowerCase().replace(/\b(bundle|pack|set|combo|pr5|avatar|decoration|frame|profile|effect|nameplate|discord|nitro)\b/gi, " ").replace(/[^a-z0-9]+/g, " ").trim();
-    const target = normName(product.name || "");
-    if (!target) return product;
-    const hit = list.find((it: any) => {
-      const k = normName(it?.name || "");
-      return k === target || (k.length >= 4 && target.length >= 4 && (k.includes(target) || target.includes(k)));
-    });
-    if (!hit) return product;
-    return {
-      ...product,
-      imageUrl: hit.imageUrl && !String(hit.imageUrl).includes("1572013") ? hit.imageUrl : product.imageUrl,
-      animationUrl: hit.animationUrl || product.animationUrl,
-      videoUrl: hit.videoUrl || (product as any).videoUrl,
-      bundleParts: hit.bundleParts || (product as any).bundleParts,
-    };
+    const clean = (s: string) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const target = clean(rawProduct.name);
+    if (!target) return null;
+    return list.find((it: any) => clean(it?.name || "") === target) || null;
   })();
+  const product = liveMatch
+    ? {
+        ...rawProduct,
+        animationUrl: liveMatch.animationUrl || rawProduct?.animationUrl,
+        videoUrl: liveMatch.videoUrl || (rawProduct as any)?.videoUrl,
+        imageUrl: liveMatch.imageUrl && !String(liveMatch.imageUrl).includes("1572013") ? liveMatch.imageUrl : rawProduct?.imageUrl,
+        bundleParts: liveMatch.bundleParts || (rawProduct as any)?.bundleParts,
+      }
+    : rawProduct;
 
-  
   const [linked, setLinked] = useState<any>(null);
   const [idInput, setIdInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [linkError, setLinkError] = useState("");
   const [bioExpanded, setBioExpanded] = useState(false);
-  const [replayTick, setReplayTick] = useState(0);
   const [primaryColor, setPrimaryColor] = useState("#5b79c6");
   const [accentColor, setAccentColor] = useState("#161b2e");
 
@@ -117,8 +108,8 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
     };
   }, []);
 
-  const decorType = String(resolvedProduct?.decorType || "").toLowerCase();
-  const raw = [decorType, (resolvedProduct?.name || ""), (resolvedProduct?.tag || "")].join(" ").toLowerCase();
+  const decorType = String(product?.decorType || "").toLowerCase();
+  const raw = [decorType, (product?.name || ""), (product?.tag || "")].join(" ").toLowerCase();
 
   const catalogItems: any[] = Array.isArray(catalogData) ? catalogData : ((catalogData as any)?.items || []);
   const normW = (s: string) =>
@@ -131,10 +122,10 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
       .filter((w) => w.length >= 2);
 
   const matchedCatalogItem = product
-    ? catalogItems.find((c: any) => (resolvedProduct.id && c.id === resolvedProduct.id) || (resolvedProduct.name && c.name === resolvedProduct.name))
+    ? catalogItems.find((c: any) => (product.id && c.id === product.id) || (product.name && c.name === product.name))
     : null;
 
-  const bp: any = { ...(matchedCatalogItem?.bundleParts || {}), ...(resolvedProduct?.bundleParts || {}) };
+  const bp: any = { ...(matchedCatalogItem?.bundleParts || {}), ...(product?.bundleParts || {}) };
   if (
     product &&
     (decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle")) &&
@@ -155,7 +146,7 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
       if (st.includes("nameplate") && !bp.nameplateUrl) bp.nameplateUrl = su;
     }
 
-    const bw = normW(String(resolvedProduct.name || ""));
+    const bw = normW(String(product.name || ""));
     for (const c of catalogItems) {
       const ct = String(c.decorType || "").toLowerCase();
       if (!ct || ct.includes("bundle")) continue;
@@ -173,16 +164,16 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
   }
 
   const isBundle = decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle");
-  const isProfileFrame = !isBundle && (decorType === "profile-frame" || raw.includes("profile-frame") || raw.includes("profile frame") || raw.includes("pr5") || raw.includes("vÃ²m") || raw.includes("khung há»“ sÆ¡"));
+  const isProfileFrame = !isBundle && (decorType === "profile-frame" || raw.includes("profile-frame") || raw.includes("profile frame") || raw.includes("pr5"));
   const isBanner = !isBundle && !isProfileFrame && (decorType === "banner" || raw.includes("banner"));
-  const isNameplate = !isBundle && (decorType === "nameplate" || raw.includes("nameplate") || raw.includes("cáº£ng tÃªn"));
+  const isNameplate = !isBundle && (decorType === "nameplate" || raw.includes("nameplate") || raw.includes("cảng tên"));
   const isEffect = !isBundle && (decorType === "profile-effect" || raw.includes("profile-effect") || raw.includes("profile effect"));
-  const isAvatarFrame = Boolean(resolvedProduct) && !isBundle && !isProfileFrame && !isBanner && !isNameplate && !isEffect;
+  const isAvatarFrame = Boolean(product) && !isBundle && !isProfileFrame && !isBanner && !isNameplate && !isEffect;
 
-  const rawStaticImg = normalizeAssetUrl(resolvedProduct?.imageUrl || "", "other");
+  const rawStaticImg = normalizeAssetUrl(product?.imageUrl || "", "other");
   const staticImg = (decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle")) ? "" : rawStaticImg;
   const animImg = normalizeAssetUrl(
-    resolvedProduct?.animationUrl || resolvedProduct?.imageUrl || "",
+    product?.animationUrl || product?.imageUrl || "",
     isNameplate ? "nameplate" : "other",
   );
 
@@ -194,22 +185,21 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
   const activeProfileFrame = isBundle
     ? normalizeAssetUrl(bp.profileFrameUrl || "", "nameplate")
     : isProfileFrame
-      ? normalizeAssetUrl(resolvedProduct?.animationUrl || resolvedProduct?.imageUrl || "", "nameplate")
+      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "nameplate")
       : "";
   const activeEffect = isBundle
     ? normalizeAssetUrl(bp.effectUrl || "", "nameplate")
     : isEffect
-      ? normalizeAssetUrl(resolvedProduct?.animationUrl || resolvedProduct?.imageUrl || "", "nameplate")
+      ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "nameplate")
       : "";
   const activeNameplate = isBundle
     ? normalizeAssetUrl(bp.nameplateUrl || "", "nameplate")
     : isNameplate
-      ? normalizeAssetUrl(resolvedProduct?.animationUrl || resolvedProduct?.videoUrl || resolvedProduct?.imageUrl || "", "nameplate")
+      ? animImg
       : "";
-  const rawVideoUrl = String(resolvedProduct?.videoUrl || "");
-  const videoImg = isNameplate
-    ? (rawVideoUrl || (activeNameplate.includes("/animated") ? activeNameplate.replace(/\/animated(\?.*)?$/, "/video") : ""))
-    : rawVideoUrl;
+  const videoImg = activeNameplate && activeNameplate.endsWith("/animated")
+    ? activeNameplate.replace(new RegExp("/animated$", "i"), "/video")
+    : (product?.videoUrl || "");
 
   const fetchDiscord = async () => {
     const clean = idInput.trim();
@@ -249,7 +239,7 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
     if (!src) return null;
     if (src.endsWith(".webm") || src.endsWith("/video")) {
       return h("video", {
-        key: keyPrefix + "-" + replayTick + "-" + src,
+        key: keyPrefix + "-" + src,
         src,
         poster: fallback,
         autoPlay: true,
@@ -261,21 +251,19 @@ const { product, profileName, profileBio, profileBadge, avatarUrl, bannerUrl } =
     }
     return h("img", {
       key: keyPrefix + "-" + src,
-      src: replayTick > 0 ? src + (src.includes("?") ? "&" : "?") + "_r=" + replayTick : src,
+      src,
       alt: "",
       onError: (e: any) => {
-        const el = e.currentTarget as HTMLImageElement;
-        if (el.src.includes("/animated") && !el.dataset.triedStatic) {
+        const el = e?.currentTarget;
+        if (!el) return;
+        if (el.src.endsWith("/animated") && !el.dataset.triedStatic) {
           el.dataset.triedStatic = "1";
-          el.src = el.src.replace(/\/animated(\?.*)?$/, "/static?passthrough=true");
+          el.src = el.src.replace(/\/animated$/, "/static?passthrough=true");
           return;
         }
-        if (fallback && el.src !== fallback && !el.dataset.triedFallback) {
-          el.dataset.triedFallback = "1";
+        if (fallback && el.src !== fallback) {
           el.src = fallback;
-          return;
         }
-        el.style.display = "none";
       },
       className: cls,
     });
@@ -340,12 +328,12 @@ h("input", { type: "color", value: accentColor, onChange: (e: any) => setAccentC
 linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
 h(
 "div",
-{ className: "relative mt-20 overflow-visible" },
-activeProfileFrame &&
+{ className: "relative mt-14 overflow-visible" },
+activeProfileFrame && !activeProfileFrame.includes("bundle-fg") &&
         renderAnimatedImage(
           activeProfileFrame,
           "",
-          "pointer-events-none absolute -top-24 -inset-x-3 z-30 h-[calc(100%+104px)] w-[calc(100%+24px)] max-w-none object-fill drop-shadow-xl",
+          "pointer-events-none absolute -top-14 -inset-x-3 z-30 w-[calc(100%+24px)] max-w-none h-auto object-contain drop-shadow-xl",
           "pf",
         ),
 h(
@@ -354,19 +342,12 @@ h(
 className: "relative overflow-hidden rounded-[24px] border border-white/20 shadow-2xl transition-all duration-300",
 style: { background: "linear-gradient(180deg, " + primaryColor + " 0%, " + accentColor + " 58%, #0f1014 100%)" },
 },
-activeEffect &&
+activeEffect && !activeEffect.includes("bundle-fg") &&
           renderAnimatedImage(
             activeEffect,
             "",
             "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
-            "ef-loop",
-          ),
-        isEffect && videoImg && videoImg !== activeEffect &&
-          renderAnimatedImage(
-            videoImg,
-            "",
-            "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
-            "ef-intro",
+            "ef",
           ),
 h(
 "div",
@@ -386,7 +367,7 @@ h(
 h(
 "div",
 { className: "flex h-[74px] w-[74px] items-center justify-center overflow-hidden rounded-full border-[4px] border-[#181b28] bg-[#2b2d31] shadow-lg" },
-ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "🌸"),
+ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "🐰"),
 ),
 frameSrc &&
 renderAnimatedImage(
@@ -411,7 +392,7 @@ h("div", { className: "pointer-events-none absolute inset-0 bg-gradient-to-r fro
 h(
 "div",
 { className: "relative z-10 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/40 bg-[#2b2d31]" },
-ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-xs" }, "🌸"),
+ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-xs" }, "🐰"),
 ),
 h("span", { className: "relative z-10 truncate text-xs font-extrabold text-white drop-shadow" }, name),
 ),
@@ -427,7 +408,7 @@ clanTag &&
 h(
 "span",
 { className: "inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white" },
-clanBadgeUrl ? h("img", { src: clanBadgeUrl, alt: "", className: "h-3.5 w-3.5 object-contain" }) : h("span", null, "🌸"),
+clanBadgeUrl ? h("img", { src: clanBadgeUrl, alt: "", className: "h-3.5 w-3.5 object-contain" }) : h("span", null, "🤍"),
 h("span", null, clanTag),
 ),
 ),
@@ -468,7 +449,7 @@ h(
 h("span", { className: "flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white/15 text-[10px]" }, connectionIcon(c.type)),
 h("span", { className: "truncate" }, c.name),
 ),
-c.verified && h("span", { className: "shrink-0 text-[10px] text-emerald-300" }, "âœ“"),
+c.verified && h("span", { className: "shrink-0 text-[10px] text-emerald-300" }, "✓"),
 ),
 ),
 ),
@@ -478,7 +459,7 @@ h(
 "div",
 { className: "mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-black/35 px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm" },
 h("span", { className: "h-2 w-2 shrink-0 rounded-full bg-[#23a55a]" }),
-h("span", { className: "truncate" }, "\u0110ang xem: " + resolvedProduct.name),
+h("span", { className: "truncate" }, "\u0110ang xem: " + product.name),
 ),
 ),
 ),
