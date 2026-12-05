@@ -21,7 +21,7 @@ function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "other" = "other"
   if (u.startsWith("/")) u = DISCORD_CDN + u;
   u = u.replace(/passthrough=false/gi, "passthrough=true");
   if (kind === "nameplate") {
-    u = u.replace(/\/static(\?.*)?$/i, "/animated");
+    u = u.replace(//static(?.*)?$/i, "/animated");
   } else if (
     u.includes("/collectibles-shop/") &&
     !u.includes("passthrough=") &&
@@ -59,7 +59,7 @@ export function DiscordProfileCard(props: any) {
   const [accentColor, setAccentColor] = useState("#161b2e");
 
   const enrichById = async (uid: string, baseObj?: any) => {
-    if (!/^\d{17,20}$/.test(uid)) return;
+    if (!/^d{17,20}$/.test(uid)) return;
     try {
       const r = await fetch("/api/discord-profile?id=" + encodeURIComponent(uid));
       if (!r.ok) return;
@@ -98,17 +98,30 @@ export function DiscordProfileCard(props: any) {
 
   const decorType = String(product?.decorType || "").toLowerCase();
   const raw = [decorType, (product?.name || ""), (product?.tag || "")].join(" ").toLowerCase();
+
   const catalogItems: any[] = Array.isArray(catalogData) ? catalogData : ((catalogData as any)?.items || []);
+  const normW = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/(bundle|pack|set|combo|avatar|decoration|frame|profile|effect|nameplate)/gi, " ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
+      .split(/s+/)
+      .filter((w) => w.length >= 2);
+
   const matchedCatalogItem = product
     ? catalogItems.find((c: any) => (product.id && c.id === product.id) || (product.name && c.name === product.name))
     : null;
-  const catalogItems: any[] = Array.isArray(catalogData) ? catalogData : ((catalogData as any)?.items || []);
-  const normW = (s: string) => s.toLowerCase().replace(/\b(bundle|pack|set|combo|avatar|decoration|frame|profile|effect|nameplate)\b/gi, " ").replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter((w) => w.length >= 2);
-  const matchedCatalogItem = product
-    ? catalogItems.find((c: any) => (product.id && c.id === product.id) || (product.name && c.name === product.name))
-    : null;
+
   const bp: any = { ...(matchedCatalogItem?.bundleParts || {}), ...(product?.bundleParts || {}) };
-  if (product && String(product.decorType || product.name || "").toLowerCase().includes("bundle") && !bp.avatarFrameUrl && !bp.profileFrameUrl && !bp.effectUrl && !bp.nameplateUrl) {
+  if (
+    product &&
+    (decorType === "bundle" || decorType === "bundle-combo" || raw.includes("bundle")) &&
+    !bp.avatarFrameUrl &&
+    !bp.profileFrameUrl &&
+    !bp.effectUrl &&
+    !bp.nameplateUrl
+  ) {
     const bw = normW(String(product.name || ""));
     for (const c of catalogItems) {
       const ct = String(c.decorType || "").toLowerCase();
@@ -158,12 +171,12 @@ export function DiscordProfileCard(props: any) {
       ? animImg
       : "";
   const videoImg = activeNameplate && activeNameplate.endsWith("/animated")
-    ? activeNameplate.replace(/\/animated$/i, "/video")
+    ? activeNameplate.replace(//animated$/i, "/video")
     : (product?.videoUrl || "");
 
   const fetchDiscord = async () => {
     const clean = idInput.trim();
-    if (!/^\d{17,20}$/.test(clean)) {
+    if (!/^d{17,20}$/.test(clean)) {
       setLinkError("Nhập Discord UID gồm 17–20 chữ số.");
       return;
     }
@@ -173,56 +186,60 @@ export function DiscordProfileCard(props: any) {
       const r = await fetch("/api/discord-profile?id=" + encodeURIComponent(clean));
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || "Không tìm thấy hồ sơ Discord.");
-localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(d));
-window.dispatchEvent(new CustomEvent("sachi-discord-linked", { detail: d }));
-} catch (error) {
-setLinkError(error instanceof Error ? error.message : "Không thể tra cứu Discord UID.");
-} finally {
-setLoading(false);
-}
-};
-const name = linked?.globalName || linked?.name || profileName || "Sachi Member";
-const user = linked?.username || "sarangbadaneun";
-const ava = linked?.avatarUrl || linked?.avatar || avatarUrl || "";
-const ban = linked?.bannerUrl || linked?.banner || bannerUrl || "";
-const bio = linked?.bio || profileBio || "";
-const clanTag = linked?.clanTag || profileBadge || "";
-const clanBadgeUrl = linked?.clanBadgeUrl || "";
-const badges: Array<{ id: string; description: string; iconUrl: string }> = Array.isArray(linked?.badges) ? linked.badges : [];
-const connections: Array<{ type: string; name: string; verified: boolean }> = Array.isArray(linked?.connections) ? linked.connections : [];
-const userCurrentDeco = normalizeAssetUrl(linked?.avatarDecorationUrl || "", "other");
-const frameSrc = activeAvatarFrame || userCurrentDeco;
-const renderAnimatedImage = (src: string, fallback: string, cls: string, keyPrefix: string) => {
-if (!src) return null;
-if (src.endsWith(".webm") || src.endsWith("/video")) {
-return h("video", {
-key: keyPrefix + "-" + src,
-src,
-poster: fallback,
-autoPlay: true,
-loop: true,
-muted: true,
-playsInline: true,
-className: cls,
-});
-}
-return h("img", {
-key: keyPrefix + "-" + src,
-src,
-alt: "",
-onError: (e: any) => {
-if (fallback && e?.currentTarget && e.currentTarget.src !== fallback) {
-e.currentTarget.src = fallback;
-}
-},
-className: cls,
-});
-};
-return h(
-"div",
-{ className: "mx-auto w-full max-w-[350px] text-left text-white" },
-h(
-"div",
+      localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(d));
+      window.dispatchEvent(new CustomEvent("sachi-discord-linked", { detail: d }));
+    } catch (error) {
+      setLinkError(error instanceof Error ? error.message : "Không thể tra cứu Discord UID.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const name = linked?.globalName || linked?.name || profileName || "Sachi Member";
+  const user = linked?.username || "sarangbadaneun";
+  const ava = linked?.avatarUrl || linked?.avatar || avatarUrl || "";
+  const ban = linked?.bannerUrl || linked?.banner || bannerUrl || "";
+  const bio = linked?.bio || profileBio || "";
+  const clanTag = linked?.clanTag || profileBadge || "";
+  const clanBadgeUrl = linked?.clanBadgeUrl || "";
+  const badges: Array<{ id: string; description: string; iconUrl: string }> = Array.isArray(linked?.badges) ? linked.badges : [];
+  const connections: Array<{ type: string; name: string; verified: boolean }> = Array.isArray(linked?.connections) ? linked.connections : [];
+
+  const userCurrentDeco = normalizeAssetUrl(linked?.avatarDecorationUrl || "", "other");
+  const frameSrc = activeAvatarFrame || userCurrentDeco;
+
+  const renderAnimatedImage = (src: string, fallback: string, cls: string, keyPrefix: string) => {
+    if (!src) return null;
+    if (src.endsWith(".webm") || src.endsWith("/video")) {
+      return h("video", {
+        key: keyPrefix + "-" + src,
+        src,
+        poster: fallback,
+        autoPlay: true,
+        loop: true,
+        muted: true,
+        playsInline: true,
+        className: cls,
+      });
+    }
+    return h("img", {
+      key: keyPrefix + "-" + src,
+      src,
+      alt: "",
+      onError: (e: any) => {
+        if (fallback && e?.currentTarget && e.currentTarget.src !== fallback) {
+          e.currentTarget.src = fallback;
+        }
+      },
+      className: cls,
+    });
+  };
+
+  return h(
+    "div",
+    { className: "mx-auto w-full max-w-[350px] text-left text-white" },
+    h(
+      "div",
 { className: "mb-1.5 flex items-center gap-1.5 rounded-2xl border border-pink-200 bg-pink-50/90 p-1.5 dark:border-violet-800/70 dark:bg-[#241d2b]/90" },
 h("input", {
 value: idInput,
@@ -403,7 +420,6 @@ c.verified && h("span", { className: "shrink-0 text-[10px] text-emerald-300" }, 
 ),
 ),
 ),
-
 product &&
 h(
 "div",
