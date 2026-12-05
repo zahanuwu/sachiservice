@@ -527,7 +527,11 @@ export function DiscordDecorShop({
     );
     return matchesText && matchesType && matchesMode && matchesPrice;
   });
-  const typeNames: Record<NonNullable<CatalogProduct["decorType"]>, string> = {
+  const typeNames: Partial<Record<NonNullable<CatalogProduct["decorType"]>, string>> = {
+    bundle: "Bundle",
+    "bundle-combo": "Bundle",
+    "profile-frame": "Profile Frame",
+    limited: "Limited",
     "avatar-frame": "Avatar Frame",
     "profile-effect": "Profile Effect",
     nameplate: "Nameplate",

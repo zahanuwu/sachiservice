@@ -153,7 +153,7 @@ export async function GET(req: Request) {
         if (!best) best = profile;
         else {
           best = {
-            ...best,
+            ...(typeof best === 'object' && best !== null ? best : {}),
             bannerUrl: best.bannerUrl || profile.bannerUrl,
             bannerColor: best.bannerColor || profile.bannerColor,
             bio: best.bio || profile.bio,
