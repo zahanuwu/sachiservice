@@ -133,7 +133,7 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const id = (searchParams.get("id") || "").trim();
   if (!/^\d{17,20}$/.test(id)) {
-    return NextResponse.json({ error: "Discord UID c?n 17–20 ch? s?." }, { status: 400 });
+    return NextResponse.json({ error: "Discord UID c?n 17ï¿½20 ch? s?." }, { status: 400 });
   }
   const sources: Array<() => Promise<unknown | null>> = [];
   if (process.env.DISCORD_BOT_TOKEN) {
@@ -169,5 +169,5 @@ export async function GET(req: Request) {
     } catch {}
   }
   if (best) return NextResponse.json(best, { headers: { "Cache-Control": "no-store" } });
-  return NextResponse.json({ error: "Không tìm th?y h? so Discord." }, { status: 404 });
+  return NextResponse.json({ error: "Khï¿½ng tï¿½m th?y h? so Discord." }, { status: 404 });
 }
