@@ -241,7 +241,7 @@ connections.slice(0, 4).map((c, idx) =>
 h(
 "div",
 {
-key: ${c.type}-${c.name}-${idx},
+key: idx,
 className: "flex items-center justify-between gap-1.5 rounded-xl border border-white/15 bg-black/25 px-2.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm",
 },
 h(
@@ -266,3 +266,4 @@ h("span", { className: "truncate" }, Đang xem: ${product.name}),
 ),
 );
 }
+
