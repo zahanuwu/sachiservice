@@ -125,7 +125,11 @@ export function DiscordProfileCard(props: any) {
       .filter((w) => w.length >= 2);
 
   const matchedCatalogItem = product
-    ? catalogItems.find((c: any) => (product.id && c.id === product.id) || (product.name && c.name === product.name))
+    ? catalogItems.find((c: any) =>
+        (product.sku && String(c.sku) === String(product.sku)) ||
+        (product.id && String(c.id) === String(product.id)) ||
+        (product.name && String(c.name).toLowerCase() === String(product.name).toLowerCase())
+      )
     : null;
 
   const bp: any = { ...(matchedCatalogItem?.bundleParts || {}), ...(product?.bundleParts || {}) };
