@@ -257,8 +257,9 @@ export function DiscordProfileCard(props: any) {
 
   const renderAnimatedImage = (src: string, fallback: string, cls: string, keyPrefix: string) => {
     if (!src) return null;
-    if (src.endsWith(".webm") || src.endsWith("/video")) {
-      const staticFallback = normalizeAssetUrl(product?.animationUrl || product?.imageUrl || fallback || "", "other");
+    const isCollectibleHashVideo = /\/media\/v1\/collectibles-shop\/[a-f0-9]{64}(\?|$)/i.test(src);
+    if (src.endsWith(".webm") || src.endsWith("/video") || isCollectibleHashVideo) {
+      const staticFallback = src;
       return h("video", {
         key: keyPrefix + "-" + replayTick + "-" + src,
         src,
