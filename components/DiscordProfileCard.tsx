@@ -257,12 +257,31 @@ export function DiscordProfileCard(props: any) {
 
   const renderAnimatedImage = (src: string, fallback: string, cls: string, keyPrefix: string) => {
     if (!src) return null;
-    const isCollectibleHashVideo = /\/(?:media\/v1\/collectibles-shop|assets\/content)\/[a-f0-9]{64}(\?|$)/i.test(src);
+    const hashMatch = src.match(/\/(?:media\/v1\/collectibles-shop|assets\/content)\/([a-f0-9]{64})(?:\?|$)/i);
+    const isCollectibleHashVideo = Boolean(hashMatch);
+    const localApng = hashMatch ? `/discord-effects/${hashMatch[1].toLowerCase()}.png` : "";
+    const localWebm = hashMatch ? `/discord-effects/${hashMatch[1].toLowerCase()}.webm` : src;
+    const isApple = typeof navigator !== "undefined" && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent)));
+    if (isCollectibleHashVideo && isApple && localApng) {
+      return h("img", {
+        key: keyPrefix + "-ios-apng-" + replayTick + "-" + localApng,
+        src: localApng,
+        alt: "",
+        onError: (e: any) => {
+          const el = e?.currentTarget;
+          if (el && !el.dataset.triedOrig) {
+            el.dataset.triedOrig = "1";
+            el.src = src;
+          }
+        },
+        className: cls,
+      });
+    }
     if (src.endsWith(".webm") || src.endsWith("/video") || isCollectibleHashVideo) {
-      const staticFallback = src;
+      const staticFallback = localApng || src;
       return h("video", {
         key: keyPrefix + "-" + replayTick + "-" + src,
-        src,
+        src: localWebm,
         autoPlay: true,
         loop: true,
         muted: true,

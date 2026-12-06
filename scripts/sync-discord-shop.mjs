@@ -53,6 +53,8 @@ function parseUsd(priceObj) {
 }
 
 const map = new Map();
+const rawBundleSubs = new Map();
+
 for (const sec of sections) {
   const catName = String(sec?.title || sec?.category || "Discord Collectibles").trim();
   const items = Array.isArray(sec?.items) ? sec.items : [];
@@ -82,9 +84,24 @@ for (const sec of sections) {
     };
 
     const imgs = it?.images && typeof it.images === "object" ? it.images : {};
-    let card = String(imgs.card || imgs.render || imgs.icon || imgs.thumbnail || "").trim().replace(/passthrough=true/gi, "passthrough=true");
-    let render = String(imgs.render || imgs.animated || card).trim().replace(/passthrough=true/gi, "passthrough=true");
+    let card = String(imgs.card || imgs.render || imgs.icon || imgs.thumbnail || "").trim();
+    let render = String(imgs.render || imgs.animated || card).trim();
     if (!card && !render) continue;
+
+    const layers = [];
+    if (Array.isArray(it?.effects)) {
+      for (const ef of it.effects) {
+        const u = typeof ef === "string" ? ef : (ef?.src || ef?.url || ef?.asset || "");
+        if (u && String(u).startsWith("http")) layers.push(String(u).trim());
+      }
+    }
+    if (layers.length === 0) {
+      if (card) layers.push(card);
+      if (render && render !== card) layers.push(render);
+    }
+
+    const subs = Array.isArray(it?.items) ? it.items : (Array.isArray(it?.bundledItems) ? it.bundledItems : []);
+    if (subs.length > 0) rawBundleSubs.set(sku, subs);
 
     const priceUsd = parseUsd(it?.price);
     const opts = getPriceOptions(priceUsd);
@@ -103,7 +120,7 @@ for (const sec of sections) {
       description: catName + " · " + typeLabel + " · giá tham khảo quy đổi từ $" + priceUsd.toFixed(2) + ".",
       imageUrl: card || render,
       animationUrl: render || card,
-      effectLayers: render && render !== card ? [card, render] : (render ? [render] : []),
+      effectLayers: layers,
       sku,
       decorType,
       collectionCategory: catName,
@@ -115,8 +132,66 @@ for (const sec of sections) {
 }
 
 const catalog = [...map.values()];
-fs.writeFileSync("data/discordCatalogCache.json", JSON.stringify(catalog), "utf8");
-console.log("Da cap nhat:", catalog.length, "san pham! Dang day len Vercel...");
-execSync("git add data/discordCatalogCache.json && git commit -m \"chore: sync latest discord shop items\" && git push origin main", { stdio: "inherit" });
 
+const normWords = (s) =>
+  String(s || "")
+    .toLowerCase()
+    .replace(/\b(bundle|pack|set|combo|avatar|decoration|frame|profile|effect|nameplate|discord|nitro)\b/gi, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length >= 2);
+
+for (const b of catalog) {
+  if (b.decorType !== "bundle" && b.decorType !== "bundle-combo") continue;
+  const bp = {};
+  const subs = rawBundleSubs.get(b.sku) || [];
+  for (const sub of subs) {
+    const subId = String(sub?.id || sub?.sku_id || sub || "").replace(/\D/g, "");
+    const found = subId ? map.get(subId) : null;
+    if (found) {
+      if (found.decorType === "avatar-frame" && !bp.avatarFrameUrl) bp.avatarFrameUrl = found.animationUrl || found.imageUrl;
+      if (found.decorType === "profile-frame" && !bp.profileFrameUrl) bp.profileFrameUrl = found.animationUrl || found.imageUrl;
+      if (found.decorType === "nameplate" && !bp.nameplateUrl) bp.nameplateUrl = found.animationUrl || found.imageUrl;
+      if (found.decorType === "profile-effect" && !bp.effectUrl) {
+        bp.effectUrl = found.animationUrl || found.imageUrl;
+        bp.effectLayers = found.effectLayers;
+      }
+    }
+  }
+
+  const sameCat = catalog.filter(
+    (c) => c.sku !== b.sku && c.collectionCategory === b.collectionCategory && c.decorType !== "bundle" && c.decorType !== "bundle-combo"
+  );
+  const bundlesInCat = catalog.filter(
+    (c) => c.collectionCategory === b.collectionCategory && (c.decorType === "bundle" || c.decorType === "bundle-combo")
+  );
+  const bw = normWords(b.name);
+
+  for (const c of sameCat) {
+    const cw = normWords(c.name);
+    const overlap = bw.filter((w) => cw.includes(w)).length;
+    const isMatch = bundlesInCat.length === 1 || overlap >= 1;
+    if (!isMatch) continue;
+    const u = c.animationUrl || c.imageUrl || "";
+    if (!u || u.includes("bundle-fg")) continue;
+    if (c.decorType === "avatar-frame" && !bp.avatarFrameUrl) bp.avatarFrameUrl = u;
+    if (c.decorType === "profile-frame" && !bp.profileFrameUrl) bp.profileFrameUrl = u;
+    if (c.decorType === "nameplate" && !bp.nameplateUrl) bp.nameplateUrl = u;
+    if (c.decorType === "profile-effect" && !bp.effectUrl) {
+      bp.effectUrl = u;
+      bp.effectLayers = c.effectLayers;
+    }
+  }
+
+  if (Object.keys(bp).length > 0) b.bundleParts = bp;
+}
+
+fs.writeFileSync("data/discordCatalogCache.json", JSON.stringify(catalog), "utf8");
+console.log("Da cap nhat:", catalog.length, "san pham! Dang tai & luu vinh vien hieu ung dong...");
 execSync("node scripts/cache-discord-effects.mjs", { stdio: "inherit" });
+console.log("Dang day len GitHub & Vercel...");
+try {
+  execSync("git add -A && git commit -m \"chore: sync latest discord shop items with animated effects\"", { stdio: "inherit" });
+} catch {}
+execSync("git push origin main", { stdio: "inherit" });
