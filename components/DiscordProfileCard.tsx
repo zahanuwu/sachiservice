@@ -18,12 +18,12 @@ const THEME_PRESETS = [
 function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect" | "other" = "other") {
   let u = String(rawUrl || "").trim();
   if (!u || u.includes("{it.asset}")) return "";
-  if (kind === "nameplate" || kind === "frame") {
+  if (kind === "nameplate") {
     u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
-  } else if (kind === "effect" && u.includes("/media/v1/collectibles-shop/") && !u.includes("?")) {
+  } else if ((kind === "effect" || kind === "frame") && u.includes("/media/v1/collectibles-shop/") && !u.includes("?")) {
     u = u + "?passthrough=true";
-  } else if (u.includes("cdn.discordapp.com/avatar-decoration-presets/") && !u.includes("?")) {
-    u = u + "?size=240&passthrough=true";
+  } else if (u.includes("https://discordapp.com") && !u.includes("?")) {
+    u = u + "?size=320&passthrough=true";
   }
   return u;
 }
