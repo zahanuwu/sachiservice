@@ -263,11 +263,34 @@ export function DiscordProfileCard(props: any) {
       return h("video", {
         key: keyPrefix + "-" + replayTick + "-" + src,
         src,
-        poster: staticFallback,
         autoPlay: true,
         loop: true,
         muted: true,
         playsInline: true,
+        preload: "auto",
+        ref: (v: HTMLVideoElement | null) => {
+          if (!v || v.dataset.initPlay) return;
+          v.dataset.initPlay = "1";
+          v.muted = true;
+          v.defaultMuted = true;
+          v.setAttribute("muted", "");
+          v.setAttribute("playsinline", "");
+          v.setAttribute("webkit-playsinline", "");
+          const swapToImg = () => {
+            if (v && staticFallback && !v.dataset.fellBack && v.parentNode) {
+              v.dataset.fellBack = "1";
+              const img = document.createElement("img");
+              img.src = staticFallback;
+              img.className = cls;
+              v.replaceWith(img);
+            }
+          };
+          const pr = v.play();
+          if (pr && typeof pr.catch === "function") pr.catch(swapToImg);
+          setTimeout(() => {
+            if (v && (v.paused || v.readyState < 2 || v.videoWidth === 0)) swapToImg();
+          }, 800);
+        },
         onError: (e: any) => {
           const v = e?.currentTarget;
           if (v && staticFallback && !v.dataset.fellBack) {
