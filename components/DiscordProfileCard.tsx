@@ -257,27 +257,9 @@ export function DiscordProfileCard(props: any) {
 
   const renderAnimatedImage = (src: string, fallback: string, cls: string, keyPrefix: string) => {
     if (!src) return null;
-    const hashMatch = src.match(/\/(?:media\/v1\/collectibles-shop|assets\/content)\/([a-f0-9]{64})(?:\?|$)/i);
-    const isCollectibleHashVideo = Boolean(hashMatch);
-    const iosApngUrl = hashMatch ? `/discord-effects/${hashMatch[1].toLowerCase()}.png` : "";
-    const isAppleMobile = typeof navigator !== "undefined" && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent)));
-    if (isCollectibleHashVideo && isAppleMobile && iosApngUrl) {
-      return h("img", {
-        key: keyPrefix + "-ios-apng-" + replayTick + "-" + iosApngUrl,
-        src: iosApngUrl,
-        alt: "",
-        onError: (e: any) => {
-          const el = e?.currentTarget;
-          if (el && !el.dataset.triedOrig) {
-            el.dataset.triedOrig = "1";
-            el.src = src;
-          }
-        },
-        className: cls,
-      });
-    }
+    const isCollectibleHashVideo = /\/(?:media\/v1\/collectibles-shop|assets\/content)\/[a-f0-9]{64}(\?|$)/i.test(src);
     if (src.endsWith(".webm") || src.endsWith("/video") || isCollectibleHashVideo) {
-      const staticFallback = iosApngUrl || src;
+      const staticFallback = src;
       return h("video", {
         key: keyPrefix + "-" + replayTick + "-" + src,
         src,
