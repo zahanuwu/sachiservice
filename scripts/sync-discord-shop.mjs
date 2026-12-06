@@ -118,3 +118,4 @@ const catalog = [...map.values()];
 fs.writeFileSync("data/discordCatalogCache.json", JSON.stringify(catalog), "utf8");
 console.log("Da cap nhat:", catalog.length, "san pham! Dang day len Vercel...");
 execSync("git add data/discordCatalogCache.json && git commit -m \"chore: sync latest discord shop items\" && git push origin main", { stdio: "inherit" });
+execSync("node scripts/cache-discord-effects.mjs", { stdio: "inherit" });

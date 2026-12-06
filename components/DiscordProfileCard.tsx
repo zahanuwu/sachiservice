@@ -257,7 +257,7 @@ export function DiscordProfileCard(props: any) {
 
   const renderAnimatedImage = (src: string, fallback: string, cls: string, keyPrefix: string) => {
     if (!src) return null;
-    const hashMatch = src.match(/\/media\/v1\/collectibles-shop\/([a-f0-9]{64})(?:\?|$)/i);
+    const hashMatch = src.match(/\/(?:media\/v1\/collectibles-shop|assets\/content)\/([a-f0-9]{64})(?:\?|$)/i);
     const isCollectibleHashVideo = Boolean(hashMatch);
     const iosApngUrl = hashMatch ? `/discord-effects/${hashMatch[1].toLowerCase()}.png` : "";
     const isAppleMobile = typeof navigator !== "undefined" && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent)));
