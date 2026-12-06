@@ -191,6 +191,18 @@ export function DiscordProfileCard(props: any) {
     : isProfileFrame
       ? normalizeAssetUrl(product?.animationUrl || product?.imageUrl || "", "frame")
       : "";
+  const rawEffectLayers: string[] = isBundle
+    ? (Array.isArray(bp.effectLayers) && bp.effectLayers.length > 0 ? bp.effectLayers : (bp.effectUrl ? [bp.effectUrl] : []))
+    : isEffect
+      ? (Array.isArray((product as any)?.effectLayers) && (product as any).effectLayers.length > 0
+          ? (product as any).effectLayers
+          : Array.isArray(matchedCatalogItem?.effectLayers) && matchedCatalogItem.effectLayers.length > 0
+            ? matchedCatalogItem.effectLayers
+            : (product?.animationUrl || product?.imageUrl ? [product.animationUrl || product.imageUrl] : []))
+      : [];
+  const activeEffectLayers = rawEffectLayers
+    .map((u) => normalizeAssetUrl(u, "effect"))
+    .filter((u) => u && !u.includes("bundle-fg"));
   const activeEffect = isBundle
     ? normalizeAssetUrl(bp.effectUrl || "", "effect")
     : isEffect
@@ -374,13 +386,15 @@ h(
 className: "relative overflow-hidden rounded-[24px] border border-white/20 shadow-2xl transition-all duration-300",
 style: { background: "linear-gradient(180deg, " + primaryColor + " 0%, " + accentColor + " 58%, #0f1014 100%)" },
 },
-activeEffect && !activeEffect.includes("bundle-fg") &&
+activeEffectLayers.length > 0 &&
+        activeEffectLayers.map((layerUrl, idx) =>
           renderAnimatedImage(
-            activeEffect,
+            layerUrl,
             "",
             "pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-top",
-            "ef",
+            "ef-" + idx,
           ),
+        ),
 h(
 "div",
 { className: "relative h-28 w-full overflow-hidden" },
