@@ -164,11 +164,7 @@ export default function AccountPage() {
 
             <button
               type="button"
-              onClick={() => router.push("/")}
-              className="w-full rounded-2xl bg-pink-500 py-3 text-xs font-extrabold text-white shadow"
-            >
-              Quay lại cửa hàng
-            </button>
+              onClick={() => router.push(+
             <button
               type="button"
               onClick={handleSignOut}
