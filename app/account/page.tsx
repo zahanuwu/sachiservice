@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client"; import { supabaseConfigured } from "@/lib/supabase/config";
@@ -161,10 +161,6 @@ export default function AccountPage() {
 
             {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-600">{error}</p>}
             {notice && <p className="rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">{notice}</p>}
-
-            <button
-              type="button"
-              onClick={() => router.push(+
             <button
               type="button"
               onClick={handleSignOut}
