@@ -1015,7 +1015,7 @@ export function DiscordDecorShop({
   const [quickOrderError, setQuickOrderError] = useState("");
   const [quickOrderPending, setQuickOrderPending] = useState(false);
   const [profileName, setProfileName] = useState("Sachi Member");
-  const [profileBio, setProfileBio] = useState("☁️ collecting little moments");
+  const [profileBio, setProfileBio] = useState("");
   const [profileBadge, setProfileBadge] = useState("Sachi Cloud");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [bannerUrl, setBannerUrl] = useState("");

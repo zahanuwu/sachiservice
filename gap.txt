@@ -1,0 +1,41 @@
+          el.src = fallback;
+          return;
+        }
+        el.style.display = "none";
+      },
+      className: cls,
+      style,
+    });
+  };
+
+  return h(
+    "div",
+    { className: "mx-auto w-full max-w-[390px] text-left " + profileMainText },
+    h(
+      "div",
+{ className: "mb-1.5 flex items-center gap-1.5 rounded-2xl border border-pink-200 bg-pink-50/90 p-1.5 dark:border-violet-800/70 dark:bg-[#241d2b]/90" },
+h("input", {
+value: idInput,
+onChange: (e: any) => setIdInput(e.target.value.replace(/\D/g, "").slice(0, 20)),
+inputMode: "numeric",
+placeholder: linked ? "UID: " + linked.id : "Nh §-p Discord UID (17ƒ?"20 s ¯`)",
+className: "min-w-0 flex-1 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:border-violet-800 dark:bg-[#141019] dark:text-white",
+}),
+h("button", { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" }, loading ? "..." : "L §y ID"),
+h(
+"button",
+{
+type: "button",
+onClick: async () => {
+try {
+const result = await linkDiscordAccount();
+if (result.error) setLinkError(result.error.message);
+} catch (error) {
+setLinkError(error instanceof Error ? error.message : "KhA'ng th ¯Ÿ liA¦n k §¨t Discord.");
+}
+},
+className: "shrink-0 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-pink-700 hover:bg-pink-100 dark:border-violet-700 dark:bg-violet-950 dark:text-violet-200",
+},
+linked ? "\u0110\u1ed5i acc" : "Login",
+),
+),

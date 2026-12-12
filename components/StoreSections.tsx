@@ -1,6 +1,7 @@
 ﻿"use client";
 import React from "react";
 import { createPortal } from "react-dom";
+import { DiscordBundlePreview, type DiscordBundlePreviewProfile } from "./DiscordBundlePreview";
 import { DiscordProfileCard } from "./DiscordProfileCard";
 import ImageCropper from "./ImageCropper";
 
@@ -444,18 +445,19 @@ export function DiscordDecorShop({
   const [comparisonOpen, setComparisonOpen] = useState(false);
   const [previewProduct, setPreviewProduct] = useState<CatalogProduct | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [bundleProfileOpen, setBundleProfileOpen] = useState(false);
   const [quickOrderOpen, setQuickOrderOpen] = useState(false);
   const [quickOrderLink, setQuickOrderLink] = useState("");
   const [quickOrderImage, setQuickOrderImage] = useState("");
   const [quickOrderOption, setQuickOrderOption] = useState<DecorPriceOption["id"]>("no-nitro");
   const [quickOrderError, setQuickOrderError] = useState("");
   const [quickOrderPending, setQuickOrderPending] = useState(false);
-  const [profileName, setProfileName] = useState("Sachi Member");
+  const [profileName, setProfileName] = useState("Xawyin");
   const [profileBio, setProfileBio] = useState("☁️ collecting little moments");
   const [profileBadge, setProfileBadge] = useState("Sachi Cloud");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [bannerUrl, setBannerUrl] = useState("");
-  const [linkedDiscord, setLinkedDiscord] = useState<{ globalName?: string; username?: string; avatarUrl?: string; bannerUrl?: string } | null>(null);
+  const [linkedDiscord, setLinkedDiscord] = useState<DiscordBundlePreviewProfile | null>(null);
   useEffect(() => {
     const syncLinkedDiscord = (event?: Event) => {
       try {
@@ -653,7 +655,8 @@ export function DiscordDecorShop({
           const activeMode = selectedModes[product.id] ?? (modeFilter !== "all" ? modeFilter : (opts[0]?.id ?? "no-nitro"));
           const currentOpt = opts.find((o) => o.id === activeMode) ?? opts[0];
           const adjustedProduct = currentOpt ? optionProduct(product, currentOpt) : product;
-          const previewVisual = product.animationUrl || product.imageUrl || "";
+          const previewVisual = [product.animationUrl, product.imageUrl]
+            .find((source): source is string => typeof source === "string" && source.length > 0) || "";
           return (
             <article
               key={product.id}
@@ -685,7 +688,10 @@ export function DiscordDecorShop({
                 <div className="mt-2 flex gap-1.5">
                   <button
                     type="button"
-                    onClick={() => setPreviewProduct(product)}
+                    onClick={() => {
+                      setBundleProfileOpen(false);
+                      setPreviewProduct(product);
+                    }}
                     className="flex-1 rounded-xl border border-violet-200 bg-violet-50/70 px-2.5 py-1.5 text-[10px] font-bold text-violet-700 transition hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/30 dark:text-violet-200"
                   >
                     👁️ Xem thử hồ sơ
@@ -772,8 +778,15 @@ export function DiscordDecorShop({
           "div",
           {
             id: "decor-preview-box",
-            className: "fixed inset-0 z-[300] flex items-center justify-center bg-black/65 p-3 backdrop-blur-md",
-            onMouseDown: (e) => { if (e.target === e.currentTarget) setPreviewProduct(null); },
+            role: "dialog",
+            "aria-modal": true,
+            className: "fixed inset-0 z-[300] flex items-start justify-center overflow-y-auto bg-black/65 p-3 backdrop-blur-md sm:items-center sm:p-6",
+            onMouseDown: (e) => {
+              if (e.target === e.currentTarget) {
+                setBundleProfileOpen(false);
+                setPreviewProduct(null);
+              }
+            },
           },
           React.createElement(
             "div",
@@ -783,39 +796,106 @@ export function DiscordDecorShop({
             React.createElement(
               "div",
               { className: "mb-2 flex items-center justify-between px-1" },
-              React.createElement("span", { className: "text-[11px] font-extrabold text-pink-700 dark:text-violet-200" }, "Xem thử trên hồ sơ Discord"),
+              React.createElement(
+                "span",
+                { className: "text-[11px] font-extrabold text-pink-700 dark:text-violet-200" },
+                previewProduct.decorType === "bundle" || previewProduct.decorType === "bundle-combo"
+                  ? previewProduct.name
+                  : "Xem thử trên hồ sơ Discord",
+              ),
               React.createElement(
                 "button",
                 {
                   type: "button",
-                  onClick: () => setPreviewProduct(null),
+                  onClick: () => {
+                    setBundleProfileOpen(false);
+                    setPreviewProduct(null);
+                  },
                   className: "flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 text-xs font-bold text-pink-700 hover:bg-pink-200 dark:bg-violet-950 dark:text-violet-200",
                 },
                 "✕"
               )
             ),
-            React.createElement(DiscordProfileCard, {
-              product: previewProduct,
-              profileName: linkedDiscord?.globalName ?? profileName,
-              profileBio,
-              profileBadge,
-              avatarUrl: linkedDiscord?.avatarUrl ?? avatarUrl,
-              bannerUrl: linkedDiscord?.bannerUrl ?? bannerUrl,
-            }),
+            previewProduct.decorType === "bundle" || previewProduct.decorType === "bundle-combo"
+              ? React.createElement(DiscordBundlePreview, {
+                  product: previewProduct,
+                  avatarUrl: linkedDiscord?.avatarUrl ?? avatarUrl,
+                  profile: {
+                    ...linkedDiscord,
+                    displayName: linkedDiscord?.global_name || linkedDiscord?.globalName || linkedDiscord?.displayName || profileName,
+                    username: linkedDiscord?.username || "sarangbadaneun",
+                    avatarUrl: linkedDiscord?.avatarUrl || avatarUrl,
+                    bannerUrl: linkedDiscord?.bannerUrl || bannerUrl,
+                    bio: linkedDiscord?.bio || profileBio,
+                    customStatus: linkedDiscord?.customStatus || "☁️ Chilling in Sachi Cloud",
+                  },
+                  onOpenProfile: () => setBundleProfileOpen(true),
+                })
+              : React.createElement(DiscordProfileCard, {
+                  product: previewProduct,
+                  profileName: linkedDiscord?.global_name || linkedDiscord?.globalName || linkedDiscord?.displayName || profileName,
+                  profileBio,
+                  avatarUrl: linkedDiscord?.avatarUrl ?? avatarUrl,
+                  bannerUrl: linkedDiscord?.bannerUrl ?? bannerUrl,
+                }),
             React.createElement(
               "p",
               { className: "mt-2.5 text-center text-[11px] font-medium text-zinc-600 dark:text-zinc-300" },
-              "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."
+              previewProduct.decorType === "bundle" || previewProduct.decorType === "bundle-combo"
+                ? "Chọn một vật phẩm để xem riêng hoặc mở hồ sơ để xem cả gói."
+                : "Đây là hồ sơ Discord của bạn — decor sẽ hiển thị đúng như vậy."
             )
           )
         ),
         document.body
       )}
+      {previewProduct &&
+        (previewProduct.decorType === "bundle" || previewProduct.decorType === "bundle-combo") &&
+        bundleProfileOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[310] flex items-start justify-center overflow-y-auto bg-black/75 px-3 py-4 backdrop-blur-md sm:py-8"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setBundleProfileOpen(false);
+            }}
+          >
+            <section
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Xem thử ${previewProduct.name} trên hồ sơ Discord`}
+              className="w-full max-w-[390px] overflow-visible rounded-3xl border border-pink-200 bg-white/95 p-3 shadow-2xl dark:border-violet-800/70 dark:bg-[#1a1725]/95"
+            >
+              <div className="mb-2 flex items-center justify-between px-1">
+                <h2 className="text-[11px] font-extrabold text-pink-700 dark:text-violet-200">
+                  Xem thử trên hồ sơ Discord
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setBundleProfileOpen(false)}
+                  aria-label="Đóng xem thử hồ sơ"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 text-xs font-bold text-pink-700 hover:bg-pink-200 dark:bg-violet-950 dark:text-violet-200"
+                >
+                  ✕
+                </button>
+              </div>
+              <DiscordProfileCard
+                key={previewProduct.sku}
+                product={previewProduct}
+                profileName={linkedDiscord?.global_name || linkedDiscord?.globalName || linkedDiscord?.displayName || profileName}
+                profileBio={profileBio}
+                avatarUrl={linkedDiscord?.avatarUrl ?? avatarUrl}
+                bannerUrl={linkedDiscord?.bannerUrl ?? bannerUrl}
+              />
+            </section>
+          </div>,
+          document.body,
+        )}
       {profileOpen && typeof document !== "undefined" && createPortal((
-        <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
+        <div className="fixed inset-0 z-[300] flex items-start justify-center overflow-y-auto bg-black/60 p-3 backdrop-blur-md sm:items-center sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
           <section role="dialog" aria-modal="true" className="stream-panel w-full max-w-md space-y-3 rounded-3xl bg-white p-5 dark:bg-[#1a1725]">
             <h2 className="font-black">Hồ sơ của tôi · bản xem trước</h2>
-            <DiscordProfileCard profileName={linkedDiscord?.globalName ?? profileName} profileBadge={linkedDiscord ? "Đã liên kết Discord" : profileBadge} avatarUrl={linkedDiscord?.avatarUrl ?? avatarUrl} bannerUrl={linkedDiscord?.bannerUrl ?? bannerUrl} profileBio={profileBio} />
+            <DiscordProfileCard profileName={linkedDiscord?.global_name || linkedDiscord?.globalName || linkedDiscord?.displayName || profileName} avatarUrl={linkedDiscord?.avatarUrl ?? avatarUrl} bannerUrl={linkedDiscord?.bannerUrl ?? bannerUrl} profileBio={profileBio} />
             <button onClick={() => setProfileOpen(false)} className="w-full rounded-xl bg-pink-600 py-2.5 text-xs font-bold text-white dark:bg-violet-600">Đóng</button>
           </section>
         </div>

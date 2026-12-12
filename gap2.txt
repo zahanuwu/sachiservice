@@ -1,0 +1,51 @@
+),
+h(
+"div",
+{ className: "mb-2 flex items-center justify-between gap-1.5 rounded-2xl border border-pink-200/80 bg-pink-50/70 px-2.5 py-1.5 dark:border-violet-800/60 dark:bg-[#241d2b]/70" },
+h("span", { className: "text-[10px] font-bold text-pink-800 dark:text-violet-200" }, "N\u1ec1n h\u1ed3 s\u01a1:"),
+h(
+"div",
+{ className: "flex items-center gap-1" },
+h("button", {
+type: "button",
+title: "N\u1ec1n S\u00e1ng",
+"aria-label": "Chuy\u1ec3n sang n\u1ec1n s\u00e1ng",
+"aria-pressed": profileTheme === "light",
+onClick: () => setProfileTheme("light"),
+className: "flex h-8 w-9 items-center justify-center rounded-xl border border-pink-200 bg-white text-base transition hover:bg-pink-50 aria-pressed:border-pink-500 aria-pressed:ring-2 aria-pressed:ring-pink-200 dark:border-violet-800 dark:bg-[#141019] dark:aria-pressed:border-violet-400",
+}, "\u2600\ufe0f"),
+h("button", {
+type: "button",
+title: "N\u1ec1n T\u1ed1i",
+"aria-label": "Chuy\u1ec3n sang n\u1ec1n t\u1ed1i",
+"aria-pressed": profileTheme === "dark",
+onClick: () => setProfileTheme("dark"),
+className: "flex h-8 w-9 items-center justify-center rounded-xl border border-pink-200 bg-white text-base transition hover:bg-pink-50 aria-pressed:border-pink-500 aria-pressed:ring-2 aria-pressed:ring-pink-200 dark:border-violet-800 dark:bg-[#141019] dark:aria-pressed:border-violet-400",
+}, "\ud83c\udf19"),
+),
+),
+linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
+h(
+"div",
+{ className: "relative mt-3 overflow-visible" },
+h(
+"div",
+{
+className: "relative isolate flex aspect-[17/28] min-h-[480px] w-full flex-col overflow-visible rounded-[24px] border border-white/20 shadow-2xl transition-all duration-300 sm:min-h-[520px]",
+style: {
+background: profileTheme === "light"
+? "linear-gradient(180deg, #f8f5ef 0%, #ebe8e2 58%, #d9d7d2 100%)"
+: "linear-gradient(180deg, #2b2d31 0%, #1e1f22 58%, #111214 100%)",
+},
+},
+...profileFrameLayers
+  .filter((layer) => layer.order === "back")
+  .map((layer, index) =>
+    h(
+      "div",
+      { key: `profile-frame-back-${index}`, className: "pointer-events-none absolute inset-0 z-[5] overflow-visible" },
+      renderAnimatedImage(
+layer.src,
+"",
+profileFrameLayerClass(layer),
+`profile-frame-back-${index}`,

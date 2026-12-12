@@ -1,0 +1,71 @@
+    }))
+    .filter((layer) => layer.src);
+  const activeNameplate = isBundle
+    ? normalizeAssetUrl(bp.nameplateUrl || "", "nameplate")
+    : isNameplate
+      ? animImg
+      : "";
+  const videoImg = activeNameplate?.startsWith("/discord-effects/")
+    ? activeNameplate
+    : activeNameplate && activeNameplate.endsWith("/animated")
+      ? activeNameplate
+      : (product?.videoUrl || "");
+
+  const fetchDiscord = async () => {
+    const clean = idInput.replace(/\D/g, "").slice(0, 20);
+    if (!/^\d{17,20}$/.test(clean)) {
+      setLinkError("Nh†ß-p Discord UID g†Ø"m 17É?"20 ch†Ø_ s†Ø`.");
+      return;
+    }
+    setLinkError("");
+    setLoading(true);
+    try {
+      const r = await fetch("/api/discord-profile?id=" + encodeURIComponent(clean));
+      const payload: unknown = await r.json();
+      if (!r.ok) {
+        const message =
+          typeof payload === "object" &&
+          payload !== null &&
+          "error" in payload &&
+          typeof payload.error === "string"
+            ? payload.error
+            : "KhA'ng tA™m th†ßùy h†Ø" sí≠ Discord.";
+        throw new Error(message);
+      }
+      if (!isLinkedDiscordProfile(payload)) {
+        throw new Error("H†Ø" sí≠ Discord khA'ng cA3 UID ho†ß˙c username h†Øúp l†Øÿ.");
+      }
+      localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(payload));
+      window.dispatchEvent(new CustomEvent("sachi-discord-linked", { detail: payload }));
+    } catch (error) {
+      setLinkError(error instanceof Error ? error.message : "KhA'ng th†Øü tra c†Øcu Discord UID.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const name = linked
+    ? linked.global_name || linked.globalName || linked.displayName || linked.name || linked.username
+    : profileName || "Sachi Member";
+  const user = linked?.username || "sarangbadaneun";
+  const ava = linked?.avatarUrl || linked?.avatar || avatarUrl || "";
+  const ban = linked?.bannerUrl || linked?.banner || bannerUrl || "";
+  const bio = linked?.bio || profileBio || "É~?ã,? collecting little moments\ndYO˙ Welcome to my cozy corner";
+  const customStatus = linked?.customStatus || "É~?ã,? Chilling in Sachi Cloud";
+  const clanTag = linked?.clanTag || "";
+  const clanBadgeUrl = linked?.clanBadgeUrl || "";
+  const badges: Array<{ id: string; description: string; iconUrl: string }> = Array.isArray(linked?.badges) ? linked.badges : [];
+  const connections: Array<{ type: string; name: string; verified: boolean }> = Array.isArray(linked?.connections) ? linked.connections : [];
+
+  const userCurrentDeco = normalizeAssetUrl(linked?.avatarDecorationUrl || "", "other");
+  const frameSrc = activeAvatarFrame || userCurrentDeco;
+  const profileFrameLayers = activeProfileFrameLayers.length > 0
+    ? activeProfileFrameLayers
+    : activeProfileFrame
+      ? [{ src: activeProfileFrame, order: "front" as const }]
+      : [];
+
+  const renderAnimatedImage = (
+    src: string,
+    fallback: string,
+    cls: string,

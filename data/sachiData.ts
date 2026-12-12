@@ -1,4 +1,37 @@
-﻿export interface DecorProduct {
+﻿export type DiscordDecorItemType =
+  | "avatar-frame"
+  | "profile-effect"
+  | "nameplate"
+  | "profile-frame";
+
+export interface DiscordEffectLayer {
+  src: string;
+  start?: number;
+  duration?: number;
+  loop?: boolean;
+  loopDelay?: number;
+  zIndex?: number;
+  randomizedSources?: string[];
+}
+
+export type DiscordEffectLayerInput = DiscordEffectLayer | string;
+
+export interface DiscordBundleItem {
+  sku: string;
+  name: string;
+  decorType: DiscordDecorItemType;
+  url?: string;
+  effectLayers?: DiscordEffectLayerInput[];
+  profileFrameLayers?: DiscordProfileFrameLayer[];
+}
+
+export interface DiscordProfileFrameLayer {
+  src: string;
+  order?: "front" | "back";
+  anchor?: "center" | "top" | "bottom";
+}
+
+export interface DecorProduct {
   id: string;
   name: string;
   tag: string;
@@ -7,7 +40,8 @@
   originalPrice: number;
   imageUrl?: string;
   animationUrl?: string;
-  effectLayers?: string[];
+  effectLayerCount?: number;
+  effectLayers?: DiscordEffectLayerInput[];
   sku?: string;
   decorType?: "avatar-frame" | "profile-effect" | "nameplate" | "bundle" | "profile-frame" | "bundle-combo" | "limited";
   collectionCategory?: string;
@@ -37,7 +71,22 @@ export interface CatalogProduct {
   description: string;
   imageUrl?: string;
   animationUrl?: string;
-  effectLayers?: string[];
+  effectLayerCount?: number;
+  effectLayers?: DiscordEffectLayerInput[];
+  profileFrameLayers?: DiscordProfileFrameLayer[];
+  bundleParts?: {
+    avatarFrameUrl?: string;
+    profileFrameUrl?: string;
+    nameplateUrl?: string;
+    effectUrl?: string;
+    effectLayers?: DiscordEffectLayerInput[];
+    profileFrameLayers?: DiscordProfileFrameLayer[];
+    items?: DiscordBundleItem[];
+    avatarFrameSku?: string;
+    profileFrameSku?: string;
+    nameplateSku?: string;
+    effectSku?: string;
+  };
   autoDeliveryData?: string[];
   sku?: string;
   decorType?: "avatar-frame" | "profile-effect" | "nameplate" | "bundle" | "profile-frame" | "bundle-combo" | "limited";

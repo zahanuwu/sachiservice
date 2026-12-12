@@ -25,16 +25,20 @@ export async function GET(req: Request) {
     if (!tokenData.access_token) throw new Error("no token");
     const userRes = await fetch("https://discord.com/api/users/@me", {
       headers: { Authorization: `Bearer ${tokenData.access_token}` },
+      cache: "no-store",
     });
     const u = await userRes.json();
+    const assetVersion = Date.now().toString(36);
     const avExt = u.avatar?.startsWith("a_") ? "gif" : "png";
     const bnExt = u.banner?.startsWith("a_") ? "gif" : "png";
     const profile = {
       id: u.id,
       username: u.username,
-      globalName: u.global_name || u.username,
-      avatarUrl: u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${avExt}?size=256` : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(u.id) >> BigInt(22)) % 6}.png`,
-      bannerUrl: u.banner ? `https://cdn.discordapp.com/banners/${u.id}/${u.banner}.${bnExt}?size=600` : "",
+      global_name: typeof u.global_name === "string" ? u.global_name : "",
+      displayName: typeof u.global_name === "string" && u.global_name ? u.global_name : u.username,
+      globalName: typeof u.global_name === "string" && u.global_name ? u.global_name : u.username,
+      avatarUrl: u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${avExt}?size=256&v=${assetVersion}` : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(u.id) >> BigInt(22)) % 6}.png?v=${assetVersion}`,
+      bannerUrl: u.banner ? `https://cdn.discordapp.com/banners/${u.id}/${u.banner}.${bnExt}?size=600&v=${assetVersion}` : "",
     };
     const target = new URL(state, origin);
     target.searchParams.set("linked_profile", JSON.stringify(profile));

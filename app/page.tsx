@@ -613,9 +613,9 @@ export default function SachiServiceApp() {
   useEffect(() => {
     // Tự động đồng bộ Discord Shop khi ứng dụng khởi động
     const lastSyncVer = window.localStorage.getItem("sachi-last-discord-sync-ver");
-    if (lastSyncVer !== "v3-live-anim") {
+    if (lastSyncVer !== "v4-bundle-timeline") {
       void syncDiscordCatalog().then(() => {
-        window.localStorage.setItem("sachi-last-discord-sync-ver", "v3-live-anim");
+        window.localStorage.setItem("sachi-last-discord-sync-ver", "v4-bundle-timeline");
       });
     }
   }, [syncDiscordCatalog]);

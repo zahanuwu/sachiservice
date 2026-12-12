@@ -42,6 +42,59 @@ export default function AccountPage() {
     });
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    let refreshing = false;
+    const refreshDiscordProfile = async () => {
+      if (refreshing || document.visibilityState === "hidden") return;
+      refreshing = true;
+      try {
+        const saved = localStorage.getItem("sachi_linked_discord_v1");
+        if (!saved) return;
+        const profile: unknown = JSON.parse(saved);
+        if (
+          typeof profile !== "object" ||
+          profile === null ||
+          !("id" in profile) ||
+          typeof profile.id !== "string" ||
+          !/^\d{17,20}$/.test(profile.id)
+        ) return;
+        const response = await fetch(
+          `/api/discord-profile?id=${encodeURIComponent(profile.id)}&v=${Date.now()}`,
+          { cache: "no-store" },
+        );
+        if (!response.ok) throw new Error(`Discord profile refresh failed (${response.status}).`);
+        const payload: unknown = await response.json();
+        if (
+          typeof payload !== "object" ||
+          payload === null ||
+          !("id" in payload) ||
+          payload.id !== profile.id ||
+          !("username" in payload) ||
+          typeof payload.username !== "string"
+        ) throw new Error("Discord profile refresh returned an invalid profile.");
+        if (!active) return;
+        const updated = { ...profile, ...payload };
+        localStorage.setItem("sachi_linked_discord_v1", JSON.stringify(updated));
+        setLinkedDiscord(updated);
+        window.dispatchEvent(new CustomEvent("sachi-discord-linked", { detail: updated }));
+      } catch (caught) {
+        console.error("Could not refresh the linked Discord profile:", caught);
+      } finally {
+        refreshing = false;
+      }
+    };
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") void refreshDiscordProfile();
+    };
+    void refreshDiscordProfile();
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => {
+      active = false;
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");

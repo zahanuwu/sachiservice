@@ -1,0 +1,359 @@
+      setLinkError(error instanceof Error ? error.message : "KhA'ng th ¯Ÿ tra c ¯cu Discord UID.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const name = linked
+    ? linked.global_name || linked.globalName || linked.displayName || linked.name || linked.username
+    : profileName || "Sachi Member";
+  const user = linked?.username || "sarangbadaneun";
+  const ava = linked?.avatarUrl || linked?.avatar || avatarUrl || "";
+  const ban = linked?.bannerUrl || linked?.banner || bannerUrl || "";
+  const bio = linked?.bio || profileBio || "ƒ~?‹,? collecting little moments\ndYOú Welcome to my cozy corner";
+  const customStatus = linked?.customStatus || "ƒ~?‹,? Chilling in Sachi Cloud";
+  const clanTag = linked?.clanTag || "";
+  const clanBadgeUrl = linked?.clanBadgeUrl || "";
+  const badges: Array<{ id: string; description: string; iconUrl: string }> = Array.isArray(linked?.badges) ? linked.badges : [];
+  const connections: Array<{ type: string; name: string; verified: boolean }> = Array.isArray(linked?.connections) ? linked.connections : [];
+
+  const userCurrentDeco = normalizeAssetUrl(linked?.avatarDecorationUrl || "", "other");
+  const frameSrc = activeAvatarFrame || userCurrentDeco;
+  const profileFrameLayers = activeProfileFrameLayers.length > 0
+    ? activeProfileFrameLayers
+    : activeProfileFrame
+      ? [{ src: activeProfileFrame, order: "front" as const }]
+      : [];
+
+  const renderAnimatedImage = (
+    src: string,
+    fallback: string,
+    cls: string,
+    keyPrefix: string,
+    style?: React.CSSProperties,
+  ) => {
+    if (!src) return null;
+    if (src.endsWith(".webm") || src.endsWith("/video")) {
+      return h("video", {
+        key: keyPrefix + "-" + src,
+        src,
+        autoPlay: true,
+        loop: true,
+        muted: true,
+        playsInline: true,
+        preload: "auto",
+        ref: (v: HTMLVideoElement | null) => {
+          if (!v || v.dataset.initPlay) return;
+          v.dataset.initPlay = "1";
+          v.muted = true;
+          v.defaultMuted = true;
+          v.setAttribute("muted", "");
+          v.setAttribute("playsinline", "");
+          v.setAttribute("webkit-playsinline", "");
+          const swapToImg = () => {
+            if (v && fallback && !v.dataset.fellBack && v.parentNode) {
+              v.dataset.fellBack = "1";
+              const img = document.createElement("img");
+              img.src = fallback;
+              img.className = cls;
+              v.replaceWith(img);
+            }
+          };
+          const pr = v.play();
+          if (pr && typeof pr.catch === "function") pr.catch(swapToImg);
+          setTimeout(() => {
+            if (v && (v.paused || v.readyState < 2 || v.videoWidth === 0)) swapToImg();
+          }, 800);
+        },
+        onError: (e: any) => {
+          const v = e?.currentTarget;
+          if (v && fallback && !v.dataset.fellBack) {
+            v.dataset.fellBack = "1";
+            const img = document.createElement("img");
+            img.src = fallback;
+            img.className = cls;
+            v.replaceWith(img);
+          }
+        },
+        className: cls,
+        style,
+      });
+    }
+    return h("img", {
+      key: keyPrefix + "-" + src,
+      src,
+      alt: "",
+      onError: (e: any) => {
+        const el = e?.currentTarget;
+        if (!el) return;
+        if (el.src.endsWith("/animated") && !el.dataset.triedPassStatic) {
+          el.dataset.triedPassStatic = "1";
+          el.src = el.src.replace(/\/animated$/, "/static?passthrough=true");
+          return;
+        }
+        if (el.src.endsWith("/static") && !el.dataset.triedPassStatic) {
+          el.dataset.triedPassStatic = "1";
+          el.src = el.src + "?passthrough=true";
+          return;
+        }
+        if (fallback && el.src !== fallback && !el.dataset.triedFb) {
+          el.dataset.triedFb = "1";
+          el.src = fallback;
+          return;
+        }
+        el.style.display = "none";
+      },
+      className: cls,
+      style,
+    });
+  };
+
+  return h(
+    "div",
+    { className: "mx-auto w-full max-w-[390px] text-left " + profileMainText },
+    h(
+      "div",
+{ className: "mb-1.5 flex items-center gap-1.5 rounded-2xl border border-pink-200 bg-pink-50/90 p-1.5 dark:border-violet-800/70 dark:bg-[#241d2b]/90" },
+h("input", {
+value: idInput,
+onChange: (e: any) => setIdInput(e.target.value.replace(/\D/g, "").slice(0, 20)),
+inputMode: "numeric",
+placeholder: linked ? "UID: " + linked.id : "Nh §-p Discord UID (17ƒ?"20 s ¯`)",
+className: "min-w-0 flex-1 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:border-violet-800 dark:bg-[#141019] dark:text-white",
+}),
+h("button", { type: "button", disabled: loading, onClick: fetchDiscord, className: "shrink-0 rounded-xl bg-[#5865F2] px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-[#4752C4] disabled:opacity-50" }, loading ? "..." : "L §y ID"),
+h(
+"button",
+{
+type: "button",
+onClick: async () => {
+try {
+const result = await linkDiscordAccount();
+if (result.error) setLinkError(result.error.message);
+} catch (error) {
+setLinkError(error instanceof Error ? error.message : "KhA'ng th ¯Ÿ liA¦n k §¨t Discord.");
+}
+},
+className: "shrink-0 rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-pink-700 hover:bg-pink-100 dark:border-violet-700 dark:bg-violet-950 dark:text-violet-200",
+},
+linked ? "\u0110\u1ed5i acc" : "Login",
+),
+),
+h(
+"div",
+{ className: "mb-2 flex items-center justify-between gap-1.5 rounded-2xl border border-pink-200/80 bg-pink-50/70 px-2.5 py-1.5 dark:border-violet-800/60 dark:bg-[#241d2b]/70" },
+h("span", { className: "text-[10px] font-bold text-pink-800 dark:text-violet-200" }, "N\u1ec1n h\u1ed3 s\u01a1:"),
+h(
+"div",
+{ className: "flex items-center gap-1" },
+h("button", {
+type: "button",
+title: "N\u1ec1n S\u00e1ng",
+"aria-label": "Chuy\u1ec3n sang n\u1ec1n s\u00e1ng",
+"aria-pressed": profileTheme === "light",
+onClick: () => setProfileTheme("light"),
+className: "flex h-8 w-9 items-center justify-center rounded-xl border border-pink-200 bg-white text-base transition hover:bg-pink-50 aria-pressed:border-pink-500 aria-pressed:ring-2 aria-pressed:ring-pink-200 dark:border-violet-800 dark:bg-[#141019] dark:aria-pressed:border-violet-400",
+}, "\u2600\ufe0f"),
+h("button", {
+type: "button",
+title: "N\u1ec1n T\u1ed1i",
+"aria-label": "Chuy\u1ec3n sang n\u1ec1n t\u1ed1i",
+"aria-pressed": profileTheme === "dark",
+onClick: () => setProfileTheme("dark"),
+className: "flex h-8 w-9 items-center justify-center rounded-xl border border-pink-200 bg-white text-base transition hover:bg-pink-50 aria-pressed:border-pink-500 aria-pressed:ring-2 aria-pressed:ring-pink-200 dark:border-violet-800 dark:bg-[#141019] dark:aria-pressed:border-violet-400",
+}, "\ud83c\udf19"),
+),
+),
+linkError && h("p", { className: "mb-2 rounded-xl bg-rose-500/20 px-2.5 py-1 text-[10px] text-rose-200" }, linkError),
+h(
+"div",
+{ className: "relative mt-3 overflow-visible" },
+h(
+"div",
+{
+className: "relative isolate flex aspect-[17/28] min-h-[480px] w-full flex-col overflow-visible rounded-[24px] border border-white/20 shadow-2xl transition-all duration-300 sm:min-h-[520px]",
+style: {
+background: profileTheme === "light"
+? "linear-gradient(180deg, #f8f5ef 0%, #ebe8e2 58%, #d9d7d2 100%)"
+: "linear-gradient(180deg, #2b2d31 0%, #1e1f22 58%, #111214 100%)",
+},
+},
+...profileFrameLayers
+  .filter((layer) => layer.order === "back")
+  .map((layer, index) =>
+    h(
+      "div",
+      { key: `profile-frame-back-${index}`, className: "pointer-events-none absolute inset-0 z-[5] overflow-visible" },
+      renderAnimatedImage(
+layer.src,
+"",
+profileFrameLayerClass(layer),
+`profile-frame-back-${index}`,
+      ),
+    ),
+  ),
+h(
+"div",
+{ className: "pointer-events-none absolute inset-0 z-[15] overflow-hidden rounded-[24px]" },
+h(DiscordEffectLayers, {
+layers: activeEffectLayers,
+className: "pointer-events-none absolute inset-0 h-full w-full object-cover",
+}),
+),
+h(
+"div",
+{ className: "relative z-[20] flex flex-1 flex-col rounded-[24px]" },
+h(
+"div",
+{ className: "relative isolate h-[176px] w-full shrink-0 overflow-hidden sm:h-[190px]" },
+ban
+? h("img", { src: ban, alt: "", className: "h-full w-full object-cover" })
+: h("div", { className: "h-full w-full", style: { backgroundColor: profileTheme === "light" ? "#e5e2dc" : "#2b2d31" } }),
+isBanner && renderAnimatedImage(animImg || staticImg, staticImg, "absolute inset-0 h-full w-full object-cover", "ban"),
+h("div", { className: "pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/35 to-transparent" }),
+),
+h(
+"div",
+{ className: "relative z-10 flex flex-1 flex-col px-4 pb-4" },
+h(
+"div",
+{ className: "-mt-12 relative flex h-24 w-24 items-center justify-center" },
+h(
+"div",
+{ className: "absolute inset-0 m-auto flex items-center justify-center overflow-hidden rounded-full shadow-lg " + (frameSrc ? "h-[90%] w-[90%]" : "h-[74px] w-[74px] border-[4px] " + (isLightProfile ? "border-zinc-300 bg-zinc-100" : "border-[#181b28] bg-[#2b2d31]")) },
+ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-3xl" }, "dY?ø"),
+),
+frameSrc &&
+renderAnimatedImage(
+frameSrc,
+staticImg,
+"pointer-events-none absolute inset-0 z-30 h-full w-full object-fill",
+"frame",
+),
+ h("span", { className: "absolute bottom-0.5 right-0.5 z-30 h-4 w-4 rounded-full border-[3px] " + (isLightProfile ? "border-zinc-100 bg-[#23a55a]" : "border-[#181b28] bg-[#23a55a]") }),
+),
+h(
+"div",
+{ className: "mt-2.5" },
+h("h3", { className: "text-[19px] font-black leading-tight tracking-tight " + profileMainText }, name),
+h(
+"div",
+{ className: "mt-1 flex flex-wrap items-center gap-1.5 text-xs " + profileMutedText },
+h("span", null, "@" + user),
+h(
+"span",
+{ className: "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold " + (isLightProfile ? "border-zinc-300 bg-zinc-900/5 text-zinc-800" : "border-white/15 bg-white/10 text-white") },
+"ƒT Sachi Cloud",
+),
+clanTag &&
+h(
+"span",
+{ className: "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold " + (isLightProfile ? "border-zinc-300 bg-zinc-900/5 text-zinc-800" : "border-white/15 bg-white/10 text-white") },
+clanBadgeUrl ? h("img", { src: clanBadgeUrl, alt: "", className: "h-3.5 w-3.5 object-contain" }) : h("span", null, "dY?"),
+h("span", null, clanTag),
+),
+),
+customStatus &&
+h("p", { className: "mt-1 text-[11px] leading-4 " + profileMutedText }, customStatus),
+),
+activeNameplate &&
+h(
+"div",
+{ className: "relative mt-2.5 flex h-11 items-center gap-2.5 overflow-hidden rounded-xl border px-3 shadow-md " + (isLightProfile ? "border-zinc-300 bg-zinc-800" : "border-white/25 bg-black/50") },
+renderAnimatedImage(
+videoImg || activeNameplate,
+activeNameplate,
+"pointer-events-none absolute inset-0 h-full w-full object-cover",
+"np",
+),
+h("div", { className: "pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent" }),
+h(
+"div",
+{ className: "relative z-10 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border " + (isLightProfile ? "border-white/70 bg-zinc-200" : "border-white/40 bg-[#2b2d31]") },
+ava ? h("img", { src: ava, alt: "", className: "h-full w-full object-cover" }) : h("span", { className: "text-xs" }, "dY?ø"),
+),
+h("span", { className: "relative z-10 truncate text-xs font-extrabold text-white drop-shadow" }, name),
+),
+badges.length > 0 &&
+h(
+"div",
+{ className: "mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-xl border px-2.5 py-1.5 backdrop-blur-sm " + (isLightProfile ? "border-zinc-300 bg-white/60" : "border-white/10 bg-black/25") },
+badges.map((b) => h("img", { key: b.id, src: b.iconUrl, alt: b.description, title: b.description, className: "h-5 w-5 object-contain" })),
+),
+bio &&
+h(
+"div",
+{ className: "mt-3 min-h-[100px] rounded-xl border px-3 py-2.5 text-[12px] leading-relaxed " + (isLightProfile ? "border-zinc-300 bg-white/60 text-zinc-800" : "border-white/10 bg-black/20 text-white/95") },
+h("p", { className: "mb-1 text-[10px] font-bold uppercase tracking-wide opacity-70" }, "Gi ¯>i thi ¯Øu v ¯? tA'i"),
+h("p", { className: (bioExpanded ? "" : "line-clamp-3 ") + "whitespace-pre-line" }, bio),
+bio.length > 90 &&
+h(
+"button",
+{ type: "button", onClick: () => setBioExpanded((v) => !v), className: "mt-1 text-[11px] font-bold " + (isLightProfile ? "text-zinc-700" : "text-white/90") + " hover:underline" },
+bioExpanded ? "Thu g\u1ecdn" : "Xem th\u00eam",
+),
+),
+connections.length > 0 &&
+h(
+"div",
+{ className: "mt-3" },
+h("p", { className: "mb-1.5 text-[11px] font-bold " + profileMutedText }, "Li\u00ean k\u1ebft"),
+h(
+"div",
+{ className: "grid grid-cols-2 gap-1.5" },
+connections.slice(0, 4).map((c, idx) =>
+h(
+"div",
+{ key: idx, className: "flex items-center justify-between gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur-sm " + (isLightProfile ? "border-zinc-300 bg-white/70 text-zinc-800" : "border-white/15 bg-black/25 text-white") },
+h(
+"div",
+{ className: "flex min-w-0 items-center gap-1.5" },
+h("span", { className: "flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white/15 text-[10px]" }, connectionIcon(c.type)),
+h("span", { className: "truncate" }, c.name),
+),
+c.verified && h("span", { className: "shrink-0 text-[10px] text-emerald-300" }, "ƒo""),
+),
+),
+),
+),
+product &&
+h(
+"div",
+{ className: "mt-3 flex min-h-[96px] items-center gap-3 rounded-xl border px-3 py-2 text-[11px] font-semibold backdrop-blur-sm " + (isLightProfile ? "border-zinc-300 bg-white/70 text-zinc-800" : "border-white/10 bg-black/35 text-white") },
+h("span", { className: "h-2 w-2 shrink-0 rounded-full bg-[#23a55a]" }),
+h("div", { className: "min-w-0" },
+h("p", { className: "text-[10px] font-bold uppercase tracking-wide opacity-75" }, "Ž?ang ho §­t Ž` ¯Tng"),
+h("p", { className: "truncate" }, "Ž?ang xem: " + product.name),
+),
+),
+!product &&
+h(
+"div",
+{ className: "mt-3 flex min-h-[96px] items-center gap-3 rounded-xl border px-3 py-2 text-[11px] font-semibold backdrop-blur-sm " + (isLightProfile ? "border-zinc-300 bg-white/70 text-zinc-800" : "border-white/10 bg-black/35 text-white") },
+h("span", { className: "h-2 w-2 shrink-0 rounded-full bg-[#23a55a]" }),
+h("div", null,
+h("p", { className: "text-[10px] font-bold uppercase tracking-wide opacity-75" }, "Ž?ang ho §­t Ž` ¯Tng"),
+h("p", { className: "truncate" }, "Th’ø giAœn cA1ng Sachi Cloud"),
+),
+),
+),
+activeProfileFrame &&
+h(
+"div",
+{ className: "pointer-events-none absolute inset-0 z-[120] overflow-visible rounded-[24px]" },
+profileFrameLayers
+  .filter((layer) => layer.order !== "back")
+  .map((layer, index) =>
+    renderAnimatedImage(
+      layer.src,
+      "",
+      profileFrameLayerClass(layer, true),
+      `profile-frame-front-${index}`,
+    ),
+  ),
+),
+),
+),
+),
+);
+}

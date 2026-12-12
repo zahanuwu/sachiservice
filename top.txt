@@ -1,0 +1,76 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import { linkDiscordAccount } from "@/lib/discord/link";
+import catalogData from "@/data/discordCatalogCache.json";
+import type {
+  CatalogProduct,
+  DiscordEffectLayerInput,
+  DiscordProfileFrameLayer,
+} from "@/data/sachiData";
+import { DiscordEffectLayers } from "./DiscordEffectLayers";
+
+const h = React.createElement;
+
+function profileFrameLayerClass(layer: DiscordProfileFrameLayer, shadow = false) {
+  const shadowClass = shadow ? " drop-shadow-xl" : "";
+  if (layer.anchor === "top") return `absolute left-0 top-0 h-auto w-full object-contain${shadowClass}`;
+  if (layer.anchor === "bottom") return `absolute bottom-0 left-0 h-auto w-full object-contain${shadowClass}`;
+  return `absolute inset-0 h-full w-full object-fill${shadowClass}`;
+}
+
+type DiscordCardBundleSub = {
+  sku?: string;
+  sku_id?: string;
+  id?: string;
+  decorType?: string;
+  type?: string | number;
+  url?: string;
+  animationUrl?: string;
+  videoUrl?: string;
+  imageUrl?: string;
+  effectLayers?: DiscordEffectLayerInput[];
+  profileFrameLayers?: DiscordProfileFrameLayer[];
+};
+
+type DiscordCardProduct = CatalogProduct & {
+  videoUrl?: string;
+  items?: DiscordCardBundleSub[];
+};
+
+type LinkedDiscordProfile = {
+  id: string;
+  username: string;
+  global_name?: string;
+  displayName?: string;
+  globalName?: string;
+  name?: string;
+  avatarUrl?: string;
+  avatar?: string;
+  bannerUrl?: string;
+  banner?: string;
+  avatarDecorationUrl?: string;
+  bio?: string;
+  customStatus?: string;
+  clanTag?: string;
+  clanBadgeUrl?: string;
+  badges?: Array<{ id: string; description: string; iconUrl: string }>;
+  connections?: Array<{ type: string; name: string; verified: boolean }>;
+};
+
+function isLinkedDiscordProfile(value: unknown): value is LinkedDiscordProfile {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "id" in value &&
+    typeof value.id === "string" &&
+    "username" in value &&
+    typeof value.username === "string"
+  );
+}
+
+function normalizeAssetUrl(rawUrl: string, kind: "nameplate" | "frame" | "effect" | "other" = "other") {
+  let u = String(rawUrl || "").trim();
+  if (!u || u.includes("{it.asset}")) return "";
+  if (kind === "nameplate") {
+    u = u.replace(new RegExp("/static(\\?.*)?$", "i"), "/animated");
+  } else if ((kind === "effect" || kind === "frame") && u.includes("/media/v1/collectibles-shop/") && !u.includes("?")) {

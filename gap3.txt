@@ -1,0 +1,31 @@
+`profile-frame-back-${index}`,
+      ),
+    ),
+  ),
+h(
+"div",
+{ className: "pointer-events-none absolute inset-0 z-[15] overflow-hidden rounded-[24px]" },
+h(DiscordEffectLayers, {
+layers: activeEffectLayers,
+className: "pointer-events-none absolute inset-0 h-full w-full object-cover",
+}),
+),
+h(
+"div",
+{ className: "relative z-[20] flex flex-1 flex-col rounded-[24px]" },
+h(
+"div",
+{ className: "relative isolate h-[176px] w-full shrink-0 overflow-hidden sm:h-[190px]" },
+ban
+? h("img", { src: ban, alt: "", className: "h-full w-full object-cover" })
+: h("div", { className: "h-full w-full", style: { backgroundColor: profileTheme === "light" ? "#e5e2dc" : "#2b2d31" } }),
+isBanner && renderAnimatedImage(animImg || staticImg, staticImg, "absolute inset-0 h-full w-full object-cover", "ban"),
+h("div", { className: "pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/35 to-transparent" }),
+),
+h(
+"div",
+{ className: "relative z-10 flex flex-1 flex-col px-4 pb-4" },
+h(
+"div",
+{ className: "-mt-12 relative flex h-24 w-24 items-center justify-center" },
+h(

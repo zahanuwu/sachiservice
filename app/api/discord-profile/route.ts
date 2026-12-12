@@ -5,18 +5,24 @@ type DiscordConnection = { type: string; name: string; verified: boolean };
 type DiscordProfile = {
   id: string;
   username: string;
+  global_name: string;
+  displayName: string;
   globalName: string;
   avatarUrl: string;
   bannerUrl: string;
   bannerColor: string;
   accentColor: string;
   avatarDecorationUrl: string;
+  pronouns: string;
   bio: string;
+  customStatus: string;
   clanTag: string;
   clanBadgeUrl: string;
   badges: DiscordBadge[];
   connections: DiscordConnection[];
 };
+
+const noStoreHeaders = { "Cache-Control": "no-store" };
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null;
@@ -27,12 +33,16 @@ function nestedRecord(v: unknown, key: string) {
 function discordCdnUrl(kind: "avatars" | "banners", id: string, hash: unknown) {
   if (typeof hash !== "string" || !hash) return "";
   const ext = hash.startsWith("a_") ? "gif" : "png";
-  return `https://discordapp.com{kind}/${id}/${hash}.${ext}?size=512`;
+  return `https://cdn.discordapp.com/${kind}/${id}/${hash}.${ext}?size=512`;
+}
+function withCacheVersion(url: string, version: string) {
+  if (!url) return "";
+  return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(version)}`;
 }
 function decorationUrl(asset: unknown) {
   if (typeof asset !== "string" || !asset) return "";
   if (/^https?:\/\//i.test(asset)) return asset.replace(/passthrough=false/gi, "passthrough=true");
-  return `https://discordapp.com{asset}.png?size=512&passthrough=true`;
+  return `https://cdn.discordapp.com/avatar-decoration-presets/${asset}.png?size=512&passthrough=true`;
 }
 
 const FLAG_BADGES = [
@@ -58,7 +68,7 @@ function parseBadges(rawBadges: unknown, publicFlags: number): DiscordBadge[] {
         const iconUrl = iconHash.startsWith("http")
           ? iconHash
           : iconHash
-          ? `https://discordapp.com{iconHash}.png`
+          ? `https://cdn.discordapp.com/badge-icons/${iconHash}.png`
           : "";
         if (iconUrl) list.push({ id, description, iconUrl });
       }
@@ -67,7 +77,7 @@ function parseBadges(rawBadges: unknown, publicFlags: number): DiscordBadge[] {
   if (list.length === 0 && publicFlags > 0) {
     for (const b of FLAG_BADGES) {
       if ((publicFlags & b.flag) === b.flag) {
-        list.push({ id: b.id, description: b.description, iconUrl: `https://discordapp.com{b.icon}.png` });
+        list.push({ id: b.id, description: b.description, iconUrl: `https://cdn.discordapp.com/badge-icons/${b.icon}.png` });
       }
     }
   }
@@ -93,13 +103,33 @@ function normalizeProfile(value: unknown, id: string): DiscordProfile | null {
   const clan = isRecord(user.clan) ? user.clan : nestedRecord(user, "primary_guild");
   const username = typeof user.username === "string" ? user.username : "";
   if (!username) return null;
+  const assetVersion = Date.now().toString(36);
 
-  const globalName = (typeof user.global_name === "string" && user.global_name) || (typeof user.globalName === "string" && user.globalName) || username;
+  const globalName = [
+    user.global_name,
+    user.display_name,
+    user.globalName,
+    user.displayName,
+    userProfile.global_name,
+    userProfile.display_name,
+    userProfile.globalName,
+    userProfile.displayName,
+    data.global_name,
+    data.display_name,
+    data.globalName,
+    data.displayName,
+  ].find(
+    (name): name is string =>
+      typeof name === "string" &&
+      Boolean(name.trim()) &&
+      name.trim() !== username,
+  )?.trim() || "";
+  const displayName = globalName || username;
   const avatarUrl =
     (typeof avatar.link === "string" && avatar.link) ||
     (typeof user.avatarURL === "string" && user.avatarURL) ||
     discordCdnUrl("avatars", id, user.avatar) ||
-    `https://discordapp.com{Number(BigInt(id) >> BigInt(22)) % 6}.png`;
+    `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(id) >> BigInt(22)) % 6}.png`;
   const bannerUrl =
     (typeof banner.link === "string" && banner.link) ||
     (typeof user.bannerURL === "string" && user.bannerURL) ||
@@ -112,15 +142,57 @@ function normalizeProfile(value: unknown, id: string): DiscordProfile | null {
   const accentColor = typeof user.accent_color === "number" ? `#${user.accent_color.toString(16).padStart(6, "0")}` : bannerColor;
   const avatarDecorationUrl = decorationUrl(decoration.asset) || decorationUrl(decorationData.asset) || "";
   const bio = (typeof userProfile.bio === "string" && userProfile.bio) || (typeof user.bio === "string" && user.bio) || (typeof data.bio === "string" && data.bio) || "";
+  const pronouns = [
+    userProfile.pronouns,
+    user.pronouns,
+    data.pronouns,
+  ].find((value): value is string => typeof value === "string" && Boolean(value.trim()))?.trim() || "";
   const clanTag = typeof clan.tag === "string" ? clan.tag : "";
   const clanGuildId = String(clan.identity_guild_id || clan.guild_id || "");
   const clanBadgeHash = typeof clan.badge === "string" ? clan.badge : "";
-  const clanBadgeUrl = clanGuildId && clanBadgeHash ? `https://discordapp.com{clanGuildId}/${clanBadgeHash}.png?size=64` : "";
+  const clanBadgeUrl = clanGuildId && clanBadgeHash
+    ? `https://cdn.discordapp.com/clan-badges/${clanGuildId}/${clanBadgeHash}.png?size=64`
+    : "";
   const publicFlags = Number(user.public_flags ?? user.flags ?? 0);
   const badges = parseBadges(data.badges ?? user.badges, publicFlags);
   const connections = parseConnections(data.connected_accounts ?? user.connected_accounts ?? data.connections);
+  const presence = nestedRecord(data, "presence");
+  const activities = Array.isArray(data.activities)
+    ? data.activities
+    : Array.isArray(presence.activities)
+      ? presence.activities
+      : [];
+  const statusActivity = activities.find(
+    (activity) =>
+      isRecord(activity) &&
+      (activity.type === 4 || String(activity.type).toLowerCase() === "custom_status"),
+  );
+  const statusData = isRecord(statusActivity) ? statusActivity : {};
+  const statusEmoji = nestedRecord(statusData, "emoji");
+  const customStatus = [
+    typeof statusEmoji.name === "string" ? statusEmoji.name : "",
+    typeof statusData.state === "string" ? statusData.state : "",
+  ].filter(Boolean).join(" ");
 
-  return { id, username, globalName, avatarUrl, bannerUrl, bannerColor, accentColor, avatarDecorationUrl, bio, clanTag, clanBadgeUrl, badges, connections };
+  return {
+    id,
+    username,
+    global_name: globalName,
+    displayName,
+    globalName,
+    avatarUrl: withCacheVersion(avatarUrl, assetVersion),
+    bannerUrl: withCacheVersion(bannerUrl, assetVersion),
+    bannerColor,
+    accentColor,
+    avatarDecorationUrl,
+    pronouns,
+    bio,
+    customStatus,
+    clanTag,
+    clanBadgeUrl,
+    badges,
+    connections,
+  };
 }
 
 async function fetchProfile(url: string, init?: RequestInit): Promise<unknown | null> {
@@ -133,18 +205,17 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const id = (searchParams.get("id") || "").trim();
   if (!/^\d{17,20}$/.test(id)) {
-    return NextResponse.json({ error: "Discord UID c?n 17�20 ch? s?." }, { status: 400 });
+    return NextResponse.json({ error: "Discord UID cần 17–20 chữ số." }, { status: 400, headers: noStoreHeaders });
   }
   const sources: Array<() => Promise<unknown | null>> = [];
   if (process.env.DISCORD_BOT_TOKEN) {
-    sources.push(() => fetchProfile(`https://discord.com{encodeURIComponent(id)}`, { headers: { Authorization: `Bot ${process.env.DISCORD_BOT_TOKEN}` } }));
+    sources.push(() => fetchProfile(
+      `https://discord.com/api/v10/users/${encodeURIComponent(id)}`,
+      { headers: { Authorization: `Bot ${process.env.DISCORD_BOT_TOKEN}` } },
+    ));
   }
-  sources.push(
-    () => fetchProfile(`https://mesalytic.moe{encodeURIComponent(id)}`),
-    () => fetchProfile(`https://japi.rest{encodeURIComponent(id)}`),
-    () => fetchProfile(`https://lanyard.rest{encodeURIComponent(id)}`),
-  );
-  let best: any = null;
+  sources.push(() => fetchProfile(`https://api.lanyard.rest/v1/users/${encodeURIComponent(id)}`));
+  let best: DiscordProfile | null = null;
   for (const source of sources) {
     try {
       const payload = await source();
@@ -152,22 +223,30 @@ export async function GET(req: Request) {
       if (profile) {
         if (!best) best = profile;
         else {
+          const current: DiscordProfile = best;
+          const globalName = current.global_name || profile.global_name;
+          const displayName = globalName || current.username;
           best = {
-            ...(typeof best === 'object' && best !== null ? best : {}),
-            bannerUrl: best.bannerUrl || profile.bannerUrl,
-            bannerColor: best.bannerColor || profile.bannerColor,
-            bio: best.bio || profile.bio,
-            clanTag: best.clanTag || profile.clanTag,
-            clanBadgeUrl: best.clanBadgeUrl || profile.clanBadgeUrl,
-            badges: best.badges.length > 0 ? best.badges : profile.badges,
-            connections: best.connections.length > 0 ? best.connections : profile.connections,
-            avatarDecorationUrl: best.avatarDecorationUrl || profile.avatarDecorationUrl,
+            ...current,
+            global_name: globalName,
+            displayName,
+            globalName,
+            bannerUrl: current.bannerUrl || profile.bannerUrl,
+            bannerColor: current.bannerColor || profile.bannerColor,
+            bio: current.bio || profile.bio,
+            pronouns: current.pronouns || profile.pronouns,
+            customStatus: current.customStatus || profile.customStatus,
+            clanTag: current.clanTag || profile.clanTag,
+            clanBadgeUrl: current.clanBadgeUrl || profile.clanBadgeUrl,
+            badges: current.badges.length > 0 ? current.badges : profile.badges,
+            connections: current.connections.length > 0 ? current.connections : profile.connections,
+            avatarDecorationUrl: current.avatarDecorationUrl || profile.avatarDecorationUrl,
           };
         }
         if (best.bio && best.badges.length > 0) break;
       }
     } catch {}
   }
-  if (best) return NextResponse.json(best, { headers: { "Cache-Control": "no-store" } });
-  return NextResponse.json({ error: "Kh�ng t�m th?y h? so Discord." }, { status: 404 });
+  if (best) return NextResponse.json(best, { headers: noStoreHeaders });
+  return NextResponse.json({ error: "Không tìm thấy hồ sơ Discord." }, { status: 404, headers: noStoreHeaders });
 }

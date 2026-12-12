@@ -106,6 +106,35 @@ syncSource: "discord-shop"
 }
 return [...map.values()];
 }
+
+function enrichLiveItems(
+liveItems: CatalogProduct[],
+cachedItems: CatalogProduct[],
+): CatalogProduct[] {
+const cachedBySku = new Map(
+  cachedItems
+    .filter((item): item is CatalogProduct & { sku: string } => typeof item.sku === "string")
+    .map((item) => [item.sku, item] as const),
+);
+
+return liveItems.map((item) => {
+  const cached = item.sku ? cachedBySku.get(item.sku) : undefined;
+  if (!cached) return item;
+  return {
+    ...item,
+    decorType: cached.decorType ?? item.decorType,
+    collectionCategory: cached.collectionCategory ?? item.collectionCategory,
+    animationUrl: cached.animationUrl || item.animationUrl,
+    effectLayerCount: cached.effectLayerCount ?? item.effectLayerCount,
+    effectLayers: cached.effectLayers?.length ? cached.effectLayers : item.effectLayers,
+    profileFrameLayers: cached.profileFrameLayers?.length ? cached.profileFrameLayers : item.profileFrameLayers,
+    bundleParts: cached.bundleParts,
+    discordShopUrl: cached.discordShopUrl || item.discordShopUrl,
+    decorOptions: cached.decorOptions || item.decorOptions,
+  };
+});
+}
+
 export async function GET() {
 try {
 const liveUrl = "https://" + "itemshop" + ".gg/api/v1/shop/discord";
@@ -121,8 +150,10 @@ if (res.ok) {
 const liveRaw = await res.json();
 const liveItems = parseLiveItems(liveRaw);
 if (liveItems.length > 0) {
+const cachedItems = Array.isArray(catalogData) ? (catalogData as CatalogProduct[]) : [];
+const enrichedItems = enrichLiveItems(liveItems, cachedItems);
 return Response.json(
-{ items: liveItems, count: liveItems.length, source: "discord", warning: null },
+{ items: enrichedItems, count: enrichedItems.length, source: "discord", warning: null },
 { headers: { "Cache-Control": "no-store" } }
 );
 }
