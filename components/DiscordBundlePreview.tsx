@@ -277,7 +277,7 @@ function MiniDiscordProfile({
   const avatarDecoration = avatarFrameUrl || profile.avatarDecorationUrl;
 
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-white/15 bg-[#313338] text-white shadow-inner">
+    <div className="pt-[6.5%] relative flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-white/15 bg-[#313338] text-white shadow-inner">
       <div className="relative h-[30%] min-h-[72px] shrink-0 overflow-hidden bg-gradient-to-br from-[#6876ae] via-[#45456c] to-[#27243a]">
         {banner && (
           <PreviewAsset src={banner} className="absolute inset-0 h-full w-full object-cover" />
@@ -397,7 +397,7 @@ function MiniProfileWithFrame({
 }) {
   return (
     <DiscordProfileFrameShell layers={profileFrameLayers} className="w-[176px] max-w-full">
-      <div className="h-full w-full pt-[6.5%]"><MiniDiscordProfile
+      <MiniDiscordProfile
         profile={profile}
         effectLayers={effectLayers}
         avatarFrameUrl={avatarFrameUrl}
