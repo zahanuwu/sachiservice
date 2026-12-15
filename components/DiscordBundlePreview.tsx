@@ -247,7 +247,7 @@ export function DiscordProfileFrameShell({
       {layers
         .filter((layer) => layer.order === "back" && layer.anchor === "center")
         .map((layer, index) => renderLayer(layer, index, "back"))}
-      <div className="absolute inset-x-[4.32%] top-[11.5%] bottom-[3.64%] z-10">{children}</div>
+      <div className="absolute inset-x-[4.32%] top-[5%] bottom-[3.64%] z-10">{children}</div>
       {layers
         .filter((layer) => layer.order !== "back" || layer.anchor !== "center")
         .map((layer, index) => renderLayer(layer, index, "front"))}
