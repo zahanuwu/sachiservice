@@ -397,7 +397,7 @@ function MiniProfileWithFrame({
 }) {
   return (
     <DiscordProfileFrameShell layers={profileFrameLayers} className="w-[176px] max-w-full">
-      <MiniDiscordProfile
+      <div className="h-full w-full pt-[6.5%]"><MiniDiscordProfile
         profile={profile}
         effectLayers={effectLayers}
         avatarFrameUrl={avatarFrameUrl}
