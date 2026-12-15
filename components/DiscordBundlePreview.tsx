@@ -227,6 +227,7 @@ export function DiscordProfileFrameShell({
   children,
   className = "w-full max-w-[324px]",
   renderAsset = (src, assetClassName) => <PreviewAsset src={src} className={assetClassName} />,
+  contentClassName = "inset-x-[4.32%] top-[5%] bottom-[3.64%]",
 }: {
   layers?: DiscordProfileFrameLayer[];
   children?: ReactNode;
@@ -247,7 +248,7 @@ export function DiscordProfileFrameShell({
       {layers
         .filter((layer) => layer.order === "back" && layer.anchor === "center")
         .map((layer, index) => renderLayer(layer, index, "back"))}
-      <div className="absolute inset-x-[4.32%] top-[5%] bottom-[3.64%] z-10">{children}</div>
+      <div className={`absolute ${contentClassName} z-10`}>{children}</div>
       {layers
         .filter((layer) => layer.order !== "back" || layer.anchor !== "center")
         .map((layer, index) => renderLayer(layer, index, "front"))}
@@ -277,7 +278,7 @@ function MiniDiscordProfile({
   const avatarDecoration = avatarFrameUrl || profile.avatarDecorationUrl;
 
   return (
-    <div className="pt-[6.5%] relative flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-white/15 bg-[#313338] text-white shadow-inner">
+    <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-white/15 bg-[#313338] text-white shadow-inner">
       <div className="relative h-[30%] min-h-[72px] shrink-0 overflow-hidden bg-gradient-to-br from-[#6876ae] via-[#45456c] to-[#27243a]">
         {banner && (
           <PreviewAsset src={banner} className="absolute inset-0 h-full w-full object-cover" />
@@ -396,8 +397,8 @@ function MiniProfileWithFrame({
   nameplateUrl?: string;
 }) {
   return (
-    <DiscordProfileFrameShell layers={profileFrameLayers} className="w-[176px] max-w-full">
-      <MiniDiscordProfile
+    <DiscordProfileFrameShell layers={profileFrameLayers} className="w-[176px] max-w-full" contentClassName="inset-x-[4.32%] top-[14.5%] bottom-[3.64%]">
+      <div className="h-full w-full pt-[6.5%]"><MiniDiscordProfile
         profile={profile}
         effectLayers={effectLayers}
         avatarFrameUrl={avatarFrameUrl}
