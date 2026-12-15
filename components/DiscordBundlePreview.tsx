@@ -396,7 +396,7 @@ function MiniProfileWithFrame({
   nameplateUrl?: string;
 }) {
   return (
-    <DiscordProfileFrameShell layers={profileFrameLayers} className="w-[176px] max-w-full" contentClassName="inset-x-[4.32%] top-[5%] bottom-[3.64%]">
+    <DiscordProfileFrameShell layers={profileFrameLayers} className="w-[176px] max-w-full" contentClassName="inset-x-[4.32%] top-[10.5%] bottom-[3.64%]">
       <MiniDiscordProfile
         profile={profile}
         effectLayers={effectLayers}
