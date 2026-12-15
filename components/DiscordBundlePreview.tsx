@@ -226,7 +226,7 @@ export function DiscordProfileFrameShell({
   layers = [],
   children,
   className = "w-full max-w-[324px]",
-  renderAsset = (src, assetClassName) => <PreviewAsset src={src} className={assetClassName} />,
+  renderAsset = (src, assetClassName) => <PreviewAsset src={src} className={assetClassName} />, contentClassName = "inset-x-[4.32%] top-[5%] bottom-[3.64%]",
   contentClassName = "inset-x-[4.32%] top-[5%] bottom-[3.64%]",
 }: {
   layers?: DiscordProfileFrameLayer[];
